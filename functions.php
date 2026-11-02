@@ -29,6 +29,7 @@ require_once get_template_directory() . '/inc/woocommerce.php';
 require_once get_template_directory() . '/inc/wishlist.php';
 require_once get_template_directory() . '/inc/shop-filters.php';
 require_once get_template_directory() . '/inc/menu.php';
+require_once get_template_directory() . '/inc/footer-builder.php';
 require_once get_template_directory() . '/inc/header.php';
 require_once get_template_directory() . '/inc/topbar.php';
 require_once get_template_directory() . '/inc/custom-code.php';
@@ -90,6 +91,9 @@ function starter_body_class_has_hero( $classes ) {
 	if ( is_singular() && ( str_contains( $content, 'hero-section' ) || str_contains( $content, 'wp:starter-theme/hero-slider' ) || str_starts_with( ltrim( $content ), '<!-- wp:starter-theme/hero-video' ) || str_contains( $content, 'fullbleed' ) || str_contains( $content, 'cover-hero' ) ) ) {
 		$classes[] = 'has-hero';
 	}
+
+	// Versione dell'header scelta (anche quelle del tema figlio): serve al CSS del figlio, es. body.header-style-mio-header.
+	$classes[] = 'header-style-' . sanitize_html_class( starter_header_style() );
 
 	if ( starter_is_minimal_header() ) {
 		$classes[] = 'header-minimal';
@@ -829,12 +833,7 @@ function starter_customize_register( $wp_customize ) {
 			'section'     => 'starter_options_header',
 			'label'       => __( 'Versione header', 'slug-theme' ),
 			'description' => __( 'Standard: logo a sinistra, menu e resto a destra. Centrato: menu al centro. Ridotto: solo il pulsante "Menu". Pillole: senza sfondo, sempre visibile, con menu e pulsante in due pillole a destra.', 'slug-theme' ),
-			'choices'     => array(
-				'standard' => __( 'Standard', 'slug-theme' ),
-				'extended' => __( 'Centrato', 'slug-theme' ),
-				'minimal'  => __( 'Ridotto', 'slug-theme' ),
-				'pills'    => __( 'Pillole', 'slug-theme' ),
-			),
+			'choices'     => starter_header_style_choices(),
 		)
 	);
 
@@ -956,126 +955,13 @@ function starter_customize_register( $wp_customize ) {
 			'type'        => 'select',
 			'section'     => 'starter_options_footer',
 			'label'       => __( 'Versione footer', 'slug-theme' ),
-			'description' => __( 'Campi comuni a tutti gli stili; "Spazio libero" e Stile 4 in fondo.', 'slug-theme' ),
+			'description' => __( 'Sotto, componi il contenuto di ogni colonna; più in basso i dati comuni (contatti, copyright, link legali).', 'slug-theme' ),
 			'choices'     => starter_footer_style_choices(),
 			'priority'    => 1,
 		)
 	);
 
-	// Come nell'Header: stesso elenco (Generale -> Social), checkbox indipendente.
-	$wp_customize->add_setting(
-		'starter_social_show_footer',
-		array(
-			'default'           => true,
-			'sanitize_callback' => 'starter_sanitize_checkbox',
-		)
-	);
-
-	$wp_customize->add_control(
-		'starter_social_show_footer',
-		array(
-			'type'        => 'checkbox',
-			'section'     => 'starter_options_footer',
-			'label'       => __( 'Mostra i social', 'slug-theme' ),
-			'description' => __( 'Social in Generale → Social. Qui: mostrarli o no.', 'slug-theme' ),
-			'priority'    => 2,
-		)
-	);
-
-	// --- Titolo "Colonna testo" ------------------------------------------
-	$wp_customize->add_setting(
-		'starter_heading_footer_intro',
-		array(
-			'sanitize_callback' => '__return_false',
-		)
-	);
-
-	$wp_customize->add_control(
-		new Starter_Customize_Heading_Control(
-			$wp_customize,
-			'starter_heading_footer_intro',
-			array(
-				'section'  => 'starter_options_footer',
-				'label'    => __( 'Colonna testo', 'slug-theme' ),
-				'priority' => 5,
-			)
-		)
-	);
-
-	$wp_customize->add_setting(
-		'starter_footer_intro_title',
-		array(
-			'default'           => get_bloginfo( 'description' ) ? get_bloginfo( 'description' ) : __( 'Tema base di lavoro', 'slug-theme' ),
-			'sanitize_callback' => 'sanitize_text_field',
-		)
-	);
-
-	$wp_customize->add_control(
-		'starter_footer_intro_title',
-		array(
-			'type'     => 'text',
-			'section'  => 'starter_options_footer',
-			'label'    => __( 'Titolo', 'slug-theme' ),
-			'priority' => 6,
-		)
-	);
-
-	$wp_customize->add_setting(
-		'starter_footer_description',
-		array(
-			'default'           => __( 'Un tema WordPress classico e leggero, pensato come base pronta da personalizzare: header e footer configurabili dal Customizer, Gutenberg-first fin dall\'inizio.', 'slug-theme' ),
-			'sanitize_callback' => 'starter_sanitize_footer_description',
-		)
-	);
-
-	$wp_customize->add_control(
-		'starter_footer_description',
-		array(
-			'type'        => 'textarea',
-			'section'     => 'starter_options_footer',
-			'label'       => __( 'Testo', 'slug-theme' ),
-			'description' => __( 'Riga di testo sotto al titolo, nella prima colonna del footer. Massimo 180 caratteri.', 'slug-theme' ),
-			'priority'    => 7,
-		)
-	);
-
-	// Stile 5: frase grande e sedi.
-	$wp_customize->add_setting(
-		'starter_footer_headline',
-		array(
-			'default'           => '',
-			'sanitize_callback' => 'sanitize_textarea_field',
-		)
-	);
-
-	$wp_customize->add_control(
-		'starter_footer_headline',
-		array(
-			'type'     => 'textarea',
-			'section'  => 'starter_options_footer',
-			'label'    => __( 'Frase grande (Stile 5)', 'slug-theme' ),
-			'priority' => 7,
-		)
-	);
-
-	$wp_customize->add_setting(
-		'starter_footer_locations',
-		array(
-			'default'           => '',
-			'sanitize_callback' => 'sanitize_textarea_field',
-		)
-	);
-
-	$wp_customize->add_control(
-		'starter_footer_locations',
-		array(
-			'type'        => 'textarea',
-			'section'     => 'starter_options_footer',
-			'label'       => __( 'Sedi (Stile 5)', 'slug-theme' ),
-			'description' => __( 'Una sede per blocco, separate da una riga vuota: la prima riga è il titolo.', 'slug-theme' ),
-			'priority'    => 7,
-		)
-	);
+	// Il contenuto di ogni zona del footer (testi, menu, social, form…) si compone dal controllo "Contenuto del footer" (inc/footer-builder.php).
 
 	// --- Titolo "Colonna contatti" ---------------------------------------
 	$wp_customize->add_setting(
@@ -1091,27 +977,9 @@ function starter_customize_register( $wp_customize ) {
 			'starter_heading_footer_contacts',
 			array(
 				'section'  => 'starter_options_footer',
-				'label'    => __( 'Colonna contatti', 'slug-theme' ),
+				'label'    => __( 'Contatti', 'slug-theme' ),
 				'priority' => 10,
 			)
-		)
-	);
-
-	$wp_customize->add_setting(
-		'starter_footer_contacts_title',
-		array(
-			'default'           => __( 'Contatti', 'slug-theme' ),
-			'sanitize_callback' => 'sanitize_text_field',
-		)
-	);
-
-	$wp_customize->add_control(
-		'starter_footer_contacts_title',
-		array(
-			'type'     => 'text',
-			'section'  => 'starter_options_footer',
-			'label'    => __( 'Titolo', 'slug-theme' ),
-			'priority' => 11,
 		)
 	);
 
@@ -1137,50 +1005,11 @@ function starter_customize_register( $wp_customize ) {
 		array(
 			'type'        => 'textarea',
 			'section'     => 'starter_options_footer',
-			'label'       => __( 'Voci', 'slug-theme' ),
+			'label'       => __( 'Voci (per il componente Contatti)', 'slug-theme' ),
 			'description' => __( 'Una voce per riga. Telefono ed email diventano link. HTML ammesso.', 'slug-theme' ),
 			'priority'    => 12,
 		)
 	);
-
-	// --- Titolo "Colonna menu" -------------------------------------------
-	$wp_customize->add_setting(
-		'starter_heading_footer_menu',
-		array(
-			'sanitize_callback' => '__return_false',
-		)
-	);
-
-	$wp_customize->add_control(
-		new Starter_Customize_Heading_Control(
-			$wp_customize,
-			'starter_heading_footer_menu',
-			array(
-				'section'  => 'starter_options_footer',
-				'label'    => __( 'Colonna menu', 'slug-theme' ),
-				'priority' => 15,
-			)
-		)
-	);
-
-	$wp_customize->add_setting(
-		'starter_footer_menu_title',
-		array(
-			'default'           => get_bloginfo( 'name' ),
-			'sanitize_callback' => 'sanitize_text_field',
-		)
-	);
-
-	$wp_customize->add_control(
-		'starter_footer_menu_title',
-		array(
-			'type'     => 'text',
-			'section'  => 'starter_options_footer',
-			'label'    => __( 'Titolo', 'slug-theme' ),
-			'priority' => 16,
-		)
-	);
-
 
 	// --- Titolo "Riga finale" ----------------------------------------------
 	$wp_customize->add_setting(
@@ -3132,9 +2961,47 @@ function starter_maybe_migrate_named_colors() {
 }
 add_action( 'after_setup_theme', 'starter_maybe_migrate_named_colors', 20 );
 
+/*
+ * Versioni dell'header (slug => etichetta). Un tema figlio può aggiungerne con il filtro starter_header_style_choices; la sua
+ * disposizione di base (Centrato, Standard, Ridotto o Pillole) si sceglie con starter_header_style_layout e l'aspetto con il CSS
+ * del figlio sulla classe body.header-style-{slug}.
+ */
+function starter_header_style_choices() {
+	return apply_filters(
+		'starter_header_style_choices',
+		array(
+			'standard' => __( 'Standard', 'slug-theme' ),
+			'extended' => __( 'Centrato', 'slug-theme' ),
+			'minimal'  => __( 'Ridotto', 'slug-theme' ),
+			'pills'    => __( 'Pillole', 'slug-theme' ),
+		)
+	);
+}
+
 /* Versione header: valore ammesso o fallback a "extended". */
 function starter_sanitize_header_style( $value ) {
-	return in_array( $value, array( 'extended', 'standard', 'minimal', 'pills' ), true ) ? $value : 'extended';
+	return array_key_exists( $value, starter_header_style_choices() ) ? $value : 'extended';
+}
+
+/* Versione dell'header in uso. Se quella salvata non esiste più (era del tema figlio e il figlio non è attivo) torna a "extended". */
+function starter_header_style() {
+	$style = get_theme_mod( 'starter_header_style', 'extended' );
+
+	return array_key_exists( $style, starter_header_style_choices() ) ? $style : 'extended';
+}
+
+/* Disposizione di base dell'header: una delle quattro del tema. Una versione aggiunta dal figlio parte da quella indicata dal filtro (predefinita: Centrato). */
+function starter_header_layout() {
+	$style    = starter_header_style();
+	$builtins = array( 'standard', 'extended', 'minimal', 'pills' );
+
+	if ( in_array( $style, $builtins, true ) ) {
+		return $style;
+	}
+
+	$layout = apply_filters( 'starter_header_style_layout', 'extended', $style );
+
+	return in_array( $layout, $builtins, true ) ? $layout : 'extended';
 }
 
 /* Descrizione tema nel footer: testo semplice troncato a 180 caratteri. */
@@ -4125,15 +3992,30 @@ add_action(
 	}
 );
 
-/* Stili footer disponibili: per aggiungerne uno basta una voce qui + template-parts/footer/footer-{slug}.php. */
+/*
+ * Stili footer disponibili: per aggiungerne uno basta una voce qui + template-parts/footer/footer-{slug}.php.
+ * Anche un tema figlio può aggiungerne uno proprio con il filtro starter_footer_style_choices (slug => etichetta) e il file
+ * template-parts/footer/footer-{slug}.php nel figlio; vedi esempi/ del tema figlio.
+ */
 function starter_footer_style_choices() {
-	return array(
-		'style-1' => __( 'Stile 1', 'slug-theme' ),
-		'style-2' => __( 'Stile 2 (editoriale)', 'slug-theme' ),
-		'style-3' => __( 'Stile 3 (compatto)', 'slug-theme' ),
-		'style-4' => __( 'Stile 4 (4 colonne)', 'slug-theme' ),
-		'style-5' => __( 'Stile 5 (titolo grande)', 'slug-theme' ),
+	return apply_filters(
+		'starter_footer_style_choices',
+		array(
+			'style-1' => __( 'Stile 1', 'slug-theme' ),
+			'style-2' => __( 'Stile 2 (editoriale)', 'slug-theme' ),
+			'style-3' => __( 'Stile 3 (compatto)', 'slug-theme' ),
+			'style-4' => __( 'Stile 4 (4 colonne)', 'slug-theme' ),
+			'style-5' => __( 'Stile 5 (titolo grande)', 'slug-theme' ),
+		)
 	);
+}
+
+/* Stile del footer in uso. Se quello salvato non esiste più (per esempio era del tema figlio e il figlio non è attivo) si usa il primo, così il footer non sparisce. */
+function starter_footer_style() {
+	$style   = get_theme_mod( 'starter_footer_style', 'style-1' );
+	$choices = starter_footer_style_choices();
+
+	return array_key_exists( $style, $choices ) ? $style : (string) array_key_first( $choices );
 }
 
 /* Sanitizzazione versione footer: valore ammesso o fallback al primo disponibile. */
@@ -4214,9 +4096,13 @@ function starter_get_footer_contacts() {
 	);
 
 	$raw = get_theme_mod( 'starter_footer_contacts', implode( "\n", $starter_legacy_contacts ) );
-	$raw = starter_wpml_translate_string( 'footer_contacts', $raw );
 
-	if ( '' === trim( $raw ) ) {
+	return starter_footer_contacts_from_text( starter_wpml_translate_string( 'footer_contacts', $raw ) );
+}
+
+/* Testo con una voce per riga → elenco di recapiti [text, href] (email e telefono diventano link). */
+function starter_footer_contacts_from_text( $raw ) {
+	if ( '' === trim( (string) $raw ) ) {
 		return array();
 	}
 
@@ -4365,17 +4251,17 @@ function starter_has_dark_logo() {
 
 /* True se Opzioni → Header ha l'header "Ridotto" selezionato. */
 function starter_is_minimal_header() {
-	return 'minimal' === get_theme_mod( 'starter_header_style', 'extended' );
+	return 'minimal' === starter_header_layout();
 }
 
 /* True se Opzioni → Header ha l'header "Standard" selezionato. */
 function starter_is_standard_header() {
-	return in_array( get_theme_mod( 'starter_header_style', 'extended' ), array( 'standard', 'pills' ), true );
+	return in_array( starter_header_layout(), array( 'standard', 'pills' ), true );
 }
 
 /* True se Opzioni → Header ha l'header "Pillole" selezionato: senza sfondo, sempre visibile, menu e pulsante in due pillole. Usa la disposizione "Standard". */
 function starter_is_pills_header() {
-	return 'pills' === get_theme_mod( 'starter_header_style', 'extended' );
+	return 'pills' === starter_header_layout();
 }
 
 /* True se "Header Flottante" (Opzioni → Header) è attivo; si applica sopra qualunque versione dell'header. */
@@ -4567,7 +4453,7 @@ function starter_css_buckets() {
 
 /* Vero se il footer mostra la scritta grande in Fraunces (Stile 1, senza logo chiaro): solo allora serve quel font. */
 function starter_footer_wordmark_font_needed() {
-	return 'style-1' === get_theme_mod( 'starter_footer_style', 'style-1' ) && ! get_theme_mod( 'starter_dark_logo', '' );
+	return 'style-1' === starter_footer_style() && ! get_theme_mod( 'starter_dark_logo', '' );
 }
 
 /* Enqueue di stile e script del frontend. */

@@ -292,7 +292,7 @@ function starter_page_has_form() {
 	$cache = false;
 
 	// Il form newsletter nello "Spazio libero" del footer compare in tutte le pagine.
-	if ( false !== strpos( (string) get_theme_mod( 'starter_footer_newsletter_shortcode', '' ), '[contact-form-7' ) ) {
+	if ( starter_footer_contains( '[contact-form-7' ) ) {
 		return $cache = true;
 	}
 

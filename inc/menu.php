@@ -70,20 +70,29 @@ function starter_footer_menu_title( $location, $fallback ) {
  * @return string HTML (vuoto se non c'è contenuto).
  */
 function starter_footer_free_html() {
-	$content = trim( (string) starter_wpml_translate_string( 'footer_free_content', (string) get_theme_mod( 'starter_footer_newsletter_shortcode', '' ) ) );
+	return starter_footer_form_html(
+		(string) starter_wpml_translate_string( 'footer_free_title', (string) get_theme_mod( 'starter_footer_newsletter_title', '' ) ),
+		(string) starter_wpml_translate_string( 'footer_free_subtitle', (string) get_theme_mod( 'starter_footer_newsletter_subtitle', '' ) ),
+		(string) starter_wpml_translate_string( 'footer_free_content', (string) get_theme_mod( 'starter_footer_newsletter_shortcode', '' ) )
+	);
+}
+
+/* Blocco "form o shortcode" del footer: titolo e sottotitolo facoltativi e contenuto (shortcode, testo o HTML); vuoto se manca il contenuto. */
+function starter_footer_form_html( $title, $subtitle, $content ) {
+	$content = trim( (string) $content );
 
 	if ( '' === $content ) {
 		return '';
 	}
 
-	$title = trim( (string) starter_wpml_translate_string( 'footer_free_title', (string) get_theme_mod( 'starter_footer_newsletter_title', '' ) ) );
+	$title = trim( (string) $title );
 	$html  = '<div class="footer-free footer-form">';
 
 	if ( '' !== $title ) {
 		$html .= '<h2 class="footer-nav-col__title eyebrow">' . esc_html( $title ) . '</h2>';
 	}
 
-	$subtitle = trim( (string) starter_wpml_translate_string( 'footer_free_subtitle', (string) get_theme_mod( 'starter_footer_newsletter_subtitle', '' ) ) );
+	$subtitle = trim( (string) $subtitle );
 
 	if ( '' !== $subtitle ) {
 		$html .= '<p class="footer-free__sub">' . esc_html( $subtitle ) . '</p>';

@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$starter_footer_style = get_theme_mod( 'starter_footer_style', 'style-1' );
+$starter_footer_style = starter_footer_style();
 
 get_template_part( 'template-parts/footer/footer', $starter_footer_style );
 

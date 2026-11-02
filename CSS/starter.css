@@ -2400,10 +2400,6 @@ a.wp-block-button__link:hover {
 	gap: calc(var(--spacing-unit) * 1.5);
 }
 
-.footer-row--top {
-	justify-content: space-between;
-}
-
 .footer-intro {
 	flex: 1 1 320px;
 	max-width: 26rem;
@@ -2472,45 +2468,96 @@ a.wp-block-button__link:hover {
 	color: var(--footer-text);
 }
 
-/* Stile 1: le due righe condividono le colonne; la newsletter occupa lo spazio di Contatti + Menu */
+/* Zone del footer (costruttore, inc/footer-builder.php): ogni zona impila i suoi componenti; la distanza è quella di "gap" */
+.footer-slot {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+	min-width: 0;
+	/* Una email lunga non deve uscire dalla colonna */
+	overflow-wrap: break-word;
+}
+
+.site-footer .footer-slot > * {
+	margin-top: 0;
+	/* Nella zona (colonna) un flex-basis diventerebbe un'altezza */
+	flex: none;
+}
+
+.footer-slot .footer-intro {
+	max-width: none;
+}
+
+.footer-slot--head,
+.footer-slot--wordmark {
+	gap: 0;
+}
+
+/* Riga finale: la zona di destra resta a destra anche se quella di sinistra è vuota */
+.footer-slot--bottom-r {
+	margin-left: auto;
+}
+
+.footer-slot .footer-cta-wrap {
+	flex: none;
+	width: 100%;
+	max-width: none;
+}
+
+.footer-text__body {
+	color: var(--footer-text-muted);
+}
+
+.footer-text__body > :first-child {
+	margin-top: 0;
+}
+
+.footer-text__body > :last-child {
+	margin-bottom: 0;
+}
+
+.footer-image {
+	margin: 0;
+}
+
+.footer-image img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+/* Stile 1: le zone condividono le colonne; lo spazio libero occupa lo spazio di Contatti + Menu */
 .footer-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 1.2fr) auto auto;
 	gap: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 3);
 }
 
-.footer-grid > .footer-row {
-	display: contents;
-}
-
-.footer-grid .footer-intro {
+.footer-grid .footer-slot--a {
 	grid-column: 1;
 	grid-row: 1;
 	max-width: 26rem;
 }
 
-.footer-grid .footer-info {
+.footer-grid .footer-slot--b {
 	grid-column: 2;
 	grid-row: 1;
 }
 
-.footer-grid .footer-nav-col {
+.footer-grid .footer-slot--c {
 	grid-column: 3;
 	grid-row: 1;
 }
 
-.footer-grid .footer-social {
+.footer-grid .footer-slot--d {
 	grid-column: 1;
 	grid-row: 2;
 	align-self: end;
 }
 
-.footer-grid .footer-cta-wrap {
+.footer-grid .footer-slot--e {
 	grid-column: 2 / 4;
 	grid-row: 2;
-	width: 100%;
-	max-width: none;
-	flex: none;
 }
 
 @media (max-width: 899px) {
@@ -2518,17 +2565,21 @@ a.wp-block-button__link:hover {
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	}
 
-	.footer-grid .footer-intro,
-	.footer-grid .footer-social,
-	.footer-grid .footer-cta-wrap {
+	.footer-grid .footer-slot--a,
+	.footer-grid .footer-slot--d,
+	.footer-grid .footer-slot--e {
 		grid-column: 1 / -1;
 		grid-row: auto;
 	}
 
-	.footer-grid .footer-info,
-	.footer-grid .footer-nav-col {
+	.footer-grid .footer-slot--b,
+	.footer-grid .footer-slot--c {
 		grid-row: auto;
 		grid-column: auto;
+	}
+
+	.footer-grid .footer-info,
+	.footer-grid .footer-nav-col {
 		min-width: 0;
 	}
 
@@ -2560,11 +2611,6 @@ a.wp-block-button__link:hover {
 
 .footer-nav-col a:hover {
 	color: var(--footer-link-hover);
-}
-
-.footer-row--middle {
-	align-items: end;
-	justify-content: space-between;
 }
 
 .footer-social {
@@ -2794,7 +2840,7 @@ a.footer-social__icon {
 	gap: calc(var(--spacing-unit) * 2);
 }
 
-.footer-brand-row__logo {
+.footer-row--brand > .footer-slot--brand-a {
 	grid-column: 1;
 }
 
@@ -2810,8 +2856,11 @@ a.footer-social__icon {
 	color: var(--footer-text);
 }
 
-.footer-brand-row__description {
+.footer-row--brand > .footer-slot--brand-b {
 	grid-column: 2 / 4;
+}
+
+.footer-brand-row__description {
 	margin: 0;
 }
 
@@ -2822,12 +2871,21 @@ a.footer-social__icon {
 	gap: calc(var(--spacing-unit) * 2);
 }
 
-.footer-menu-col {
-	display: flex;
-	flex-direction: column;
-	gap: 1.5rem;
+.footer-row--columns > .footer-slot--col-1 {
 	grid-column: 1;
-	min-width: 0;
+	gap: 1.5rem;
+}
+
+.footer-row--columns > .footer-slot--col-2 {
+	grid-column: 2;
+}
+
+.footer-row--columns > .footer-slot--col-3 {
+	grid-column: 3;
+}
+
+.footer-row--columns > .footer-slot--col-4 {
+	grid-column: 4;
 }
 
 .footer-menu-big {
@@ -2861,20 +2919,6 @@ a.footer-social__icon {
 	content: ".";
 }
 
-.footer-form-col {
-	grid-column: 3;
-}
-
-.footer-form-col .footer-cta-wrap {
-	/* Sovrascrive la larghezza fissa di Stile 1: qui riempie la sua colonna */
-	flex-basis: auto;
-	width: 100%;
-	max-width: 100%;
-}
-
-.footer-form-col .footer-nav-col__title {
-	margin-bottom: 1rem;
-}
 
 /* Breakpoint 782px/1023px allineati a quelli scelti per tutto il sito */
 @media (max-width: 1023px) {
@@ -2889,16 +2933,16 @@ a.footer-social__icon {
 		flex-wrap: wrap;
 	}
 
-	.footer-menu-col {
+	.site-footer--editorial .footer-row--columns > .footer-slot--col-1 {
 		flex: 1 1 160px;
 	}
 
-	.footer-info {
+	.site-footer--editorial .footer-row--columns > .footer-slot--col-2 {
 		flex: 0 0 auto;
 	}
 
 	/* width:100% forza il vai-a-capo in un contenitore flex-wrap */
-	.footer-form-col {
+	.site-footer--editorial .footer-row--columns > .footer-slot--col-3 {
 		flex: 0 1 auto;
 		width: 100%;
 	}
@@ -2911,11 +2955,11 @@ a.footer-social__icon {
 		align-items: center;
 	}
 
-	.footer-brand-row__logo {
+	.footer-row--brand > .footer-slot--brand-a {
 		flex: 0 0 calc(40% - var(--spacing-unit) * 0.8);
 	}
 
-	.footer-brand-row__description {
+	.footer-row--brand > .footer-slot--brand-b {
 		flex: 0 0 calc(60% - var(--spacing-unit) * 1.2);
 		max-width: calc(60% - var(--spacing-unit) * 1.2);
 	}
@@ -2929,8 +2973,8 @@ a.footer-social__icon {
 	}
 
 	/* flex-direction:column rende l'asse verticale: un flex-basis per la larghezza diventerebbe un'altezza */
-	.footer-brand-row__logo,
-	.footer-brand-row__description {
+	.footer-row--brand > .footer-slot--brand-a,
+	.footer-row--brand > .footer-slot--brand-b {
 		flex: 0 0 auto;
 		width: 100%;
 		max-width: none;
@@ -2945,9 +2989,7 @@ a.footer-social__icon {
 	}
 
 	/* Fix: stesso bug del flex-basis diventato altezza, ora impostato ad auto per tutte le colonne */
-	.footer-menu-col,
-	.footer-info,
-	.footer-form-col {
+	.site-footer--editorial .footer-row--columns > .footer-slot {
 		flex: 0 0 auto;
 	}
 }
@@ -2958,27 +3000,22 @@ a.footer-social__icon {
 	align-items: center;
 }
 
-.footer-minimal__brand {
-	display: inline-flex;
-	align-items: center;
+.footer-row--minimal > .footer-slot--brand,
+.footer-row--minimal > .footer-slot--social {
 	flex: 0 0 auto;
-	color: var(--footer-text);
-	text-decoration: none;
 }
 
-.footer-minimal__brand span {
+.footer-row--minimal > .footer-slot--nav {
+	flex: 1 1 auto;
+}
+
+.site-footer--minimal .footer-brand-row__logo img {
+	height: 36px;
+}
+
+.site-footer--minimal .footer-brand-row__name {
 	font-weight: 600;
 	font-size: var(--wp--preset--font-size--large);
-}
-
-.footer-minimal__logo {
-	display: block;
-	height: 36px;
-	width: auto;
-}
-
-.footer-minimal__nav {
-	flex: 1 1 auto;
 }
 
 .footer-minimal__nav-list {
@@ -3001,10 +3038,6 @@ a.footer-social__icon {
 	color: var(--footer-link-hover);
 }
 
-.footer-minimal__social {
-	flex: 0 0 auto;
-}
-
 @media (max-width: 899px) {
 	.footer-row--minimal {
 		flex-direction: column;
@@ -3016,17 +3049,6 @@ a.footer-social__icon {
 	}
 }
 
-/* Ordine desktop è già quello naturale del markup, serve solo sistemare le colonne */
-@media (min-width: 900px) {
-	.footer-row--top {
-		flex-wrap: nowrap;
-	}
-
-	.footer-row--middle {
-		flex-wrap: nowrap;
-	}
-}
-
 /* Ordine mobile diverso: logo prima di social+CTA, CTA prima dei social */
 @media (max-width: 899px) {
 	.site-footer__inner {
@@ -3034,12 +3056,11 @@ a.footer-social__icon {
 		flex-direction: column;
 	}
 
-	.footer-row--top {
-		order: 1;
+	.footer-slot--wordmark {
+		order: 2;
 	}
 
 	.footer-wordmark {
-		order: 2;
 		line-height: 1.05;
 		/* Logo non esce dal contenitore su mobile come fa su desktop */
 		margin-left: 0;
@@ -3052,20 +3073,12 @@ a.footer-social__icon {
 		padding-left: 0;
 	}
 
-	.footer-row--middle {
-		order: 3;
-		flex-direction: column;
-	}
-
-	.footer-cta-wrap {
+	/* Nella griglia: prima lo spazio libero (form), poi i social */
+	.footer-grid .footer-slot--e {
 		order: 1;
-		/* flex-direction:column: il flex-basis di 560px diventerebbe l'altezza, ignorando height:80px */
-		flex: 0 0 auto;
-		width: 100%;
-		max-width: none;
 	}
 
-	.footer-social {
+	.footer-grid .footer-slot--d {
 		order: 2;
 	}
 }
@@ -4834,8 +4847,6 @@ body.icons-boxed .header-wish__count {
 }
 
 .site-footer--4 .footer-brand-row__description {
-	flex: 1 1 360px;
-	max-width: 62ch;
 	margin: 0;
 	padding: 0;
 	font-family: var(--font-body);
@@ -4851,10 +4862,18 @@ body.icons-boxed .header-wish__count {
 	border-top: 1px solid var(--footer-border);
 }
 
-.site-footer--4 .footer-row--columns > .footer-col {
+.site-footer--4 .footer-info,
+.site-footer--4 .footer-nav-col {
 	min-width: 0;
-	grid-column: auto;
-	grid-row: auto;
+}
+
+.site-footer--4 .footer-info__list {
+	gap: 8px;
+	color: inherit;
+}
+
+.site-footer--4 .footer-slot--col-1 {
+	gap: 18px;
 }
 
 .site-footer--4 .footer-nav-col__title {
@@ -4871,14 +4890,6 @@ body.icons-boxed .header-wish__count {
 	margin: 0;
 	padding: 0;
 	list-style: none;
-}
-
-.footer-payments {
-	display: block;
-	width: 282px;
-	max-width: 100%;
-	height: auto;
-	margin-top: 24px;
 }
 
 .footer-social-icons {
@@ -5007,9 +5018,20 @@ body.icons-boxed .header-wish__count {
 	margin: 0;
 }
 
+@media (min-width: 783px) {
+	.site-footer--4 .footer-row--brand > .footer-slot--brand-b {
+		flex: 1 1 360px;
+		max-width: 62ch;
+	}
+}
+
 @media (max-width: 1024px) {
 	.site-footer--4 .footer-row--columns {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.site-footer--4 .footer-row--columns > .footer-slot {
+		grid-column: auto;
 	}
 }
 
@@ -5019,10 +5041,6 @@ body.icons-boxed .header-wish__count {
 		text-align: left;
 	}
 
-	/* Con la riga in colonna il flex-basis (360px) diventerebbe un'altezza: lascia lo spazio vuoto sotto la descrizione */
-	.site-footer--4 .footer-brand-row__description {
-		flex: 0 0 auto;
-	}
 }
 
 @media (max-width: 640px) {

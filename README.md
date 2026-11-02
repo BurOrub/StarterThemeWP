@@ -12,7 +12,7 @@ Classic (non-block) WordPress theme built as a base for new sites: lightweight, 
 
 | Area | Content |
 |---|---|
-| Options | *Customize → Options* panel: general, typography, colors, header, footer (5 styles), buttons, announcement bar, blog, shop, performance, modules |
+| Options | *Customize → Options* panel: general, typography, colors, header, footer (5 styles, each column composed from a dropdown of components), buttons, announcement bar, blog, shop, performance, modules |
 | Blocks | Gutenberg blocks of the Starter Blocks plugin (hero, slider, side-by-side sections, reviews, team, map, blog, products...) |
 | Modules | **Portfolio** and **Real estate** ("Immobili"): switched on from *Options → Moduli*; when off they are not loaded |
 | Shop | WooCommerce templates, wishlist and shared filters |
@@ -86,7 +86,7 @@ Tema WordPress classico (non a blocchi) pensato come base per nuovi siti: legger
 
 | Area | Contenuto |
 |---|---|
-| Opzioni | Pannello *Personalizza → Opzioni*: generale, tipografia, colori, header, footer (5 stili), pulsanti, barra annunci, blog, shop, prestazioni, moduli |
+| Opzioni | Pannello *Personalizza → Opzioni*: generale, tipografia, colori, header, footer (5 stili, ogni colonna si compone da un menu a tendina di componenti), pulsanti, barra annunci, blog, shop, prestazioni, moduli |
 | Blocchi | Blocchi Gutenberg del plugin Starter Blocks (hero, slider, sezioni affiancate, recensioni, team, mappa, blog, prodotti...) |
 | Moduli | **Portfolio** e **Immobili**: si accendono da *Opzioni → Moduli*; da spenti non vengono caricati |
 | Shop | Template WooCommerce, preferiti e filtri unificati |

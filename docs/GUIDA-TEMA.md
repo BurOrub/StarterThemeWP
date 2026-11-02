@@ -1,6 +1,6 @@
 # Starter Theme · Documentazione
 
-*Versione del tema 1.0.5 · aggiornata al 2 novembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
+*Versione del tema 1.0.6 · aggiornata al 2 novembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
 
 
 # Benvenuto
@@ -173,6 +173,7 @@ Il **tema figlio** è il tema che resta attivo sul sito. Il padre (`starter-them
 - **Per cambiare un template** (per esempio `header.php`, `page.php` o `template-parts/content/card.php`), copia il file dal padre nel figlio **con lo stesso percorso** e modificalo lì: WordPress usa quello del figlio.
 - **Per aggiungere codice** si usa `functions.php` del figlio, con `add_action` e `add_filter`. Le funzioni `starter_*` del padre non si ridefiniscono.
 - **Un blocco del figlio** (cartella `template-parts/nome/` con il suo `block.json`) sostituisce il blocco del padre con lo stesso nome.
+- **Un header o un footer tutto tuo** (versione in più, solo per quel sito): nel figlio, con due filtri, aggiungi una voce ai menu *Versione header* e *Versione footer* di Personalizza. Per il footer basta un file `footer-{nome}.php` in `template-parts/footer/` del figlio (se dichiari anche le sue zone con il filtro `starter_footer_style_slots`, ottiene il pannello *Contenuto del footer*); per l'header scegli da quale disposizione partire (Centrato, Standard, Ridotto o Pillole) e scrivi l'aspetto nel `style.css` del figlio, sulla classe `body.header-style-{nome}`. Le versioni del padre restano disponibili. Un esempio pronto è in `esempi/header-footer-propri/` del figlio.
 - Il figlio non dipende dal nome della sua cartella: per un sito nuovo puoi copiarlo, rinominarlo e cambiare `Theme Name` in `style.css`.
 
 > **Attenzione.** Non scrivere lo stile del sito nel `style.css` del **padre**: il padre non lo carica. Il file su cui lavora il padre è `CSS/starter.css`, ma sui siti vale la regola di lavorare nel figlio.
@@ -353,20 +354,41 @@ La **ricerca** (la lente nell'header) apre un pannello con un'anteprima divisa i
 | **Stile 1** | Il più ricco: riga introduttiva (titolo e testo) e colonna contatti accanto al menu, poi i social e il form newsletter, il logo a tutta larghezza e la riga finale. |
 | **Stile 2 · editoriale** | Logo e descrizione in alto; sotto tre colonne: menu con voci grandi in grassetto e social, contatti, newsletter. |
 | **Stile 3 · compatto** | Una sola riga con logo, menu in linea e social: per siti che non hanno bisogno di colonne e newsletter. |
-| **Stile 4 · 4 colonne** | Quattro colonne con newsletter e due colonne menu (*Footer: colonna Link* e *Riferimenti*). Ha campi suoi: titolo e shortcode del form newsletter e l'immagine dei metodi di pagamento, per i negozi. |
-| **Stile 5 · titolo grande** | Titolo grande con frase e sedi. Ha i campi *Frase grande* e *Sedi*. |
+| **Stile 4 · 4 colonne** | Quattro colonne con newsletter e due colonne menu (*Footer: colonna Link* e *Riferimenti*). Di partenza ha contatti e social, i due menu, il form newsletter e, per i negozi, l'immagine dei metodi di pagamento. |
+| **Stile 5 · titolo grande** | Nome del sito gigante con una frase grande, contatti con social e sedi. |
 
-Tutti gli stili condividono la stessa **riga finale** e gli stessi campi qui sotto. Su tablet e telefono l'ordine degli elementi cambia da solo.
+Ogni stile è una disposizione di partenza: **cosa metterci in ogni zona lo decidi tu** (vedi *Comporre il footer*). Su tablet e telefono l'ordine degli elementi cambia da solo.
 
-### I contenuti
+### Comporre il footer
+
+Sotto la scelta dello stile c'è **Contenuto del footer**: l'elenco delle zone (colonne e righe) dello stile scelto, per esempio *Colonna 1*, *Colonna 2*, *Riga finale: destra*. Cambiando stile cambiano le zone.
+
+- **Apri una zona** e scegli dal menu **+ Aggiungi un componente…** cosa metterci. In una zona puoi mettere più componenti, uno sotto l'altro.
+- **Ogni componente** ha le sue impostazioni (si aprono cliccandolo) e tre pulsanti: **↑ ↓** per spostarlo e **✕** per toglierlo. Il menu *Componente* dentro la scheda lo trasforma in un altro tipo.
+- **Zona vuota** = la colonna non compare. Una zona che non tocchi resta com'è.
+- **Ripristina il footer predefinito di questo stile** azzera le zone modificate di quello stile.
+
+| Componente | Cosa mette |
+|---|---|
+| **Testo** | Titolo e testo, in cinque aspetti: colonna, presentazione, testo grande, frase enorme in maiuscolo, riga piccola. Il testo accetta link e grassetto. |
+| **Logo** | Il logo chiaro (o il nome del sito), con link alla home e altezza a scelta. |
+| **Logo o nome gigante** | Il logo a tutta larghezza (Stile 1) o il nome del sito enorme con la linea sotto (Stile 5). |
+| **Menu** | Un menu a scelta (il principale, le due posizioni del footer, uno qualunque creato in *Aspetto → Menu*, o le pagine dello shop), con titolo e aspetto: elenco, voci grandi o su una riga. |
+| **Elenco di link** | Link scritti a mano, uno per riga: `Testo | indirizzo`. |
+| **Contatti** | Le *Voci* di *Opzioni → Footer → Contatti*, oppure voci scritte lì nel componente. |
+| **Social** | I social di *Opzioni → Generale → Social*: icone nel cerchio, come nell'header, con "Seguici su…" o solo i nomi. |
+| **Form o shortcode** | Titolo, sottotitolo e contenuto: uno shortcode (per esempio un modulo di Contact Form 7), testo o HTML. |
+| **Immagine** | Un'immagine della libreria (per esempio i metodi di pagamento), con link e larghezza massima. |
+| **Sedi** | Una sede per blocco, separate da una riga vuota: la prima riga è il titolo. |
+| **Copyright** e **Link legali** | Il testo di copyright e i link Privacy, Cookie, Termini e Credits di *Opzioni → Footer → Riga finale*. |
+
+Su tablet e telefono le colonne si impilano da sole.
+
+### I dati comuni
 
 | Opzione | Cosa fa |
 |---|---|
-| **Mostra i social** | Casella indipendente da quella dell'header. |
-| **Colonna testo** | Titolo e testo introduttivo, con un valore di base modificabile. |
-| **Colonna contatti** | Titolo e campo **Voci**, una per riga (indirizzo, telefono, email, orari). Email e telefoni diventano link cliccabili; si può scrivere anche un link HTML. Vuoto = colonna nascosta. |
-| **Colonna menu** | Titolo; usa il menu *Header*. |
-| **Spazio libero** | Uguale in tutti gli stili: titolo, sottotitolo e contenuto (shortcode o HTML). Vuoto = niente. |
+| **Contatti** | Campo **Voci**, una per riga (indirizzo, telefono, email, orari). Email e telefoni diventano link cliccabili; si può scrivere anche un link HTML. |
 | **Riga finale** | Testo di copyright (con i segnaposto `{anno}` e `{sito}`) e quattro link: **Privacy Policy**, **Cookie Policy**, **Termini di servizio**, **Credits**, ognuno con testo, indirizzo e classi CSS facoltative. Un link senza testo non compare. Gli indirizzi possono essere anche esterni (per esempio Iubenda). |
 | **Colori del footer** | Sfondo, testo, hover dei link e pagina corrente: in *Colori*. |
 
