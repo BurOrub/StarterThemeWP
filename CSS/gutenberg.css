@@ -167,3 +167,20 @@
 .editor-styles-wrapper .project-preview .project-cover--full + .project-head {
 	padding-top: clamp(32px, 5vw, 64px);
 }
+
+/* Icona nei pulsanti nativi (Opzioni del blocco → Icona nel pulsante): nell'editor si vede a destra del testo, nel colore del testo */
+.editor-styles-wrapper .wp-block-button.has-starter-icon-edit .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.editor-styles-wrapper .wp-block-button.has-starter-icon-edit .wp-block-button__link::after {
+	content: "";
+	flex: none;
+	width: 16px;
+	height: 16px;
+	background: currentColor;
+	-webkit-mask: var(--starter-icon) center / contain no-repeat;
+	mask: var(--starter-icon) center / contain no-repeat;
+}

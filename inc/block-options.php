@@ -113,3 +113,31 @@ add_filter(
 	20,
 	2
 );
+
+/* Link "Leggi tutto" del blocco nativo "Estratto" (Query Loop): diventa un pulsante del tema (.button .button--outline) con il testo nella struttura
+   dell'animazione (starter_flip_text), come il "Leggi tutto" delle card del blog: senza, al passaggio del mouse il testo resta dello stesso colore del riempimento. */
+add_filter(
+	'render_block_core/post-excerpt',
+	function ( $html ) {
+		if ( false === strpos( $html, 'wp-block-post-excerpt__more-link' ) ) {
+			return $html;
+		}
+
+		$tags = new WP_HTML_Tag_Processor( $html );
+
+		while ( $tags->next_tag( array( 'tag_name' => 'a', 'class_name' => 'wp-block-post-excerpt__more-link' ) ) ) {
+			$tags->add_class( 'button' );
+			$tags->add_class( 'button--outline' );
+		}
+
+		$html = $tags->get_updated_html();
+
+		return preg_replace_callback(
+			'#(<a[^>]*wp-block-post-excerpt__more-link[^>]*>)([^<]+)(</a>)#',
+			function ( $m ) {
+				return $m[1] . starter_flip_text( html_entity_decode( $m[2], ENT_QUOTES ) ) . $m[3]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- starter_flip_text() scappa il testo.
+			},
+			$html
+		);
+	}
+);

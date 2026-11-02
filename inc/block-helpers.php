@@ -83,6 +83,21 @@ function starter_link_title( $link, $fallback = '' ) {
 	return ( is_array( $link ) && ! empty( $link['title'] ) ) ? $link['title'] : $fallback;
 }
 
+/**
+ * Icona a destra del testo di un pulsante, scelta nel campo Link del blocco (campo "icona" del link).
+ * Se l'utente non ha mai scelto (contenuti vecchi: nessuna chiave) vale $default (la freccia che il blocco aveva già, o nessuna);
+ * se ha scelto "nessuna" non compare; se ha scelto un'icona compare quella.
+ */
+function starter_link_icon( $link, $default = '', $size = 16, $stroke = 2 ) {
+	$name = $default;
+
+	if ( is_array( $link ) && array_key_exists( 'icon', $link ) ) {
+		$name = (string) $link['icon'];
+	}
+
+	return '' !== $name && function_exists( 'starter_icon_exists' ) && starter_icon_exists( $name ) ? starter_icon( $name, $size, $stroke ) : '';
+}
+
 /* Id di allegati da un valore salvato: un id, un elenco di id, o (vecchi contenuti) array con 'ID'. */
 function starter_attachment_ids( $value ) {
 	$ids = array();
@@ -286,7 +301,7 @@ function starter_block_center_link( $link, $class = 'button button--outline', $s
 	$class = starter_button_class( $style, $class );
 	?>
 	<div class="section-foot">
-		<a <?php echo starter_link_attrs( $link, $class ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo starter_flip_text( starter_link_title( $link ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+		<a <?php echo starter_link_attrs( $link, $class ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo starter_flip_text( starter_link_title( $link ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo starter_link_icon( $link ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 	</div>
 	<?php
 }

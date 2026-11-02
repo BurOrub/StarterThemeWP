@@ -78,7 +78,7 @@ $starter_has_icons    = $starter_show_search || $starter_show_account || $starte
 		$starter_social_links = get_theme_mod( 'starter_social_show_header', true ) && ! starter_is_pills_header() ? starter_get_social_links() : array();
 		?>
 
-		<div class="site-header__nav-wrap" id="site-header-nav-wrap">
+		<div class="site-header__nav-wrap" id="site-header-nav-wrap" data-lenis-prevent>
 
 			<nav class="main-navigation main-navigation--desktop" id="main-navigation" aria-label="<?php esc_attr_e( 'Menu principale', 'slug-theme' ); ?>">
 				<?php

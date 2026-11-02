@@ -234,7 +234,7 @@ add_filter(
 			return $tag;
 		}
 
-		if ( in_array( $handle, array( 'starter-theme-scripts', 'gsap', 'lenis', 'starter-animations' ), true ) ) {
+		if ( in_array( $handle, array( 'starter-theme-scripts', 'gsap', 'gsap-scrolltrigger', 'starter-portfolio-motion', 'lenis', 'starter-animations' ), true ) ) {
 			return str_replace( ' src=', ' defer src=', $tag );
 		}
 

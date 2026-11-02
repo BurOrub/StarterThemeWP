@@ -41,12 +41,12 @@ function starter_portfolio_enabled() {
 	return starter_module_active( 'portfolio' );
 }
 
-/* Pagina che contiene il blocco "Elenco progetti" (la prima pubblicata): serve per le briciole e per "Tutti i progetti". 0 se non c'è. */
+/* Pagina che contiene il blocco "Elenco progetti" (la prima pubblicata, di primo livello e non la home): serve per le briciole, per "Tutti i progetti" e per le pagine figlie. 0 se non c'è. */
 function starter_portfolio_page_id() {
 	$id = get_transient( 'starter_portfolio_page' );
 
 	if ( false === $id ) {
-		$found = get_posts(
+		$pages = get_posts(
 			array(
 				'post_type'      => 'page',
 				'post_status'    => 'publish',
@@ -54,11 +54,27 @@ function starter_portfolio_page_id() {
 				'search_columns' => array( 'post_content' ),
 				'orderby'        => 'ID',
 				'order'          => 'ASC',
-				'posts_per_page' => 1,
-				'fields'         => 'ids',
+				'posts_per_page' => 30,
 			)
 		);
-		$id    = $found ? (int) $found[0] : 0;
+		$front = (int) get_option( 'page_on_front' );
+		$id    = 0;
+
+		// La home può avere un'anteprima dei progetti (blocco "Elenco progetti"): non è la pagina Portfolio. Si preferisce una pagina di primo livello.
+		foreach ( $pages as $page ) {
+			if ( (int) $page->ID === $front ) {
+				continue;
+			}
+
+			if ( ! $id ) {
+				$id = (int) $page->ID;
+			}
+
+			if ( ! $page->post_parent ) {
+				$id = (int) $page->ID;
+				break;
+			}
+		}
 
 		set_transient( 'starter_portfolio_page', $id, DAY_IN_SECONDS );
 	}
@@ -399,11 +415,36 @@ function starter_portfolio_reveal_html( $opts = array(), $post_id = 0 ) {
 }
 
 /**
+ * GSAP (con ScrollTrigger) e lo script degli slider del portfolio, caricati solo nelle pagine che hanno un blocco "Elenco progetti" in versione slider
+ * oppure con un carosello animato (chiamata dal render del blocco). Scroll fluido: se è attivo (Lenis, Opzioni → Generale) ScrollTrigger lo segue da solo, vedi JS/portfolio-motion.js.
+ */
+function starter_portfolio_motion_assets() {
+	if ( wp_script_is( 'starter-portfolio-motion', 'enqueued' ) ) {
+		return;
+	}
+
+	$uri = get_template_directory_uri();
+
+	wp_enqueue_script( 'gsap', $uri . '/JS/vendor/gsap.min.js', array(), starter_vendor_version( 'gsap' ), true );
+	wp_enqueue_script( 'gsap-scrolltrigger', $uri . '/JS/vendor/ScrollTrigger.min.js', array( 'gsap' ), starter_vendor_version( 'scrolltrigger' ), true );
+	wp_enqueue_script( 'starter-portfolio-motion', $uri . '/JS/portfolio-motion.js', array( 'gsap', 'gsap-scrolltrigger' ), starter_asset_version( 'JS/portfolio-motion.js' ), true );
+}
+
+/**
  * Griglia dei progetti nella visualizzazione scelta. $cards: HTML delle card (già scappato). $s: cols, cols_t, cols_m, gap_x, gap_y, ratio, fourth.
  * classica = colonne con immagini della stessa altezza; masonry = colonne CSS con il formato originale; blocchi = gruppi da 3 (2 orizzontali + 1 verticale, poi
  * invertiti) con un quarto elemento facoltativo a tutta larghezza; sfalsata = 2 colonne con offset e larghezze diverse.
  */
 function starter_portfolio_grid_html( $cards, $layout, $s ) {
+	$html = starter_portfolio_grid_inner( $cards, $layout, $s );
+
+	// Le visualizzazioni a griglia (non l'elenco) possono uscire dalla misura del sito e andare a tutto schermo.
+	$screen = 'slider' === $layout && in_array( $s['slider_v'] ?? '', array( 'schermo', 'orizzontale', 'pannello' ), true ); // Slider a schermo intero: sempre da bordo a bordo.
+
+	return 'elenco' !== $layout && ( ! empty( $s['full'] ) || $screen || ( 'carosello' === $layout && ! empty( $s['car_page'] ) ) ) ? '<div class="project-fullbleed' . ( 'carosello' === $layout || $screen ? ' project-fullbleed--flush' : '' ) . '" style="--fb-pad:' . (int) $s['gap_x'] . 'px">' . $html . '</div>' : $html;
+}
+
+function starter_portfolio_grid_inner( $cards, $layout, $s ) {
 	$vars = sprintf(
 		'--pc-d:%d;--pc-t:%d;--pc-m:%d;--gap-x:%dpx;--gap-y:%dpx;--project-ratio:%s;',
 		$s['cols'],
@@ -413,6 +454,18 @@ function starter_portfolio_grid_html( $cards, $layout, $s ) {
 		$s['gap_y'],
 		str_replace( '-', ' / ', $s['ratio'] )
 	);
+
+	// Proporzione come numero (larghezza / altezza): serve al carosello "a tutta altezza" per ricavare la larghezza delle card dall'altezza.
+	$ratio_parts = array_map( 'floatval', explode( '-', (string) $s['ratio'] ) );
+
+	if ( 2 === count( $ratio_parts ) && $ratio_parts[1] > 0 ) {
+		$vars .= '--project-ratio-n:' . round( $ratio_parts[0] / $ratio_parts[1], 4 ) . ';';
+	}
+
+	// Monitor oltre 1920px (solo a tutto schermo): numero di colonne a parte.
+	if ( ! empty( $s['cols_xl'] ) ) {
+		$vars .= '--pc-xl:' . (int) $s['cols_xl'] . ';';
+	}
 
 	// Elenco: righe una sotto l'altra (categoria, nome, dato); colori e versione (centro|sinistra) dal blocco.
 	if ( 'elenco' === $layout ) {
@@ -427,7 +480,100 @@ function starter_portfolio_grid_html( $cards, $layout, $s ) {
 			$style .= '--row-fg:' . $row['fg'] . ';';
 		}
 
-		return '<div class="project-rows project-rows--' . ( 'sinistra' === ( $row['align'] ?? '' ) ? 'sinistra' : 'centro' ) . ( empty( $row['lines'] ) ? ' project-rows--nolines' : '' ) . ( ! empty( $row['tilt'] ) ? ' project-rows--tilt' : '' ) . ( ! empty( $row['full'] ) ? ' project-rows--full' : '' ) . '" style="' . esc_attr( $style ) . '">' . implode( '', $cards ) . '</div>';
+		return '<div class="project-rows project-rows--' . ( in_array( $row['align'] ?? '', array( 'sinistra', 'inline' ), true ) ? $row['align'] : 'centro' ) . ( empty( $row['lines'] ) ? ' project-rows--nolines' : '' ) . ( ! empty( $row['tilt'] ) ? ' project-rows--tilt' : '' ) . ( ! empty( $row['full'] ) ? ' project-rows--full' : '' ) . ( ! empty( $row['bg'] ) ? ' project-rows--tint' : '' ) . '" style="' . esc_attr( $style ) . '">' . implode( '', $cards ) . '</div>';
+	}
+
+	// Slider: card a tutta larghezza una sotto l'altra; scorrendo la pagina la nuova sale e copre la precedente, che si rimpicciolisce e si sfoca
+	// (CSS .project-slide sticky + JS/scripts.js, initProjectSliders).
+	// Slider a schermo intero orizzontale: la pagina scorre in verticale ma le sezioni (una per progetto, alte e larghe quanto lo schermo) vanno di lato (GSAP, JS/portfolio-motion.js).
+	if ( 'slider' === $layout && 'orizzontale' === ( $s['slider_v'] ?? '' ) ) {
+		$html = '<div class="project-hscreen" data-pos="' . esc_attr( $s['slider_pos'] ?? 'centro' ) . '"><div class="project-hscreen__track">';
+
+		foreach ( $cards as $card ) {
+			$html .= '<div class="project-hslide"><span class="project-fslide__shade" aria-hidden="true"></span>' . $card . '</div>';
+		}
+
+		return $html . '</div>' . '<span class="project-scrollhint" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' . esc_html__( 'Scorri per sfogliare', 'slug-theme' ) . '</span>' . '</div>';
+	}
+
+	// Slider con pannello: una slide alla volta con frecce e numero (GSAP, JS/portfolio-motion.js); la card è panel.php.
+	if ( 'slider' === $layout && 'pannello' === ( $s['slider_v'] ?? '' ) ) {
+		$count = count( $cards );
+		$html  = '<div class="project-pslider" role="region" aria-roledescription="carousel" aria-label="' . esc_attr__( 'Progetti', 'slug-theme' ) . '" data-count="' . (int) $count . '">';
+
+		foreach ( $cards as $i => $card ) {
+			$html .= '<div class="project-pslide' . ( 0 === $i ? ' is-active' : '' ) . '" role="group" aria-roledescription="slide" aria-label="' . esc_attr( ( $i + 1 ) . ' / ' . $count ) . '">' . $card . '</div>';
+		}
+
+		if ( $count > 1 ) {
+			$html .= '<button type="button" class="project-pslider__arrow project-pslider__arrow--prev" data-dir="-1" aria-label="' . esc_attr__( 'Progetto precedente', 'slug-theme' ) . '"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+				. '<button type="button" class="project-pslider__arrow project-pslider__arrow--next" data-dir="1" aria-label="' . esc_attr__( 'Progetto successivo', 'slug-theme' ) . '"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+				. '<div class="project-pslider__count" aria-live="polite"><span class="project-pslider__roll"><span class="project-pslider__num">01</span></span><span class="project-pslider__sep">/</span><span class="project-pslider__total">' . esc_html( str_pad( (string) $count, 2, '0', STR_PAD_LEFT ) ) . '</span></div>';
+		}
+
+		return $html . '</div>';
+	}
+
+	if ( 'slider' === $layout && 'schermo' === ( $s['slider_v'] ?? '' ) ) {
+		$html = '<div class="project-fullscreen" data-pos="' . esc_attr( $s['slider_pos'] ?? 'centro' ) . '">';
+
+		foreach ( $cards as $card ) {
+			$html .= '<div class="project-fslide"><span class="project-fslide__shade" aria-hidden="true"></span>' . $card . '</div>';
+		}
+
+		return $html . '</div>';
+	}
+
+	if ( 'slider' === $layout ) {
+		$html = '<div class="project-stack" data-pos="' . esc_attr( $s['slider_pos'] ?? 'centro' ) . '" style="--stack-h:' . (int) ( $s['slider_h'] ?? 100 ) . '" data-count="' . count( $cards ) . '">';
+
+		foreach ( $cards as $card ) {
+			$html .= '<div class="project-slide"><div class="project-slide__inner">' . $card . '</div></div>';
+		}
+
+		return $html . '</div>';
+	}
+
+	// Carosello: card affiancate che si scorrono in orizzontale (scroll-snap, CSS .project-carousel); sopra i 1100px la card dopo le visibili si vede per 50px.
+	// Navigazione a pallini (JS/scripts.js, initProjectCarousels): quello attivo si allunga, cambia colore e si riempie mentre scorre il tempo dello scorrimento automatico.
+	// Carosello che scorre con la pagina: si scrolla in verticale, quando il carosello è tutto in vista la pagina si ferma e le card vanno di lato fino all'ultima, poi riprende
+	// il verticale (GSAP, JS/portfolio-motion.js). Card grandi: N intere e una parte della successiva tagliata a destra. Senza JavaScript la barra scorre di lato da sola.
+	if ( 'carosello' === $layout && ! empty( $s['car_page'] ) ) {
+		$full     = ! empty( $s['car_full'] ); // Altezza schermo: l'immagine di ogni card è alta 100svh (la larghezza resta quella delle colonne scelte)
+		$vertical = in_array( (string) ( $s['ratio'] ?? '' ), array( '4-5', '3-4', '2-3', '9-16' ), true );
+		$over     = $full || $vertical; // Nei formati verticali e a tutta altezza titolo e descrizione stanno sopra l'immagine, in basso
+		$html     = '<div class="project-hcar' . ( $full ? ' project-hcar--full' : '' ) . ( $over ? ' project-hcar--over' : '' ) . '" style="' . esc_attr( $vars ) . '"><div class="project-hcar__pin"><div class="project-hcar__track">';
+
+		foreach ( $cards as $card ) {
+			$html .= '<div class="project-hcar__item">' . $card . '</div>';
+		}
+
+		return $html . '</div><div class="project-hcar__progress" aria-hidden="true"><span></span></div>' . '<span class="project-scrollhint" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' . esc_html__( 'Scorri per sfogliare', 'slug-theme' ) . '</span>' . '</div></div>';
+	}
+
+	if ( 'carosello' === $layout ) {
+		$auto  = (int) ( $s['auto'] ?? 0 );
+		$style = $vars . ( $auto ? '--car-dur:' . $auto . 's;' : '' ) . ( ! empty( $s['nav_c'] ) ? '--car-nav-c:' . $s['nav_c'] . ';' : '' );
+		$html  = '<div class="project-carousel' . ( ! empty( $s['full'] ) ? ' project-carousel--full' : '' ) . ( $auto ? ' project-carousel--auto' : '' ) . ( ! empty( $s['car_fx'] ) ? ' project-carousel--fx' : '' ) . '" style="' . esc_attr( $style ) . '" data-auto="' . $auto . '">'
+			. '<div class="project-carousel__track" role="region" aria-roledescription="carousel" aria-label="' . esc_attr__( 'Progetti', 'slug-theme' ) . '" tabindex="0">';
+
+		foreach ( $cards as $card ) {
+			$html .= '<div class="project-carousel__item">' . $card . '</div>';
+		}
+
+		return $html . '</div><div class="project-carousel__dots" role="group" aria-label="' . esc_attr__( 'Scegli la posizione', 'slug-theme' ) . '"></div></div>';
+	}
+
+	// A blocchi, schema "2 affiancate e 1 grande" (o "1 grande e 2 affiancate"): griglia a 2 colonne, ogni terza (o prima) card occupa tutta la riga.
+	if ( 'blocchi' === $layout && in_array( $s['schema'] ?? '', array( 'due_una', 'una_due' ), true ) ) {
+		$html = '<div class="project-blocks project-blocks--pairs" style="' . esc_attr( $vars . '--pair-half:' . str_replace( '-', ' / ', $s['ratio'] ) . ';--pair-wide:' . str_replace( '-', ' / ', $s['ratio_wide'] ?? '16-9' ) . ';' ) . '">';
+
+		foreach ( $cards as $i => $card ) {
+			$wide  = 'due_una' === $s['schema'] ? 2 === $i % 3 : 0 === $i % 3;
+			$html .= '<div class="project-slot project-slot--' . ( $wide ? 'wide' : 'half' ) . '">' . $card . '</div>';
+		}
+
+		return $html . '</div>';
 	}
 
 	if ( 'blocchi' === $layout ) {
@@ -460,7 +606,7 @@ function starter_portfolio_grid_html( $cards, $layout, $s ) {
 		return '<div class="project-stagger" style="' . esc_attr( $vars ) . '"><div class="project-stagger__col">' . $cols[0] . '</div><div class="project-stagger__col project-stagger__col--b">' . $cols[1] . '</div></div>';
 	}
 
-	return '<div class="project-grid project-grid--set project-grid--' . ( 'masonry' === $layout ? 'masonry' : 'classica' ) . '" style="' . esc_attr( $vars ) . '">' . implode( '', $cards ) . '</div>';
+	return '<div class="project-grid project-grid--set project-grid--' . ( in_array( $layout, array( 'masonry', 'vetrina' ), true ) ? $layout : 'classica' ) . '" style="' . esc_attr( $vars ) . '">' . implode( '', $cards ) . '</div>';
 }
 
 /**
@@ -928,7 +1074,7 @@ function starter_portfolio_related( $count = 3 ) {
 					<<?php echo esc_html( $starter_tags['title'] ); ?> class="text-balance"><?php esc_html_e( 'Altri progetti', 'slug-theme' ); ?></<?php echo esc_html( $starter_tags['title'] ); ?>>
 				</div>
 				<?php if ( starter_portfolio_url() ) : ?>
-					<a class="button button--outline" href="<?php echo esc_url( starter_portfolio_url() ); ?>"><?php echo starter_flip_text( __( 'Tutti i progetti', 'slug-theme' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+					<a class="button button--outline project-related__all" href="<?php echo esc_url( starter_portfolio_url() ); ?>"><?php echo starter_flip_text( __( 'Tutti i progetti', 'slug-theme' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 				<?php endif; ?>
 			</div>
 			<div class="project-grid project-grid--related" style="<?php echo esc_attr( $starter_card['style'] . '--project-ratio:' . str_replace( '-', ' / ', $starter_ratio ) . ';' ); ?>">
@@ -953,6 +1099,10 @@ function starter_portfolio_related( $count = 3 ) {
 				wp_reset_postdata();
 				?>
 			</div>
+			<?php if ( starter_portfolio_url() ) : ?>
+				<?php // Su telefono il pulsante sta sotto le card, centrato (in alto resta nascosto, vedi .project-related__all-mobile in CSS). ?>
+				<p class="project-related__more"><a class="button button--outline" href="<?php echo esc_url( starter_portfolio_url() ); ?>"><?php echo starter_flip_text( __( 'Tutti i progetti', 'slug-theme' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></p>
+			<?php endif; ?>
 		</div>
 	</section>
 	<?php

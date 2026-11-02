@@ -26,6 +26,9 @@
 		initProjectVideos();
 		initFooterFit();
 		initProjectFilters();
+		initProjectRows();
+		initProjectCarousels();
+		initProjectShowcase();
 		centerActiveFilter( document );
 		initQuantityButtons();
 		initServicesSpy();
@@ -66,7 +69,7 @@
 			header.classList.toggle( 'is-scrolling-up', currentScrollY < lastScrollY && currentScrollY > scrolledThreshold );
 
 			if ( ! isFloating ) {
-				if ( currentScrollY > lastScrollY && currentScrollY > hideAfter ) {
+				if ( currentScrollY > lastScrollY && currentScrollY > hideAfter && ! document.body.classList.contains( 'menu-open' ) ) {
 					header.classList.add( 'is-hidden' );
 				} else if ( currentScrollY < lastScrollY ) {
 					header.classList.remove( 'is-hidden' );
@@ -106,6 +109,17 @@
 		function setOpen( isOpen ) {
 			document.body.classList.toggle( 'menu-open', isOpen );
 			toggle.setAttribute( 'aria-expanded', isOpen ? 'true' : 'false' );
+
+			// Menu aperto: l'header resta visibile e lo scroll fluido (Lenis) si ferma, così la rotella e il dito scorrono il menu e non la pagina
+			var header = document.getElementById( 'site-header' );
+
+			if ( isOpen && header ) {
+				header.classList.remove( 'is-hidden' );
+			}
+
+			if ( window.starterLenis ) {
+				window.starterLenis[ isOpen ? 'stop' : 'start' ]();
+			}
 
 			textEls.forEach( function ( el ) {
 				el.textContent = isOpen ? closeText : openText;
@@ -1785,15 +1799,38 @@
 
 	/** Hero con slider: dissolvenza tra le foto ([data-hero-slider] = millisecondi per foto); ferma con "riduci animazioni" e a scheda nascosta. */
 	function initHeroSlider() {
-		if ( window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
-			return;
-		}
+		var reduce = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
 		document.querySelectorAll( '[data-hero-slider]' ).forEach( function ( slider ) {
-			var slides = slider.querySelectorAll( 'img' );
+			var slides = slider.querySelectorAll( 'img, video' ); // foto e video di sfondo, nell'ordine scelto
 			var delay = parseInt( slider.getAttribute( 'data-hero-slider' ), 10 ) || 6000;
 			var index = 0;
 
+			function play( slide ) {
+				if ( 'VIDEO' !== slide.tagName ) {
+					return;
+				}
+
+				slide.currentTime = 0;
+
+				var promise = slide.play();
+
+				if ( promise && promise.catch ) {
+					promise.catch( function () {} );
+				}
+			}
+
+			// Movimento ridotto: i video restano fermi sul primo fotogramma e le slide non cambiano.
+			if ( reduce ) {
+				slider.querySelectorAll( 'video' ).forEach( function ( video ) {
+					video.removeAttribute( 'autoplay' );
+					video.pause();
+				} );
+
+				return;
+			}
+
+			// Una sola foto o un solo video: niente cambio di slide (il video gira in loop da solo).
 			if ( slides.length < 2 ) {
 				return;
 			}
@@ -1804,12 +1841,26 @@
 				}
 
 				var next = slides[ ( index + 1 ) % slides.length ];
+				var current = slides[ index ];
 
 				// Le foto successive sono in lazy: si forza il caricamento prima di mostrarle.
-				next.loading = 'eager';
-				slides[ index ].classList.remove( 'is-active' );
+				if ( 'IMG' === next.tagName ) {
+					next.loading = 'eager';
+				}
+
+				current.classList.remove( 'is-active' );
 				index = ( index + 1 ) % slides.length;
 				next.classList.add( 'is-active' );
+				play( next );
+
+				// Il video che esce si ferma dopo la dissolvenza (1,4 s).
+				if ( 'VIDEO' === current.tagName ) {
+					window.setTimeout( function () {
+						if ( ! current.classList.contains( 'is-active' ) ) {
+							current.pause();
+						}
+					}, 1500 );
+				}
 			}, delay );
 		} );
 	}
@@ -2546,6 +2597,513 @@
 	 * Elenco progetti con "Resta nella stessa pagina": schede delle categorie e paginazione scaricano la stessa pagina e sostituiscono solo il
 	 * contenuto del blocco, senza ricaricare. L'indirizzo si aggiorna (indietro/avanti funzionano); se qualcosa non va si apre il link normale.
 	 */
+	/**
+	 * Elenco progetti, versione "inline": al passaggio del mouse le lettere del nome si rimescolano per un attimo mentre la copertina si apre in mezzo alle parole,
+	 * poi il nome torna com'è. Gli eventi sono delegati al documento (valgono anche dopo i filtri). Con "riduci animazioni" non c'è rimescolamento.
+	 */
+	function initProjectRows() {
+		if ( initProjectRows.bound || window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
+			return;
+		}
+
+		initProjectRows.bound = true;
+
+		function shuffle( text ) {
+			var chars = text.split( '' );
+			var letters = [];
+
+			chars.forEach( function ( c, i ) {
+				if ( /\S/.test( c ) ) {
+					letters.push( i );
+				}
+			} );
+
+			for ( var i = letters.length - 1; i > 0; i-- ) {
+				var j = Math.floor( Math.random() * ( i + 1 ) );
+				var tmp = chars[ letters[ i ] ];
+
+				chars[ letters[ i ] ] = chars[ letters[ j ] ];
+				chars[ letters[ j ] ] = tmp;
+			}
+
+			return chars.join( '' );
+		}
+
+		document.addEventListener( 'mouseover', function ( event ) {
+			var link = event.target.closest ? event.target.closest( '.project-rows--inline .project-row__link' ) : null;
+
+			if ( ! link || link.contains( event.relatedTarget ) ) {
+				return;
+			}
+
+			var parts = [ link.querySelector( '.project-row__a' ), link.querySelector( '.project-row__b' ) ];
+			var originals = parts.map( function ( part ) {
+				return part ? part.textContent : '';
+			} );
+			var steps = 0;
+
+			window.clearInterval( link.projectScramble );
+			link.projectScramble = window.setInterval( function () {
+				steps++;
+
+				parts.forEach( function ( part, i ) {
+					if ( part ) {
+						part.textContent = steps >= 6 ? originals[ i ] : shuffle( originals[ i ] );
+					}
+				} );
+
+				if ( steps >= 6 ) {
+					window.clearInterval( link.projectScramble );
+				}
+			}, 60 );
+		} );
+	}
+
+	/**
+	 * Card "Anteprima con video" (blocco "Elenco progetti"): il video del sito resta sul primo fotogramma e parte quando il mouse passa sulla card; all'uscita si ferma
+	 * e torna all'inizio. Eventi delegati al documento (valgono anche dopo i filtri). Su touch non c'è il passaggio: il video resta fermo.
+	 */
+	function initProjectShowcase() {
+		if ( initProjectShowcase.bound || window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
+			return;
+		}
+
+		initProjectShowcase.bound = true;
+
+		function video( event ) {
+			var card = event.target.closest ? event.target.closest( '.project-showcase' ) : null;
+
+			return card && ! card.contains( event.relatedTarget ) ? card.querySelector( '.project-showcase__video' ) : null;
+		}
+
+		document.addEventListener( 'mouseover', function ( event ) {
+			var v = video( event );
+
+			if ( v ) {
+				var promise = v.play();
+
+				if ( promise && promise.catch ) {
+					promise.catch( function () {} );
+				}
+			}
+		} );
+
+		document.addEventListener( 'mouseout', function ( event ) {
+			var v = video( event );
+
+			if ( v ) {
+				v.pause();
+				v.currentTime = 0.001;
+			}
+		} );
+	}
+
+	/**
+	 * Carosello dei progetti (blocco "Elenco progetti", visualizzazione "Carosello"): scorrimento con dito, trackpad (CSS scroll-snap) e trascinamento del mouse,
+	 * scorrimento automatico (una card ogni data-auto secondi, si ferma con il mouse sopra, fuori schermo o a scheda nascosta) e navigazione a pallini: uno per posizione,
+	 * quello attivo si allunga, cambia colore e si riempie col passare del tempo (animazione CSS: a fine animazione si passa alla card dopo). Giro continuo (loop, solo nel carosello classico): se le card non stanno tutte nella barra si clonano prima e dopo,
+	 * si parte dalla copia di mezzo e a scorrimento fermo ci si rimette lì con un salto di un giro intero (invisibile): alla fine si continua dritti, mai indietro.
+	 */
+	function initProjectCarousels() {
+		var reduce = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+
+		// Posizione sulla barra: con il giro continuo (loop) la barra contiene tre copie delle card (clonate prima e dopo) e si sta sempre in quella di mezzo
+		function metrics( carousel ) {
+			var track = carousel.querySelector( '.project-carousel__track' );
+			var item = track ? track.querySelector( '.project-carousel__item' ) : null;
+
+			if ( ! item ) {
+				return null;
+			}
+
+			var gap = parseFloat( window.getComputedStyle( track ).columnGap ) || 0;
+			var step = item.offsetWidth + gap;
+			var max = Math.max( 0, track.scrollWidth - track.clientWidth );
+			var looped = '1' === carousel.dataset.looped;
+			var n = parseInt( carousel.dataset.n, 10 ) || 0;
+
+			return { track: track, step: step, gap: gap, max: max, looped: looped, n: n, count: looped ? n : ( step ? Math.max( 1, Math.round( max / step ) + 1 ) : 1 ) };
+		}
+
+		function indexOf( m ) {
+			if ( m.looped ) {
+				return ( ( Math.round( m.track.scrollLeft / m.step ) % m.n ) + m.n ) % m.n;
+			}
+
+			return Math.max( 0, Math.min( m.count - 1, Math.round( m.track.scrollLeft / m.step ) ) );
+		}
+
+		// Posizione istantanea (senza scorrimento animato né scatto delle card)
+		function jump( track, left ) {
+			track.style.scrollSnapType = 'none';
+			track.style.scrollBehavior = 'auto';
+			track.scrollLeft = left;
+
+			window.requestAnimationFrame( function () {
+				track.style.scrollSnapType = '';
+				track.style.scrollBehavior = '';
+			} );
+		}
+
+		// Prepara il giro continuo: copia le card prima e dopo e parte dalla copia di mezzo. Senza abbastanza card per riempire la barra il loop non serve.
+		function setup( carousel ) {
+			// Il carosello animato (parallasse e inclinazione) non fa il giro continuo: arrivato all'ultimo progetto si ferma e torna indietro
+			if ( carousel.classList.contains( 'project-carousel--fx' ) ) {
+				return;
+			}
+
+			var m = metrics( carousel );
+
+			if ( ! m ) {
+				return;
+			}
+
+			var originals = Array.prototype.filter.call( m.track.querySelectorAll( '.project-carousel__item' ), function ( item ) {
+				return ! item.hasAttribute( 'data-clone' );
+			} );
+			var fits = originals.length * m.step - m.gap <= m.track.clientWidth + 2;
+
+			if ( fits && carousel.dataset.looped ) {
+				// Larghezza cambiata: ora le card stanno tutte nella barra, si tolgono le copie
+				m.track.querySelectorAll( '[data-clone]' ).forEach( function ( item ) {
+					item.remove();
+				} );
+				delete carousel.dataset.looped;
+				carousel.dataset.rev = ( parseInt( carousel.dataset.rev, 10 ) || 0 ) + 1;
+			}
+
+			carousel.classList.toggle( 'is-static', fits );
+
+			if ( fits || carousel.dataset.looped ) {
+				return;
+			}
+
+			var copy = function ( item ) {
+				var clone = item.cloneNode( true );
+
+				clone.setAttribute( 'data-clone', '' );
+				clone.setAttribute( 'aria-hidden', 'true' );
+				clone.setAttribute( 'inert', '' );
+
+				return clone;
+			};
+			var first = originals[ 0 ];
+
+			originals.forEach( function ( item ) {
+				m.track.insertBefore( copy( item ), first );
+				m.track.appendChild( copy( item ) );
+			} );
+
+			carousel.dataset.n = originals.length;
+			carousel.dataset.looped = '1';
+			carousel.dataset.rev = ( parseInt( carousel.dataset.rev, 10 ) || 0 ) + 1;
+			carousel.dataset.step = m.step;
+			jump( m.track, originals.length * m.step );
+		}
+
+		// Quando lo scorrimento si ferma si rientra nella copia di mezzo: il salto è di un giro intero, quindi non si vede
+		function normalize( carousel ) {
+			var m = metrics( carousel );
+
+			if ( ! m || ! m.looped || carousel.dataset.anim || carousel.classList.contains( 'is-dragging' ) ) {
+				return;
+			}
+
+			var base = m.n * m.step;
+			var left = m.track.scrollLeft;
+
+			if ( left < base * 0.5 ) {
+				jump( m.track, left + base );
+			} else if ( left > base * 1.5 ) {
+				jump( m.track, left - base );
+			}
+		}
+
+		// Va alla posizione assoluta "abs" (indice sulla barra, copie comprese)
+		function goAbs( carousel, abs ) {
+			var m = metrics( carousel );
+
+			if ( ! m ) {
+				return;
+			}
+
+			var left = m.looped ? abs * m.step : Math.min( m.max, abs * m.step );
+
+			// Versione animata: scorrimento con GSAP (partenza e arrivo dolci); lo scatto delle card si toglie mentre dura e si rimette alla fine
+			if ( window.gsap && carousel.classList.contains( 'project-carousel--fx' ) && ! reduce ) {
+				carousel.dataset.anim = '1';
+				m.track.style.scrollSnapType = 'none';
+				m.track.style.scrollBehavior = 'auto';
+
+				window.gsap.to( m.track, {
+					scrollLeft: left,
+					duration: 1.1,
+					ease: 'power3.inOut',
+					overwrite: true,
+					onComplete: function () {
+						m.track.style.scrollSnapType = '';
+						m.track.style.scrollBehavior = '';
+						delete carousel.dataset.anim;
+						normalize( carousel );
+					}
+				} );
+
+				return;
+			}
+
+			m.track.scrollTo( { left: left, behavior: reduce ? 'auto' : 'smooth' } );
+		}
+
+		// Va alla posizione "index" (0..n-1): nel loop prende la strada più corta; senza loop è la posizione sulla barra
+		function goTo( carousel, index ) {
+			var m = metrics( carousel );
+
+			if ( ! m ) {
+				return;
+			}
+
+			if ( ! m.looped ) {
+				goAbs( carousel, index );
+
+				return;
+			}
+
+			var current = Math.round( m.track.scrollLeft / m.step );
+			var diff = ( ( index - indexOf( m ) ) % m.n + m.n ) % m.n;
+
+			goAbs( carousel, current + ( diff > m.n / 2 ? diff - m.n : diff ) );
+		}
+
+		// Posizione successiva: nel loop si va sempre avanti (alla fine si continua dritti); senza loop si torna all'inizio dopo l'ultima
+		function goNext( carousel ) {
+			var m = metrics( carousel );
+
+			if ( ! m ) {
+				return;
+			}
+
+			if ( m.looped ) {
+				goAbs( carousel, Math.round( m.track.scrollLeft / m.step ) + 1 );
+			} else {
+				goAbs( carousel, indexOf( m ) + 1 >= m.count ? 0 : indexOf( m ) + 1 );
+			}
+		}
+
+		// Costruisce i pallini (se è cambiato il numero di posizioni) e segna quello attivo
+		function refresh( carousel ) {
+			setup( carousel );
+
+			var m = metrics( carousel );
+			var box = carousel.querySelector( '.project-carousel__dots' );
+
+			if ( ! m || ! box ) {
+				return;
+			}
+
+			// Larghezza delle card cambiata (ridimensionamento): ci si rimette sulla stessa card
+			if ( m.looped && carousel.dataset.step && Math.abs( parseFloat( carousel.dataset.step ) - m.step ) > 0.5 ) {
+				var idx = parseInt( carousel.dataset.idx, 10 ) || 0;
+
+				carousel.dataset.step = m.step;
+				jump( m.track, ( m.n + idx ) * m.step );
+			}
+
+			if ( ! carousel.classList.contains( 'is-static' ) && ! m.looped ) {
+				carousel.classList.toggle( 'is-static', m.max <= 2 );
+			}
+
+			if ( box.children.length !== m.count ) {
+				box.innerHTML = '';
+
+				for ( var i = 0; i < m.count; i++ ) {
+					var dot = document.createElement( 'button' );
+
+					dot.type = 'button';
+					dot.className = 'project-carousel__dot';
+					dot.setAttribute( 'data-index', i );
+					dot.setAttribute( 'aria-label', ( i + 1 ) + ' / ' + m.count );
+					box.appendChild( dot );
+				}
+			}
+
+			var current = indexOf( m );
+
+			carousel.dataset.idx = current;
+
+			Array.prototype.forEach.call( box.children, function ( dot, i ) {
+				var on = i === current;
+
+				if ( on !== dot.classList.contains( 'is-active' ) ) {
+					dot.classList.toggle( 'is-active', on ); // cambia la posizione attiva: l'animazione di riempimento riparte
+					dot.setAttribute( 'aria-current', on ? 'true' : 'false' );
+				}
+			} );
+		}
+
+		function refreshAll() {
+			document.querySelectorAll( '.project-carousel' ).forEach( refresh );
+		}
+
+		function setPaused( carousel, reason, on ) {
+			var key = 'pause' + reason;
+
+			carousel.dataset[ key ] = on ? '1' : '';
+			carousel.classList.toggle( 'is-paused', !! ( carousel.dataset.pauseHover || carousel.dataset.pauseView || carousel.dataset.pauseTab || carousel.dataset.pauseDrag ) );
+		}
+
+		if ( initProjectCarousels.bound ) {
+			refreshAll();
+			initProjectCarousels.observe();
+
+			return;
+		}
+
+		initProjectCarousels.bound = true;
+
+		// Fuori schermo lo scorrimento automatico è fermo
+		var observer = 'IntersectionObserver' in window ? new IntersectionObserver( function ( entries ) {
+			entries.forEach( function ( entry ) {
+				setPaused( entry.target, 'View', ! entry.isIntersecting );
+			} );
+		}, { threshold: 0.2 } ) : null;
+
+		initProjectCarousels.observe = function () {
+			document.querySelectorAll( '.project-carousel' ).forEach( function ( carousel ) {
+				if ( observer && ! carousel.dataset.observed ) {
+					carousel.dataset.observed = '1';
+					observer.observe( carousel );
+				}
+			} );
+		};
+
+		document.addEventListener( 'click', function ( event ) {
+			var dot = event.target.closest ? event.target.closest( '.project-carousel__dot' ) : null;
+
+			if ( dot ) {
+				goTo( dot.closest( '.project-carousel' ), parseInt( dot.getAttribute( 'data-index' ), 10 ) || 0 );
+			}
+		} );
+
+		// A fine riempimento del pallino attivo si passa alla posizione successiva (o si torna alla prima)
+		document.addEventListener( 'animationend', function ( event ) {
+			if ( 'project-carousel-fill' !== event.animationName ) {
+				return;
+			}
+
+			var carousel = event.target.closest( '.project-carousel' );
+
+			if ( carousel ) {
+				goNext( carousel );
+			}
+		} );
+
+		document.addEventListener( 'mouseover', function ( event ) {
+			var carousel = event.target.closest ? event.target.closest( '.project-carousel' ) : null;
+
+			if ( carousel && ! carousel.contains( event.relatedTarget ) ) {
+				setPaused( carousel, 'Hover', true );
+			}
+		} );
+
+		document.addEventListener( 'mouseout', function ( event ) {
+			var carousel = event.target.closest ? event.target.closest( '.project-carousel' ) : null;
+
+			if ( carousel && ! carousel.contains( event.relatedTarget ) ) {
+				setPaused( carousel, 'Hover', false );
+			}
+		} );
+
+		document.addEventListener( 'visibilitychange', function () {
+			document.querySelectorAll( '.project-carousel' ).forEach( function ( carousel ) {
+				setPaused( carousel, 'Tab', document.hidden );
+			} );
+		} );
+
+		// Aggiorna i pallini mentre si scorre (anche con il dito o il trackpad). "scroll" non risale: si ascolta in cattura.
+		var ticking = false;
+
+		document.addEventListener( 'scroll', function ( event ) {
+			if ( ! event.target.classList || ! event.target.classList.contains( 'project-carousel__track' ) || ticking ) {
+				return;
+			}
+
+			var track = event.target;
+
+			ticking = true;
+			window.requestAnimationFrame( function () {
+				ticking = false;
+				refreshAll();
+			} );
+
+			// A scorrimento fermo si rientra nella copia di mezzo (loop)
+			window.clearTimeout( track.loopTimer );
+			track.loopTimer = window.setTimeout( function () {
+				normalize( track.closest( '.project-carousel' ) );
+			}, 140 );
+		}, true );
+
+		window.addEventListener( 'resize', refreshAll );
+		window.addEventListener( 'load', refreshAll );
+
+		// Trascinamento con il mouse
+		var drag = null;
+
+		document.addEventListener( 'pointerdown', function ( event ) {
+			var track = 'mouse' === event.pointerType && 0 === event.button && event.target.closest ? event.target.closest( '.project-carousel__track' ) : null;
+
+			if ( track ) {
+				drag = { track: track, x: event.clientX, left: track.scrollLeft, moved: false };
+			}
+		} );
+
+		document.addEventListener( 'pointermove', function ( event ) {
+			if ( ! drag ) {
+				return;
+			}
+
+			var dx = event.clientX - drag.x;
+
+			if ( ! drag.moved && Math.abs( dx ) > 6 ) {
+				drag.moved = true;
+				drag.track.classList.add( 'is-dragging' );
+			}
+
+			if ( drag.moved ) {
+				drag.track.scrollLeft = drag.left - dx;
+			}
+		} );
+
+		function endDrag() {
+			if ( ! drag ) {
+				return;
+			}
+
+			var track = drag.track;
+			var moved = drag.moved;
+
+			drag = null;
+			track.classList.remove( 'is-dragging' );
+			window.clearTimeout( track.loopTimer );
+			track.loopTimer = window.setTimeout( function () {
+				normalize( track.closest( '.project-carousel' ) );
+			}, 140 );
+
+			if ( moved ) {
+				// Il clic che segue il rilascio non deve aprire il progetto
+				track.addEventListener( 'click', function ( event ) {
+					event.preventDefault();
+					event.stopPropagation();
+				}, { capture: true, once: true } );
+			}
+		}
+
+		document.addEventListener( 'pointerup', endDrag );
+		document.addEventListener( 'pointercancel', endDrag );
+
+		refreshAll();
+		initProjectCarousels.observe();
+	}
+
 	function initProjectFilters() {
 		var selector = '.project-list[data-filter-mode="stessa"]';
 
@@ -2579,6 +3137,7 @@
 					if ( current && next ) {
 						current.innerHTML = next.innerHTML;
 						initProjectVideos( current );
+						initProjectCarousels();
 						centerActiveFilter( current );
 					}
 				} );

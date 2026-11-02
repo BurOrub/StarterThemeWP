@@ -674,6 +674,13 @@ a.wp-block-button__link,
 	--b-bd-h: var(--btn-f1-border-hover, var(--b-bg-h));
 }
 
+/* Pulsante nativo di Gutenberg con icona (Opzioni del blocco → Icona nel pulsante): testo e icona sulla stessa riga */
+.wp-block-button__link.has-starter-icon {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
 .button--outline,
 a.button--outline,
 .wp-block-button.is-style-outline .wp-block-button__link {
@@ -1031,8 +1038,22 @@ body.header-minimal.menu-open .site-header__nav-wrap {
 	width: min(22rem, calc(100vw - (var(--spacing-unit) * 2)));
 	height: auto;
 	max-height: calc(100vh - var(--header-height) - 2rem);
+	max-height: calc(100dvh - var(--header-height) - 2rem); /* con la barra del browser mobile la misura è quella visibile */
 	overflow-y: auto;
+	overscroll-behavior: contain; /* a fine menu lo scroll non passa alla pagina */
+	-webkit-overflow-scrolling: touch;
 	padding: 1.5rem;
+}
+
+/* Menu aperto: la pagina dietro resta ferma (scorre solo il menu) e l'header non si nasconde, altrimenti con tante voci il menu sparirebbe scorrendo */
+html:has(body.menu-open),
+body.menu-open {
+	overflow: hidden;
+}
+
+body.menu-open .site-header,
+body.menu-open .site-header.is-hidden {
+	transform: none;
 }
 
 /* Visibile solo a pannello aperto; altrimenti il contenitore ha width/height 0 */
@@ -1175,7 +1196,10 @@ body.header-minimal .main-navigation .submenu-toggle {
 		width: min(22rem, calc(100vw - (var(--spacing-unit) * 2)));
 		height: auto;
 		max-height: calc(100vh - var(--header-height) - 2rem);
+		max-height: calc(100dvh - var(--header-height) - 2rem); /* con la barra del browser mobile la misura è quella visibile */
 		overflow-y: auto;
+		overscroll-behavior: contain; /* a fine menu lo scroll non passa alla pagina */
+		-webkit-overflow-scrolling: touch;
 		padding: 1.5rem;
 	}
 
@@ -1360,18 +1384,20 @@ body.header-minimal .site-header__inner {
 	margin-right: 0;
 }
 
-/* Hero: altezza/overlay gestiti dal blocco Cover, qui solo centriamo il contenuto */
+/* Hero: altezza/overlay gestiti dal blocco Cover, contenuto a sinistra, con h1 e h2 larghi al 100% */
 .hero-section .wp-block-cover__inner-container {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	gap: 1rem;
-	text-align: center;
+	text-align: left;
 	padding: var(--spacing-unit);
 }
 
 .hero-section h1,
 .hero-section h2 {
+	width: 100%;
+	max-width: 100%;
 	margin: 0;
 }
 
@@ -5084,7 +5110,8 @@ body.icons-boxed .header-wish__count {
 	z-index: -2;
 }
 
-.hero-slider__slides img {
+.hero-slider__slides img,
+.hero-slider__slides video {
 	position: absolute;
 	inset: 0;
 	width: 100%;
@@ -5094,7 +5121,8 @@ body.icons-boxed .header-wish__count {
 	transition: opacity 1.4s var(--ease-soft);
 }
 
-.hero-slider__slides img.is-active {
+.hero-slider__slides img.is-active,
+.hero-slider__slides video.is-active {
 	opacity: 1;
 }
 
@@ -5114,10 +5142,12 @@ body.icons-boxed .header-wish__count {
 
 .hero-slider__title {
 	margin: 0 0 1rem;
-	max-width: 18ch;
+	width: 100%;
+	max-width: 100%;
 }
 
 .hero-slider__eyebrow {
+	width: 100%;
 	margin: 0;
 	color: var(--color-accent-cta);
 }
@@ -6867,7 +6897,21 @@ body.header-minimal .main-navigation .sub-menu a {
 	--project-cols: var(--pc-d, 3);
 }
 
+@media (min-width: 1921px) {
+	.project-grid--set {
+		--project-cols: var(--pc-xl, var(--pc-d, 3));
+	}
+}
+
 @media (max-width: 1100px) {
+	/* Su tablet e telefono la distanza torna a 20px (righe e colonne) in tutte le visualizzazioni a griglia */
+	.project-grid--set,
+	.project-blocks,
+	.project-stagger {
+		--gap-x: 20px !important;
+		--gap-y: 20px !important;
+	}
+
 	.project-grid--set {
 		--project-cols: var(--pc-t, 2);
 	}
@@ -7001,6 +7045,35 @@ body.header-minimal .main-navigation .sub-menu a {
 
 	.project-slot--f .project-card__media {
 		aspect-ratio: 3 / 2;
+	}
+}
+
+/* A blocchi, schema "2 affiancate e 1 grande" / "1 grande e 2 affiancate": 2 colonne; la card grande occupa tutta la riga (proporzioni nel blocco: --pair-half e --pair-wide) */
+.project-blocks--pairs {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--gap-y, 20px) var(--gap-x, 20px);
+}
+
+.project-blocks--pairs .project-slot--wide {
+	grid-column: 1 / -1;
+}
+
+.project-blocks--pairs .project-slot--half .project-card__media {
+	aspect-ratio: var(--pair-half, 4 / 3);
+}
+
+.project-blocks--pairs .project-slot--wide .project-card__media {
+	aspect-ratio: var(--pair-wide, 16 / 9);
+}
+
+@media (max-width: 640px) {
+	.project-blocks--pairs {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.project-blocks--pairs .project-slot--wide .project-card__media {
+		aspect-ratio: var(--pair-half, 4 / 3);
 	}
 }
 
@@ -7160,6 +7233,23 @@ body.header-minimal .main-navigation .sub-menu a {
 	opacity: 1;
 }
 
+/* Griglie del portfolio a tutto schermo (opzione del blocco): stessa tecnica di .alignfull, con il margine laterale uguale alla distanza orizzontale tra le colonne */
+.project-fullbleed {
+	max-width: 100vw;
+	margin-right: calc(50% - 50vw);
+	margin-left: calc(50% - 50vw);
+	padding-right: 20px;
+	padding-left: 20px;
+}
+
+/* Sopra i 1920px il margine laterale è uguale alla distanza tra le colonne scelta nel blocco; sotto resta 20px */
+@media (min-width: 1921px) {
+	.project-fullbleed {
+		padding-right: var(--fb-pad, 20px);
+		padding-left: var(--fb-pad, 20px);
+	}
+}
+
 /* Elenco progetti (visualizzazione "Elenco"): righe una sotto l'altra con categoria, nome e un dato; al passaggio la riga si colora (--row-bg, --row-fg)
    e compare la copertina (o il video). "centro": nome al centro, copertina piccola accanto al nome. "sinistra": nome a sinistra, categoria a destra,
    copertina grande che esce dalla riga (inclinata con .project-rows--tilt). */
@@ -7313,7 +7403,8 @@ body.header-minimal .main-navigation .sub-menu a {
 /* Versione "centro": con i nomi lunghi le tre colonne si stringono prima, quindi sotto i 1100px diventa a una colonna e resta centrata
    (categoria sopra, nome, poi il dato a destra che va a capo e si legge tutto, senza tagli) */
 @media (max-width: 1100px) {
-	.project-rows--centro .project-row__link {
+	.project-rows--centro .project-row__link,
+	.project-rows--inline .project-row__link {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 6px;
 		justify-items: center;
@@ -7323,16 +7414,21 @@ body.header-minimal .main-navigation .sub-menu a {
 	.project-rows--centro .project-row .project-row__title,
 	.project-rows--centro .project-row__name,
 	.project-rows--centro .project-row__cats,
-	.project-rows--centro .project-row__side {
+	.project-rows--centro .project-row__side,
+	.project-rows--inline .project-row__name,
+	.project-rows--inline .project-row__cats,
+	.project-rows--inline .project-row__side {
 		text-align: center;
 	}
 
-	.project-rows--centro .project-row__cats {
+	.project-rows--centro .project-row__cats,
+	.project-rows--inline .project-row__cats {
 		order: -1;
 		justify-self: center;
 	}
 
-	.project-rows--centro .project-row__side {
+	.project-rows--centro .project-row__side,
+	.project-rows--inline .project-row__side {
 		justify-self: center;
 		max-width: 46ch;
 		overflow: visible;
@@ -7340,9 +7436,96 @@ body.header-minimal .main-navigation .sub-menu a {
 		white-space: normal;
 	}
 
-	.project-rows--centro .project-row .project-row__preview {
+	.project-rows--centro .project-row .project-row__preview,
+	.project-rows--inline .project-row .project-row__preview,
+	.project-rows--inline .project-row__gap {
 		display: none;
 	}
+
+	.project-rows--inline .project-row .project-row__title {
+		display: block;
+		white-space: normal;
+		text-wrap: balance;
+	}
+
+	.project-rows--inline .project-row__title--words .project-row__a {
+		padding-right: 0;
+	}
+
+	.project-rows--inline .project-row__title--words .project-row__b {
+		padding-left: 0;
+	}
+
+	.project-rows--inline .project-row__title--words .project-row__a::after {
+		content: " ";
+	}
+}
+
+/* Versione "inline": come "centro" (categoria a sinistra, nome al centro, dato a destra), ma la copertina grande esce dalla riga in mezzo alle parole del nome:
+   al passaggio un vuoto si apre tra le due metà (il testo si allarga) e la copertina ci si posiziona sopra, inclinata con .project-rows--tilt; le lettere
+   si rimescolano un attimo (initProjectRows in JS/scripts.js). Il colore della riga al passaggio c'è solo se scelto nel blocco. */
+.project-rows--inline .project-row__link:hover,
+.project-rows--inline .project-row__link:focus-visible {
+	background: transparent;
+	color: inherit;
+}
+
+.project-rows--tint.project-rows--inline .project-row__link:hover,
+.project-rows--tint.project-rows--inline .project-row__link:focus-visible {
+	background: var(--row-bg);
+	color: var(--row-fg, inherit);
+}
+
+.project-rows--inline .project-row .project-row__title {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	white-space: nowrap;
+	text-wrap: nowrap;
+}
+
+/* Lo spazio tra le parole diviso a metà tra le due parti del nome (con una parola sola il nome si taglia a metà senza spazio) */
+.project-rows--inline .project-row__title--words .project-row__a {
+	padding-right: 0.14em;
+}
+
+.project-rows--inline .project-row__title--words .project-row__b {
+	padding-left: 0.14em;
+}
+
+.project-row__gap {
+	position: relative;
+	flex: 0 0 auto;
+	width: 0;
+	height: 1em;
+	transition: width 0.5s var(--ease-soft);
+}
+
+.project-rows--inline .project-row__link:hover .project-row__gap,
+.project-rows--inline .project-row__link:focus-visible .project-row__gap {
+	width: calc(clamp(200px, 22vw, 340px) + 1.2rem); /* quanto la copertina, così non copre le parole */
+}
+
+.project-rows--inline .project-row .project-row__preview {
+	top: 50%;
+	right: auto;
+	left: 50%;
+	z-index: 6;
+	width: clamp(200px, 22vw, 340px);
+	box-shadow: 0 22px 60px rgb(0 0 0 / 0.28);
+	transform: translate(-50%, -50%) scale(0.85);
+	transition: opacity 0.4s var(--ease-soft), transform 0.55s var(--ease-soft);
+}
+
+.project-rows--inline .project-row__link:hover .project-row__preview,
+.project-rows--inline .project-row__link:focus-visible .project-row__preview {
+	opacity: 1;
+	transform: translate(-50%, -50%) scale(1);
+}
+
+.project-rows--inline.project-rows--tilt .project-row__link:hover .project-row__preview,
+.project-rows--inline.project-rows--tilt .project-row__link:focus-visible .project-row__preview {
+	transform: translate(-50%, -50%) scale(1) rotate(-5deg);
 }
 
 /* Tablet e telefono: una colonna, niente copertina che compare (non c'è il passaggio del mouse) */
@@ -7867,10 +8050,1067 @@ body.header-minimal .main-navigation .sub-menu a {
 	}
 }
 
+/* Il pulsante "Tutti i progetti" in fondo alle card compare solo su telefono (centrato); in alto resta quello accanto al titolo */
+.project-related__more {
+	display: none;
+	margin: 0;
+	text-align: center;
+}
+
 @media (max-width: 640px) {
 	.project-related .project-grid {
 		--project-cols: 1;
 	}
+
+	.project-related__all {
+		display: none;
+	}
+
+	.project-related__more {
+		display: block;
+		margin-top: 32px;
+	}
+}
+
+/* ---- Anteprima con video (visualizzazione "Anteprima con video"): griglia come la classica con colonne dal blocco (--pc-d/t/m, --pc-xl oltre i 1920px) e immagini verticali.
+   Sfondo = copertina del progetto, al centro il video del sito (fermo sul primo fotogramma, in riproduzione al passaggio del mouse), in alto a sinistra il nome
+   (maiuscolo, misura H5) con le categorie a destra, in basso a sinistra il riassunto. ---- */
+@media (min-width: 1921px) {
+	.project-grid--vetrina.project-grid--set {
+		--project-cols: var(--pc-xl, var(--pc-d, 3));
+	}
+}
+
+.project-grid--vetrina .project-card__media {
+	aspect-ratio: var(--project-ratio, 2 / 3);
+}
+
+.project-showcase__media {
+	color: #fff;
+}
+
+.project-showcase__media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 65%, rgba(0, 0, 0, 0.45));
+	pointer-events: none;
+}
+
+.project-showcase__screen {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	z-index: 1;
+	width: 82%;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	border-radius: var(--radius-xs, 6px);
+	background: #111;
+	box-shadow: 0 18px 50px rgb(0 0 0 / 0.3);
+	transform: translate(-50%, -50%);
+	transition: transform 0.6s var(--ease-soft);
+}
+
+.project-showcase__link:hover .project-showcase__screen,
+.project-showcase__link:focus-visible .project-showcase__screen {
+	transform: translate(-50%, -50%) scale(1.03);
+}
+
+.project-showcase__media .project-showcase__video {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transform: none;
+}
+
+.project-showcase__top {
+	position: absolute;
+	top: clamp(14px, 1.6vw, 22px);
+	right: clamp(14px, 1.6vw, 22px);
+	left: clamp(14px, 1.6vw, 22px);
+	z-index: 2;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.project-showcase__title {
+	margin: 0;
+	color: var(--text-c, #fff);
+	text-transform: uppercase;
+}
+
+.project-showcase__cats {
+	flex: 0 1 auto;
+	text-align: right;
+}
+
+/* Le tab "sopra l'immagine" qui stanno nella riga in alto, a destra del nome (non sovrapposte) */
+.project-showcase__cats .project-card__cats--over {
+	position: static;
+	justify-content: flex-end;
+}
+
+.project-showcase__cats .project-card__tab {
+	white-space: nowrap;
+}
+
+.project-showcase__summary {
+	position: absolute;
+	right: clamp(14px, 1.6vw, 22px);
+	bottom: clamp(14px, 1.6vw, 22px);
+	left: clamp(14px, 1.6vw, 22px);
+	z-index: 2;
+	margin: 0;
+	color: var(--text-c, #fff);
+	font-weight: 500;
+	line-height: 1.35;
+}
+
+/* ---- Carosello dei progetti (visualizzazione "Carosello"): card come nella classica, affiancate e scorrevoli (scroll-snap). Colonne dal blocco in --pc-d / --pc-t / --pc-m
+   (e --pc-xl oltre i 1920px), distanza in --gap-x. Sopra i 1100px la card dopo le visibili spunta per --car-peek (50px). A tutto schermo il carosello arriva ai bordi
+   (.project-fullbleed--flush) con un margine iniziale --car-pad: 20px, uguale alla distanza tra le card oltre i 1920px. ---- */
+.project-fullbleed--flush {
+	padding-right: 0 !important;
+	padding-left: 0 !important;
+}
+
+.project-carousel {
+	--car-cols: var(--pc-d, 3);
+	--car-peek: 50px;
+	--car-pad: 0px;
+	position: relative;
+	container-type: inline-size;
+}
+
+.project-carousel--full {
+	--car-pad: 20px;
+}
+
+@media (min-width: 1921px) {
+	.project-carousel {
+		--car-cols: var(--pc-xl, var(--pc-d, 3));
+	}
+
+	.project-carousel--full {
+		--car-pad: var(--gap-x, 20px);
+	}
+}
+
+.project-carousel__track {
+	display: flex;
+	gap: var(--gap-x, 20px);
+	padding-inline: var(--car-pad);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: var(--car-pad);
+	scrollbar-width: none;
+	-webkit-overflow-scrolling: touch;
+}
+
+.project-carousel__track::-webkit-scrollbar {
+	display: none;
+}
+
+.project-carousel__track.is-dragging {
+	scroll-snap-type: none;
+	cursor: grabbing;
+	user-select: none;
+}
+
+.project-carousel__item {
+	flex: 0 0 auto;
+	width: calc((100cqw - var(--car-pad) - var(--car-cols) * var(--gap-x, 20px) - var(--car-peek)) / var(--car-cols));
+	scroll-snap-align: start;
+}
+
+.project-carousel .project-card__media {
+	aspect-ratio: var(--project-ratio, 4 / 3);
+}
+
+/* Tablet e telefono: niente card che spunta, le colonne riempiono la larghezza */
+@media (max-width: 1100px) {
+	.project-carousel {
+		--car-cols: var(--pc-t, 2);
+		--car-peek: 0px;
+	}
+
+	.project-carousel__item {
+		width: calc((100cqw - 2 * var(--car-pad) - (var(--car-cols) - 1) * var(--gap-x, 20px)) / var(--car-cols));
+	}
+}
+
+@media (max-width: 640px) {
+	.project-carousel {
+		--car-cols: var(--pc-m, 1);
+	}
+}
+
+/* Su tablet e telefono la distanza tra le card torna a 20px (come per le altre visualizzazioni a griglia) */
+@media (max-width: 1100px) {
+	.project-carousel {
+		--gap-x: 20px !important;
+	}
+}
+
+/* Navigazione a pallini: quello attivo si allunga, cambia colore e si riempie mentre scorre il tempo dello scorrimento automatico (--car-dur); senza scorrimento
+   automatico resta pieno. Si ferma con il mouse sopra e con la scheda nascosta (.is-paused). */
+.project-carousel__dots {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 24px;
+	padding-inline: var(--car-pad);
+}
+
+.project-carousel.is-static .project-carousel__dots {
+	display: none;
+}
+
+.project-carousel__dot {
+	position: relative;
+	flex: 0 0 auto;
+	width: 12px;
+	height: 12px;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	border-radius: 999px;
+	background: color-mix(in srgb, currentColor 22%, transparent);
+	cursor: pointer;
+	transition: width 0.5s var(--ease-soft), background-color 0.3s var(--ease-soft);
+}
+
+.project-carousel__dot:hover {
+	background: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.project-carousel__dot::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: var(--car-nav-c, var(--color-primary));
+	transform: scaleX(0);
+	transform-origin: left center;
+}
+
+.project-carousel__dot.is-active {
+	width: 52px;
+	background: color-mix(in srgb, var(--car-nav-c, var(--color-primary)) 28%, transparent);
+	cursor: default;
+}
+
+.project-carousel__dot.is-active::after {
+	transform: scaleX(1);
+}
+
+.project-carousel--auto .project-carousel__dot.is-active::after {
+	transform: scaleX(0);
+	animation: project-carousel-fill var(--car-dur, 4s) linear forwards;
+}
+
+.project-carousel.is-paused .project-carousel__dot.is-active::after {
+	animation-play-state: paused;
+}
+
+@keyframes project-carousel-fill {
+	to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.project-carousel--auto .project-carousel__dot.is-active::after {
+		animation: none;
+		transform: scaleX(1);
+	}
+}
+
+/* Carosello animato: parallasse dell'immagine, card che si rimpiccioliscono ai bordi e leggera inclinazione in base alla velocità dello scorrimento (GSAP, JS/portfolio-motion.js) */
+.project-carousel--fx .project-carousel__item {
+	will-change: transform;
+}
+
+.project-carousel--fx .project-card__media {
+	overflow: hidden;
+}
+
+.project-carousel--fx .project-card__media img {
+	transform-origin: 50% 50%;
+}
+
+.project-carousel--fx .project-carousel__track {
+	cursor: grab;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.project-carousel__track {
+		scroll-behavior: smooth;
+	}
+}
+
+/* ---- Slider, versione "Schermo intero": una sezione per progetto, alta quanto lo schermo e da bordo a bordo, che si ferma in cima mentre la successiva sale e la copre.
+   Nessuno scatto: la pagina scorre normalmente (e in modo fluido con lo scroll fluido del tema); GSAP (JS/portfolio-motion.js) anima il parallasse dell'immagine, il velo e
+   i testi della sezione coperta. Categorie in alto a sinistra, riassunto e nome al centro (nome sottolineato), numero in basso a destra. L'header si nasconde scorrendo
+   verso il basso e compare sopra l'immagine risalendo, quindi non si sottrae all'altezza. ---- */
+.project-fullscreen {
+	counter-reset: project-fs;
+}
+
+.project-fslide {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100svh;
+	min-height: 420px;
+	overflow: hidden;
+	background: #0b0b0b;
+	color: #fff;
+	counter-increment: project-fs;
+}
+
+/* L'immagine è più alta della sezione per poter scorrere (parallasse) senza lasciare spazi */
+.project-fslide .project-slide__media {
+	inset: -14% 0;
+}
+
+.project-fslide__shade {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	background: #000;
+	opacity: 0;
+	pointer-events: none;
+}
+
+:is(.project-fslide, .project-hslide) .project-slide__cats {
+	top: calc(var(--header-height, 88px) + var(--wp-admin--admin-bar--height, 0px) + 12px);
+}
+
+.project-fslide::after {
+	content: counter(project-fs, decimal-leading-zero);
+	position: absolute;
+	right: clamp(16px, 2.4vw, 40px);
+	bottom: clamp(14px, 2vw, 28px);
+	z-index: 2;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1;
+	pointer-events: none;
+}
+
+.project-fslide .project-card__client {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.12em;
+}
+
+/* Slider orizzontale: i testi sono trasparenti finché la sezione non è in posizione (poi li fa comparire JS/portfolio-motion.js) */
+.project-hscreen.is-pinned .project-hslide:not(:first-child) :is(.project-slide__cats, .project-card__titles > *) {
+	opacity: 0;
+}
+
+/* ---- Slider, versione "Schermo intero orizzontale": come "Schermo intero" ma le sezioni (una per progetto, alte e larghe quanto lo schermo) stanno in fila e la pagina
+   scorrendo in verticale le porta di lato: GSAP (JS/portfolio-motion.js) ferma la sezione in cima e muove la fila; a fine ultimo progetto riprende lo scroll verticale.
+   Senza JavaScript (o con "riduci animazioni") la fila si scorre di lato a mano. ---- */
+.project-hscreen {
+	position: relative;
+	overflow: hidden;
+	counter-reset: project-hs;
+}
+
+.project-hscreen__track {
+	display: flex;
+	overflow-x: auto;
+	scrollbar-width: none;
+	scroll-snap-type: x mandatory;
+}
+
+.project-hscreen__track::-webkit-scrollbar {
+	display: none;
+}
+
+.project-hscreen.is-pinned .project-hscreen__track {
+	width: max-content;
+	overflow: visible;
+	scroll-snap-type: none;
+	will-change: transform;
+}
+
+.project-hslide {
+	position: relative;
+	flex: 0 0 100vw;
+	width: 100vw;
+	height: 100vh;
+	height: 100svh;
+	min-height: 420px;
+	overflow: hidden;
+	background: #0b0b0b;
+	color: #fff;
+	scroll-snap-align: start;
+	counter-increment: project-hs;
+}
+
+/* L'immagine è più larga della sezione per poter scorrere (parallasse) senza lasciare spazi */
+.project-hslide .project-slide__media {
+	inset: 0 -12%;
+}
+
+.project-hslide::after {
+	content: counter(project-hs, decimal-leading-zero);
+	position: absolute;
+	right: clamp(16px, 2.4vw, 40px);
+	bottom: clamp(14px, 2vw, 28px);
+	z-index: 2;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1;
+	pointer-events: none;
+}
+
+/* ---- Slider, versione "Slider con pannello": una slide alla volta, sfondo a tutta area (video del progetto o copertina), pannello chiaro al centro con la copertina in
+   piccolo, nome e riassunto in basso a sinistra, categorie in basso a destra; frecce ai lati e numero in basso a destra. Le transizioni sono GSAP (JS/portfolio-motion.js). ---- */
+.project-pslider {
+	position: relative;
+	height: 100vh;
+	height: 100svh;
+	min-height: 480px;
+	overflow: hidden;
+	isolation: isolate;
+	background: #0b0b0b;
+	color: #fff;
+}
+
+.project-pslide {
+	position: absolute;
+	inset: 0;
+	visibility: hidden;
+	overflow: hidden;
+	background: #0b0b0b;
+}
+
+.project-pslide.is-active {
+	visibility: visible;
+	z-index: 2;
+}
+
+.project-panel,
+.project-panel__link {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	color: inherit;
+	text-decoration: none;
+}
+
+.project-panel__bg {
+	position: absolute;
+	inset: 0 -8%;
+	display: block;
+	overflow: hidden;
+}
+
+.project-panel__bg img,
+.project-panel__bg video {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.project-panel__bg::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to bottom, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.05) 40%, rgba(0, 0, 0, 0.3));
+}
+
+.project-panel__shade {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	background: #0b0b0b;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.project-panel__box {
+	position: relative;
+	z-index: 3;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	grid-template-rows: 1fr auto;
+	gap: 12px 20px;
+	width: min(1040px, 84%);
+	height: clamp(160px, 24vh, 250px);
+	padding: clamp(14px, 1.6vw, 24px);
+	border-radius: var(--radius-button);
+	background: var(--color-background, #fff);
+	color: var(--color-text, #111);
+}
+
+.project-panel__thumb {
+	position: relative;
+	grid-column: 2;
+	grid-row: 1 / 3;
+	align-self: center;
+	justify-self: center;
+	width: clamp(120px, 14vw, 210px);
+	aspect-ratio: 3 / 2;
+	overflow: hidden;
+	border-radius: var(--radius-xs, 6px);
+}
+
+.project-panel__thumb img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.project-panel__text {
+	grid-column: 1;
+	grid-row: 2;
+	align-self: end;
+	min-width: 0;
+}
+
+.project-panel__cats {
+	grid-column: 3;
+	grid-row: 2;
+	align-self: end;
+	justify-self: end;
+	text-align: right;
+}
+
+.project-panel__cats .project-card__cats--over {
+	position: static;
+	justify-content: flex-end;
+}
+
+.project-panel__cats .project-card__tab {
+	white-space: nowrap;
+}
+
+.project-panel .project-card__titles {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.project-panel .project-card__titles > * {
+	margin: 0;
+	color: var(--text-c, inherit);
+}
+
+.project-pslider__arrow {
+	position: absolute;
+	top: 50%;
+	z-index: 6;
+	display: grid;
+	place-items: center;
+	width: 64px;
+	height: 64px;
+	padding: 0;
+	border: 1px solid rgb(255 255 255 / 0.6);
+	border-radius: 50%;
+	background: rgb(0 0 0 / 0.3);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	color: #fff;
+	cursor: pointer;
+	transform: translateY(-50%);
+	transition: background-color 0.3s var(--ease-soft), color 0.3s var(--ease-soft), border-color 0.3s var(--ease-soft), transform 0.45s var(--ease-soft);
+}
+
+.project-pslider__arrow--prev {
+	left: clamp(14px, 2.4vw, 40px);
+}
+
+.project-pslider__arrow--next {
+	right: clamp(14px, 2.4vw, 40px);
+}
+
+.project-pslider__arrow svg {
+	display: block;
+	transition: transform 0.45s var(--ease-soft);
+}
+
+.project-pslider__arrow:hover,
+.project-pslider__arrow:focus-visible {
+	border-color: #fff;
+	background: #fff;
+	color: #111;
+	transform: translateY(-50%) scale(1.08);
+}
+
+.project-pslider__arrow--prev:hover svg {
+	transform: translateX(-4px);
+}
+
+.project-pslider__arrow--next:hover svg {
+	transform: translateX(4px);
+}
+
+.project-pslider__count {
+	position: absolute;
+	right: clamp(16px, 2.4vw, 40px);
+	bottom: clamp(16px, 2.4vw, 32px);
+	z-index: 6;
+	display: flex;
+	align-items: baseline;
+	gap: 0.45em;
+	font-size: clamp(1rem, 1.5vw, 1.35rem);
+	font-variant-numeric: tabular-nums;
+	line-height: 1.2;
+}
+
+.project-pslider__roll {
+	position: relative;
+	display: inline-block;
+	height: 1.2em;
+	overflow: hidden;
+}
+
+.project-pslider__num {
+	display: block;
+}
+
+.project-pslider__sep,
+.project-pslider__total {
+	opacity: 0.6;
+}
+
+@media (max-width: 900px) {
+	.project-panel__box {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto auto auto;
+		height: auto;
+		width: min(560px, 88%);
+		justify-items: center;
+		text-align: center;
+	}
+
+	.project-panel__thumb,
+	.project-panel__text,
+	.project-panel__cats {
+		grid-column: 1;
+		grid-row: auto;
+		justify-self: center;
+		text-align: center;
+	}
+
+	/* Su telefono (e tablet, dove il pannello è a una colonna) la copertina occupa tutta la larghezza del pannello */
+	.project-panel__thumb {
+		justify-self: stretch;
+		width: 100%;
+	}
+
+	.project-panel__cats .project-card__cats--over {
+		justify-content: center;
+	}
+
+	.project-pslider__arrow {
+		top: auto;
+		bottom: 14px;
+		width: 48px;
+		height: 48px;
+		transform: none;
+	}
+
+	.project-pslider__arrow:hover,
+	.project-pslider__arrow:focus-visible {
+		transform: scale(1.06);
+	}
+
+	.project-pslider__arrow--prev {
+		left: 14px;
+	}
+
+	.project-pslider__arrow--next {
+		right: auto;
+		left: 70px;
+	}
+}
+
+/* Scritta "scorri in giù per vedere tutti i progetti": solo su tablet e telefono, nei blocchi che con lo scroll verticale scorrono di lato (carosello "Scorre con la pagina" e slider
+   "Schermo intero orizzontale"). La mostra e la nasconde JS/portfolio-motion.js (compare alla fermata della pagina, sparisce a fine scorrimento). */
+.project-scrollhint {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	font-size: 0.82rem;
+	line-height: 1.2;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.project-scrollhint svg {
+	flex: 0 0 auto;
+	animation: project-hint-bob 1.5s ease-in-out infinite;
+}
+
+@keyframes project-hint-bob {
+	25% { transform: translateY(-3px); }
+	75% { transform: translateY(3px); }
+}
+
+@media (max-width: 1100px), (hover: none) {
+	.project-scrollhint {
+		display: flex;
+	}
+}
+
+.project-hscreen .project-scrollhint {
+	position: absolute;
+	right: 0;
+	bottom: 5px;
+	left: 0;
+	z-index: 7;
+	width: max-content;
+	margin-inline: auto;
+	padding: 8px 14px;
+	border-radius: 999px;
+	background: rgb(0 0 0 / 0.5);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	color: #fff;
+}
+
+.project-hcar .project-scrollhint {
+	margin: 14px var(--hc-pad) 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.project-scrollhint svg {
+		animation: none;
+	}
+}
+
+/* ---- Carosello, versione "Scorre con la pagina": si scrolla in verticale e, quando il carosello è tutto in vista, la pagina si ferma e le card vanno di lato fino
+   all'ultima (GSAP, JS/portfolio-motion.js); poi riprende il verticale. Card grandi: --hc-cols intere (colonne del blocco) e una parte della successiva (--hc-cut) tagliata
+   a destra. Senza JavaScript la barra scorre di lato a mano. ---- */
+.project-hcar {
+	--hc-cols: var(--pc-d, 2);
+	--hc-cut: 0.35;
+	--hc-pad: var(--gap-x, 20px); /* margine ai lati = distanza tra le card (campo "Distanza orizzontale" del blocco) */
+	position: relative;
+}
+
+@media (min-width: 1921px) {
+	.project-hcar {
+		--hc-cols: var(--pc-xl, var(--pc-d, 2));
+	}
+}
+
+@media (max-width: 1100px) {
+	.project-hcar {
+		--hc-cols: var(--pc-t, 2);
+		--hc-cut: 0.25;
+	}
+}
+
+@media (max-width: 640px) {
+	.project-hcar {
+		--hc-cols: var(--pc-m, 1);
+		--hc-cut: 0.15;
+	}
+}
+
+.project-hcar__pin {
+	overflow-x: auto;
+	padding-block: clamp(20px, 3vw, 48px);
+	scrollbar-width: none;
+}
+
+.project-hcar__pin::-webkit-scrollbar {
+	display: none;
+}
+
+.project-hcar.is-pinned .project-hcar__pin {
+	overflow: hidden;
+}
+
+.project-hcar__track {
+	display: flex;
+	gap: var(--gap-x, 20px);
+	width: max-content;
+	padding-inline: var(--hc-pad);
+	will-change: transform;
+}
+
+.project-hcar__item {
+	flex: 0 0 auto;
+	width: calc((100vw - var(--hc-pad) - var(--hc-cols) * var(--gap-x, 20px)) / (var(--hc-cols) + var(--hc-cut)));
+}
+
+.project-hcar .project-card__media {
+	aspect-ratio: var(--project-ratio, 4 / 3); /* l'altezza segue il numero di card visibili (colonne) e la proporzione scelta */
+}
+
+/* Altezza schermo (full height): le immagini sono alte 100svh, senza spazi sopra e sotto (l'header si nasconde scorrendo verso il basso e ci passa sopra risalendo); la larghezza resta
+   quella delle colonne scelte e l'immagine si ritaglia. La barra di avanzamento e la scritta stanno sopra l'immagine, in basso. */
+.project-hcar--full .project-hcar__pin {
+	position: relative;
+	height: 100vh;
+	height: 100svh;
+	padding-block: 0;
+	overflow: hidden;
+}
+
+.project-hcar--full .project-hcar__track,
+.project-hcar--full .project-hcar__item,
+.project-hcar--full .project-hcar__item .project-card,
+.project-hcar--full .project-hcar__item .project-card__link {
+	height: 100%;
+}
+
+.project-hcar--full .project-card__media {
+	flex: 1 1 auto;
+	height: 100%;
+	aspect-ratio: auto;
+}
+
+.project-hcar--full .project-hcar__progress {
+	position: absolute;
+	right: var(--hc-pad);
+	bottom: 14px;
+	left: var(--hc-pad);
+	z-index: 6;
+	margin: 0;
+	background: rgb(255 255 255 / 0.3);
+}
+
+.project-hcar--full .project-hcar__progress span {
+	background: #fff;
+}
+
+.project-hcar--full .project-scrollhint {
+	position: absolute;
+	right: 0;
+	bottom: 5px;
+	left: 0;
+	z-index: 6;
+	width: max-content;
+	margin: 0 auto;
+	padding: 8px 14px;
+	border-radius: 999px;
+	background: rgb(0 0 0 / 0.5);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	color: #fff;
+}
+
+/* Formati verticali e altezza schermo: titolo e descrizione sopra l'immagine, nella zona bassa (sfumatura scura per leggerli) */
+.project-hcar--over .project-card__link {
+	position: relative;
+}
+
+.project-hcar--over .project-card__media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: linear-gradient(to top, rgb(0 0 0 / 0.68) 0%, rgb(0 0 0 / 0.3) 28%, rgb(0 0 0 / 0) 55%);
+	pointer-events: none;
+}
+
+.project-hcar--over .project-card__info,
+.project-hcar--over .project-card__link > .project-card__titles {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 2;
+	padding: clamp(16px, 2vw, 28px);
+	color: #fff;
+}
+
+.project-hcar--over .project-card__summary,
+.project-hcar--over .project-card__client,
+.project-hcar--over .project-card__cats {
+	color: var(--text-c, #fff);
+}
+
+.project-hcar--full.project-hcar--over .project-card__info,
+.project-hcar--full.project-hcar--over .project-card__link > .project-card__titles {
+	padding-bottom: clamp(44px, 5vw, 64px); /* spazio per la barra di avanzamento */
+}
+
+/* Dove compare la scritta "Scorri per sfogliare" (tablet e telefono) la barra di avanzamento sale sopra di essa e i testi con lei */
+@media (max-width: 1100px), (hover: none) {
+	.project-hcar--full .project-hcar__progress {
+		bottom: 46px;
+	}
+
+	.project-hcar--full.project-hcar--over .project-card__info,
+	.project-hcar--full.project-hcar--over .project-card__link > .project-card__titles {
+		padding-bottom: 68px;
+	}
+}
+
+.project-hcar__progress {
+	height: 2px;
+	margin: clamp(18px, 2.4vw, 32px) var(--hc-pad) 0;
+	background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.project-hcar__progress span {
+	display: block;
+	height: 100%;
+	background: var(--car-nav-c, var(--color-primary));
+	transform: scaleX(0);
+	transform-origin: left center;
+}
+
+/* ---- Slider dei progetti (visualizzazione "Slider"): card a tutta larghezza, una sotto l'altra e "appiccicate" sotto l'header; scorrendo, la nuova sale
+   e copre la precedente, che si rimpicciolisce e si sfoca (--p da 0 a 1, calcolato da initProjectSliders in JS/scripts.js). Della successiva si vede un
+   filo sul bordo basso dello schermo. ---- */
+.project-stack {
+	--stack-top: calc(var(--header-height, 88px) + 40px); /* 40px sotto l'header */
+	--stack-peek: 40px; /* 40px sotto la card (dell'altra si vede un filo) */
+	--stack-gap: 20px;
+	position: relative;
+}
+
+.project-slide {
+	position: sticky;
+	top: var(--stack-top);
+	height: max(360px, calc(var(--stack-h, 100) * 1svh - var(--stack-top) - var(--stack-peek)));
+	margin-bottom: var(--stack-gap);
+}
+
+.project-slide:last-of-type {
+	margin-bottom: 0;
+}
+
+.project-slide__inner {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	border-radius: var(--radius-button); /* stessa stondatura delle card e dei pulsanti, impostata dal tema */
+	background: #0b0b0b;
+	color: #fff;
+	transform-origin: 50% 0; /* scala, sfocatura e dissolvenza mentre la card viene coperta: GSAP (JS/portfolio-motion.js) */
+}
+
+.project-slide__card,
+.project-slide__link {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	color: inherit;
+	text-decoration: none;
+}
+
+.project-slide__media {
+	position: absolute;
+	inset: 0;
+	display: block;
+	margin: 0;
+	overflow: hidden;
+	border-radius: 0;
+	aspect-ratio: auto;
+}
+
+.project-slide__media img,
+.project-slide__media video {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.project-slide__media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.15) 40%, rgba(0, 0, 0, 0.35));
+}
+
+.project-slide__cats {
+	position: absolute;
+	top: clamp(16px, 2vw, 28px);
+	left: clamp(16px, 2vw, 28px);
+	right: clamp(16px, 2vw, 28px);
+	z-index: 1;
+	color: #fff;
+}
+
+:is(.project-slide, .project-fslide, .project-hslide) .project-card__titles {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.6rem;
+	width: min(92%, 1100px);
+	transform: translate(-50%, -50%);
+	text-align: center;
+	color: #fff;
+}
+
+:is(.project-slide, .project-fslide, .project-hslide) .project-card__titles > * {
+	margin: 0;
+	color: var(--text-c, #fff);
+}
+
+/* Riassunto sopra, nome del cliente grande: la misura del riassunto è quella scelta nel blocco (predefinita H5), quella del nome è fissa; il tag HTML resta quello scelto */
+:is(.project-slide, .project-fslide, .project-hslide) .project-card__summary {
+	font-weight: 500;
+	line-height: 1.3;
+}
+
+:is(.project-slide, .project-fslide, .project-hslide) .project-card__client {
+	font-weight: 700;
+	line-height: 1;
+	text-wrap: balance;
+}
+
+/* Posizione di riassunto e nome (campo "Slider: posizione" del blocco): al centro (predefinita), in basso a sinistra o in basso al centro */
+[data-pos="basso_sinistra"] .project-card__titles,
+[data-pos="basso_centro"] .project-card__titles {
+	top: auto;
+	bottom: clamp(52px, 6vw, 84px);
+	left: clamp(16px, 2.4vw, 40px);
+	width: min(calc(100% - 2 * clamp(16px, 2.4vw, 40px)), 1100px);
+	align-items: flex-start;
+	text-align: left;
+	transform: none;
+}
+
+[data-pos="basso_centro"] .project-card__titles {
+	left: 50%;
+	align-items: center;
+	text-align: center;
+	transform: translateX(-50%);
+}
+
+/* Testi al centro: anche le categorie (in alto) sono centrate */
+[data-pos="basso_centro"] .project-slide__cats {
+	text-align: center;
+}
+
+[data-pos="basso_centro"] .project-slide__cats .project-card__cats {
+	justify-content: center;
+	text-align: center;
 }
 
 /* ==========================================================================

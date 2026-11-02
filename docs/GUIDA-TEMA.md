@@ -1,6 +1,6 @@
 # Starter Theme · Documentazione
 
-*Versione del tema 1.0.4 · aggiornata al 28 ottobre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
+*Versione del tema 1.0.5 · aggiornata al 2 novembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
 
 
 # Benvenuto
@@ -142,7 +142,7 @@ Dopo aver installato Starter Live, chi ha il permesso di modificare una pagina v
 2. Cliccalo e cambia il contenuto, poi premi **Applica**: l'anteprima è immediata.
 3. **Salva e chiudi** scrive tutte le modifiche insieme; **Annulla** le scarta.
 
-Si modificano testi (con grassetto, corsivo, sottolineato e link), immagini, video, gallerie, link, icone, indirizzo della mappa e shortcode, sia nei blocchi dell'editor sia nei blocchi del tema. Funziona anche sulle schede di immobili e progetti, e sui prodotti WooCommerce. Ogni salvataggio crea una **revisione** di WordPress, quindi si può sempre tornare indietro.
+Si modificano testi (con grassetto, corsivo, sottolineato e link), immagini, video, gallerie, link, icone, indirizzo della mappa e shortcode, sia nei blocchi dell'editor sia nei blocchi del tema. Il link si cambia con una finestrella: testo, indirizzo, apertura in una nuova scheda e **icona** a destra (anche da aggiungere dove non c'era), sia per i pulsanti dei blocchi del tema sia per quelli nativi di Gutenberg. Funziona anche sulle schede di immobili e progetti, e sui prodotti WooCommerce. Ogni salvataggio crea una **revisione** di WordPress, quindi si può sempre tornare indietro.
 
 > **Nota.** Su schermi fino a 782 px (telefono) la modifica dal sito è disattivata, perché troppo scomoda: si usa da tablet in su. Con LiteSpeed Cache, se il pulsante non compare, escludi `starter-live` da Minimizza / Combina / Ritarda JS.
 
@@ -340,6 +340,8 @@ L'SVG viene "letto" e trattato come le altre icone, ereditando i colori del tema
 
 La **ricerca** (la lente nell'header) apre un pannello con un'anteprima divisa in Prodotti (solo con WooCommerce), Pagine e Articoli. Le icone del negozio hanno un tooltip al passaggio del mouse (carrello con articoli e subtotale, preferiti con foto e prezzo, account) e, sotto i 600 px, nella barra resta solo il carrello.
 
+> **Nota.** Con il menu a tendina aperto (telefono, o header *Ridotto*) la pagina dietro resta ferma e scorre solo il menu, e l'header non si nasconde: con tante voci il menu si può scorrere fino in fondo.
+
 ## 2.5 Footer
 
 **Aspetto → Personalizza → Opzioni → Footer**
@@ -430,7 +432,7 @@ L'aspetto di **tutti** i pulsanti del sito, compresi quelli di Gutenberg, dei bl
 | **Pieno 1 e Pieno 2** | Pulsanti con sfondo: colore a riposo e al passaggio del mouse (sfondo, testo, bordo). |
 | **Contorno 1 e Contorno 2** | Pulsanti "solo bordo", con gli stessi campi. |
 
-*Pieno 1* e *Contorno 1* sono anche gli stili *Pieno* e *Contorno* del blocco Pulsante di Gutenberg; *Pieno 2* e *Contorno 2* sono due stili in più. I colori si scelgono dalla Tavolozza. Nei blocchi del tema ogni pulsante ha un menu **Stile del pulsante** per scegliere la variante (vedi il capitolo 4). Il carattere e la dimensione del testo restano in *Tipografia* e *Stile testi*.
+*Pieno 1* e *Contorno 1* sono anche gli stili *Pieno* e *Contorno* del blocco Pulsante di Gutenberg; *Pieno 2* e *Contorno 2* sono due stili in più. I colori si scelgono dalla Tavolozza. Nei blocchi del tema ogni pulsante ha un menu **Stile del pulsante** per scegliere la variante (vedi il capitolo 4) e un campo per il **testo**, il **link** e un'**icona** a destra (senza icona non compare niente). Anche il blocco Pulsante di Gutenberg ha il campo **Icona**, con la stessa libreria, e l'icona si vede già nell'editor. Il carattere e la dimensione del testo restano in *Tipografia* e *Stile testi*.
 
 Al passaggio del mouse il testo ruota via mentre un suo duplicato prende il suo posto, e un colore acceso scorre da sinistra.
 
@@ -576,11 +578,29 @@ Si imposta dai campi del blocco:
 | Campo | Cosa fa |
 |---|---|
 | **Colonne e progetti per pagina** | 2, 3 o 4 colonne; quanti progetti mostrare per pagina. |
-| **Layout** | **Classica** (stessa altezza), **Masonry** (formato originale), **A blocchi** (2 + 1, con quarto elemento), **Sfalsata** ed **Elenco** (righe una sotto l'altra: categoria, nome e un dato a scelta; al passaggio del mouse la riga si colora e compare la copertina o il video; versioni *nome al centro* o *nome a sinistra*, quest'ultima con la copertina grande e inclinata che esce dalla riga). |
+| **Visualizzazione** | Vedi *Le visualizzazioni* qui sotto. Il pannello mostra solo i campi che servono alla visualizzazione scelta (le schede senza campi utili spariscono). |
 | **Schede delle categorie** | *Tutti, Web design…* con o senza numero di progetti; si può mostrare solo alcune categorie. |
 | **Card** | Numero progressivo, categorie sulle card, titolo e riassunto (ordine, tag, dimensione, posizione, colori anche all'hover). |
 | **Filtri** | Linea (Classica), testo grande, pillole, frase; con conteggi; nella stessa pagina o con ricarica; su telefono in una riga scorrevole. |
 | **Animazioni** | **Animazione logo**: il logo (anche SVG) si vede sempre intero, nel colore di sfondo, e al passaggio il nome scorre da destra a sinistra, sempre in maiuscolo. **Video all'hover**: il video di copertina parte al passaggio del mouse. |
+
+### Le visualizzazioni
+
+| Visualizzazione | Com'è fatta |
+|---|---|
+| **Classica**, **Masonry** | Colonne con immagini della stessa altezza (formato a scelta, anche verticale) o con il formato originale. |
+| **A blocchi** | Schema classico (2 orizzontali + 1 verticale), **2 affiancate e 1 grande** oppure **1 grande e 2 affiancate**; poi si ripete. |
+| **Sfalsata** | Due colonne, la seconda più in basso. |
+| **Elenco** | Righe una sotto l'altra con categoria, nome e un dato: *nome al centro*, *nome a sinistra* (copertina grande e inclinata) o *immagine nel nome* (la copertina si apre in mezzo alle parole mentre le lettere si rimescolano). |
+| **Anteprima con video** | Colonne verticali: copertina del progetto sullo sfondo e al centro il video del sito, che parte al passaggio del mouse; nome in alto, categorie a destra, riassunto in basso. |
+| **Slider** | Quattro versioni: **card sovrapposte** (la nuova card sale e copre la precedente, che si rimpicciolisce e si sfoca), **schermo intero** (una sezione per progetto che si ferma in cima mentre la successiva la copre), **schermo intero orizzontale** (scorri in verticale e le sezioni vanno di lato, poi riprende il verticale; i testi compaiono quando la sezione arriva) e **con pannello** (una slide alla volta con frecce, numero in basso a destra, video o copertina sullo sfondo e un pannello con copertina, nome e categorie). |
+| **Carosello** | Tre versioni: **classico** (card scorrevoli con pallini che si allungano, scorrimento automatico e giro continuo), **animato** (parallasse dell'immagine e card che si inclinano con la velocità) e **scorre con la pagina** (quando il carosello è tutto in vista la pagina si ferma e le card vanno di lato; card grandi con la successiva tagliata, formato a scelta o altezza schermo con testi sopra l'immagine). |
+
+Altre scelte comuni: **a tutto schermo** (anche solo la griglia), colonne per **Oltre 1920 px**, **Desktop**, **Tablet** e **Mobile**, distanza orizzontale e verticale, proporzione delle immagini (16:9, 3:2, 4:3, 1:1, 4:5 e verticali 3:4, 2:3, 9:16). Titolo, categoria e riassunto hanno, dove ha senso per la visualizzazione, **tag HTML**, **misura** (le stesse classi dei titoli e dei testi del tema), **colore** e **posizione**. Slider e anteprima con video non hanno filtri.
+
+Su **tablet e telefono** i blocchi che con lo scroll verticale scorrono di lato (slider orizzontale e carosello che scorre con la pagina) mostrano la scritta *Scorri per sfogliare*, che sparisce a fine scorrimento. Con *riduci animazioni* attivo nel sistema le animazioni si fermano e le versioni orizzontali si scorrono a mano.
+
+> **Nota.** Il movimento degli slider e dei caroselli animati usa GSAP (con ScrollTrigger), che il tema carica **solo nelle pagine che ne hanno bisogno** e che segue lo scroll fluido del tema.
 
 Le schede e la paginazione sono link alla stessa pagina (`?categoria=…`, `?pagina=2`): funzionano anche senza JavaScript.
 
@@ -613,7 +633,6 @@ Le stesse animazioni (nessuna, dissolvenza, tenda) si possono usare **all'apertu
 
 Con **Starter Live** attivo, dalla testata di un progetto si modificano titolo, riassunto, testo sotto il titolo, nomi e link delle agenzie e link al progetto, e i blocchi *Progetto —* come tutti gli altri blocchi. **Strumenti → Contenuti di prova** crea la pagina **Portfolio** (intestazione e blocco Elenco progetti), 3 schede complete con strutture diverse (identità visiva, sito web con video, logo e grafica) e 6 progetti brevi, con immagini segnaposto e i video di esempio del tema. *Elimina* toglie i progetti di prova; la pagina resta.
 
-Da fare in seguito: filtro senza ricaricare la pagina e altri layout della griglia.
 
 ## 3.3 Immobili
 
@@ -680,7 +699,7 @@ La sezione di apertura può essere anche un normale blocco **Cover** di Gutenber
 
 | Blocco | Cosa fa | Opzioni principali |
 |---|---|---|
-| **Hero con slider** | Foto a tutta larghezza che cambiano in dissolvenza, con titolo, testo e fino a due pulsanti. | 1–6 immagini, durata, due link |
+| **Hero con slider** | Foto **e video** a tutta larghezza (anche mescolati) che cambiano in dissolvenza, con titolo, testo e fino a due pulsanti. Con un solo elemento non parte nessuna animazione: un video singolo gira in ciclo da solo. | 1–6 foto o video, durata, due link |
 | **Hero con video** | Video a tutta larghezza (muto, in ciclo) con velo scuro, titolo, testo e pulsanti. | Video mp4/webm, copertina, due link |
 | **Hero testo + foto** | Prima sezione con occhiello, titolo, testo, due pulsanti e una foto a lato. | Foto a sinistra o a destra |
 | **Hero con foto e video** | Apertura con testo, foto dei clienti e, a destra, una foto e un video verticale con etichette. | Etichette e colori, video |
@@ -738,7 +757,7 @@ Compaiono con il modulo **Portfolio** acceso (capitolo 3).
 
 | Blocco | Cosa fa | Opzioni principali |
 |---|---|---|
-| **Elenco progetti** | Griglia dei progetti con filtri per categoria e paginazione. Si mette in una pagina normale. | Layout, titolo, categorie, filtri, animazioni |
+| **Elenco progetti** | I progetti in tante visualizzazioni (griglie, elenco, anteprima con video, slider, caroselli), con filtri per categoria e paginazione dove servono. Si mette in una pagina normale. | Visualizzazione e sue versioni, colonne, formato immagini, titolo, categorie, filtri, animazioni |
 | **Progetto — testo** | Blocco di testo della scheda: occhiello (per esempio *Contesto*), titolo e paragrafi. | Affiancato o centrato |
 | **Progetto — media** | Immagini e video della scheda in 1, 2 o 3 colonne. | Proporzione; immagine o video per elemento |
 | **Progetto — crediti** | Ruoli e nomi dei collaboratori; ogni nome può avere un link al suo sito (per esempio il fotografo). | Ruolo, nome, link |
@@ -759,7 +778,7 @@ Compaiono con il modulo **Immobili** acceso (capitolo 3).
 Questa parte è per chi sviluppa. Un blocco nuovo si registra da solo, senza scrivere JavaScript:
 
 1. Nella cartella `blocks/` del plugin Starter Blocks (o, per un sito solo, in `blocks/` del **tema figlio**) crea una cartella con il nome del blocco, partendo dall'esempio in `esempi/blocco-esempio` del figlio.
-2. `block.json`: nome e titolo. `fields.json`: l'elenco dei campi (testo, area di testo, scelta, pulsanti, interruttore, numero, link, foto, file, galleria, icona, ripetitore, categoria, contenuti scelti a mano; con schede e condizioni *mostra solo se*). `render.php`: cosa stampa il blocco, leggendo i campi con `starter_bf( 'nome' )`.
+2. `block.json`: nome e titolo. `fields.json`: l'elenco dei campi (testo, area di testo, scelta, pulsanti, interruttore, numero, link (testo, indirizzo, apertura e icona facoltativa), foto, file, galleria, icona, ripetitore, categoria, contenuti scelti a mano; con schede e condizioni *mostra solo se*). `render.php`: cosa stampa il blocco, leggendo i campi con `starter_bf( 'nome' )`.
 3. Il pannello di modifica (matita, schede, ripetitori) lo disegna il plugin dai campi.
 
 Il blocco compare nella categoria **Starter**. Con lo stesso sistema i campi di un tipo di contenuto (per esempio un Servizio) si dichiarano in un file JSON nella cartella `meta/`: compaiono in un riquadro nella schermata di modifica e nel template si leggono con `starter_field( 'nome' )`.
