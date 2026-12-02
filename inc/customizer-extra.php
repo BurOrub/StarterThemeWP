@@ -480,7 +480,7 @@ function starter_customize_register_extra( $wp_customize ) {
 	$wp_customize->add_setting(
 		'starter_perf_avif_quality',
 		array(
-			'default'           => 70,
+			'default'           => 60,
 			'sanitize_callback' => function ( $value ) {
 				return max( 40, min( 90, (int) $value ) );
 			},
@@ -493,7 +493,7 @@ function starter_customize_register_extra( $wp_customize ) {
 			'type'        => 'number',
 			'section'     => 'starter_options_perf',
 			'label'       => __( 'Qualità AVIF (40–90)', 'slug-theme' ),
-			'description' => __( '70 è un buon equilibrio. Più alto = file più pesante. Vale per le immagini create da ora; per le altre usa Media → Ottimizza immagini.', 'slug-theme' ),
+			'description' => __( '60 è un buon equilibrio (peso molto più basso del WebP, senza differenze visibili). Più alto = file più pesante; con foto già molto compresse un valore alto può dare un AVIF non più leggero dell\'originale, che il tema scarta. Vale per le immagini create da ora; per le altre usa Media → Ottimizza immagini.', 'slug-theme' ),
 			'input_attrs' => array( 'min' => 40, 'max' => 90, 'step' => 1 ),
 			'priority'    => 2.3,
 		)

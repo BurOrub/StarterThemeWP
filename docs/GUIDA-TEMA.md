@@ -1,6 +1,6 @@
 # Starter Theme · Documentazione
 
-*Versione del tema 1.0.6 · aggiornata al 2 novembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
+*Versione del tema 1.0.7 · aggiornata al 2 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
 
 
 # Benvenuto
@@ -199,7 +199,10 @@ Una checklist per partire con il sito nuovo, nell'ordine più comodo.
 |---|---|---|
 | Contenuti di prova | **Strumenti → Contenuti di prova** | Pagine, articoli, prodotti, progetti e immobili di esempio per vedere il tema al lavoro |
 | Clona | Voce accanto a *Modifica* e *Visualizza* | Crea una bozza identica di una pagina, un articolo o un progetto (contenuto, campi, immagine, categorie), senza plugin |
+| CookieYes | **Strumenti → Contenuti di prova** | *Imposta CookieYes in italiano* traduce banner e categorie; *Adatta CookieYes al sito* applica i colori della tavolozza (Accetta e Rifiuta identici), la scadenza di 6 mesi, i testi con i link alle pagine Privacy e Cookie, le categorie usate e i cookie di Google Analytics 4 e Microsoft Clarity, ciascuno con lo script da bloccare finché manca il consenso. Non cancella i cookie che hai già aggiunto |
 | Ottimizza immagini | **Media → Ottimizza immagini** | Prepara le immagini già in Libreria (vedi *Prestazioni* nel capitolo 2) |
+
+> **Da riga di comando (WP-CLI).** Il tema permette di caricare gli SVG solo a un utente amministratore: con `wp media import` aggiungi `--user=1` (o l'ID di un amministratore), altrimenti l'SVG viene rifiutato.
 
 ## 1.8 Gli aggiornamenti
 
@@ -240,9 +243,9 @@ Le opzioni stanno in **Aspetto → Personalizza → Opzioni**. Il pannello si ap
 |---|---|
 | **Identità del sito** (WordPress) | Logo, icona del sito, logo chiaro |
 | **Menu** (Aspetto → Menu) | Le posizioni dei menu |
-| **Generale** | Larghezza, bordi, caricamento pagine, scroll, social, briciole, WhatsApp |
+| **Generale** | Larghezza, bordi, caricamento pagine, scroll, social, briciole, WhatsApp, protezione con password |
 | **Header** | Testata del sito, pulsante CTA, icone, logo |
-| **Footer** | Piè di pagina: 5 stili, colonne, riga finale |
+| **Footer** | Piè di pagina: 6 stili, colonne, riga finale |
 | **Tipografia** | I font del sito |
 | **Stile testi** | Dimensione e aspetto di titoli e paragrafi |
 | **Colori** | Tavolozza e colori del sito |
@@ -295,6 +298,7 @@ Per creare un **sottomenu**, nell'editor del menu trascina una voce leggermente 
 | **Bordi del sito** | Arrotondamento di card, tab, immagini, riquadri e campi: nessuno, piccoli, medi (di base 20 px), grandi, molto grandi o un valore tuo. Vale in tutto il sito, anche dentro i blocchi, tranne i pulsanti (che hanno la loro opzione). |
 | **Briciole di pane** | Mostra o nasconde il percorso *Home / pagina*; si scelgono lo stile (nel titolo della pagina o in una fascia sotto l'header). Usano Yoast SEO se è presente. |
 | **WhatsApp** | Link e testo del pulsante fisso in basso a destra. Campo vuoto = nessun pulsante. Diventa rotondo quando il footer entra in vista. |
+| **Protezione con password** | In fondo alla sezione, dopo il separatore. *Proteggi il sito con una password* + il campo *Password*. Chi non è collegato a WordPress vede una pagina con il solo campo password; dopo averla scritta il sito resta aperto per 7 giorni su quel browser. Gli utenti collegati entrano senza password. Il sito non viene indicizzato e la pagina non va in cache. Pensata per i siti in costruzione: sostituisce il plugin *Password Protected*. Con sito protetto e password vuota la protezione resta spenta. |
 
 ### Icone social personalizzate
 
@@ -320,6 +324,7 @@ L'SVG viene "letto" e trattato come le altre icone, ereditando i colori del tema
 | **Centrato** | Logo a sinistra, menu al centro, CTA e icone a destra. |
 | **Ridotto** | Solo il logo e un pulsante **Menu** che apre un pannello con tutto il resto, a qualunque dimensione di schermo. Il pulsante ha un'icona a tre linee che diventa una X, e il testo cambia in *Chiudi*. |
 | **Pillole** | Senza sfondo, sempre visibile, con menu e pulsante in due "pillole" a destra. Mostra solo le icone del negozio, niente social. |
+| **Essential** | Logo a sinistra e menu a destra, **senza sfondo sopra la hero** (logo e voci chiari). Appena si scorre diventa una barra chiara e più sottile con logo e voci scuri; sotto gli 820 px il menu è a tutto schermo con il pulsante hamburger. Il logo chiaro è quello del campo *Logo per l'header trasparente*, il logo scuro quello normale: se ne carichi uno solo, il tema lo scurisce da solo. Senza hero, la barra è chiara fin dall'inizio. Nessun CTA, social o icone negozio. |
 
 *Standard* e *Centrato* sotto i 1180 px diventano da soli come la versione *Ridotto*.
 
@@ -347,7 +352,7 @@ La **ricerca** (la lente nell'header) apre un pannello con un'anteprima divisa i
 
 **Aspetto → Personalizza → Opzioni → Footer**
 
-### I cinque stili
+### I sei stili
 
 | Stile | Com'è fatto |
 |---|---|
@@ -356,6 +361,7 @@ La **ricerca** (la lente nell'header) apre un pannello con un'anteprima divisa i
 | **Stile 3 · compatto** | Una sola riga con logo, menu in linea e social: per siti che non hanno bisogno di colonne e newsletter. |
 | **Stile 4 · 4 colonne** | Quattro colonne con newsletter e due colonne menu (*Footer: colonna Link* e *Riferimenti*). Di partenza ha contatti e social, i due menu, il form newsletter e, per i negozi, l'immagine dei metodi di pagamento. |
 | **Stile 5 · titolo grande** | Nome del sito gigante con una frase grande, contatti con social e sedi. |
+| **Stile 6 · lineare** | Su una riga il logo a sinistra e il menu a destra, poi una linea sottile, poi i social a sinistra e copyright e link legali a destra. Fondo a tinta unita (colori in *Colori → Menu, footer e social*). Per siti essenziali. |
 
 Ogni stile è una disposizione di partenza: **cosa metterci in ogni zona lo decidi tu** (vedi *Comporre il footer*). Su tablet e telefono l'ordine degli elementi cambia da solo.
 
@@ -406,6 +412,7 @@ Si scelgono fino a **quattro font** e si assegna ciascuno a elementi specifici: 
 | **Font 3 e Font 4** | Font **caricati da te** (per un font di brand): premi *+ Aggiungi Font*, scrivi il nome e carica i file (TTF, WOFF, WOFF2, EOT, SVG: solo quelli che ti servono). |
 
 - Ogni font caricato ha **fino a 4 varianti** (Regular, Bold, Corsivo, Extra Bold…, scelte per peso e stile): così un testo in grassetto o corsivo usa il file giusto invece di un finto grassetto disegnato dal browser.
+- **Font variabile** (un solo file che contiene tutti i pesi): nel campo *peso* della variante scegli un intervallo, per esempio *Variabile: da 400 a 900*. Basta **una variante** per tutti i pesi; aggiungi una seconda variante solo per il corsivo.
 - **Applica a**: sotto ogni font ci sono sette caselle (H1…H6 e *Body*). Se lo stesso elemento è spuntato su più font vince l'ultimo (Font 4 batte 3, che batte 2, che batte 1): meglio non ripetere.
 - **Rimuovi questa variante** / **Rimuovi questo font** svuotano i campi, per tornare indietro.
 
@@ -526,7 +533,7 @@ Le immagini diventano **WebP** in automatico; gli script del tema non bloccano i
 | **Google Fonts serviti dal tuo sito** | I font di *Tipografia* vengono scaricati una volta sul tuo sito: niente richieste a Google, più veloce e più in regola con la privacy. |
 | **Precarica la foto di apertura (hero)** | Se la pagina comincia con una hero con foto, il browser la scarica subito, nella misura giusta. |
 | **Contact Form 7 solo dove c'è un modulo** | Niente script e stile dei moduli nelle altre pagine. |
-| **Immagini AVIF (con ripiego WebP)** | Accanto a ogni immagine il tema crea un file `.avif` più leggero; il browser sceglie da solo il formato che sa leggere. Si carica come sempre JPG o PNG. La qualità si regola da 40 a 90. |
+| **Immagini AVIF (con ripiego WebP)** | Accanto a ogni immagine il tema crea un file `.avif` più leggero; il browser sceglie da solo il formato che sa leggere. Si carica come sempre JPG o PNG. La qualità si regola da 40 a 90 (di base 60: con foto già molto compresse un valore più alto può dare un AVIF non più leggero dell'originale, che il tema scarta). |
 | **Video WebM (con ripiego mp4)** | Carica in Libreria un `.webm` con lo **stesso nome** dell'mp4 (esportato a mano con HandBrake o ffmpeg): il tema offre prima il WebM e poi l'mp4. |
 | **Favicon .ico e icone** | Dall'icona del sito genera `favicon.ico`, le icone per Google, Android e Apple e il manifest. |
 | **Unisci CSS e JS in un solo file** | Spenta di base. Unisce i file consecutivi in uno solo, nello stesso ordine. Per vedere la pagina senza compressione (da amministratore) aggiungi `?starter-raw=1` all'indirizzo. |
@@ -543,7 +550,35 @@ Le immagini diventano **WebP** in automatico; gli script del tema non bloccano i
 
 **Da fare lato hosting** (non dal tema): PHP aggiornato, la cache di pagina del provider (su Hostinger LiteSpeed Cache o la cache integrata) e un CDN se serve. Per verificare, usa PageSpeed Insights e controlla che la risposta del server abbia l'intestazione `content-encoding: br` o `gzip`.
 
-## 2.14 Opzioni dei moduli
+## 2.14 Pagine legali, cookie e strumenti di analisi
+
+### Privacy policy e Cookie policy
+
+**Strumenti → Contenuti di prova** crea le due pagine con un'**informativa completa** (GDPR e Codice privacy) già scritta, nei file `inc/legal/privacy-policy.html` e `inc/legal/cookie-policy.html` del tema. Si compilano da sole nome del sito, indirizzo, email, telefono e sede (dai campi del footer), data e collegamenti tra le due pagine. Restano evidenziate **«[da completare: …]»** la sede legale (se manca nel footer) e la partita IVA: vanno scritte a mano.
+
+- Il testo è un **modello**: descrive cookie tecnici, Google Analytics, Microsoft Clarity e Google Tag Manager (con consenso), conservazione dei messaggi 24 mesi e dei log 12 mesi, nessun DPO. Prima di pubblicare falla leggere al titolare e togli o aggiungi ciò che non vale per il sito.
+- L'elenco dei cookie della Cookie policy è lo shortcode **`[cky_outside_audit_table]`** di CookieYes (non `[cookie_audit]`, che appartiene al vecchio plugin). Si riempie con *Adatta CookieYes al sito*.
+- Le pagine usano un Gruppo con classe `legal-page`, titoli con le classi `title-h4` e `title-h5` (dimensioni dalle opzioni, non giganti) e la larghezza standard del tema.
+- Le pagine già esistenti non vengono toccate.
+
+### CookieYes e gli strumenti di analisi
+
+- **Dove incollare i codici.** Gli strumenti che richiedono consenso (Tag Manager, Analytics, Clarity, pixel) vanno in **Codici e script → Nell'head** oppure in **Fine del body**. Con CookieYes attivo il campo *Nell'head* viene stampato **dopo** lo script che blocca gli strumenti, quindi il consenso è rispettato in entrambi i casi.
+- **Come funziona il blocco** (CookieYes gratuito, senza account): vengono bloccati solo gli script con un indirizzo (`src`) e solo quelli aggiunti dopo lo script del banner. Gli script scritti per intero nella pagina (inline) non si riattivano da soli dopo il consenso.
+- **Tag Manager:** usa sempre il caricatore ufficiale (quello che crea lo script con `document.createElement`): CookieYes lo blocca e lo attiva dopo il consenso senza ricaricare. Non incollare la parte `<noscript>`, che carica Google anche senza consenso. Per non sporcare le statistiche con le visite di sviluppo, fai partire il codice solo sul dominio vero (`if (location.hostname === 'miosito.it')`).
+- **Clarity:** collegare «Google Analytics ↔ Clarity» nel pannello di Clarity **non** installa il tracciamento: serve un tag di Clarity dentro il contenitore di Tag Manager.
+- **Google Consent Mode:** nella versione gratuita lo stampa il plugin solo se è collegato a un account CookieYes; l'impostazione lo lascia spento perché il blocco degli script basta.
+- Dopo aver aggiunto uno strumento controlla con le DevTools del browser (scheda Rete): prima del consenso e dopo «Rifiuta tutto» non deve partire nessuna richiesta verso Google o Microsoft.
+
+### Privacy in una finestra
+
+Nei moduli di Contact Form 7 il link *Privacy Policy* accanto alla casella di accettazione **si apre in una finestra** sopra la pagina (come Iubenda), senza far perdere il modulo compilato. Il testo viene letto dalla pagina Privacy stessa, quindi è sempre quello pubblicato; si chiude con la X, con Esc o cliccando fuori. Vale per tutti i moduli, anche quelli già fatti: basta che il link sia dentro la casella di accettazione. Per aprire in una finestra un altro link (della stessa pagina web) aggiungi l'attributo `data-starter-popup`; per **non** farlo su un link della casella aggiungi `data-starter-popup-off`. Senza JavaScript, o se la pagina non si legge, il link apre la pagina in un'altra scheda.
+
+### Moduli e Flamingo
+
+Il modulo **Contatti** e il modulo **Newsletter** creati dal tema usano i campi **`your-name`**, **`your-email`** e **`your-subject`** (quest'ultimo nascosto, con un valore fisso): sono i nomi che Flamingo legge da solo. Con altri nomi, nell'elenco dei messaggi nome, email o oggetto restano vuoti. Nei valori di Contact Form 7 il carattere `|` è un separatore: per scriverlo in un oggetto fisso usa `&#124;` (`[hidden your-subject "Modulo contatto &#124; Nome sito"]`).
+
+## 2.15 Opzioni dei moduli
 
 **Aspetto → Personalizza → Opzioni → Moduli (CPT)** contiene un interruttore per ogni modulo. Le sezioni **Portfolio** e **Immobili** compaiono solo se il modulo è acceso. Come funzionano i moduli è spiegato nel capitolo 3; qui l'elenco delle opzioni.
 
@@ -711,6 +746,7 @@ Per regolare i margini di un blocco senza scrivere CSS, scrivi le classi nel cam
 | Classe | Effetto |
 |---|---|
 | `mt2`, `mb1`, `pt3`, `pb4`, `p2`… | Margine sopra (`mt`) o sotto (`mb`), spazio interno sopra (`pt`) o sotto (`pb`), o tutto attorno (`p`); il numero è la misura in rem. |
+| `no-gutter` | Solo per i **Gruppi a tutta larghezza**: toglie il margine laterale che il tema mette di base, così la sezione (fascia colorata, immagine) arriva da bordo a bordo. Il contenuto dentro resta nella larghezza del sito. |
 | `-tab`, `-sma` | Varianti per tablet e per mobile: `mt4 mt2-tab mt1-sma` = 4 su desktop, 2 su tablet, 1 su telefono. |
 
 ### Una hero senza blocco del tema
@@ -722,6 +758,7 @@ La sezione di apertura può essere anche un normale blocco **Cover** di Gutenber
 | Blocco | Cosa fa | Opzioni principali |
 |---|---|---|
 | **Hero con slider** | Foto **e video** a tutta larghezza (anche mescolati) che cambiano in dissolvenza, con titolo, testo e fino a due pulsanti. Con un solo elemento non parte nessuna animazione: un video singolo gira in ciclo da solo. | 1–6 foto o video, durata, due link |
+| **Hero con slideshow** | Foto a tutta altezza (come lo schermo) che cambiano in dissolvenza con uno **zoom lento**; titolo e testo fissi in basso a sinistra, frecce e barrette in basso a destra. Si ferma con "riduci movimento" e quando non si vede. Niente pulsanti né video: per quelli usa *Hero con slider*. | 1–6 foto, secondi per foto (0 = non cambia da sola), zoom sì/no, frecce e barrette sì/no, punto focale verticale delle foto, tag del titolo |
 | **Hero con video** | Video a tutta larghezza (muto, in ciclo) con velo scuro, titolo, testo e pulsanti. | Video mp4/webm, copertina, due link |
 | **Hero testo + foto** | Prima sezione con occhiello, titolo, testo, due pulsanti e una foto a lato. | Foto a sinistra o a destra |
 | **Hero con foto e video** | Apertura con testo, foto dei clienti e, a destra, una foto e un video verticale con etichette. | Etichette e colori, video |

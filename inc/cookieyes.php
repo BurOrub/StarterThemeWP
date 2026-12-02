@@ -188,3 +188,284 @@ add_action(
 		exit;
 	}
 );
+
+/* ============================================================ Stile del sito, categorie e cookie degli strumenti di analisi */
+
+/* "#abc" o "#aabbcc" → array( r, g, b ); false se non è un colore esadecimale. */
+function starter_cookieyes_rgb( $hex ) {
+	$hex = ltrim( trim( (string) $hex ), '#' );
+
+	if ( 3 === strlen( $hex ) ) {
+		$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+	}
+
+	if ( ! preg_match( '/^[0-9a-f]{6}$/i', $hex ) ) {
+		return false;
+	}
+
+	return array( hexdec( substr( $hex, 0, 2 ) ), hexdec( substr( $hex, 2, 2 ) ), hexdec( substr( $hex, 4, 2 ) ) );
+}
+
+/* Colore intermedio tra due esadecimali ($amount = quanto di $b, da 0 a 1). */
+function starter_cookieyes_mix( $a, $b, $amount ) {
+	$ra = starter_cookieyes_rgb( $a );
+	$rb = starter_cookieyes_rgb( $b );
+
+	if ( ! $ra || ! $rb ) {
+		return $a;
+	}
+
+	$out = '#';
+
+	for ( $i = 0; $i < 3; $i++ ) {
+		$out .= str_pad( dechex( (int) round( $ra[ $i ] * ( 1 - $amount ) + $rb[ $i ] * $amount ) ), 2, '0', STR_PAD_LEFT );
+	}
+
+	return $out;
+}
+
+/* Bianco o nero, a seconda di quale si legge meglio sul colore dato. */
+function starter_cookieyes_on( $hex ) {
+	$rgb = starter_cookieyes_rgb( $hex );
+
+	if ( ! $rgb ) {
+		return '#ffffff';
+	}
+
+	return ( 0.299 * $rgb[0] + 0.587 * $rgb[1] + 0.114 * $rgb[2] ) > 160 ? '#111111' : '#ffffff';
+}
+
+/**
+ * Adatta CookieYes al sito: colori presi dalla tavolozza, Accetta e Rifiuta identici (stessa evidenza, come chiede il Garante),
+ * scadenza del consenso a 6 mesi, banner a riquadro in basso a sinistra, testi con i link alle pagine Privacy e Cookie,
+ * categorie (solo Necessari e Analitici visibili) e cookie di Google Analytics 4 e Microsoft Clarity, ciascuno con l'indirizzo
+ * dello script da bloccare finché manca il consenso. Il Google Consent Mode resta spento: in questa versione del plugin serve un
+ * account CookieYes, e il blocco preventivo degli script basta.
+ * Si lancia da Strumenti → Contenuti di prova. Non cancella i cookie che hai già aggiunto: aggiorna quelli con lo stesso nome.
+ *
+ * @return bool true se è stato fatto qualcosa.
+ */
+function starter_cookieyes_apply_brand() {
+	if ( ! starter_cookieyes_active() ) {
+		return false;
+	}
+
+	global $wpdb;
+
+	$main  = starter_resolve_named_color( starter_color_ref( 'starter_color_btn_primary' ) );
+	$bg    = starter_resolve_named_color( starter_color_ref( 'starter_color_background' ) );
+	$text  = starter_resolve_named_color( starter_color_ref( 'starter_color_text' ) );
+	$main  = starter_cookieyes_rgb( $main ) ? $main : '#1d2327';
+	$bg    = starter_cookieyes_rgb( $bg ) ? $bg : '#ffffff';
+	$text  = starter_cookieyes_rgb( $text ) ? $text : '#1d2327';
+	$line  = starter_cookieyes_mix( $bg, $text, 0.22 );
+	$panel = starter_cookieyes_mix( $bg, $text, 0.06 );
+	$ink   = starter_cookieyes_on( $main );
+
+	$privacy = starter_demo_page_by_slug( 'privacy-policy' );
+	$cookie  = starter_demo_page_by_slug( 'cookie-policy' );
+	$privacy = esc_url( $privacy ? get_permalink( $privacy ) : home_url( '/privacy-policy/' ) );
+	$cookie  = esc_url( $cookie ? get_permalink( $cookie ) : home_url( '/cookie-policy/' ) );
+
+	$set     = static function ( &$node, $styles ) {
+		foreach ( $styles as $key => $value ) {
+			$node['styles'][ $key ] = $value;
+		}
+	};
+	$solid   = array( 'color' => $ink, 'background-color' => $main, 'border-color' => $main );
+	$outline = array( 'color' => $main, 'background-color' => 'transparent', 'border-color' => $main );
+
+	// 1. Banner: colori, scadenza, posizione, testi.
+	$rows = $wpdb->get_results( "SELECT banner_id, settings, contents FROM {$wpdb->prefix}cky_banners" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared
+
+	foreach ( (array) $rows as $row ) {
+		$s = json_decode( (string) $row->settings, true );
+		$c = json_decode( (string) $row->contents, true );
+
+		if ( ! is_array( $s ) || ! is_array( $c ) || empty( $s['config']['notice'] ) ) {
+			continue;
+		}
+
+		$s['settings']['consentExpiry'] = array( 'status' => true, 'value' => '180' );
+		$s['settings']['type']          = 'box';
+		$s['settings']['position']      = 'bottom-left';
+		$cfg                            =& $s['config'];
+
+		$set( $cfg['notice'], array( 'background-color' => $bg, 'border-color' => $line ) );
+		$set( $cfg['notice']['elements']['title'], array( 'color' => $text ) );
+		$set( $cfg['notice']['elements']['description'], array( 'color' => $text ) );
+		$buttons =& $cfg['notice']['elements']['buttons']['elements'];
+		$set( $buttons['accept'], $solid );
+		$set( $buttons['reject'], $solid );
+		$set( $buttons['settings'], $outline );
+
+		if ( isset( $buttons['readMore'] ) ) {
+			$set( $buttons['readMore'], array( 'color' => $main ) );
+			$buttons['readMore']['status'] = false; // I link alle informative stanno già nel testo.
+		}
+
+		if ( isset( $buttons['donotSell'] ) ) {
+			$buttons['donotSell']['status'] = false;
+		}
+
+		unset( $buttons );
+
+		$set( $cfg['categoryPreview']['elements']['title'], array( 'color' => $text ) );
+		$set( $cfg['categoryPreview']['elements']['toggle']['states']['active'], array( 'background-color' => $main ) );
+		$set( $cfg['categoryPreview']['elements']['toggle']['states']['inactive'], array( 'background-color' => $line ) );
+		$set( $cfg['categoryPreview']['elements']['buttons']['elements']['save'], $solid );
+
+		$set( $cfg['preferenceCenter'], array( 'color' => $text, 'background-color' => $bg, 'border-color' => $line ) );
+
+		foreach ( array( 'title', 'description' ) as $key ) {
+			$set( $cfg['preferenceCenter']['elements'][ $key ], array( 'color' => $text ) );
+			$set( $cfg['preferenceCenter']['elements']['categories']['elements'][ $key ], array( 'color' => $text ) );
+		}
+
+		$set( $cfg['preferenceCenter']['elements']['categories']['elements']['toggle']['states']['active'], array( 'background-color' => $main ) );
+		$set( $cfg['preferenceCenter']['elements']['categories']['elements']['toggle']['states']['inactive'], array( 'background-color' => $line ) );
+
+		foreach ( array( 'accept', 'reject', 'save' ) as $key ) {
+			$set( $cfg['preferenceCenter']['elements']['buttons']['elements'][ $key ], $solid );
+		}
+
+		$set( $cfg['auditTable'], array( 'color' => $text, 'background-color' => $panel, 'border-color' => $line ) );
+		$set( $cfg['revisitConsent'], array( 'background-color' => $main ) );
+		$set( $cfg['revisitConsent']['elements']['title'], array( 'color' => $text ) );
+		unset( $cfg );
+
+		$lang = isset( $c['it'] ) ? 'it' : (string) key( $c );
+
+		if ( 'it' === $lang ) {
+			$c['it']['notice']['elements']['title']                          = 'La tua privacy';
+			$c['it']['notice']['elements']['description']                    = '<p>Usiamo cookie tecnici, necessari al funzionamento del sito. Con il tuo consenso usiamo anche strumenti di analisi (Google Analytics, Microsoft Clarity e Google Tag Manager) per capire come viene usato il sito e migliorarlo. Puoi accettare, rifiutare o scegliere cosa consentire. Maggiori informazioni nella <a href="' . $cookie . '">cookie policy</a> e nella <a href="' . $privacy . '">privacy policy</a>.</p>';
+			$c['it']['notice']['elements']['buttons']['elements']['settings'] = 'Personalizza';
+			$c['it']['preferenceCenter']['elements']['title']                = 'Preferenze sui cookie';
+			$c['it']['preferenceCenter']['elements']['description']          = '<p>Usiamo i cookie per far funzionare il sito e, solo se lo consenti, per misurarne l’utilizzo. Qui scegli quali categorie attivare: i cookie necessari sono sempre attivi perché il sito non funzionerebbe senza. Trovi il dettaglio di ogni cookie nella <a href="' . $cookie . '">cookie policy</a>. Puoi cambiare idea in qualsiasi momento con l’icona dei cookie in basso a sinistra.</p>';
+		}
+
+		$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->prefix . 'cky_banners',
+			array(
+				'settings'      => wp_json_encode( $s ),
+				'contents'      => wp_json_encode( $c ),
+				'date_modified' => current_time( 'mysql' ),
+			),
+			array( 'banner_id' => (int) $row->banner_id )
+		);
+	}
+
+	// 2. Categorie: nomi, descrizioni, e visibili solo quelle usate.
+	$categories = array(
+		'necessary'     => array( 'Necessari', 'I cookie necessari sono indispensabili per il funzionamento del sito e per ricordare le tue scelte sui cookie. Non possono essere disattivati.', 1 ),
+		'analytics'     => array( 'Analitici', 'I cookie analitici ci aiutano a capire come viene usato il sito (pagine visitate, provenienza dei visitatori, mappe di calore e registrazioni anonime delle sessioni) per migliorarlo. Sono usati solo con il tuo consenso: Google Analytics, Microsoft Clarity e Google Tag Manager.', 1 ),
+		'functional'    => array( 'Funzionali', 'I cookie funzionali ricordano le tue preferenze (per esempio la lingua). Questo sito non li utilizza.', 0 ),
+		'performance'   => array( 'Prestazioni', 'I cookie di prestazione servono a misurare la velocità del sito. Questo sito non li utilizza.', 0 ),
+		'advertisement' => array( 'Pubblicitari', 'I cookie pubblicitari servono a mostrare annunci mirati. Questo sito non li utilizza.', 0 ),
+	);
+	$cat_id     = array();
+
+	foreach ( $categories as $slug => $data ) {
+		$id = (int) $wpdb->get_var( $wpdb->prepare( "SELECT category_id FROM {$wpdb->prefix}cky_cookie_categories WHERE slug = %s", $slug ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+		if ( ! $id ) {
+			continue;
+		}
+
+		$cat_id[ $slug ] = $id;
+		$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->prefix . 'cky_cookie_categories',
+			array(
+				'name'        => wp_json_encode( array( 'it' => $data[0] ) ),
+				'description' => wp_json_encode( array( 'it' => $data[1] ) ),
+				'visibility'  => $data[2],
+			),
+			array( 'category_id' => $id )
+		);
+	}
+
+	// 3. Cookie: ciascuno con l'indirizzo dello script che CookieYes blocca finché manca il consenso (colonna url_pattern).
+	$host    = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+	$cookies = array(
+		// slug, nome, categoria, descrizione, durata, dominio, 0 proprio / 1 terza parte, script da bloccare.
+		array( 'cookieyes-consent', 'cookieyes-consent', 'necessary', 'Memorizza le tue preferenze sui cookie, così il banner non viene riproposto a ogni visita.', '6 mesi', $host, 0, '' ),
+		array( 'ga', '_ga', 'analytics', 'Google Analytics: assegna un identificativo casuale al browser per raccogliere statistiche aggregate sull’uso del sito.', '2 anni', $host, 0, 'googletagmanager.com' ),
+		array( 'ga-misurazione', '_ga_*', 'analytics', 'Google Analytics 4: mantiene lo stato della sessione di navigazione.', '2 anni', $host, 0, 'google-analytics.com' ),
+		array( 'clck', '_clck', 'analytics', 'Microsoft Clarity: salva l’identificativo e le preferenze di Clarity per il browser.', '1 anno', $host, 0, 'clarity.ms' ),
+		array( 'clsk', '_clsk', 'analytics', 'Microsoft Clarity: collega le pagine viste in una sessione in un’unica registrazione.', '1 giorno', $host, 0, 'clarity.ms' ),
+		array( 'clid', 'CLID', 'analytics', 'Microsoft Clarity: identifica la prima volta che Clarity ha visto il browser su un sito che lo usa.', '1 anno', 'clarity.ms', 1, 'clarity.ms' ),
+		array( 'anonchk', 'ANONCHK', 'analytics', 'Microsoft Clarity: indica se l’identificativo MUID è trasferito a ANID, usato per la pubblicità. Clarity non usa ANID, quindi il valore è sempre 0.', '10 minuti', 'c.clarity.ms', 1, 'clarity.ms' ),
+		array( 'mr', 'MR', 'analytics', 'Microsoft Clarity: indica se il cookie MUID deve essere aggiornato.', '7 giorni', 'c.clarity.ms', 1, 'clarity.ms' ),
+		array( 'muid', 'MUID', 'analytics', 'Microsoft: identifica in forma anonima i browser che visitano i siti Microsoft; usato per l’analisi e le registrazioni di Clarity.', '1 anno', 'clarity.ms', 1, 'clarity.ms' ),
+		array( 'sm', 'SM', 'analytics', 'Microsoft Clarity: sincronizza il cookie MUID tra i domini Microsoft.', 'sessione', 'c.clarity.ms', 1, 'clarity.ms' ),
+	);
+	$table   = $wpdb->prefix . 'cky_cookies';
+	$now     = current_time( 'mysql' );
+
+	foreach ( $cookies as $cookie_row ) {
+		if ( empty( $cat_id[ $cookie_row[2] ] ) ) {
+			continue;
+		}
+
+		$values = array(
+			'name'          => $cookie_row[1],
+			'slug'          => $cookie_row[0],
+			'description'   => wp_json_encode( array( 'it' => $cookie_row[3] ) ),
+			'duration'      => wp_json_encode( array( 'it' => $cookie_row[4] ) ),
+			'domain'        => $cookie_row[5],
+			'category'      => $cat_id[ $cookie_row[2] ],
+			'type'          => $cookie_row[6],
+			'discovered'    => 0,
+			'url_pattern'   => $cookie_row[7],
+			'meta'          => '""',
+			'date_modified' => $now,
+		);
+		$exists = (int) $wpdb->get_var( $wpdb->prepare( "SELECT cookie_id FROM {$wpdb->prefix}cky_cookies WHERE slug = %s", $cookie_row[0] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+		if ( $exists ) {
+			$wpdb->update( $table, $values, array( 'cookie_id' => $exists ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		} else {
+			$wpdb->insert( $table, $values + array( 'date_created' => $now ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		}
+	}
+
+	// 4. Google Consent Mode spento (serve un account CookieYes): il blocco preventivo degli script basta.
+	$gcm           = (array) get_option( 'cky_gcm_settings', array() );
+	$gcm['status'] = false;
+	update_option( 'cky_gcm_settings', $gcm );
+
+	// 5. Copie già pronte del banner.
+	update_option( 'cky_banner_template', '' );
+
+	$transients = $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_cky\\_%' OR option_name LIKE '\\_transient\\_timeout\\_cky\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared
+
+	foreach ( (array) $transients as $name ) {
+		delete_option( $name );
+	}
+
+	wp_cache_flush();
+
+	return true;
+}
+
+add_action(
+	'admin_post_starter_cookieyes_brand',
+	function () {
+		check_admin_referer( 'starter_demo' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Non hai i permessi per farlo.', 'slug-theme' ) );
+		}
+
+		$ok = starter_cookieyes_apply_brand();
+
+		wp_safe_redirect(
+			add_query_arg(
+				'starter_demo_done',
+				rawurlencode( $ok ? __( 'CookieYes adattato al sito: colori, categorie e cookie impostati.', 'slug-theme' ) : __( 'CookieYes non è installato o non è attivo.', 'slug-theme' ) ),
+				admin_url( 'tools.php?page=starter-demo' )
+			)
+		);
+		exit;
+	}
+);

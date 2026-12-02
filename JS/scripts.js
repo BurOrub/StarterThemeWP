@@ -24,6 +24,7 @@
 		initCartBadge();
 		initFilters();
 		initProjectVideos();
+		initLazyVideos();
 		initFooterFit();
 		initProjectFilters();
 		initProjectRows();
@@ -38,6 +39,8 @@
 		initFlipButtons();
 		initProductWish();
 		initHeroSlider();
+		initHeroSlideshow();
+		initLegalPopup();
 		initSliders();
 		initSearchPanel();
 		initLangSwitcher();
@@ -53,7 +56,7 @@
 			return;
 		}
 
-		var isFloating = document.body.classList.contains( 'header-floating' ) || document.body.classList.contains( 'header-pills' ); // Floating e Pillole non si nascondono scorrendo.
+		var isFloating = document.body.classList.contains( 'header-floating' ) || document.body.classList.contains( 'header-pills' ) || document.body.classList.contains( 'header-style-transparent' ); // Floating, Pillole e Trasparente non si nascondono scorrendo.
 		var lastScrollY = window.scrollY;
 		var scrolledThreshold = 10;
 		var hideAfter = header.offsetHeight;
@@ -130,7 +133,7 @@
 			setOpen( ! document.body.classList.contains( 'menu-open' ) );
 		} );
 
-		document.querySelectorAll( '.main-navigation a, .site-header__panel-links a' ).forEach( function ( link ) {
+		document.querySelectorAll( '.main-navigation a, .site-header__panel-links a, .htr__menu a' ).forEach( function ( link ) {
 			link.addEventListener( 'click', function () {
 				setOpen( false );
 			} );
@@ -152,6 +155,13 @@
 		// Tornando a una finestra larga il pannello si richiude da solo.
 		window.matchMedia( '(min-width: 1181px)' ).addEventListener( 'change', function ( query ) {
 			if ( query.matches && ! document.body.classList.contains( 'header-minimal' ) && document.body.classList.contains( 'menu-open' ) ) {
+				setOpen( false );
+			}
+		} );
+
+		// Header "Trasparente": il menu a tutto schermo si richiude da solo allargando la finestra oltre gli 820px.
+		window.matchMedia( '(min-width: 820px)' ).addEventListener( 'change', function ( query ) {
+			if ( query.matches && document.body.classList.contains( 'header-style-transparent' ) && document.body.classList.contains( 'menu-open' ) ) {
 				setOpen( false );
 			}
 		} );
@@ -1798,6 +1808,249 @@
 	}
 
 	/** Hero con slider: dissolvenza tra le foto ([data-hero-slider] = millisecondi per foto); ferma con "riduci animazioni" e a scheda nascosta. */
+	/** Video di sfondo sotto la prima schermata: il file si scarica quando il video sta per comparire (vedi il filtro render_block in inc/media-modern.php). */
+	function initLazyVideos() {
+		var videos = document.querySelectorAll( 'video[data-lazy-video]' );
+
+		if ( ! videos.length ) {
+			return;
+		}
+
+		var reduced = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+
+		// Rimette gli indirizzi, carica il file e, se prima partiva da solo, lo avvia
+		function load( video ) {
+			video.querySelectorAll( 'source[data-src]' ).forEach( function ( source ) {
+				source.src = source.getAttribute( 'data-src' );
+				source.removeAttribute( 'data-src' );
+			} );
+
+			if ( video.getAttribute( 'data-src' ) ) {
+				video.src = video.getAttribute( 'data-src' );
+				video.removeAttribute( 'data-src' );
+			}
+
+			video.preload = 'auto';
+			video.load();
+
+			if ( video.hasAttribute( 'data-lazy-autoplay' ) && ! reduced ) {
+				var promise = video.play();
+
+				if ( promise && promise.catch ) {
+					promise.catch( function () {} );
+				}
+			}
+		}
+
+		if ( ! ( 'IntersectionObserver' in window ) ) {
+			videos.forEach( load );
+			return;
+		}
+
+		var observer = new IntersectionObserver( function ( entries ) {
+			entries.forEach( function ( entry ) {
+				if ( entry.isIntersecting ) {
+					observer.unobserve( entry.target );
+					load( entry.target );
+				}
+			} );
+		}, { rootMargin: '400px 0px' } );
+
+		videos.forEach( function ( video ) {
+			observer.observe( video );
+		} );
+	}
+
+	/**
+	 * Informativa privacy in una finestra (come Iubenda): il link "Privacy Policy" dell'accettazione dei moduli di Contact Form 7 e ogni
+	 * link con l'attributo data-starter-popup aprono la pagina in un <dialog> invece di portare via dal modulo. Il testo si legge dalla
+	 * pagina stessa (la parte con classe legal-page, o in mancanza tutto il contenuto), quindi resta sempre quello pubblicato.
+	 * Senza JavaScript, o se qualcosa non va, il link apre la pagina in un'altra scheda.
+	 */
+	function initLegalPopup() {
+		if ( typeof HTMLDialogElement === 'undefined' || ! window.fetch ) {
+			return;
+		}
+
+		var dialog = null;
+		var opener = null;
+		var cache = {};
+
+		function build() {
+			dialog = document.createElement( 'dialog' );
+			dialog.className = 'starter-popup';
+			dialog.setAttribute( 'aria-labelledby', 'starter-popup-title' );
+			dialog.innerHTML = '<div class="starter-popup__bar"><span class="starter-popup__title" id="starter-popup-title"></span><button type="button" class="starter-popup__close" aria-label="Chiudi">×</button></div><div class="starter-popup__body" data-lenis-prevent tabindex="0"></div>';
+			document.body.appendChild( dialog );
+
+			dialog.querySelector( '.starter-popup__close' ).addEventListener( 'click', function () {
+				dialog.close();
+			} );
+
+			dialog.addEventListener( 'click', function ( event ) {
+				if ( event.target === dialog ) {
+					dialog.close(); // Clic sullo sfondo scuro.
+				}
+			} );
+
+			dialog.addEventListener( 'close', function () {
+				document.documentElement.classList.remove( 'starter-popup-open' );
+
+				if ( opener ) {
+					opener.focus();
+				}
+			} );
+		}
+
+		function show( data ) {
+			if ( ! dialog ) {
+				build();
+			}
+
+			var body = dialog.querySelector( '.starter-popup__body' );
+
+			dialog.querySelector( '.starter-popup__title' ).textContent = data.title;
+			body.innerHTML = data.html;
+			body.scrollTop = 0;
+			document.documentElement.classList.add( 'starter-popup-open' );
+			dialog.showModal();
+		}
+
+		document.addEventListener( 'click', function ( event ) {
+			if ( event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ) {
+				return;
+			}
+
+			var link = event.target.closest( 'a[data-starter-popup], .wpcf7-acceptance a' );
+
+			// Solo pagine dello stesso sito.
+			if ( ! link || link.origin !== window.location.origin || link.hasAttribute( 'data-starter-popup-off' ) ) {
+				return;
+			}
+
+			event.preventDefault();
+			opener = link;
+
+			var url = link.href;
+
+			if ( cache[ url ] ) {
+				show( cache[ url ] );
+				return;
+			}
+
+			window.fetch( url, { credentials: 'same-origin' } )
+				.then( function ( response ) {
+					if ( ! response.ok ) {
+						throw new Error( 'risposta non valida' );
+					}
+
+					return response.text();
+				} )
+				.then( function ( text ) {
+					var doc = new DOMParser().parseFromString( text, 'text/html' );
+					var node = doc.querySelector( '.legal-page' ) || doc.querySelector( '.entry-content' );
+
+					if ( ! node ) {
+						throw new Error( 'testo non trovato' );
+					}
+
+					var heading = doc.querySelector( 'h1' );
+
+					cache[ url ] = {
+						title: heading ? heading.textContent.trim() : link.textContent.trim(),
+						html: '<div class="legal-page">' + node.innerHTML + '</div>',
+					};
+					show( cache[ url ] );
+				} )
+				.catch( function () {
+					window.open( url, '_blank', 'noopener' );
+				} );
+		} );
+	}
+
+	/**
+	 * Hero con slideshow (blocco hero-slideshow): dissolvenza tra le foto, cambio automatico, frecce e barrette.
+	 * Si ferma con "riduci movimento", quando il blocco non si vede e quando la scheda è in secondo piano.
+	 */
+	function initHeroSlideshow() {
+		var reduce = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+
+		document.querySelectorAll( '[data-hero-slideshow]' ).forEach( function ( root ) {
+			var slides = Array.prototype.slice.call( root.querySelectorAll( '[data-hss-slide]' ) );
+
+			if ( slides.length < 2 ) {
+				return;
+			}
+
+			var bars = Array.prototype.slice.call( root.querySelectorAll( '[data-hss-go]' ) );
+			var interval = parseInt( root.getAttribute( 'data-hero-slideshow' ), 10 ) || 0;
+			var index = 0;
+			var timer = null;
+			var visible = true;
+
+			function stop() {
+				window.clearInterval( timer );
+				timer = null;
+			}
+
+			function restart() {
+				stop();
+
+				if ( interval > 0 && ! reduce && visible && ! document.hidden ) {
+					timer = window.setInterval( function () {
+						go( index + 1 );
+					}, interval );
+				}
+			}
+
+			function go( n ) {
+				index = ( n + slides.length ) % slides.length;
+
+				slides.forEach( function ( slide, i ) {
+					slide.classList.toggle( 'is-active', i === index );
+				} );
+
+				bars.forEach( function ( bar, i ) {
+					bar.classList.toggle( 'is-active', i === index );
+
+					if ( i === index ) {
+						bar.setAttribute( 'aria-current', 'true' );
+					} else {
+						bar.removeAttribute( 'aria-current' );
+					}
+				} );
+
+				restart();
+			}
+
+			root.addEventListener( 'click', function ( event ) {
+				var button = event.target.closest( '[data-hss-prev], [data-hss-next], [data-hss-go]' );
+
+				if ( ! button || ! root.contains( button ) ) {
+					return;
+				}
+
+				if ( button.hasAttribute( 'data-hss-prev' ) ) {
+					go( index - 1 );
+				} else if ( button.hasAttribute( 'data-hss-next' ) ) {
+					go( index + 1 );
+				} else {
+					go( parseInt( button.getAttribute( 'data-hss-go' ), 10 ) || 0 );
+				}
+			} );
+
+			if ( 'IntersectionObserver' in window ) {
+				new IntersectionObserver( function ( entries ) {
+					visible = entries[ 0 ].isIntersecting;
+					restart();
+				} ).observe( root );
+			}
+
+			document.addEventListener( 'visibilitychange', restart );
+			restart();
+		} );
+	}
+
 	function initHeroSlider() {
 		var reduce = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 

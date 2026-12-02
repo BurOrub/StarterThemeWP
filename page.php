@@ -39,7 +39,8 @@ get_header();
 
 		<?php // Contenuto della pagina ?>
 		<article <?php post_class(); ?> id="post-<?php the_ID(); ?>">
-			<?php if ( has_post_thumbnail() ) : ?>
+			<?php // Nella Home l'immagine in evidenza serve solo alla condivisione sui social e ai motori di ricerca (Yoast la usa come copertina): sopra la hero non va mostrata. ?>
+			<?php if ( has_post_thumbnail() && ! is_front_page() ) : ?>
 				<div class="entry-thumbnail">
 					<?php the_post_thumbnail( 'large' ); ?>
 				</div>

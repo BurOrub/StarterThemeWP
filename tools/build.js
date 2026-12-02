@@ -13,7 +13,7 @@ fs.mkdirSync(out, { recursive: true });
 // Aggiungine altri qui via via che il progetto cresce (nuovi blocchi, sezioni, filtri...).
 const rules = [
 	['blog', /^(blog-|sidebar|widget|tagcloud|trust-row|contact-form)/],
-	['blocks', /^(content-block|block-wrap|panel|section-head|eyebrow|text-balance|pill-button|round-button|icon-circle|breadcrumb|split|checklist|list-block|reviews|map-block|page-header|mission-vision|block-placeholder|hero-slider|slider-block|hero-video|hero-split|hero-media|values-strip|latest-posts|featured-products|insta-grid|team-grid|contacts-block|section-foot)/],
+	['blocks', /^(content-block|block-wrap|panel|section-head|eyebrow|text-balance|pill-button|round-button|icon-circle|breadcrumb|split|checklist|list-block|reviews|map-block|page-header|mission-vision|block-placeholder|hero-slider|hero-slideshow|slider-block|hero-video|hero-split|hero-media|values-strip|latest-posts|featured-products|insta-grid|team-grid|contacts-block|section-foot)/],
 	['portfolio', /^project-/],
 ];
 

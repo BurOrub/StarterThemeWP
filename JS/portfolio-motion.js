@@ -752,9 +752,16 @@
 		init();
 	}
 
-	// Lenis nasce a DOMContentLoaded (JS/animations.js): si controlla di nuovo a pagina caricata, quando le immagini hanno le misure definitive
-	window.addEventListener( 'load', function () {
+	// Lenis nasce a DOMContentLoaded (JS/animations.js): si controlla di nuovo a pagina caricata, quando le immagini hanno le misure definitive.
+	// Lo script può arrivare anche dopo l'evento load (caricatore in inc/portfolio.php): in quel caso lo si fa subito.
+	function afterLoad() {
 		followLenis();
 		ScrollTrigger.refresh();
-	} );
+	}
+
+	if ( 'complete' === document.readyState ) {
+		afterLoad();
+	} else {
+		window.addEventListener( 'load', afterLoad );
+	}
 } )();

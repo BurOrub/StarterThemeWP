@@ -12,8 +12,9 @@ Classic (non-block) WordPress theme built as a base for new sites: lightweight, 
 
 | Area | Content |
 |---|---|
-| Options | *Customize → Options* panel: general, typography, colors, header, footer (5 styles, each column composed from a dropdown of components), buttons, announcement bar, blog, shop, performance, modules |
-| Blocks | Gutenberg blocks of the Starter Blocks plugin (hero, slider, side-by-side sections, reviews, team, map, blog, products...) |
+| Options | *Customize → Options* panel: general (with optional site-wide password protection), typography (custom variable fonts with weight ranges), colors, header (5 versions, including transparent-over-hero *Essential*), footer (6 styles, each zone composed from a dropdown of components), buttons, announcement bar, custom code, blog, shop, performance, modules |
+| Blocks | Gutenberg blocks of the Starter Blocks plugin (heroes including a full-height slideshow with slow zoom, slider, side-by-side sections, reviews, team, map, blog, products...) |
+| Legal & cookies | Ready-to-complete Privacy and Cookie policy pages (Italian, GDPR), one-click CookieYes setup (site colors, categories, Google Analytics / Clarity cookies with script blocking), privacy policy opening in a popup from forms, Contact Form 7 forms ready for Flamingo |
 | Modules | **Portfolio** and **Real estate** ("Immobili"): switched on from *Options → Moduli*; when off they are not loaded |
 | Shop | WooCommerce templates, wishlist and shared filters |
 | Performance | AVIF/WebP images, local fonts, compiled CSS and JS, optional CSS/JS merging and HTML minification |
@@ -86,8 +87,9 @@ Tema WordPress classico (non a blocchi) pensato come base per nuovi siti: legger
 
 | Area | Contenuto |
 |---|---|
-| Opzioni | Pannello *Personalizza → Opzioni*: generale, tipografia, colori, header, footer (5 stili, ogni colonna si compone da un menu a tendina di componenti), pulsanti, barra annunci, blog, shop, prestazioni, moduli |
-| Blocchi | Blocchi Gutenberg del plugin Starter Blocks (hero, slider, sezioni affiancate, recensioni, team, mappa, blog, prodotti...) |
+| Opzioni | Pannello *Personalizza → Opzioni*: generale (con protezione del sito con password), tipografia (font variabili caricati da te, con intervalli di peso), colori, header (5 versioni, tra cui *Essential*, trasparente sopra la hero), footer (6 stili, ogni zona si compone da un menu a tendina di componenti), pulsanti, barra annunci, codici e script, blog, shop, prestazioni, moduli |
+| Blocchi | Blocchi Gutenberg del plugin Starter Blocks (hero, anche con slideshow a tutta altezza e zoom lento, slider, sezioni affiancate, recensioni, team, mappa, blog, prodotti...) |
+| Pagine legali e cookie | Pagine Privacy e Cookie policy complete da completare (GDPR), CookieYes adattato al sito con un clic (colori, categorie, cookie di Google Analytics e Clarity con blocco degli script), informativa privacy in una finestra dai moduli, moduli Contact Form 7 pronti per Flamingo |
 | Moduli | **Portfolio** e **Immobili**: si accendono da *Opzioni → Moduli*; da spenti non vengono caricati |
 | Shop | Template WooCommerce, preferiti e filtri unificati |
 | Prestazioni | Immagini AVIF/WebP, font in locale, CSS e JS compilati, unione di CSS/JS e HTML compresso (facoltativi) |

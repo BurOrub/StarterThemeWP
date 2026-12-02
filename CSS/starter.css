@@ -248,7 +248,7 @@ body.has-hero .site-content {
 /* Logo scuro: mostrato solo sopra hero trasparente, prima dello scroll.
    I due loghi (classico e scuro) stanno nella stessa cella della griglia e si alternano con visibility, non con display:none: lo spazio
    riservato al logo è sempre quello del più largo, quindi menu e icone restano nella stessa posizione in home e nelle pagine interne. */
-.custom-logo--dark {
+.custom-logo-link--dark {
 	visibility: hidden;
 }
 
@@ -258,7 +258,7 @@ body.has-hero:not(.header-floating):not(.header-pills) #site-header:not(.is-scro
 	pointer-events: none;
 }
 
-body.has-hero:not(.header-floating):not(.header-pills) #site-header:not(.is-scrolled) .has-dark-logo .custom-logo--dark {
+body.has-hero:not(.header-floating):not(.header-pills) #site-header:not(.is-scrolled) .has-dark-logo .custom-logo-link--dark {
 	visibility: visible;
 }
 
@@ -6137,6 +6137,12 @@ body.search-open {
 	padding-inline: var(--gutter);
 }
 
+/* Classe "no-gutter" (da mettere nelle Classi CSS aggiuntive del Gruppo): niente spazio ai lati, per le sezioni da bordo a bordo (fasce colorate, immagini).
+   Il contenuto interno resta comunque nella larghezza del sito. */
+.entry-content > .wp-block-group.alignfull.no-gutter:not(:has(> .cta-cover)) {
+	padding-inline: 0;
+}
+
 .entry-content .is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull):not(.alignwide)) {
 	max-width: var(--content-width);
 	margin-inline: auto;
@@ -9550,26 +9556,43 @@ body.header-minimal .main-navigation .sub-menu a {
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: center;
-	gap: 8px;
+	/* Ogni puntino ha già 8px di aria attorno (area cliccabile di 24px, senza sovrapposizioni) */
+	gap: 0;
 }
 
 /* Puntino attivo allungato (a pillola) */
 .slider-block__dot {
-	width: 8px;
-	height: 8px;
+	/* Area cliccabile di 24px (accessibilità): il puntino disegnato è il ::before */
+	position: relative;
+	width: 24px;
+	height: 24px;
 	padding: 0;
 	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+.slider-block__dot::before {
+	content: "";
+	position: absolute;
+	top: 8px;
+	left: 8px;
+	width: 8px;
+	height: 8px;
 	border-radius: 999px;
 	background: color-mix(in srgb, var(--color-text) 25%, transparent);
-	cursor: pointer;
 	transition: background-color 0.6s var(--ease-soft), width 0.6s var(--ease-soft);
 }
 
-.slider-block__dot:hover {
+.slider-block__dot:hover::before {
 	background: color-mix(in srgb, var(--color-text) 50%, transparent);
 }
 
 .slider-block__dot.is-active {
+	width: 44px;
+}
+
+.slider-block__dot.is-active::before {
 	width: 28px;
 	background: var(--color-primary);
 }
@@ -10346,4 +10369,745 @@ html.pt-tendina.pt-logo.pt-logo-orig::after {
 	background: var(--pt-logo) center / min(60vw, 320px) auto no-repeat;
 	-webkit-mask: none;
 	mask: none;
+}
+
+/* ==========================================================================
+   Header "Trasparente" (template-parts/header/header-transparent.php)
+   Sopra la hero: trasparente, logo e menu chiari. Scorrendo (classe is-scrolled, messa dal JS del tema): sfondo del sito, ombra leggera, barra e
+   logo più piccoli, logo e menu al colore del testo. Pagine senza hero: già con lo sfondo. Sotto gli 820px: hamburger e menu a tutto schermo
+   nel colore principale. Colori: solo variabili del tema (--color-*).
+   ========================================================================== */
+body.header-style-transparent {
+	--htr-pad-x: clamp(20px, 5.5vw, 106px);
+	--htr-pad-y: clamp(22px, 2.2vw, 42px);
+	--htr-logo-h: clamp(28px, 2.4vw, 46px);
+	--htr-ease: cubic-bezier(0.4, 0, 0.2, 1);
+	/* Altezza a riposo: il contenuto delle pagine senza hero parte sotto la barra. */
+	--header-height: calc(var(--htr-logo-h) + var(--htr-pad-y) * 2);
+}
+
+.htr {
+	--htr-ink: #fff;
+	position: fixed;
+	top: 0;
+	right: 0;
+	left: 0;
+	z-index: 100;
+	background-color: transparent;
+	box-shadow: none;
+	color: var(--htr-ink);
+	transition: background-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+body.admin-bar .htr {
+	top: var(--wp-admin--admin-bar--height, 32px);
+}
+
+.htr__bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	padding: var(--htr-pad-y) var(--htr-pad-x);
+	transition: padding 0.5s var(--htr-ease);
+}
+
+/* Logo: i due file (chiaro e scuro) sono sovrapposti e si scambiano con una dissolvenza. */
+.htr__logo {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex: none;
+	align-items: center;
+	height: var(--htr-logo-h);
+	color: inherit;
+	text-decoration: none;
+	transition: height 0.5s var(--htr-ease);
+}
+
+.htr__img {
+	display: block;
+	width: auto;
+	max-width: none;
+	height: 100%;
+	transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+.htr__img--dark {
+	position: absolute;
+	top: 0;
+	left: 0;
+	opacity: 0;
+}
+
+/* Un solo logo (quello normale): sulla hero lo si rende bianco, scorrendo torna com'è. */
+.htr--single-logo .htr__img--dark {
+	position: static;
+	opacity: 1;
+	filter: brightness(0) invert(1);
+}
+
+.htr__name {
+	font-size: clamp(20px, 1.6vw, 28px);
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+/* Menu in riga (desktop) */
+.htr__menu {
+	display: flex;
+	align-items: center;
+	gap: clamp(18px, 2.1vw, 40px);
+	margin: 0;
+	padding: 0;
+	font-size: clamp(15px, 1.15vw, 22px);
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	list-style: none;
+	text-transform: uppercase;
+	transition: font-size 0.5s var(--htr-ease);
+}
+
+.htr__menu li {
+	margin: 0;
+}
+
+.htr__menu a,
+.htr__menu a:hover {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--htr-ink);
+	text-decoration: none;
+	transition: color 0.5s ease, opacity 0.3s ease;
+}
+
+.htr__menu a:hover {
+	opacity: 0.65;
+}
+
+/* Voce di menu con la freccia "link esterno": basta la classe "menu-esterno" sulla voce (Aspetto → Menu → Opzioni schermata → Classi CSS). */
+.htr__menu .menu-esterno > a::after {
+	content: '';
+	flex: none;
+	width: 0.8em;
+	height: 0.8em;
+	background-color: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Hamburger: nascosto su desktop */
+.htr__burger {
+	position: relative;
+	z-index: 2;
+	display: none;
+	flex: none;
+	width: 44px;
+	height: 44px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--htr-ink);
+	cursor: pointer;
+}
+
+.htr__burger-lines {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	justify-content: center;
+	gap: 7px;
+	width: 100%;
+	height: 100%;
+}
+
+.htr__burger-lines i {
+	display: block;
+	width: 28px;
+	height: 1.5px;
+	background-color: var(--htr-ink);
+	transition: transform 0.4s var(--htr-ease), opacity 0.2s ease, background-color 0.5s ease;
+}
+
+.htr__burger-lines i:nth-child(2) {
+	width: 20px;
+}
+
+/* Scorrendo, e pagine senza hero: sfondo del sito, testo scuro, barra più piccola */
+.htr.is-scrolled,
+body:not(.has-hero) .htr {
+	--htr-ink: var(--color-text);
+	background-color: color-mix(in srgb, var(--color-background) 97%, transparent);
+}
+
+.htr.is-scrolled {
+	box-shadow: 0 1px 18px rgba(0, 0, 0, 0.1);
+}
+
+.htr.is-scrolled .htr__bar {
+	padding-top: clamp(12px, 0.9vw, 18px);
+	padding-bottom: clamp(12px, 0.9vw, 18px);
+}
+
+.htr.is-scrolled .htr__logo {
+	height: clamp(24px, 1.85vw, 36px);
+}
+
+.htr.is-scrolled .htr__menu {
+	font-size: clamp(14px, 1vw, 19px);
+}
+
+.htr.is-scrolled .htr__img--light,
+body:not(.has-hero) .htr .htr__img--light {
+	opacity: 0;
+}
+
+.htr.is-scrolled .htr__img--dark,
+body:not(.has-hero) .htr .htr__img--dark {
+	opacity: 1;
+}
+
+.htr--single-logo.is-scrolled .htr__img--dark,
+body:not(.has-hero) .htr--single-logo .htr__img--dark {
+	filter: none;
+}
+
+/* Sotto gli 820px: hamburger e menu a tutto schermo */
+@media (max-width: 819px) {
+	.htr__burger {
+		display: block;
+	}
+
+	.htr__nav-wrap {
+		position: fixed;
+		inset: 0;
+		z-index: 1;
+		padding: calc(var(--htr-pad-y) + 44px + 64px) var(--htr-pad-x) 36px;
+		overflow-y: auto;
+		background-color: var(--color-primary);
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+	}
+
+	body.menu-open .htr__nav-wrap {
+		opacity: 1;
+		visibility: visible;
+		transition: opacity 0.35s ease;
+	}
+
+	.htr__menu,
+	.htr.is-scrolled .htr__menu {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 22px;
+		font-size: 32px;
+	}
+
+	.htr__menu a,
+	.htr__menu a:hover {
+		gap: 10px;
+		color: #fff;
+	}
+
+	/* Menu aperto: barra trasparente e chiara sopra il colore, hamburger che diventa una X */
+	body.menu-open .htr {
+		--htr-ink: #fff;
+		background-color: transparent;
+		box-shadow: none;
+	}
+
+	body.menu-open .htr .htr__img--light {
+		opacity: 1;
+	}
+
+	body.menu-open .htr .htr__img--dark {
+		opacity: 0;
+	}
+
+	body.menu-open .htr--single-logo .htr__img--dark {
+		opacity: 1;
+		filter: brightness(0) invert(1);
+	}
+
+	body.menu-open .htr__burger-lines i:nth-child(1) {
+		width: 28px;
+		transform: translateY(8.5px) rotate(45deg);
+	}
+
+	body.menu-open .htr__burger-lines i:nth-child(2) {
+		opacity: 0;
+	}
+
+	body.menu-open .htr__burger-lines i:nth-child(3) {
+		width: 28px;
+		transform: translateY(-8.5px) rotate(-45deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.htr,
+	.htr__bar,
+	.htr__logo,
+	.htr__img,
+	.htr__menu,
+	.htr__menu a,
+	.htr__burger-lines i,
+	.htr__nav-wrap {
+		transition: none;
+	}
+}
+
+/* ==========================================================================
+   Footer Stile 6 (lineare) (template-parts/footer/footer-style-6.php)
+   Logo a sinistra e menu a destra, una linea, poi social a sinistra e copyright con link legali a destra. Colori dalle variabili --footer-*.
+   ========================================================================== */
+.site-footer--lineare .site-footer__inner {
+	max-width: none;
+	gap: 0;
+	padding: clamp(56px, 5vw, 96px) clamp(20px, 5.5vw, 106px) clamp(36px, 3.4vw, 64px);
+}
+
+.footer-line__top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 36px 48px;
+}
+
+.site-footer--lineare .footer-brand-row__logo {
+	display: block;
+}
+
+.site-footer--lineare .footer-brand-row__logo img {
+	width: auto;
+	max-width: 100%;
+	height: clamp(34px, 3.4vw, 60px);
+	max-height: none;
+}
+
+.site-footer--lineare .footer-brand-row__name {
+	font-size: clamp(24px, 2.4vw, 40px);
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.site-footer--lineare .footer-minimal__nav-list {
+	justify-content: flex-end;
+	gap: 14px clamp(18px, 2vw, 38px);
+	font-size: clamp(15px, 1.1vw, 21px);
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+.site-footer--lineare .footer-minimal__nav-list a {
+	font-size: inherit;
+	transition: opacity 0.3s ease;
+}
+
+.site-footer--lineare .footer-minimal__nav-list a:hover {
+	color: var(--footer-text);
+	opacity: 0.75;
+}
+
+.footer-line__rule {
+	height: 1.5px;
+	margin-top: clamp(40px, 4vw, 76px);
+	background-color: color-mix(in srgb, var(--footer-text) 55%, transparent);
+}
+
+.footer-line__bottom {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px 40px;
+	margin-top: clamp(24px, 2vw, 36px);
+}
+
+/* Social: solo le icone, senza cerchio */
+.site-footer--lineare .footer-social-icons {
+	gap: clamp(20px, 1.6vw, 30px);
+	margin: 0;
+}
+
+.site-footer--lineare .footer-social-icons a {
+	display: flex;
+	width: auto;
+	min-width: 44px;
+	min-height: 44px;
+	margin: -10px;
+	align-items: center;
+	justify-content: center;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: var(--footer-text);
+	transition: opacity 0.3s ease;
+}
+
+.site-footer--lineare .footer-social-icons a:hover {
+	background: transparent;
+	color: var(--footer-text);
+	opacity: 0.75;
+}
+
+.site-footer--lineare .footer-social-icons svg {
+	width: clamp(24px, 1.6vw, 30px);
+	height: auto;
+}
+
+/* Copyright e link legali sulla stessa riga */
+.site-footer--lineare .footer-slot--bottom {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px 18px;
+	font-size: clamp(14px, 0.95vw, 18px);
+}
+
+.site-footer--lineare .footer-copyright {
+	color: var(--footer-text);
+}
+
+.site-footer--lineare .footer-legal {
+	flex-wrap: wrap;
+	gap: 6px 18px;
+}
+
+.site-footer--lineare .footer-legal a {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+@media (max-width: 819px) {
+	.site-footer--lineare .footer-minimal__nav-list,
+	.site-footer--lineare .footer-slot--bottom {
+		justify-content: flex-start;
+	}
+}
+
+/* ==========================================================================
+   Hero con slideshow (blocco hero-slideshow, plugin Starter Blocks)
+   Foto a tutta altezza che cambiano in dissolvenza con uno zoom lento; titolo e testo fissi in basso a sinistra, frecce e barrette a destra.
+   Variabili sul blocco: --hss-edge (distanza dai lati, di base --gutter), --hss-filter (filtro sulle foto, di base nessuno), --hss-bg (colore sotto le foto).
+   ========================================================================== */
+.hero-slideshow {
+	--hss-from: 1.08;
+	--hss-to: 1.03;
+	--hss-fade: 1.3s;
+	--hss-zoom: 7s;
+	--hss-arrow: clamp(44px, 3vw, 56px);
+	position: relative;
+	height: 100svh;
+	min-height: 560px;
+	margin-bottom: 0;
+	overflow: hidden;
+	isolation: isolate;
+	background-color: var(--hss-bg, #232323);
+	color: #fff;
+}
+
+.entry-content > section.hero-slideshow {
+	padding: 0;
+}
+
+.hero-slideshow__slides {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	overflow: hidden;
+}
+
+.hero-slideshow__slide {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transform: scale(var(--hss-from));
+	transition: opacity var(--hss-fade) cubic-bezier(0.45, 0, 0.2, 1), transform var(--hss-zoom) cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+.hero-slideshow__slide.is-active {
+	opacity: 1;
+	transform: scale(var(--hss-to));
+}
+
+.hero-slideshow__slide picture {
+	display: contents;
+}
+
+.hero-slideshow__slide img {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% var(--hss-focus-y, 50%);
+	filter: var(--hss-filter, none);
+}
+
+.hero-slideshow--no-zoom .hero-slideshow__slide,
+.hero-slideshow--no-zoom .hero-slideshow__slide.is-active {
+	transform: none;
+}
+
+.hero-slideshow__veil {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0) 26%, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, 0.6) 100%);
+	pointer-events: none;
+}
+
+.hero-slideshow__content {
+	position: absolute;
+	right: var(--hss-edge, var(--gutter));
+	bottom: clamp(36px, 7vh, 96px);
+	left: var(--hss-edge, var(--gutter));
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 32px 48px;
+}
+
+.hero-slideshow__text {
+	flex: 1 1 560px;
+	max-width: min(100%, 1040px);
+}
+
+.hero-slideshow .hero-slideshow__title {
+	margin: 0;
+	color: #fff;
+	text-wrap: balance;
+}
+
+.hero-slideshow .hero-slideshow__lead {
+	max-width: 32em;
+	margin: clamp(16px, 1.6vw, 30px) 0 0;
+	color: #fff;
+	font-size: clamp(18px, 1.45vw, 28px);
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+
+/* Frecce (esagono con freccia) e barrette */
+.hero-slideshow__nav {
+	display: flex;
+	align-items: center;
+	gap: clamp(6px, 0.8vw, 14px);
+	color: #fff;
+}
+
+.hero-slideshow .hero-slideshow__arrow {
+	flex: none;
+	width: var(--hss-arrow);
+	height: var(--hss-arrow);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	cursor: pointer;
+	transition: opacity 0.3s ease;
+}
+
+.hero-slideshow .hero-slideshow__arrow:hover {
+	background: transparent;
+	color: inherit;
+	opacity: 0.7;
+}
+
+.hero-slideshow__arrow svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.hero-slideshow .hero-slideshow__bar {
+	display: flex;
+	flex: none;
+	align-items: center;
+	width: clamp(52px, 4vw, 76px);
+	height: 44px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	cursor: pointer;
+}
+
+.hero-slideshow__bar span {
+	display: block;
+	width: 100%;
+	height: 2px;
+	background-color: currentColor;
+	opacity: 0.35;
+	transition: opacity 0.5s ease;
+}
+
+.hero-slideshow__bar.is-active span {
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero-slideshow__slide {
+		transform: none;
+		transition: opacity 0.2s linear;
+	}
+}
+
+/* ==========================================================================
+   Pagine legali (Privacy policy e Cookie policy) e finestra dell'informativa dal modulo di contatto (initLegalPopup in JS/scripts.js)
+   Le dimensioni dei titoli vengono dalle classi del tema (title-h4 sugli H2, title-h5 sugli H3): qui solo colori e distanze.
+   ========================================================================== */
+.legal-page {
+	padding-bottom: clamp(40px, 5vw, 80px);
+}
+
+.legal-page h2 {
+	margin: clamp(32px, 3vw, 48px) 0 12px;
+}
+
+.legal-page h3 {
+	margin: 28px 0 8px;
+}
+
+.legal-page p,
+.legal-page li {
+	line-height: 1.6;
+}
+
+.legal-page p {
+	margin: 0 0 1em;
+}
+
+.legal-page ul {
+	margin: 0 0 1.2em;
+	padding-left: 1.3em;
+}
+
+.legal-page li {
+	margin-bottom: 0.5em;
+}
+
+.legal-page mark {
+	padding: 0 4px;
+	background-color: #fff3a8;
+	color: #111;
+}
+
+/* Elenco dei cookie generato da CookieYes ([cky_outside_audit_table]) */
+.legal-page .cky-table-wrapper {
+	margin-bottom: 1.5em;
+	overflow-x: auto;
+}
+
+.legal-page .cky-cookie-audit-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.92em;
+	line-height: 1.5;
+}
+
+.legal-page .cky-cookie-audit-table th,
+.legal-page .cky-cookie-audit-table td {
+	padding: 10px 14px;
+	border: 1.5px solid color-mix(in srgb, var(--color-text) 22%, transparent);
+	text-align: left;
+	vertical-align: top;
+}
+
+.legal-page .cky-cookie-audit-table th {
+	background: color-mix(in srgb, var(--color-text) 6%, var(--color-background));
+	font-weight: 600;
+}
+
+.legal-page .cky-cookie-audit-table td:first-child {
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.starter-popup {
+	width: min(880px, calc(100% - 32px));
+	max-height: min(85vh, 900px);
+	padding: 0;
+	border: 0;
+	background: var(--color-background);
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+	color: var(--color-text);
+}
+
+.starter-popup[open] {
+	display: flex;
+	flex-direction: column;
+}
+
+.starter-popup::backdrop {
+	background: rgba(0, 0, 0, 0.55);
+}
+
+.starter-popup__bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 12px clamp(20px, 3vw, 40px);
+	border-bottom: 1.5px solid color-mix(in srgb, var(--color-text) 22%, transparent);
+}
+
+.starter-popup__title {
+	font-size: clamp(18px, 1.6vw, 26px);
+	font-weight: 600;
+}
+
+.starter-popup .starter-popup__close {
+	flex: none;
+	width: 44px;
+	height: 44px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	cursor: pointer;
+	font-size: 34px;
+	line-height: 1;
+}
+
+.starter-popup .starter-popup__close:hover {
+	background: transparent;
+	color: var(--color-primary);
+}
+
+.starter-popup__body {
+	overflow-y: auto;
+	padding: clamp(20px, 3vw, 40px);
+}
+
+.starter-popup .legal-page {
+	padding-bottom: 0;
+}
+
+.starter-popup .legal-page > :first-child {
+	margin-top: 0;
+}
+
+html.starter-popup-open {
+	overflow: hidden;
 }

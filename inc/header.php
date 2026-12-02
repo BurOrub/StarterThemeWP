@@ -224,3 +224,95 @@ function starter_header_lang_html() {
 		) .
 		'<div class="header-tip__panel header-tip__panel--lang"><ul class="lang-list">' . $items . '</ul></div></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 }
+
+/**
+ * Misura con cui il logo è disegnato (attributo "sizes"): senza, il browser prende l'immagine intera (anche 2000px) per un logo alto 40px.
+ * La larghezza è l'altezza del logo (40px, 28px su telefono: vedi --logo-h in CSS/starter.css) per le proporzioni dell'immagine.
+ */
+function starter_logo_sizes( $attachment_id ) {
+	$meta = wp_get_attachment_metadata( (int) $attachment_id );
+
+	if ( empty( $meta['width'] ) || empty( $meta['height'] ) ) {
+		return '';
+	}
+
+	$ratio = $meta['width'] / $meta['height'];
+
+	return sprintf( '(max-width: 782px) %dpx, %dpx', (int) ceil( 28 * $ratio ), (int) ceil( 40 * $ratio ) );
+}
+
+add_filter(
+	'get_custom_logo_image_attributes',
+	function ( $attr, $custom_logo_id ) {
+		$sizes = starter_logo_sizes( $custom_logo_id );
+
+		if ( $sizes ) {
+			$attr['sizes'] = $sizes;
+		}
+
+		return $attr;
+	},
+	10,
+	2
+);
+
+/* ID della Libreria media di un file di cui si conosce solo l'indirizzo (loghi scelti nelle opzioni); 0 se non è in libreria. Ricordato per un giorno. */
+function starter_attachment_id_from_url( $url ) {
+	$key = 'starter_att_' . md5( (string) $url );
+	$id  = get_transient( $key );
+
+	if ( false === $id ) {
+		$id = (int) attachment_url_to_postid( $url );
+
+		// Le immagini convertite in WebP restano indicate con l'estensione di prima (.png): si cerca lo stesso nome con un'altra estensione.
+		if ( ! $id && preg_match( '~/uploads/(.+)\.[a-z0-9]+$~i', (string) $url, $m ) ) {
+			global $wpdb;
+
+			$id = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value LIKE %s LIMIT 1", $wpdb->esc_like( $m[1] ) . '.%' ) );
+		}
+
+		set_transient( $key, $id, DAY_IN_SECONDS );
+	}
+
+	return (int) $id;
+}
+
+/**
+ * Immagine di un logo scelto nelle opzioni (indirizzo): se è in Libreria media esce con larghezza, altezza e versioni ridotte (srcset),
+ * altrimenti come prima, solo con l'indirizzo.
+ */
+function starter_option_logo_html( $url, $attrs ) {
+	$id = starter_attachment_id_from_url( $url );
+
+	if ( $id ) {
+		$sizes = starter_logo_sizes( $id );
+
+		if ( $sizes && empty( $attrs['sizes'] ) ) {
+			$attrs['sizes'] = $sizes;
+		}
+
+		$html = wp_get_attachment_image( $id, 'full', false, $attrs );
+
+		if ( $html ) {
+			return $html;
+		}
+	}
+
+	$html = '<img src="' . esc_url( $url ) . '"';
+
+	foreach ( $attrs as $name => $value ) {
+		$html .= ' ' . esc_attr( $name ) . '="' . esc_attr( $value ) . '"';
+	}
+
+	return $html . '>';
+}
+
+
+/* Immagine del logo dell'header "Trasparente" scelto per indirizzo (logo chiaro). Usa l'aiuto del tema per le misure se c'è. */
+function starter_htr_logo_img( $url, $class, $alt ) {
+	if ( function_exists( 'starter_option_logo_html' ) ) {
+		return starter_picturefy( starter_option_logo_html( $url, array( 'class' => $class, 'alt' => $alt, 'decoding' => 'async' ) ) );
+	}
+
+	return '<img class="' . esc_attr( $class ) . '" src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '" decoding="async">';
+}

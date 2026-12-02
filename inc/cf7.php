@@ -129,3 +129,15 @@ add_filter(
 
 /* Niente <p> e <br> automatici nei moduli: il markup resta quello scritto. */
 add_filter( 'wpcf7_autop_or_not', '__return_false' );
+
+/* Flamingo: i campi tecnici anti-spam (trappola e orario firmato) non servono nei messaggi salvati e li sporcano: si tolgono prima di registrare. */
+add_filter(
+	'wpcf7_flamingo_inbound_message_parameters',
+	function ( $args ) {
+		if ( isset( $args['fields'] ) && is_array( $args['fields'] ) ) {
+			unset( $args['fields']['starter_hp_check'], $args['fields']['starter_ts'] );
+		}
+
+		return $args;
+	}
+);

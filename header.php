@@ -23,6 +23,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 <a class="skip-link screen-reader-text" href="#site-content"><?php esc_html_e( 'Vai al contenuto', 'slug-theme' ); ?></a>
 
 <?php
+// Versione "Trasparente": ha il suo markup (template-parts/header/header-transparent.php) e non usa il resto di questo file.
+if ( 'transparent' === starter_header_style() ) {
+	get_template_part( 'template-parts/header/header-transparent' );
+	starter_breadcrumb_bar();
+
+	return;
+}
+?>
+
+<?php
 // Icone dell'header: la ricerca funziona sempre; account, preferiti e carrello solo con WooCommerce attivo. Ognuna si attiva da Opzioni → Header → Icone.
 $starter_shop_urls    = starter_shop_urls();
 $starter_show_account = starter_header_shop_enabled( 'account' ) && $starter_shop_urls['account'];
@@ -41,18 +51,14 @@ $starter_has_icons    = $starter_show_search || $starter_show_account || $starte
 
 					<?php if ( starter_has_dark_logo() ) : ?>
 						<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="custom-logo-link custom-logo-link--dark" rel="home">
-							<img
-								src="<?php echo esc_url( get_theme_mod( 'starter_dark_logo' ) ); ?>"
-								class="custom-logo custom-logo--dark"
-								alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"
-							>
+							<?php echo starter_picturefy( starter_option_logo_html( get_theme_mod( 'starter_dark_logo' ), array( 'class' => 'custom-logo custom-logo--dark', 'alt' => get_bloginfo( 'name' ), 'decoding' => 'async' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</a>
 					<?php endif; ?>
 
 					<?php if ( 'icon' === starter_header_scroll_logo() ) : ?>
 						<?php // Icona che sostituisce il logo dopo lo scroll (Opzioni → Header → Logo scrollando). ?>
 						<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="custom-logo-link custom-logo-link--icon" rel="home" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
-							<?php echo starter_picturefy( '<img src="' . esc_url( get_theme_mod( 'starter_header_logo_icon' ) ) . '" class="custom-logo-icon" alt="">' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<?php echo starter_picturefy( starter_option_logo_html( get_theme_mod( 'starter_header_logo_icon' ), array( 'class' => 'custom-logo-icon', 'alt' => '', 'sizes' => '48px', 'decoding' => 'async' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</a>
 					<?php endif; ?>
 				</div>

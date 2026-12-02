@@ -417,17 +417,42 @@ function starter_portfolio_reveal_html( $opts = array(), $post_id = 0 ) {
 /**
  * GSAP (con ScrollTrigger) e lo script degli slider del portfolio, caricati solo nelle pagine che hanno un blocco "Elenco progetti" in versione slider
  * oppure con un carosello animato (chiamata dal render del blocco). Scroll fluido: se è attivo (Lenis, Opzioni → Generale) ScrollTrigger lo segue da solo, vedi JS/portfolio-motion.js.
+ *
+ * Non si caricano all'avvio della pagina (dove competerebbero con la prima schermata) ma a pagina caricata, in un momento libero; partono prima se la persona
+ * scorre o tocca la pagina, o se un blocco è a meno di uno schermo di distanza. Senza JavaScript restano la barra a scorrimento e il layout di base.
  */
 function starter_portfolio_motion_assets() {
-	if ( wp_script_is( 'starter-portfolio-motion', 'enqueued' ) ) {
+	static $queued = false;
+
+	if ( $queued ) {
 		return;
 	}
 
-	$uri = get_template_directory_uri();
+	$queued = true;
+	$uri    = get_template_directory_uri();
+	$files  = array(
+		add_query_arg( 'ver', starter_vendor_version( 'gsap' ), $uri . '/JS/vendor/gsap.min.js' ),
+		add_query_arg( 'ver', starter_vendor_version( 'scrolltrigger' ), $uri . '/JS/vendor/ScrollTrigger.min.js' ),
+		add_query_arg( 'ver', starter_asset_version( 'JS/portfolio-motion.js' ), $uri . '/JS/portfolio-motion.js' ),
+	);
 
-	wp_enqueue_script( 'gsap', $uri . '/JS/vendor/gsap.min.js', array(), starter_vendor_version( 'gsap' ), true );
-	wp_enqueue_script( 'gsap-scrolltrigger', $uri . '/JS/vendor/ScrollTrigger.min.js', array( 'gsap' ), starter_vendor_version( 'scrolltrigger' ), true );
-	wp_enqueue_script( 'starter-portfolio-motion', $uri . '/JS/portfolio-motion.js', array( 'gsap', 'gsap-scrolltrigger' ), starter_asset_version( 'JS/portfolio-motion.js' ), true );
+	add_action(
+		'wp_footer',
+		function () use ( $files ) {
+			// Piccolo caricatore (non unito agli altri script dall'ottimizzatore: è codice in pagina). Le tre librerie si eseguono nell'ordine (async = false).
+			?>
+<script id="starter-motion-loader" data-no-bundle>
+(function(f){var d=0;function go(){if(d)return;d=1;f.forEach(function(u){var s=document.createElement('script');s.src=u;s.async=false;document.head.appendChild(s)})}
+function idle(){'requestIdleCallback'in window?requestIdleCallback(go,{timeout:2500}):setTimeout(go,1500)}
+document.readyState==='complete'?idle():addEventListener('load',idle);
+['pointerdown','touchstart','wheel','keydown','scroll'].forEach(function(t){addEventListener(t,go,{once:true,passive:true})});
+if('IntersectionObserver'in window){var o=new IntersectionObserver(function(e){e.some(function(x){return x.isIntersecting})&&(o.disconnect(),go())},{rootMargin:'100% 0px'});
+document.querySelectorAll('.project-stack,.project-fullscreen,.project-carousel--fx,.project-hscreen,.project-pslider,.project-hcar').forEach(function(n){o.observe(n)})}})(<?php echo wp_json_encode( $files, JSON_UNESCAPED_SLASHES ); ?>);
+</script>
+			<?php
+		},
+		30
+	);
 }
 
 /**

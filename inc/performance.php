@@ -310,6 +310,59 @@ function starter_page_has_form() {
 	return $cache;
 }
 
+/**
+ * Pagine il cui unico modulo è quello del footer: gli script di Contact Form 7 (e le loro dipendenze dirette) non si caricano all'avvio ma
+ * quando il footer sta per comparire o si tocca la pagina. Così su tutte le pagine senza modulo nel contenuto si risparmiano due richieste.
+ */
+function starter_cf7_footer_only() {
+	static $cache = null;
+
+	if ( null === $cache ) {
+		$cache = false;
+
+		if ( get_theme_mod( 'starter_perf_cf7_lazy', true ) && starter_footer_contains( '[contact-form-7' ) ) {
+			$post    = is_singular() ? get_post() : null;
+			$content = $post ? (string) $post->post_content : '';
+			$cache   = false === strpos( $content, '[contact-form-7' ) && false === strpos( $content, 'wp:starter-theme/contatti' ) && false === strpos( $content, 'wp:contact-form-7' );
+		}
+	}
+
+	return $cache;
+}
+
+add_filter(
+	'script_loader_tag',
+	function ( $tag, $handle ) {
+		if ( is_admin() || is_customize_preview() || ! in_array( $handle, array( 'swv', 'contact-form-7' ), true ) || ! starter_cf7_footer_only() ) {
+			return $tag;
+		}
+
+		// Il tag con l'indirizzo resta in pagina ma inerte (type="text/plain"): lo attiva il caricatore qui sotto, nell'ordine.
+		// Gli script in pagina con le impostazioni (che WordPress mette nella stessa stringa) restano attivi.
+		return preg_replace( '/<script\b(?=[^>]*\ssrc=)/', '<script type="text/plain" data-starter-lazy data-no-bundle', $tag );
+	},
+	20,
+	2
+);
+
+add_action(
+	'wp_footer',
+	function () {
+		if ( ! starter_cf7_footer_only() || is_customize_preview() ) {
+			return;
+		}
+		?>
+<script id="starter-cf7-loader" data-no-bundle>
+(function(){var d=0;function go(){if(d)return;d=1;document.querySelectorAll('script[data-starter-lazy]').forEach(function(o){var s=document.createElement('script');s.src=o.src;s.async=false;o.parentNode.replaceChild(s,o)})}
+var f=document.querySelector('.footer-form');if(!f)return go();
+['pointerdown','touchstart','keydown'].forEach(function(t){addEventListener(t,go,{once:true,passive:true})});
+if('IntersectionObserver'in window){var o=new IntersectionObserver(function(e){e.some(function(x){return x.isIntersecting})&&(o.disconnect(),go())},{rootMargin:'400px 0px'});o.observe(f)}else{go()}})();
+</script>
+		<?php
+	},
+	31
+);
+
 add_filter(
 	'wpcf7_load_js',
 	function ( $load ) {
@@ -357,6 +410,7 @@ function starter_preload_hero_image() {
 
 	switch ( $first['blockName'] ) {
 		case 'starter-theme/hero-slider':
+		case 'starter-theme/hero-slideshow':
 			$images = $data['immagini'] ?? array();
 			$id     = is_array( $images ) ? (int) reset( $images ) : 0;
 			break;
@@ -375,7 +429,7 @@ function starter_preload_hero_image() {
 		return;
 	}
 
-	$size   = 'starter-theme/hero-slider' === $first['blockName'] || 'starter-theme/hero-video' === $first['blockName'] ? 'starter-hero' : 'large';
+	$size   = in_array( $first['blockName'], array( 'starter-theme/hero-slider', 'starter-theme/hero-slideshow', 'starter-theme/hero-video' ), true ) ? 'starter-hero' : 'large';
 	$src    = wp_get_attachment_image_url( $id, $size );
 	$srcset = wp_get_attachment_image_srcset( $id, $size );
 

@@ -53,12 +53,22 @@ function starter_custom_code_print( $position ) {
 	echo "\n<!--starter-code-->\n" . $code . "\n<!--/starter-code-->\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- codice libero inserito da chi ha "unfiltered_html".
 }
 
+/* Priorità del campo "Nell'head".
+ * Di base 2: subito dopo charset e viewport (che stanno già in header.php), prima di CSS e JS del tema.
+ * Con CookieYes attivo 10: il suo script che blocca gli strumenti finché manca il consenso viene stampato a priorità 9 (wp_print_head_scripts),
+ * e un codice (Tag Manager, Analytics, Clarity...) che lo precede partirebbe prima del consenso. Si cambia con il filtro. */
+function starter_custom_code_head_priority() {
+	$priority = defined( 'CLI_VERSION' ) || defined( 'CKY_APP_ASSETS_URL' ) ? 10 : 2;
+
+	return (int) apply_filters( 'starter_custom_code_head_priority', $priority );
+}
+
 add_action(
 	'wp_head',
 	function () {
 		starter_custom_code_print( 'head' );
 	},
-	2 // Subito dopo charset e viewport (che stanno già in header.php), prima di CSS e JS del tema.
+	starter_custom_code_head_priority()
 );
 
 add_action(

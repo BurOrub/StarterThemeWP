@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Evita accesso diretto al file.
 }
 
-define( 'STARTER_THEME_VERSION', '1.0.5' );
+define( 'STARTER_THEME_VERSION', '1.0.7' );
 
 /* Modulo prestazioni (WebP, preload, pulizia head): un file dedicato in inc/. */
 require_once get_template_directory() . '/inc/performance.php';
@@ -33,6 +33,7 @@ require_once get_template_directory() . '/inc/footer-builder.php';
 require_once get_template_directory() . '/inc/header.php';
 require_once get_template_directory() . '/inc/topbar.php';
 require_once get_template_directory() . '/inc/custom-code.php';
+require_once get_template_directory() . '/inc/password-gate.php';
 require_once get_template_directory() . '/inc/search.php';
 require_once get_template_directory() . '/inc/blog.php';
 require_once get_template_directory() . '/inc/breadcrumbs.php';
@@ -84,11 +85,39 @@ function starter_setup() {
 }
 add_action( 'after_setup_theme', 'starter_setup' );
 
+/**
+ * La pagina comincia con una hero? Se sì l'header parte trasparente (classe "has-hero" sul body).
+ * Un tema figlio o un plugin può aggiungere i propri blocchi hero con due filtri:
+ * - starter_hero_markers: testi che, ovunque nel contenuto, indicano una hero (classi, nomi di blocco);
+ * - starter_hero_start_markers: testi che indicano una hero solo se il contenuto comincia con loro.
+ */
+function starter_content_has_hero( $content ) {
+	$content = (string) $content;
+	$markers = (array) apply_filters( 'starter_hero_markers', array( 'hero-section', 'wp:starter-theme/hero-slider', 'wp:starter-theme/hero-slideshow', 'fullbleed', 'cover-hero' ) );
+	$starts  = (array) apply_filters( 'starter_hero_start_markers', array( '<!-- wp:starter-theme/hero-video' ) );
+
+	foreach ( $markers as $marker ) {
+		if ( '' !== (string) $marker && str_contains( $content, (string) $marker ) ) {
+			return true;
+		}
+	}
+
+	$trimmed = ltrim( $content );
+
+	foreach ( $starts as $marker ) {
+		if ( '' !== (string) $marker && str_starts_with( $trimmed, (string) $marker ) ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
 /* Classe "has-hero" sul body: permette all'header fixed di partire trasparente solo sopra la hero, senza JS. */
 function starter_body_class_has_hero( $classes ) {
 	$content = (string) get_post_field( 'post_content', get_queried_object_id() );
 
-	if ( is_singular() && ( str_contains( $content, 'hero-section' ) || str_contains( $content, 'wp:starter-theme/hero-slider' ) || str_starts_with( ltrim( $content ), '<!-- wp:starter-theme/hero-video' ) || str_contains( $content, 'fullbleed' ) || str_contains( $content, 'cover-hero' ) ) ) {
+	if ( is_singular() && starter_content_has_hero( $content ) ) {
 		$classes[] = 'has-hero';
 	}
 
@@ -832,7 +861,7 @@ function starter_customize_register( $wp_customize ) {
 			'type'        => 'select',
 			'section'     => 'starter_options_header',
 			'label'       => __( 'Versione header', 'slug-theme' ),
-			'description' => __( 'Standard: logo a sinistra, menu e resto a destra. Centrato: menu al centro. Ridotto: solo il pulsante "Menu". Pillole: senza sfondo, sempre visibile, con menu e pulsante in due pillole a destra.', 'slug-theme' ),
+			'description' => __( 'Standard: logo a sinistra, menu e resto a destra. Centrato: menu al centro. Ridotto: solo il pulsante "Menu". Pillole: senza sfondo, sempre visibile, con menu e pulsante in due pillole a destra. Essential: sopra la hero è trasparente con logo e menu chiari; scorrendo prende lo sfondo e si rimpicciolisce, e su telefono il menu occupa tutto lo schermo (usa il solo menu Header: CTA, social e icone di questa pagina non si applicano).', 'slug-theme' ),
 			'choices'     => starter_header_style_choices(),
 		)
 	);
@@ -1538,7 +1567,8 @@ function starter_customize_register( $wp_customize ) {
 					'section'     => 'starter_options_typography',
 					/* translators: %d: numero della variante (1-4). */
 					'label'       => sprintf( __( 'Variante %d — peso', 'slug-theme' ), $starter_variant_n ),
-					'choices'     => starter_font_weight_choices(),
+					'description' => 1 === $starter_variant_n ? __( 'Per un font variabile (un file con tutti i pesi) scegli un intervallo, per esempio "Variabile: da 400 a 900": basta una variante sola.', 'slug-theme' ) : '',
+					'choices'     => starter_font_face_weight_choices(),
 					'priority'    => $starter_typography_priority++,
 				)
 			);
@@ -2712,7 +2742,7 @@ function starter_sanitize_content_width( $value ) {
 	return ( $value >= 320 && $value <= 3000 ) ? $value : 1280;
 }
 
-/* Valida una misura CSS libera (numero + unità opzionale, per line-height senza unità); altro = vuoto per prevenire iniezione CSS. */
+/* Valida una misura CSS libera (numero + unità opzionale, per line-height senza unità; anche clamp()/min()/max()/calc() con soli numeri e unità); altro = vuoto per prevenire iniezione CSS. */
 function starter_sanitize_css_length( $value ) {
 	$value = trim( (string) $value );
 
@@ -2720,7 +2750,24 @@ function starter_sanitize_css_length( $value ) {
 		return '';
 	}
 
-	return preg_match( '/^-?[0-9]*\.?[0-9]+(px|em|rem|vw|vh|vmin|vmax|%|ch|ex)?$/', $value ) ? $value : '';
+	if ( preg_match( '/^-?[0-9]*\.?[0-9]+(px|em|rem|vw|vh|vmin|vmax|%|ch|ex)?$/', $value ) ) {
+		return $value;
+	}
+
+	// Misure fluide come quelle già nelle opzioni (clamp(), min(), max(), calc()): solo numeri, unità e operatori, con le parentesi in pari.
+	if (
+		strlen( $value ) <= 120
+		&& preg_match( '/^(clamp|min|max|calc)\(([0-9a-z%.,+\-*\/\s()]+)\)$/i', $value )
+		&& substr_count( $value, '(' ) === substr_count( $value, ')' )
+	) {
+		preg_match_all( '/[a-z]+/i', $value, $words );
+
+		if ( ! array_diff( array_map( 'strtolower', $words[0] ), array( 'clamp', 'min', 'max', 'calc', 'px', 'em', 'rem', 'vw', 'vh', 'vmin', 'vmax', 'svh', 'dvh', 'ch', 'ex' ) ) ) {
+			return $value;
+		}
+	}
+
+	return '';
 }
 
 /* "font-weight" in Stile testi è facoltativo: a differenza di starter_sanitize_font_weight(), invalido torna vuoto non "400". */
@@ -2974,6 +3021,7 @@ function starter_header_style_choices() {
 			'extended' => __( 'Centrato', 'slug-theme' ),
 			'minimal'  => __( 'Ridotto', 'slug-theme' ),
 			'pills'    => __( 'Pillole', 'slug-theme' ),
+			'transparent' => __( 'Essential', 'slug-theme' ),
 		)
 	);
 }
@@ -3193,9 +3241,25 @@ function starter_font_weight_choices() {
 	);
 }
 
-/* "Variante N — peso": valore valido o default "400" — qui non esiste "vuoto", una variante ha sempre un peso. */
+/* Pesi per "Variante N — peso" di Font 3/4: i pesi singoli più gli intervalli per i font variabili (un solo file con tutti i pesi:
+   una variante con "400 900" copre da Regular a Black, senza ripetere lo stesso file una volta per peso). Il valore va tale e quale in "font-weight" della @font-face. */
+function starter_font_face_weight_choices() {
+	return starter_font_weight_choices() + array(
+		'100 900' => __( 'Variabile: da 100 a 900', 'slug-theme' ),
+		'200 900' => __( 'Variabile: da 200 a 900', 'slug-theme' ),
+		'300 900' => __( 'Variabile: da 300 a 900', 'slug-theme' ),
+		'400 900' => __( 'Variabile: da 400 a 900', 'slug-theme' ),
+		'300 800' => __( 'Variabile: da 300 a 800', 'slug-theme' ),
+		'400 800' => __( 'Variabile: da 400 a 800', 'slug-theme' ),
+		'300 700' => __( 'Variabile: da 300 a 700', 'slug-theme' ),
+		'400 700' => __( 'Variabile: da 400 a 700', 'slug-theme' ),
+		'500 900' => __( 'Variabile: da 500 a 900', 'slug-theme' ),
+	);
+}
+
+/* "Variante N — peso": valore valido (singolo o intervallo) o default "400" — qui non esiste "vuoto", una variante ha sempre un peso. */
 function starter_sanitize_font_weight( $value ) {
-	return array_key_exists( $value, starter_font_weight_choices() ) ? $value : '400';
+	return array_key_exists( $value, starter_font_face_weight_choices() ) ? $value : '400';
 }
 
 /* Stili per "Variante N — stile": separato dal peso apposta, così il corsivo non si nasconde tra 16 combinazioni. */
@@ -4006,6 +4070,7 @@ function starter_footer_style_choices() {
 			'style-3' => __( 'Stile 3 (compatto)', 'slug-theme' ),
 			'style-4' => __( 'Stile 4 (4 colonne)', 'slug-theme' ),
 			'style-5' => __( 'Stile 5 (titolo grande)', 'slug-theme' ),
+			'style-6' => __( 'Stile 6 (lineare)', 'slug-theme' ),
 		)
 	);
 }
@@ -4751,6 +4816,28 @@ function starter_login_logo() {
 	}
 
 	list( $starter_logo_url, $starter_logo_width, $starter_logo_height ) = $starter_logo;
+
+	// Un logo SVG in Libreria non ha larghezza e altezza (wp_get_attachment_image_src() restituisce 0): si leggono dal viewBox del file.
+	if ( (int) $starter_logo_width < 1 || (int) $starter_logo_height < 1 ) {
+		$starter_logo_width  = 0;
+		$starter_logo_height = 0;
+		$starter_logo_file   = get_attached_file( $starter_custom_logo_id );
+
+		if ( $starter_logo_file && is_readable( $starter_logo_file ) ) {
+			$starter_svg_head = (string) file_get_contents( $starter_logo_file, false, null, 0, 4096 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- file locale nella Libreria.
+
+			if ( preg_match( '/viewBox=["\']\s*[-0-9.]+[\s,]+[-0-9.]+[\s,]+([0-9.]+)[\s,]+([0-9.]+)\s*["\']/i', $starter_svg_head, $starter_vb ) ) {
+				$starter_logo_width  = (float) $starter_vb[1];
+				$starter_logo_height = (float) $starter_vb[2];
+			}
+		}
+
+		// Senza misure leggibili si usa lo spazio massimo (mai una divisione per zero).
+		if ( $starter_logo_width <= 0 || $starter_logo_height <= 0 ) {
+			$starter_logo_width  = 320;
+			$starter_logo_height = 120;
+		}
+	}
 
 	// Scala il logo dentro uno spazio massimo senza deformarlo.
 	$starter_max_width  = 320;

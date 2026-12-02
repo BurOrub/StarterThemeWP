@@ -32,9 +32,9 @@ function starter_upload_path_from_url( $url ) {
 
 /* ============================================================ Immagini AVIF */
 
-/* Qualità AVIF (Opzioni → Prestazioni): 70 dà un peso ben più basso del WebP a 80 senza differenze visibili. */
+/* Qualità AVIF (Opzioni → Prestazioni): 60 dà un peso ben più basso del WebP a 80 senza differenze visibili; più alta, su foto già molto compresse, l'AVIF non risparmia abbastanza e viene scartato. */
 function starter_avif_quality() {
-	return max( 40, min( 90, (int) get_theme_mod( 'starter_perf_avif_quality', 70 ) ) );
+	return max( 40, min( 90, (int) get_theme_mod( 'starter_perf_avif_quality', 60 ) ) );
 }
 
 /* Vero se il server sa creare AVIF (GD con libavif). */
@@ -409,7 +409,7 @@ function starter_generate_icons( $force = false ) {
 		return false;
 	}
 
-	$signature = md5( $file . filemtime( $file ) . filesize( $file ) . get_bloginfo( 'name' ) . $dir['url'] );
+	$signature = md5( 'manifest-relativo-1' . $file . filemtime( $file ) . filesize( $file ) . get_bloginfo( 'name' ) . $dir['url'] ); // La parte iniziale cambia quando cambia il formato dei file generati: i siti già pubblicati li rigenerano da soli.
 
 	if ( ! $force && get_option( 'starter_icons_signature' ) === $signature && is_file( $dir['path'] . '/favicon.ico' ) && is_file( $dir['path'] . '/site.webmanifest' ) ) {
 		return true;
@@ -445,13 +445,14 @@ function starter_generate_icons( $force = false ) {
 			array(
 				'name'             => get_bloginfo( 'name' ),
 				'short_name'       => get_bloginfo( 'name' ),
-				'start_url'        => home_url( '/' ),
+				// Indirizzi relativi (si leggono a partire da quello del manifest): il file resta valido anche cambiando dominio, per esempio dopo una migrazione.
+				'start_url'        => trailingslashit( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ) ),
 				'display'          => 'standalone',
 				'background_color' => '#ffffff',
 				'theme_color'      => '#ffffff',
 				'icons'            => array(
-					array( 'src' => $dir['url'] . '/icon-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any' ),
-					array( 'src' => $dir['url'] . '/icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any' ),
+					array( 'src' => 'icon-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any' ),
+					array( 'src' => 'icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any' ),
 				),
 			),
 			JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT
@@ -548,3 +549,68 @@ add_action(
 	},
 	1
 );
+
+/**
+ * Video di sfondo con avvio automatico dei blocchi del tema: solo il primo della pagina parte subito; gli altri, che stanno sotto la prima
+ * schermata, non si scaricano al caricamento (erano decine di MB, tutti insieme, anche su telefono) ma quando stanno per comparire:
+ * l'indirizzo passa in data-src e lo rimette JS/scripts.js (initLazyVideos). Senza JavaScript restano senza video.
+ */
+add_filter(
+	'render_block',
+	function ( $html, $block ) {
+		static $seen = 0;
+
+		if ( is_admin() || wp_is_json_request() || is_feed() || is_customize_preview() || false === stripos( $html, '<video' ) || 0 !== strpos( (string) ( $block['blockName'] ?? '' ), 'starter-theme/' ) ) {
+			return $html;
+		}
+
+		$p    = new WP_HTML_Tag_Processor( $html );
+		$lazy = false;
+
+		while ( $p->next_tag( array( 'tag_closers' => 'visit' ) ) ) {
+			$tag = $p->get_tag();
+
+			if ( 'VIDEO' === $tag ) {
+				if ( $p->is_tag_closer() ) {
+					$lazy = false;
+					continue;
+				}
+
+				$lazy = false;
+
+				if ( null === $p->get_attribute( 'autoplay' ) ) {
+					continue; // Senza avvio automatico (es. le slide del portfolio) li gestisce già il loro script.
+				}
+
+				if ( 0 === $seen++ ) {
+					continue; // Il primo video della pagina è quello della prima schermata.
+				}
+
+				$lazy = true;
+				$p->remove_attribute( 'autoplay' );
+				$p->set_attribute( 'data-lazy-video', '1' );
+				$p->set_attribute( 'data-lazy-autoplay', '1' );
+				$p->set_attribute( 'preload', 'none' );
+
+				$src = $p->get_attribute( 'src' );
+
+				if ( is_string( $src ) && '' !== $src ) {
+					$p->set_attribute( 'data-src', $src );
+					$p->remove_attribute( 'src' );
+				}
+			} elseif ( 'SOURCE' === $tag && $lazy && ! $p->is_tag_closer() ) {
+				$src = $p->get_attribute( 'src' );
+
+				if ( is_string( $src ) && '' !== $src ) {
+					$p->set_attribute( 'data-src', $src );
+					$p->remove_attribute( 'src' );
+				}
+			}
+		}
+
+		return $p->get_updated_html();
+	},
+	20,
+	2
+);
+

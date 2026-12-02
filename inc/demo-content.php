@@ -54,6 +54,11 @@ function starter_demo_admin_page() {
 			<?php wp_nonce_field( 'starter_demo' ); ?>
 			<?php submit_button( __( 'Imposta CookieYes in italiano', 'slug-theme' ), 'secondary', 'submit', false ); ?>
 		</form>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline-block;margin-right:12px">
+			<input type="hidden" name="action" value="starter_cookieyes_brand">
+			<?php wp_nonce_field( 'starter_demo' ); ?>
+			<?php submit_button( __( 'Adatta CookieYes al sito', 'slug-theme' ), 'secondary', 'submit', false ); ?>
+		</form>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline-block" onsubmit="return confirm('<?php echo esc_js( __( 'Eliminare prodotti, articoli, menu e immagini di prova?', 'slug-theme' ) ); ?>');">
 			<input type="hidden" name="action" value="starter_demo_delete">
 			<?php wp_nonce_field( 'starter_demo' ); ?>
@@ -244,36 +249,59 @@ function starter_demo_create() {
 	return sprintf( __( 'Creati: %s.', 'slug-theme' ), implode( ', ', $lines ) );
 }
 
-/* Testo di esempio della Privacy Policy */
-function starter_demo_privacy_content() {
-	$text  = '<!-- wp:paragraph --><p><strong>Bozza da completare e far verificare al titolare del trattamento.</strong> Sostituisci i testi tra [parentesi quadre] con i dati reali.</p><!-- /wp:paragraph -->';
-	$text .= '<!-- wp:heading --><h2>Titolare del trattamento</h2><!-- /wp:heading -->';
-	$text .= '<!-- wp:paragraph --><p>[Ragione sociale], con sede in [indirizzo], P.IVA [partita IVA], email [indirizzo email], è titolare del trattamento dei dati personali raccolti tramite questo sito.</p><!-- /wp:paragraph -->';
-	$text .= '<!-- wp:heading --><h2>Dati raccolti e finalità</h2><!-- /wp:heading -->';
-	$text .= '<!-- wp:paragraph --><p>Raccogliamo i dati che ci invii compilando i moduli di contatto (nome, email, telefono, messaggio), i dati necessari a gestire eventuali ordini e acquisti, e dati di navigazione e analitici nei limiti del consenso espresso tramite il banner dei cookie.</p><!-- /wp:paragraph -->';
-	$text .= '<!-- wp:heading --><h2>Base giuridica e conservazione</h2><!-- /wp:heading -->';
-	$text .= '<!-- wp:paragraph --><p>Il trattamento si basa sul tuo consenso, sull\'esecuzione di misure precontrattuali o di un contratto e, per gli obblighi di legge, sulla normativa vigente. I dati sono conservati per il tempo necessario alle finalità indicate: [indicare i tempi].</p><!-- /wp:paragraph -->';
-	$text .= '<!-- wp:heading --><h2>I tuoi diritti</h2><!-- /wp:heading -->';
-	$text .= '<!-- wp:paragraph --><p>Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opposizione scrivendo a [indirizzo email]. Hai inoltre il diritto di proporre reclamo al Garante per la protezione dei dati personali.</p><!-- /wp:paragraph -->';
-	$text .= '<!-- wp:heading --><h2>Cookie</h2><!-- /wp:heading -->';
-	$text .= '<!-- wp:paragraph --><p>Per i dettagli sui cookie utilizzati consulta la <a href="/cookie-policy/">Cookie Policy</a>.</p><!-- /wp:paragraph -->';
+/**
+ * Dati che riempiono i modelli delle pagine legali (inc/legal/*.html). Quello che il sito già conosce si compila da solo
+ * (nome, indirizzo del sito, email, telefono e indirizzo del footer, indirizzi delle due pagine); il resto resta evidenziato
+ * come "da completare" nella pagina, e va scritto a mano.
+ *
+ * @return string[] Segnaposto => HTML.
+ */
+function starter_legal_vars() {
+	$todo = static function ( $what ) {
+		return '<mark>[da completare: ' . esc_html( $what ) . ']</mark>';
+	};
 
-	return $text;
+	$name    = trim( (string) get_bloginfo( 'name' ) );
+	$email   = trim( (string) get_theme_mod( 'starter_footer_email', '' ) );
+	$phone   = trim( (string) get_theme_mod( 'starter_footer_phone', '' ) );
+	$address = trim( wp_strip_all_tags( (string) get_theme_mod( 'starter_footer_address', '' ) ) );
+	$privacy = starter_demo_page_by_slug( 'privacy-policy' );
+	$cookie  = starter_demo_page_by_slug( 'cookie-policy' );
+
+	return array(
+		'{{TITOLARE}}'        => '' !== $name ? esc_html( $name ) : $todo( 'ragione sociale' ),
+		'{{SITO}}'            => esc_html( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ),
+		'{{SEDE}}'            => '' !== $address ? esc_html( preg_replace( '/\s*[\r\n]+\s*/', ', ', $address ) ) : $todo( 'sede legale' ),
+		'{{PIVA}}'            => $todo( 'partita IVA' ),
+		'{{EMAIL}}'           => esc_html( '' !== $email ? $email : (string) get_option( 'admin_email' ) ),
+		'{{TELEFONO_FRASE}}'  => '' !== $phone ? ' o telefonare al <a href="tel:' . esc_attr( preg_replace( '/[^+\d]/', '', $phone ) ) . '">' . esc_html( $phone ) . '</a>' : '',
+		'{{DATA}}'            => esc_html( wp_date( 'j F Y' ) ),
+		'{{PRIVACY_URL}}'     => esc_url( $privacy ? get_permalink( $privacy ) : home_url( '/privacy-policy/' ) ),
+		'{{COOKIE_URL}}'      => esc_url( $cookie ? get_permalink( $cookie ) : home_url( '/cookie-policy/' ) ),
+	);
 }
 
-/* Testo di esempio della Cookie Policy */
-function starter_demo_cookie_content() {
-	$text  = '<!-- wp:paragraph --><p><strong>Bozza da completare.</strong> La tabella qui sotto è generata da CookieYes (scansione del sito dal pannello del plugin).</p><!-- /wp:paragraph -->';
-	$text .= '<!-- wp:heading --><h2>Cosa sono i cookie</h2><!-- /wp:heading -->';
-	$text .= '<!-- wp:paragraph --><p>I cookie sono piccoli file di testo che i siti salvano sul tuo dispositivo per farli funzionare, ricordare le tue preferenze e, se acconsenti, misurare l\'uso del sito o mostrarti contenuti pertinenti.</p><!-- /wp:paragraph -->';
-	$text .= '<!-- wp:heading --><h2>Categorie di cookie</h2><!-- /wp:heading -->';
-	$text .= '<!-- wp:paragraph --><p><strong>Necessari</strong>: indispensabili al funzionamento del sito, sempre attivi. <strong>Analitici</strong>, <strong>funzionali</strong> e <strong>di marketing</strong>: si attivano solo dopo il tuo consenso.</p><!-- /wp:paragraph -->';
-	$text .= '<!-- wp:heading --><h2>Elenco dei cookie</h2><!-- /wp:heading -->';
-	$text .= "<!-- wp:shortcode -->\n[cookie_audit]\n<!-- /wp:shortcode -->";
-	$text .= '<!-- wp:heading --><h2>Come gestire le tue preferenze</h2><!-- /wp:heading -->';
-	$text .= '<!-- wp:paragraph --><p>Puoi modificare il consenso in qualsiasi momento dal pulsante di gestione dei cookie del sito, oppure dalle impostazioni del tuo browser.</p><!-- /wp:paragraph -->';
+/* Legge un modello (inc/legal/{nome}.html) e sostituisce i segnaposto; '' se il file manca. */
+function starter_legal_content( $name ) {
+	$file = get_template_directory() . '/inc/legal/' . sanitize_file_name( $name ) . '.html';
 
-	return $text;
+	if ( ! is_readable( $file ) ) {
+		return '';
+	}
+
+	$vars = starter_legal_vars();
+
+	return strtr( (string) file_get_contents( $file ), $vars ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- file del tema, in locale.
+}
+
+/* Privacy Policy di partenza: informativa completa (GDPR) con i dati del sito già inseriti; da far leggere al titolare. */
+function starter_demo_privacy_content() {
+	return starter_legal_content( 'privacy-policy' );
+}
+
+/* Cookie Policy di partenza: cookie tecnici e di analisi, elenco generato da CookieYes ([cky_outside_audit_table]). */
+function starter_demo_cookie_content() {
+	return starter_legal_content( 'cookie-policy' );
 }
 
 /*

@@ -55,6 +55,32 @@ function starter_local_fonts_paths() {
 }
 
 /**
+ * Richieste a Google Fonts da provare, dalla più ricca alla più semplice (vedi starter_local_fonts_download()).
+ * Con i corsivi: "ital,wght@0,<da>..<a>;1,<da>..<a>". Senza: "wght@<da>..<a>" o l'elenco dei pesi. Ultima: il solo font, nel peso di base.
+ */
+function starter_local_fonts_axes() {
+	$axes = array();
+
+	// Font variabili: dall'intervallo più largo a quelli più stretti (prima con il corsivo, poi senza).
+	foreach ( array( '100..900', '200..900', '300..900', '400..900', '300..800', '400..800', '300..700', '400..700' ) as $range ) {
+		list( $from, $to ) = explode( '..', $range );
+		$axes[]            = ':ital,wght@0,' . $from . '..' . $to . ';1,' . $from . '..' . $to;
+		$axes[]            = ':wght@' . $from . '..' . $to;
+	}
+
+	// Font statici: i pesi più usati, con il corsivo e senza.
+	foreach ( array( '300;400;500;600;700', '400;500;700', '400;700' ) as $weights ) {
+		$list   = explode( ';', $weights );
+		$axes[] = ':ital,wght@' . implode( ';', array_map( fn( $w ) => '0,' . $w, $list ) ) . ';' . implode( ';', array_map( fn( $w ) => '1,' . $w, $list ) );
+		$axes[] = ':wght@' . $weights;
+	}
+
+	$axes[] = '';
+
+	return $axes;
+}
+
+/**
  * Scarica i font attivi. Restituisce true se tutto è andato a buon fine (e salva CSS e file da precaricare nell'opzione
  * "starter_local_fonts"), false se qualcosa non è riuscito (in quel caso non cambia nulla e restano i Google Fonts).
  */
@@ -77,11 +103,14 @@ function starter_local_fonts_download() {
 	$preloaded = array();
 
 	foreach ( $families as $family ) {
-		// Font variabili: un solo file per tutti i pesi. Font statici (es. Ubuntu): si prova con i pesi più usati, dal più ricco al più semplice.
+		// Si prova prima la richiesta più ricca e si scende fino alla più semplice; la prima che Google accetta vince.
+		// Con "ital" arrivano anche i file del corsivo vero (se il font ce l'ha): senza, il browser disegnerebbe un finto corsivo.
+		// Font variabili: un solo file per tutti i pesi, ma ognuno ha il suo intervallo (es. Playfair Display 400..900, Open Sans 300..800), quindi si prova
+		// anche con intervalli più stretti. Font statici (es. Ubuntu): si prova con i pesi più usati.
 		$ua  = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 		$res = null;
 
-		foreach ( array( ':wght@100..900', ':wght@300;400;500;600;700', ':wght@400;500;700', ':wght@400;700', '' ) as $axis ) {
+		foreach ( starter_local_fonts_axes() as $axis ) {
 			$res = wp_remote_get( 'https://fonts.googleapis.com/css2?family=' . rawurlencode( $family ) . $axis . '&display=swap', array( 'timeout' => 20, 'user-agent' => $ua ) );
 
 			if ( ! is_wp_error( $res ) && 200 === (int) wp_remote_retrieve_response_code( $res ) ) {
@@ -210,12 +239,59 @@ add_action(
 	12
 );
 
+/**
+ * File dei font da precaricare, ricavati dai @font-face salvati: per un font variabile (un file per tutti i pesi) il file latin;
+ * per un font statico (un file per peso, es. Ubuntu) i pesi 400 e 700, quelli del testo e del grassetto. Prima si precaricava
+ * il primo file trovato (spesso il 300), che nella prima schermata non serve, e gli altri si scoprivano solo a stile letto.
+ */
+function starter_local_fonts_preload( $local ) {
+	$list = array();
+
+	if ( empty( $local['css'] ) || ! preg_match_all( '#@font-face\{(.*?)\}#s', $local['css'], $faces ) ) {
+		return (array) ( $local['preload'] ?? array() );
+	}
+
+	$by_family = array();
+
+	foreach ( $faces[1] as $face ) {
+		if ( ! preg_match( '#font-family:\s*[\'"]?([^\'";]+)#', $face, $f ) || ! preg_match( '#url\(([^)]+-latin-[0-9a-f]{8}\.woff2)\)#', $face, $u ) ) {
+			continue; // Solo il sottoinsieme "latin" (i file "latin-ext" servono a poche lettere).
+		}
+
+		if ( preg_match( '#font-style:\s*([a-z]+)#', $face, $st ) && 'normal' !== $st[1] ) {
+			continue;
+		}
+
+		$weight = preg_match( '#font-weight:\s*([0-9]+)(?:\s+([0-9]+))?#', $face, $w ) ? $w : array( '', '400' );
+		$by_family[ trim( $f[1] ) ][ $weight[1] . ( isset( $weight[2] ) && '' !== $weight[2] ? '-' . $weight[2] : '' ) ] = trim( $u[1], '"\'' );
+	}
+
+	foreach ( $by_family as $weights ) {
+		$variable = array_filter(
+			array_keys( $weights ),
+			function ( $key ) {
+				return false !== strpos( $key, '-' );
+			}
+		);
+
+		if ( $variable ) {
+			$list[] = $weights[ reset( $variable ) ];
+			continue;
+		}
+
+		$wanted = array_intersect_key( $weights, array_flip( array( '400', '700' ) ) );
+		$list   = array_merge( $list, $wanted ? array_values( $wanted ) : array( reset( $weights ) ) );
+	}
+
+	return $list ? array_values( array_unique( $list ) ) : (array) ( $local['preload'] ?? array() );
+}
+
 add_action(
 	'wp_head',
 	function () {
 		$local = starter_local_fonts_ready();
 
-		foreach ( $local['preload'] ?? array() as $url ) {
+		foreach ( $local ? starter_local_fonts_preload( $local ) : array() as $url ) {
 			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $url ) );
 		}
 	},

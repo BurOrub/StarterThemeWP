@@ -253,6 +253,12 @@ function starter_footer_style_slots() {
 				'bottom-l' => __( 'Riga finale: sinistra', 'slug-theme' ),
 				'bottom-r' => __( 'Riga finale: destra', 'slug-theme' ),
 			),
+			'style-6' => array(
+				'brand'  => __( 'In alto: sinistra', 'slug-theme' ),
+				'nav'    => __( 'In alto: destra', 'slug-theme' ),
+				'social' => __( 'Sotto la linea: sinistra', 'slug-theme' ),
+				'bottom' => __( 'Sotto la linea: destra', 'slug-theme' ),
+			),
 			'style-5' => array(
 				'head'     => __( 'In alto: riga e nome grande', 'slug-theme' ),
 				'headline' => __( 'Frase grande', 'slug-theme' ),
@@ -346,6 +352,15 @@ function starter_footer_default_layout( $style ) {
 				'brand'  => array( starter_footer_make( 'logo' ) ),
 				'nav'    => array( starter_footer_make( 'menu', array( 'variant' => 'inline' ) ) ),
 				'social' => $socials ? array( starter_footer_make( 'social', array( 'variant' => 'buttons' ) ) ) : array(),
+			);
+			break;
+
+		case 'style-6':
+			$layout = array(
+				'brand'  => array( starter_footer_make( 'logo' ) ),
+				'nav'    => array( starter_footer_make( 'menu', array( 'variant' => 'inline' ) ) ),
+				'social' => $socials ? array( starter_footer_make( 'social', array( 'variant' => 'icons' ) ) ) : array(),
+				'bottom' => array( starter_footer_make( 'copyright' ), starter_footer_make( 'legal' ) ),
 			);
 			break;
 
@@ -510,11 +525,12 @@ function starter_footer_render_component( $c, $key ) {
 			break;
 
 		case 'logo':
+			/* "eager" e non "lazy": con loading="lazy" WordPress aggiunge sizes="auto" e il browser ignora la misura vera del logo finché non è in vista (SVG a larghezza 0 o altezza 1500px) */
 			$logo   = get_theme_mod( 'starter_dark_logo', '' );
 			$height = isset( $c['height'] ) ? absint( $c['height'] ) : 0;
 			$style  = $height ? ' style="height:' . $height . 'px;max-height:none"' : '';
 			$inner  = $logo
-				? starter_picturefy( '<img src="' . esc_url( $logo ) . '" alt="' . esc_attr( get_bloginfo( 'name' ) ) . '" loading="lazy" decoding="async"' . $style . '>' )
+				? starter_picturefy( str_replace( '<img ', '<img' . $style . ' ', starter_option_logo_html( $logo, array( 'alt' => get_bloginfo( 'name' ), 'loading' => 'eager', 'decoding' => 'async', 'sizes' => '(max-width: 782px) 220px, 300px' ) ) ) )
 				: '<span class="footer-brand-row__name">' . esc_html( get_bloginfo( 'name' ) ) . '</span>';
 			$html   = '<a class="footer-brand-row__logo" href="' . esc_url( home_url( '/' ) ) . '" rel="home">' . $inner . '</a>';
 			break;
@@ -528,7 +544,7 @@ function starter_footer_render_component( $c, $key ) {
 			$logo = get_theme_mod( 'starter_dark_logo', '' );
 			$html = '<div class="footer-wordmark" aria-hidden="true">'
 				. ( $logo
-					? starter_picturefy( '<img src="' . esc_url( $logo ) . '" class="footer-wordmark__logo" alt="" loading="lazy" decoding="async">' )
+					? starter_picturefy( starter_option_logo_html( $logo, array( 'class' => 'footer-wordmark__logo', 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '100vw' ) ) )
 					: '<span>' . esc_html( get_bloginfo( 'name' ) ) . '</span>' )
 				. '</div>';
 			break;

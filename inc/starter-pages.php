@@ -269,7 +269,7 @@ function starter_pg_cta( $title, $text, $label, $path ) {
 /* Testo di accettazione privacy per i moduli creati dal tema: con link alla pagina Privacy se c'è. */
 function starter_cf7_privacy_line() {
 	$privacy = get_privacy_policy_url();
-	$link    = $privacy ? '<a href="' . esc_url( $privacy ) . '" target="_blank" rel="noopener">Privacy Policy</a>' : 'Privacy Policy';
+	$link    = $privacy ? '<a href="' . esc_url( $privacy ) . '" target="_blank" rel="noopener" data-starter-popup>Privacy Policy</a>' : 'Privacy Policy';
 
 	return '[acceptance privacy] Ho letto la ' . $link . ' e accetto il trattamento dei dati [/acceptance]';
 }
@@ -841,6 +841,7 @@ function starter_pages_create( $force = false ) {
 /**
  * Modulo "Newsletter" di Contact Form 7 (nome, email, accettazione privacy) per lo spazio libero del footer.
  * Se manca lo crea e, se lo spazio libero del footer è vuoto, ci mette il suo shortcode con titolo e sottotitolo.
+ * I campi si chiamano your-name e your-email (e l'oggetto nascosto your-subject) perché Flamingo li riconosce da solo: con altri nomi nell'elenco dei messaggi nome ed email restano vuoti.
  * Le iscrizioni arrivano per email e in Flamingo (con la pagina di provenienza, vedi inc/cf7.php).
  *
  * @return int ID del modulo (0 se Contact Form 7 non c'è).
@@ -862,8 +863,8 @@ function starter_newsletter_form_create() {
 
 	if ( ! $id ) {
 		$form    = '[hidden your-subject "Iscrizione alla newsletter"]' . "\n\n" .
-			'<label>Nome [text* nome autocomplete:name placeholder "Il tuo nome"]</label>' . "\n\n" .
-			'<label>Email [email* email autocomplete:email placeholder "La tua email"]</label>' . "\n\n" .
+			'<label>Nome [text* your-name autocomplete:name placeholder "Il tuo nome"]</label>' . "\n\n" .
+			'<label>Email [email* your-email autocomplete:email placeholder "La tua email"]</label>' . "\n\n" .
 			starter_cf7_privacy_line() . "\n\n" .
 			'[submit "Iscriviti"]';
 
@@ -877,8 +878,8 @@ function starter_newsletter_form_create() {
 					'subject'            => '[_site_title] Nuova iscrizione alla newsletter',
 					'sender'             => '[_site_title] <wordpress@' . wp_parse_url( home_url(), PHP_URL_HOST ) . '>',
 					'recipient'          => '[_site_admin_email]',
-					'body'               => "Nome: [nome]\nEmail: [email]\n\n-- \nIscrizione dal modulo newsletter del sito [_site_url]",
-					'additional_headers' => 'Reply-To: [email]',
+					'body'               => "Nome: [your-name]\nEmail: [your-email]\n\n-- \nIscrizione dal modulo newsletter del sito [_site_url]",
+					'additional_headers' => 'Reply-To: [your-email]',
 					'attachments'        => '',
 					'use_html'           => false,
 					'exclude_blank'      => false,

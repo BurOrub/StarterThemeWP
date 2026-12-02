@@ -418,7 +418,7 @@ function starter_page_header_titles( $eyebrow, $title, $eyebrow_h1 = true, $titl
 function starter_page_has_own_header() {
 	$blocks = apply_filters(
 		'starter_page_header_blocks',
-		array( 'intestazione-pagina', 'hero-slider', 'hero-split', 'hero-media' )
+		array( 'intestazione-pagina', 'hero-slider', 'hero-slideshow', 'hero-split', 'hero-media' )
 	);
 
 	foreach ( $blocks as $block ) {
@@ -428,4 +428,94 @@ function starter_page_has_own_header() {
 	}
 
 	return false;
+}
+
+/* ============================================================ Slideshow (blocco "Hero con slideshow") */
+
+/**
+ * Valore "vero/falso" di un campo con valore di partenza: vuoto (mai salvato) = $default.
+ *
+ * @param mixed $value   Valore del campo.
+ * @param bool  $default Valore quando il campo non è mai stato salvato.
+ * @return bool
+ */
+function starter_bool_field( $value, $default = true ) {
+	return null === $value || '' === $value ? $default : (bool) $value;
+}
+
+/**
+ * Icona dei pulsanti dello slideshow: esagono a lati curvi con una freccia dentro.
+ *
+ * @param string $name   "prev", "next" o "link".
+ * @param string $stroke Spessore della linea.
+ * @return string SVG.
+ */
+function starter_slideshow_icon( $name, $stroke = '1.2' ) {
+	$hex   = 'M11.39 6.575A7 7 0 0 1 0 13.15A7 7 0 0 1 -11.39 6.575A7 7 0 0 1 -11.39 -6.575A7 7 0 0 1 0 -13.15A7 7 0 0 1 11.39 -6.575A7 7 0 0 1 11.39 6.575Z';
+	$paths = array(
+		'prev' => 'M6 0H-6M-2.5 -3.5L-6 0L-2.5 3.5',
+		'next' => 'M-6 0H6M2.5 -3.5L6 0L2.5 3.5',
+		'link' => 'M-5 5L5 -5M-1 -5H5V1',
+	);
+
+	if ( ! isset( $paths[ $name ] ) ) {
+		return '';
+	}
+
+	return '<svg viewBox="-18 -18 36 36" fill="none" stroke="currentColor" stroke-width="' . esc_attr( $stroke ) . '" aria-hidden="true" focusable="false"><path d="' . $hex . '"></path><path d="' . $paths[ $name ] . '"></path></svg>';
+}
+
+/**
+ * Le foto di uno slideshow: una sopra l'altra come "slide", la prima attiva. La prima è caricata subito, le altre quando servono.
+ * Il testo alternativo è quello della Libreria media.
+ *
+ * @param int[]  $ids   Id delle immagini.
+ * @param string $size  Misura di WordPress.
+ * @param string $sizes Attributo sizes.
+ * @return string HTML.
+ */
+function starter_slideshow_slides( $ids, $size = 'large', $sizes = '100vw' ) {
+	$out = '';
+
+	foreach ( array_values( (array) $ids ) as $i => $id ) {
+		$out .= '<span class="hero-slideshow__slide' . ( 0 === $i ? ' is-active' : '' ) . '" data-hss-slide>'
+			. wp_get_attachment_image(
+				(int) $id,
+				$size,
+				false,
+				array(
+					'sizes'         => $sizes,
+					'loading'       => 0 === $i ? 'eager' : 'lazy',
+					'fetchpriority' => 0 === $i ? 'high' : 'low',
+				)
+			)
+			. '</span>';
+	}
+
+	return $out;
+}
+
+/**
+ * Frecce e barrette di uno slideshow (vuoto con una sola foto). Il comportamento è in JS/scripts.js (initHeroSlideshow).
+ *
+ * @param int $count Numero di foto.
+ * @return string HTML.
+ */
+function starter_slideshow_nav( $count ) {
+	if ( $count < 2 ) {
+		return '';
+	}
+
+	$html  = '<div class="hero-slideshow__nav" role="group" aria-label="' . esc_attr__( 'Scorri le immagini', 'slug-theme' ) . '">';
+	$html .= '<button type="button" class="hero-slideshow__arrow" data-hss-prev aria-label="' . esc_attr__( 'Immagine precedente', 'slug-theme' ) . '">' . starter_slideshow_icon( 'prev' ) . '</button>';
+
+	for ( $i = 0; $i < $count; $i++ ) {
+		/* translators: %d: numero dell'immagine. */
+		$html .= '<button type="button" class="hero-slideshow__bar' . ( 0 === $i ? ' is-active' : '' ) . '" data-hss-go="' . (int) $i . '" aria-label="' . esc_attr( sprintf( __( 'Immagine %d', 'slug-theme' ), $i + 1 ) ) . '"' . ( 0 === $i ? ' aria-current="true"' : '' ) . '><span></span></button>';
+	}
+
+	$html .= '<button type="button" class="hero-slideshow__arrow" data-hss-next aria-label="' . esc_attr__( 'Immagine successiva', 'slug-theme' ) . '">' . starter_slideshow_icon( 'next' ) . '</button>';
+	$html .= '</div>';
+
+	return $html;
 }
