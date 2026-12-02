@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function starter_compat_tested() {
 	return array(
 		'WordPress'   => '7.1',
-		'WooCommerce' => '11.2',
+		'WooCommerce' => '11.3',
 	);
 }
 
