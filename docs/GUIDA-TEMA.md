@@ -572,7 +572,7 @@ Le immagini diventano **WebP** in automatico; gli script del tema non bloccano i
 
 ### Privacy in una finestra
 
-Nei moduli di Contact Form 7 il link *Privacy Policy* accanto alla casella di accettazione **si apre in una finestra** sopra la pagina (come Iubenda), senza far perdere il modulo compilato. Il testo viene letto dalla pagina Privacy stessa, quindi è sempre quello pubblicato; si chiude con la X, con Esc o cliccando fuori. Vale per tutti i moduli, anche quelli già fatti: basta che il link sia dentro la casella di accettazione. Per aprire in una finestra un altro link (della stessa pagina web) aggiungi l'attributo `data-starter-popup`; per **non** farlo su un link della casella aggiungi `data-starter-popup-off`. Senza JavaScript, o se la pagina non si legge, il link apre la pagina in un'altra scheda.
+Nei moduli di Contact Form 7 il link *Privacy Policy* accanto alla casella di accettazione **si apre in una finestra** sopra la pagina (come Iubenda), senza far perdere il modulo compilato. Il testo viene letto dalla pagina Privacy stessa, quindi è sempre quello pubblicato; si chiude con la X, con Esc o cliccando fuori. Vale per tutti i moduli, anche quelli già fatti: basta che il link sia dentro la casella di accettazione. Per aprire in una finestra un altro link (della stessa pagina web) aggiungi l'attributo `data-starter-popup`; per **non** farlo su un link della casella aggiungi `data-starter-popup-off`. Un tema figlio che ha già una finestra sua (link con un attributo `data-qualcosa-popup`) la mantiene: il tema non ne apre una seconda. Senza JavaScript, o se la pagina non si legge, il link apre la pagina in un'altra scheda.
 
 ### Moduli e Flamingo
 

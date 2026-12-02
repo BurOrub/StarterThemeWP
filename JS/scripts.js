@@ -1928,6 +1928,11 @@
 				return;
 			}
 
+			// Un tema figlio che ha già la sua finestra (link con un proprio attributo data-xxx-popup) la tiene: qui non se ne apre una seconda.
+			if ( link.getAttributeNames().some( function ( name ) { return /^data-.+-popup$/.test( name ) && 'data-starter-popup' !== name; } ) ) {
+				return;
+			}
+
 			event.preventDefault();
 			opener = link;
 
