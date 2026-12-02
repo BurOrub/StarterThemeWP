@@ -99,6 +99,21 @@ function starter_update_latest_release( $force = false ) {
 	return $release;
 }
 
+/**
+ * Vero se questa è una copia di lavoro da proteggere: la cartella del tema contiene un repository git E il sito è in locale
+ * (indirizzo .local, .test, .localhost, localhost, 127.0.0.1, oppure ambiente "local" o "development").
+ * Un sito online installato con "git clone" ha anch'esso la cartella .git, ma lì l'aggiornamento di WordPress va fatto: sostituisce la
+ * cartella e il repository sparisce, senza danni. Si può forzare la scelta con il filtro starter_update_is_dev_copy.
+ */
+function starter_update_is_dev_copy() {
+	$has_git = is_dir( get_template_directory() . '/.git' );
+	$host    = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	$local   = (bool) preg_match( '/(^localhost$|^127\.|\.local$|\.test$|\.localhost$|\.ddev\.site$)/', $host )
+		|| in_array( wp_get_environment_type(), array( 'local', 'development' ), true );
+
+	return (bool) apply_filters( 'starter_update_is_dev_copy', $has_git && $local, $has_git, $local );
+}
+
 /* Dice a WordPress qual è l'ultima versione del padre: se è più nuova compare la notifica di aggiornamento, altrimenti il tema risulta aggiornato. */
 add_filter(
 	'pre_set_site_transient_update_themes',
@@ -107,8 +122,8 @@ add_filter(
 			return $transient;
 		}
 
-		// Copia di sviluppo (c'è .git): l'aggiornamento sostituirebbe la cartella e cancellerebbe il repository.
-		if ( is_dir( get_template_directory() . '/.git' ) ) {
+		// Copia di sviluppo: l'aggiornamento sostituirebbe la cartella e cancellerebbe il repository.
+		if ( starter_update_is_dev_copy() ) {
 			return $transient;
 		}
 
