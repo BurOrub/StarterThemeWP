@@ -1,6 +1,6 @@
 # Starter Theme · Documentazione
 
-*Versione del tema 1.0.9 · aggiornata al 2 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
+*Versione del tema 1.0.10 · aggiornata al 2 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
 
 
 # Benvenuto
@@ -213,7 +213,9 @@ Il tema e i due plugin controllano da soli, ogni 6 ore, l'ultima release su GitH
 - Si possono attivare anche gli **aggiornamenti automatici** dalla pagina dei temi e dei plugin.
 - Per escludere un sito dai controlli: nel suo `wp-config.php` si imposta il repository vuoto (`STARTER_UPDATE_REPO`, `STARTER_LIVE_UPDATE_REPO`, `STARTER_SECURITY_UPDATE_REPO`).
 
-> **Attenzione.** Su un sito di **sviluppo** il cui tema è una cartella con un repository Git (`.git`), la notifica non compare di proposito: un aggiornamento sostituirebbe l'intera cartella e cancellerebbe il repository.
+- **Se non vedi l'aggiornamento:** apri **Strumenti → Salute del sito** e guarda il controllo **Aggiornamenti del tema da GitHub**. Dice se il collegamento funziona, quale versione ha trovato su GitHub, quando ha controllato l'ultima volta e, se qualcosa non va, perché (GitHub che non risponde, copia di lavoro protetta). Il controllo si rifà da solo ogni poche ore; il pulsante *Controlla di nuovo* lo fa subito.
+
+> **Attenzione.** Sulla **copia di lavoro in locale** (cartella del tema con un repository Git, `.git`, su un sito `.local`, `.test` o `localhost`) la notifica non compare di proposito: un aggiornamento sostituirebbe l'intera cartella e cancellerebbe il repository. Un sito **online** installato con `git clone` si aggiorna invece normalmente.
 
 ## 1.9 La skill per Claude (facoltativa)
 

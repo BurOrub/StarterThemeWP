@@ -64,6 +64,18 @@ function starter_update_latest_release( $force = false ) {
 	if ( ! is_array( $data ) || empty( $data['tag_name'] ) ) {
 		set_transient( $key, 'errore', 30 * MINUTE_IN_SECONDS );
 
+		// Serve a Strumenti → Salute del sito per dire perché GitHub non ha risposto (es. troppe richieste dallo stesso indirizzo: codice 403).
+		update_option(
+			'starter_update_status',
+			array(
+				'time'  => time(),
+				'ok'    => false,
+				'code'  => is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response ),
+				'error' => is_wp_error( $response ) ? $response->get_error_message() : '',
+			),
+			false
+		);
+
 		return false;
 	}
 
@@ -95,6 +107,16 @@ function starter_update_latest_release( $force = false ) {
 	);
 
 	set_transient( $key, $release, 6 * HOUR_IN_SECONDS );
+	update_option(
+		'starter_update_status',
+		array(
+			'time'    => time(),
+			'ok'      => true,
+			'code'    => 200,
+			'version' => $release['version'],
+		),
+		false
+	);
 
 	return $release;
 }
@@ -223,3 +245,105 @@ add_action(
 	10,
 	2
 );
+
+/**
+ * Strumenti → Salute del sito → "Aggiornamenti del tema da GitHub": dice se il collegamento funziona, quale versione ha trovato
+ * e, se non vedi l'aggiornamento, perché (copia di lavoro protetta, GitHub che non risponde, controllo non ancora rifatto).
+ */
+add_filter(
+	'site_status_tests',
+	function ( $tests ) {
+		$tests['direct']['starter_updates'] = array(
+			'label' => __( 'Aggiornamenti del tema da GitHub', 'slug-theme' ),
+			'test'  => 'starter_update_health_test',
+		);
+
+		return $tests;
+	}
+);
+
+function starter_update_health_test() {
+	$result = array(
+		'label'       => __( 'Gli aggiornamenti del tema da GitHub funzionano', 'slug-theme' ),
+		'status'      => 'good',
+		'badge'       => array(
+			'label' => __( 'Tema', 'slug-theme' ),
+			'color' => 'blue',
+		),
+		'description' => '',
+		'actions'     => '<p><a href="' . esc_url( admin_url( 'update-core.php?force-check=1' ) ) . '">' . esc_html__( 'Controlla di nuovo gli aggiornamenti', 'slug-theme' ) . '</a></p>',
+		'test'        => 'starter_updates',
+	);
+
+	$repo      = starter_update_repo();
+	$installed = (string) wp_get_theme( get_template() )->get( 'Version' );
+	$lines     = array();
+
+	if ( '' === $repo ) {
+		$result['label']       = __( 'Gli aggiornamenti del tema da GitHub sono spenti', 'slug-theme' );
+		$result['description'] = '<p>' . esc_html__( 'Nessun repository GitHub è impostato: il tema funziona normalmente, senza notifiche di aggiornamento.', 'slug-theme' ) . '</p>';
+
+		return $result;
+	}
+
+	/* translators: 1: repository GitHub (utente/repo), 2: versione installata. */
+	$lines[] = sprintf( __( 'Repository: %1$s. Versione installata: %2$s.', 'slug-theme' ), $repo, $installed );
+
+	if ( starter_update_is_dev_copy() ) {
+		$result['label']       = __( 'Copia di lavoro: le notifiche di aggiornamento sono nascoste di proposito', 'slug-theme' );
+		$result['description'] = '<p>' . esc_html( implode( ' ', $lines ) ) . '</p><p>' . esc_html__( 'La cartella del tema contiene un repository git e il sito è in locale: un aggiornamento di WordPress sostituirebbe la cartella e cancellerebbe il repository. Su un sito online la notifica compare normalmente.', 'slug-theme' ) . '</p>';
+
+		return $result;
+	}
+
+	$release = starter_update_latest_release();
+	$status  = (array) get_option( 'starter_update_status', array() );
+	$when    = ! empty( $status['time'] ) ? wp_date( 'j F Y, H:i', (int) $status['time'] ) : '';
+
+	if ( ! $release ) {
+		$code = isset( $status['code'] ) ? (int) $status['code'] : 0;
+
+		$result['status'] = 'recommended';
+		$result['label']  = __( 'Il sito non riesce a leggere le release su GitHub', 'slug-theme' );
+
+		if ( 403 === $code || 429 === $code ) {
+			$why = __( 'GitHub ha risposto con troppe richieste dallo stesso indirizzo (succede su alcuni hosting condivisi). Riprova tra un po\': il controllo si ripete da solo.', 'slug-theme' );
+		} elseif ( 404 === $code ) {
+			$why = __( 'Il repository non esiste o non ha ancora nessuna release.', 'slug-theme' );
+		} elseif ( ! empty( $status['error'] ) ) {
+			/* translators: %s: messaggio di errore della connessione. */
+			$why = sprintf( __( 'Connessione a GitHub non riuscita: %s', 'slug-theme' ), $status['error'] );
+		} else {
+			$why = __( 'Nessuna risposta valida da GitHub.', 'slug-theme' );
+		}
+
+		$lines[] = $why;
+
+		if ( $when ) {
+			/* translators: %s: data e ora. */
+			$lines[] = sprintf( __( 'Ultimo tentativo: %s.', 'slug-theme' ), $when );
+		}
+
+		$result['description'] = '<p>' . esc_html( implode( ' ', $lines ) ) . '</p>';
+
+		return $result;
+	}
+
+	/* translators: %s: versione trovata su GitHub. */
+	$lines[] = sprintf( __( 'Ultima versione su GitHub: %s.', 'slug-theme' ), $release['version'] );
+
+	if ( $when ) {
+		/* translators: %s: data e ora. */
+		$lines[] = sprintf( __( 'Controllo fatto il %s (si ripete da solo ogni poche ore).', 'slug-theme' ), $when );
+	}
+
+	if ( version_compare( $release['version'], $installed, '>' ) ) {
+		$result['status']      = 'recommended';
+		$result['label']       = __( 'C\'è una versione nuova del tema', 'slug-theme' );
+		$result['description'] = '<p>' . esc_html( implode( ' ', $lines ) ) . '</p><p>' . esc_html__( 'Aggiornala da Bacheca → Aggiornamenti. Se non vedi il pulsante, premi "Controlla di nuovo".', 'slug-theme' ) . '</p>';
+	} else {
+		$result['description'] = '<p>' . esc_html( implode( ' ', $lines ) ) . '</p><p>' . esc_html__( 'Il tema è aggiornato.', 'slug-theme' ) . '</p>';
+	}
+
+	return $result;
+}
