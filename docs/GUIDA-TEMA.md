@@ -1,6 +1,6 @@
 # Starter Theme · Documentazione
 
-*Versione del tema 1.0.10 · aggiornata al 2 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
+*Versione del tema 1.0.11 · aggiornata al 2 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
 
 
 # Benvenuto
@@ -206,12 +206,12 @@ Una checklist per partire con il sito nuovo, nell'ordine più comodo.
 
 ## 1.8 Gli aggiornamenti
 
-Il tema e i due plugin controllano da soli, ogni 6 ore, l'ultima release su GitHub. Quando ce n'è una più nuova, WordPress mostra la **notifica normale** in **Bacheca → Aggiornamenti** e nella pagina dei Temi o dei Plugin, con il pulsante **Aggiorna**.
+Il tema e i tre plugin Starter (Blocks, Live, Security) controllano da soli, ogni 6 ore, l'ultima release su GitHub. Quando ce n'è una più nuova, WordPress mostra la **notifica normale** in **Bacheca → Aggiornamenti** e nella pagina dei Temi o dei Plugin, con il pulsante **Aggiorna**.
 
 - **Si aggiorna il padre**, non il figlio: le personalizzazioni del sito restano intatte.
 - Per forzare subito il controllo: **Bacheca → Aggiornamenti** e *Controlla di nuovo*.
 - Si possono attivare anche gli **aggiornamenti automatici** dalla pagina dei temi e dei plugin.
-- Per escludere un sito dai controlli: nel suo `wp-config.php` si imposta il repository vuoto (`STARTER_UPDATE_REPO`, `STARTER_LIVE_UPDATE_REPO`, `STARTER_SECURITY_UPDATE_REPO`).
+- Per escludere un sito dai controlli: nel suo `wp-config.php` si imposta il repository vuoto (`STARTER_UPDATE_REPO`, `STARTER_BLOCKS_UPDATE_REPO`, `STARTER_LIVE_UPDATE_REPO`, `STARTER_SECURITY_UPDATE_REPO`).
 
 - **Se non vedi l'aggiornamento:** apri **Strumenti → Salute del sito** e guarda il controllo **Aggiornamenti del tema da GitHub**. Dice se il collegamento funziona, quale versione ha trovato su GitHub, quando ha controllato l'ultima volta e, se qualcosa non va, perché (GitHub che non risponde, copia di lavoro protetta). Il controllo si rifà da solo ogni poche ore; il pulsante *Controlla di nuovo* lo fa subito.
 
