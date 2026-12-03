@@ -190,6 +190,7 @@ function starter_blog_featured_post() {
 		'posts_per_page'      => 1,
 		'ignore_sticky_posts' => true,
 		'no_found_rows'       => true,
+		'suppress_filters'    => false, // get_posts() li salta di default: serve perché WPML limiti l'articolo alla lingua corrente.
 	);
 
 	if ( $cat ) {

@@ -101,7 +101,7 @@ function starter_shop_filters() {
 
 			$filters[ $attribute->attribute_name ] = array(
 				'type'     => 'tax_checkbox',
-				'label'    => $attribute->attribute_label,
+				'label'    => wc_attribute_label( $taxonomy ), // Passa dal filtro di WooCommerce: con WPML l'etichetta è tradotta.
 				'taxonomy' => $taxonomy,
 				'options'  => $options,
 				'any'      => __( 'Qualsiasi', 'slug-theme' ),

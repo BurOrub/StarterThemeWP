@@ -68,6 +68,12 @@ Without `CSS/dist` and `JS/dist` the theme uses the source files (`CSS/*.css`, `
 
 The workflow in `.github/workflows/release.yml` checks that tag and `Version:` match, compiles CSS and JS, builds `starter-theme.zip` (folder `starter-theme/`, without development tools) and attaches it to the release, together with `starter-pacchetto-completo.zip` (theme + latest child theme).
 
+## Multilingual shops (WPML + WooCommerce)
+
+After translating a variable product (for example "with / without chain") the translation does **not** inherit the pre-selected option. Without it the *Add to cart* button stays blocked ("Please select some product option…") until the visitor picks a value. Copy `_default_attributes` from the original product to every translation (the value must be the translated one), and check that stock (`_stock`, `_manage_stock`, `_stock_status`) is the same: WooCommerce Multilingual then keeps stock in sync between languages.
+
+On translated pages the theme (`inc/wpml.php`) shows the alt text, title and caption of the image's WPML copy in the current language, even where the page points to the original image. Alt texts written by hand inside a page are left as they are.
+
 ## Documentation
 
 In the [`docs/`](docs) folder (Italian):
@@ -142,6 +148,10 @@ Senza `CSS/dist` e `JS/dist` il tema usa i file sorgente (`CSS/*.css`, `JS/scrip
 3. `git push origin main v1.2.3`.
 
 L'automazione in `.github/workflows/release.yml` controlla che tag e `Version:` coincidano, compila CSS e JS, crea `starter-theme.zip` (cartella `starter-theme/`, senza strumenti di sviluppo) e lo allega alla release, insieme a `starter-pacchetto-completo.zip` (tema + ultimo tema figlio).
+
+### Negozi multilingua (WPML + WooCommerce)
+
+Dopo aver tradotto un prodotto variabile (per esempio "con / senza catenina") la traduzione **non** eredita l'opzione preselezionata. Senza, il pulsante *Aggiungi al carrello* resta bloccato ("Seleziona le opzioni…") finché il visitatore non sceglie un valore. Copia `_default_attributes` dal prodotto originale a ogni traduzione (con il valore tradotto) e controlla che lo stock (`_stock`, `_manage_stock`, `_stock_status`) sia uguale: poi WooCommerce Multilingual lo mantiene sincronizzato tra le lingue.
 
 ### Documentazione
 

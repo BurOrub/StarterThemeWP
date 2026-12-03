@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Evita accesso diretto al file.
 }
 
-define( 'STARTER_THEME_VERSION', '1.0.11' );
+define( 'STARTER_THEME_VERSION', '1.0.12' );
 
 /* Modulo prestazioni (WebP, preload, pulizia head): un file dedicato in inc/. */
 require_once get_template_directory() . '/inc/performance.php';
@@ -23,6 +23,9 @@ require_once get_template_directory() . '/inc/icons.php';
 require_once get_template_directory() . '/inc/block-helpers.php';
 require_once get_template_directory() . '/inc/whatsapp.php';
 require_once get_template_directory() . '/inc/block-options.php';
+
+/* Aiuti per i siti multilingua con WPML (non fanno nulla senza WPML). */
+require_once get_template_directory() . '/inc/wpml.php';
 
 /* Moduli del tema: shop (WooCommerce, preferiti, filtri), blog, breadcrumb, CF7, pagine di base. Ognuno è inerte se il plugin relativo non c'è. */
 require_once get_template_directory() . '/inc/woocommerce.php';

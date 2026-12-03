@@ -22,7 +22,7 @@ function starter_wishlist_url() {
 
 	// Pagina scelta assente (es. eliminata): ripiego sulla pagina con indirizzo /preferiti/.
 	if ( ! $page ) {
-		$page = get_page_by_path( 'preferiti' );
+		$page = function_exists( 'starter_page_by_path' ) ? starter_page_by_path( 'preferiti' ) : get_page_by_path( 'preferiti' );
 	}
 
 	if ( ! $page || 'publish' !== $page->post_status ) {
