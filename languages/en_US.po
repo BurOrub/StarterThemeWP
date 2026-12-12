@@ -204,7 +204,7 @@ msgstr "Features"
 msgid "Caricamento"
 msgstr "Loading"
 
-#: functions.php inc/acf-field-icon.php
+#: functions.php
 msgid "Caricamento…"
 msgstr "Loading…"
 
@@ -212,7 +212,7 @@ msgstr "Loading…"
 msgid "Carrello"
 msgstr "Cart"
 
-#: inc/acf-blocks-extra.php inc/blog.php inc/shop-filters.php
+#: inc/blog.php inc/shop-filters.php
 msgid "Categoria"
 msgstr "Category"
 
@@ -265,7 +265,7 @@ msgstr "Search for a product, a page or a post"
 msgid "Cerca una pagina o un articolo"
 msgstr "Search for a page or a post"
 
-#: footer.php inc/acf-field-icon.php inc/blog.php
+#: footer.php inc/blog.php
 msgid "Chiudi"
 msgstr "Close"
 
@@ -330,7 +330,7 @@ msgstr "Contact us"
 msgid "Contattami"
 msgstr "Contact me"
 
-#: functions.php inc/acf-blocks-extra.php inc/demo-content.php
+#: functions.php inc/demo-content.php
 msgid "Contatti"
 msgstr "Contact"
 
@@ -414,7 +414,6 @@ msgstr "Filters"
 msgid "Filtri e ricerca"
 msgstr "Filters and search"
 
-#: inc/acf-blocks-extra.php
 msgid "Foto"
 msgstr "Photos"
 
@@ -492,7 +491,7 @@ msgstr "Featured · %s"
 msgid "In sintesi"
 msgstr "At a glance"
 
-#: inc/acf-blocks.php template-parts/mappa/render.php
+#: template-parts/mappa/render.php
 msgid "Indicazioni stradali"
 msgstr "Get directions"
 
@@ -514,7 +513,6 @@ msgstr "Start typing…"
 msgid "Inserisci un indirizzo PEC valido."
 msgstr "Enter a valid PEC address."
 
-#: inc/acf-blocks-extra.php
 msgid "Instagram"
 msgstr "Instagram"
 
@@ -546,7 +544,7 @@ msgstr "Read more"
 msgid "Lingua: %s"
 msgstr "Language: %s"
 
-#: inc/acf-blocks.php inc/portfolio.php template-parts/footer/footer-style-4.php
+#: inc/portfolio.php template-parts/footer/footer-style-4.php
 msgid "Link"
 msgstr "Link"
 
@@ -558,7 +556,6 @@ msgstr "Legal links"
 msgid "Locali"
 msgstr "Rooms"
 
-#: inc/acf-blocks.php
 msgid "Mappa"
 msgstr "Map"
 
@@ -641,7 +638,7 @@ msgstr "No condominium fees"
 msgid "No"
 msgstr "No"
 
-#: inc/acf-blocks.php inc/portfolio.php
+#: inc/portfolio.php
 msgid "Nome"
 msgstr "Name"
 
@@ -649,7 +646,6 @@ msgstr "Name"
 msgid "Nome del prodotto…"
 msgstr "Product name…"
 
-#: inc/acf-blocks-extra.php
 msgid "Nome e cognome"
 msgstr "Full name"
 
@@ -685,7 +681,7 @@ msgstr "PEC"
 msgid "Pagina non trovata"
 msgstr "Page not found"
 
-#: functions.php inc/acf-blocks-extra.php template-parts/progetti/render.php
+#: functions.php template-parts/progetti/render.php
 msgid "Paginazione"
 msgstr "Pagination"
 
@@ -733,11 +729,11 @@ msgstr "Floor"
 msgid "Piscina"
 msgstr "Swimming pool"
 
-#: inc/acf-blocks-extra.php inc/shop-filters.php
+#: inc/shop-filters.php
 msgid "Più recenti"
 msgstr "Latest"
 
-#: inc/acf-blocks-extra.php inc/shop-filters.php
+#: inc/shop-filters.php
 msgid "Più venduti"
 msgstr "Best selling"
 
@@ -821,7 +817,7 @@ msgstr "Price: low to high"
 msgid "Privacy"
 msgstr "Privacy"
 
-#: inc/acf-blocks-extra.php inc/search.php woocommerce/archive-product.php
+#: inc/search.php woocommerce/archive-product.php
 msgid "Prodotti"
 msgstr "Products"
 
@@ -853,7 +849,6 @@ msgstr "Previous review"
 msgid "Recensione successiva"
 msgstr "Next review"
 
-#: inc/acf-blocks.php
 msgid "Recensioni"
 msgstr "Reviews"
 
@@ -898,7 +893,7 @@ msgstr "Search results"
 msgid "Risultati per “%s”"
 msgstr "Results for “%s”"
 
-#: inc/acf-blocks-extra.php inc/portfolio.php
+#: inc/portfolio.php
 msgid "Ruolo"
 msgstr "Role"
 
@@ -945,11 +940,11 @@ msgstr "Follow us on %s"
 msgid "Semi abitabile"
 msgstr "Semi eat-in"
 
-#: inc/acf-blocks-extra.php inc/starter-pages.php template-parts/elenco-servizi/render.php
+#: inc/starter-pages.php template-parts/elenco-servizi/render.php
 msgid "Servizi"
 msgstr "Services"
 
-#: functions.php inc/acf-blocks-extra.php inc/acf-blocks.php
+#: functions.php
 msgid "Sfondo"
 msgstr "Background"
 
@@ -1040,7 +1035,7 @@ msgstr "Panoramic terrace"
 msgid "Terrazzo"
 msgstr "Terrace"
 
-#: functions.php inc/acf-blocks-extra.php inc/acf-blocks.php
+#: functions.php
 msgid "Testo"
 msgstr "Text"
 
@@ -1048,7 +1043,7 @@ msgstr "Text"
 msgid "Ti interessa questo immobile?"
 msgstr "Interested in this property?"
 
-#: inc/acf-blocks-extra.php inc/portfolio.php
+#: inc/portfolio.php
 msgid "Tipo"
 msgstr "Type"
 
@@ -1086,7 +1081,7 @@ msgstr "3D virtual tour: %s"
 msgid "Trattativa riservata"
 msgstr "Price on request"
 
-#: inc/acf-field-icon.php inc/modules/immobili/immobili-filters.php inc/shop-filters.php
+#: inc/modules/immobili/immobili-filters.php inc/shop-filters.php
 msgid "Tutte"
 msgstr "All"
 
@@ -1098,7 +1093,7 @@ msgstr "All"
 msgid "Tutti i progetti"
 msgstr "All projects"
 
-#: inc/acf-blocks-extra.php sidebar-blog.php
+#: sidebar-blog.php
 msgid "Ultimi articoli"
 msgstr "Latest posts"
 
@@ -1121,7 +1116,7 @@ msgstr "Skip to content"
 msgid "Vedi tutti i risultati"
 msgstr "See all results"
 
-#: inc/acf-blocks-extra.php inc/modules/immobili/templates/single-immobile.php inc/portfolio.php
+#: inc/modules/immobili/templates/single-immobile.php inc/portfolio.php
 msgid "Video"
 msgstr "Video"
 

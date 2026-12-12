@@ -249,23 +249,6 @@ add_filter(
 	3
 );
 
-/* Campi immagine di ACF (blocchi del tema). */
-add_filter(
-	'acf/load_attachment',
-	function ( $response ) {
-		$translated = empty( $response['ID'] ) ? null : starter_translated_attachment( $response['ID'] );
-
-		if ( $translated ) {
-			$response['alt']         = starter_attachment_alt( $translated->ID );
-			$response['title']       = $translated->post_title;
-			$response['caption']     = $translated->post_excerpt;
-			$response['description'] = $translated->post_content;
-		}
-
-		return $response;
-	}
-);
-
 /* Didascalie (gallerie delle collezioni). */
 add_filter(
 	'wp_get_attachment_caption',

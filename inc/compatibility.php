@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /* Versioni con cui il tema è stato provato (maggiore.minore). */
 function starter_compat_tested() {
 	return array(
-		'WordPress'   => '7.1',
+		'WordPress'   => '7.2',
 		'WooCommerce' => '11.3',
 	);
 }

@@ -162,7 +162,9 @@ function starter_demo_image( $label, $color_index = 0, $width = 1200, $height = 
 	ob_start();
 	imagepng( $img );
 	$png = ob_get_clean();
-	imagedestroy( $img );
+	if ( PHP_VERSION_ID < 80000 ) {
+		imagedestroy( $img ); // Dal PHP 8.0 non fa nulla (e dal 8.5 è deprecata).
+	}
 
 	$upload = wp_upload_bits( 'demo-' . sanitize_title( $label ) . '-' . wp_generate_password( 4, false ) . '.png', null, $png );
 

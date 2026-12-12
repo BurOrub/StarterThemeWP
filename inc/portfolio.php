@@ -256,7 +256,7 @@ function starter_portfolio_margin_choices( $prefix ) {
 
 /**
  * Opzioni delle card (categorie, riassunto e cliente, video, animazione logo, colori) lette da una sorgente: i campi del blocco "Elenco progetti"
- * ('get_field') oppure le opzioni del tema per gli "Altri progetti" (vedi starter_portfolio_related_get()). $get riceve il nome del campo
+ * (`starter_bf`) oppure le opzioni del tema per gli "Altri progetti" (vedi starter_portfolio_related_get()). $get riceve il nome del campo
  * (gli stessi nomi dei campi del blocco) e restituisce il valore, o null se non è mai stato impostato: allora valgono i predefiniti.
  * Restituisce: cats (stile), cats_opts, titles, video, reveal, style (variabili CSS dei colori delle categorie).
  */
@@ -1229,7 +1229,7 @@ function starter_portfolio_related_defaults() {
 	);
 }
 
-/* Legge un'opzione delle card degli "Altri progetti" (stessa firma di get_field, da passare a starter_portfolio_card_config()). */
+/* Legge un'opzione delle card degli "Altri progetti" (stessa firma di starter_bf, da passare a starter_portfolio_card_config()). */
 function starter_portfolio_related_get( $name ) {
 	$defaults = starter_portfolio_related_defaults();
 
@@ -1587,11 +1587,13 @@ function starter_portfolio_demo() {
 		}
 
 		if ( ! empty( $project['video'] ) ) {
-			update_field( 'field_stpd_video', (int) $project['video'], $id );
+			update_post_meta( $id, 'progetto_video', (int) $project['video'] );
+			update_post_meta( $id, '_progetto_video', 'field_stpd_video' );
 		}
 
 		// Testo sotto il titolo (contesto editoriale): un breve esempio con il nome del cliente.
-		update_field( 'field_stpd_testo', sprintf( "%s ci ha chiesto un progetto chiaro e coerente su ogni canale.\nAbbiamo lavorato insieme per definire una direzione semplice da usare ogni giorno: ecco come è andata.", $project['title'] ), $id );
+		update_post_meta( $id, 'progetto_testo', sprintf( "%s ci ha chiesto un progetto chiaro e coerente su ogni canale.\nAbbiamo lavorato insieme per definire una direzione semplice da usare ogni giorno: ecco come è andata.", $project['title'] ) );
+		update_post_meta( $id, '_progetto_testo', 'field_stpd_testo' );
 
 		++$n;
 	}
