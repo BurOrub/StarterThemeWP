@@ -1222,3 +1222,19 @@ msgid "e altro %d prodotto"
 msgid_plural "e altri %d prodotti"
 msgstr[0] "and %d more product"
 msgstr[1] "and %d more products"
+
+#: inc/checkout-turnstile.php
+msgid "Controllo di sicurezza non superato. Ricarica la pagina e riprova; se il problema continua, contattaci."
+msgstr "Security check failed. Please reload the page and try again; if the problem persists, contact us."
+
+#: functions.php
+msgid "Antispam"
+msgstr "Anti-spam"
+
+#: functions.php
+msgid "Cloudflare Turnstile anche sugli ordini"
+msgstr "Cloudflare Turnstile on orders too"
+
+#: functions.php
+msgid "Usa le chiavi di Contatto → Integrazione. Dopo averlo attivato fai un ordine di prova con ogni metodo di pagamento."
+msgstr "Uses the keys in Contact → Integration. After enabling it, place a test order with each payment method."

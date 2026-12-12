@@ -47,6 +47,36 @@ add_filter(
 	}
 );
 
+/*
+ * Cloudflare Turnstile (se attivato in Contatto → Integrazione): Contact Form 7 mette il riquadro in cima al modulo;
+ * qui va subito prima del pulsante di invio. Se nel modulo c'è il tag [turnstile], resta dove è stato scritto.
+ */
+add_filter(
+	'wpcf7_form_elements',
+	function ( $html ) {
+		$form = class_exists( 'WPCF7_ContactForm' ) ? WPCF7_ContactForm::get_current() : null;
+
+		if ( ! $form || $form->scan_form_tags( array( 'type' => 'turnstile' ) ) ) {
+			return $html;
+		}
+
+		if ( ! preg_match( '#<div[^>]*class="wpcf7-turnstile cf-turnstile"[^>]*></div>\s*#', $html, $widget ) ) {
+			return $html;
+		}
+
+		$without = str_replace( $widget[0], '', $html );
+
+		if ( ! preg_match_all( '#<(?:input|button)\b[^>]*type=["\']submit["\'][^>]*>#i', $without, $submit, PREG_OFFSET_CAPTURE ) ) {
+			return $html;
+		}
+
+		$last = end( $submit[0] );
+
+		return substr_replace( $without, trim( $widget[0] ), $last[1], 0 );
+	},
+	20 // Dopo Contact Form 7, che aggiunge il riquadro con priorità 10.
+);
+
 /* Spam se la trappola è compilata o l'orario firmato manca, non è valido o è troppo recente. */
 add_filter(
 	'wpcf7_spam',

@@ -1,6 +1,6 @@
 # Starter Theme · Documentazione
 
-*Versione del tema 1.0.11 · aggiornata al 2 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
+*Versione del tema 1.0.13 · aggiornata al 2 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
 
 
 # Benvenuto
@@ -296,6 +296,7 @@ Per creare un **sottomenu**, nell'editor del menu trascina una voce leggermente 
 | **Scroll fluido** | Rende lo scorrimento più morbido. Si spegne da solo per chi ha impostato "riduci le animazioni" sul dispositivo. |
 | **SVG come vettori** | Gli SVG entrano nell'HTML e si colorano con il CSS. |
 | **Paginazione: allineamento** | Sinistra, centro o destra: vale per tutte le paginazioni (blog, shop, portfolio, immobili). |
+| **Antispam (Cloudflare Turnstile)** | Le due chiavi di Turnstile (*chiave del sito* e *chiave segreta*, da dash.cloudflare.com → Turnstile) si inseriscono **qui una volta sola**: salvando, il tema le copia anche in Contact Form 7, così i moduli le usano senza altri passaggi (il riquadro sta subito prima del pulsante di invio). Se le chiavi erano già in Contact Form 7 e qui i campi sono vuoti, alla prima apertura della bacheca vengono importate una volta sola. Due caselle le usano anche per **gli ordini del negozio** (spenta di partenza: dopo l'attivazione fai un ordine di prova con ogni metodo di pagamento) e per la **pagina di accesso di WordPress** (accesso, registrazione e "password dimenticata"). Senza le due chiavi inserite qui la pagina di accesso non mostra e non controlla niente. Se Cloudflare non risponde o la chiave segreta è sbagliata, la pagina di accesso lascia passare; in emergenza si spegne con `define( 'STARTER_TURNSTILE_LOGIN_OFF', true );` in wp-config.php. |
 | **Social** | Sette indirizzi (Instagram, LinkedIn, Facebook, X, YouTube, TikTok, Substack) e fino a 5 **icone personalizzate**. Campo vuoto = icona nascosta. |
 | **Bordi del sito** | Arrotondamento di card, tab, immagini, riquadri e campi: nessuno, piccoli, medi (di base 20 px), grandi, molto grandi o un valore tuo. Vale in tutto il sito, anche dentro i blocchi, tranne i pulsanti (che hanno la loro opzione). |
 | **Briciole di pane** | Mostra o nasconde il percorso *Home / pagina*; si scelgono lo stile (nel titolo della pagina o in una fascia sotto l'header). Usano Yoast SEO se è presente. |

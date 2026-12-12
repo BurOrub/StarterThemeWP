@@ -8,6 +8,8 @@ Classic (non-block) WordPress theme built as a base for new sites: lightweight, 
 - Requires WordPress 6.4+ and PHP 7.4+
 - The interface and the documentation in `docs/` are in Italian.
 
+> **To install, download the zip from the [Releases](https://github.com/BurOrub/StarterThemeWP/releases/latest) page (section *Assets*), not with the green *Code → Download ZIP* button.** The automatic zip puts the theme in a folder called `StarterThemeWP-main`, and the child theme looks for the parent in a folder called exactly `starter-theme`. If you already installed it that way, activate the theme and click **Correggi il nome** in the notice that appears in the admin (it renames the folder to `starter-theme` and keeps the theme and its options), or rename the folder yourself in `wp-content/themes/` (File Manager or FTP).
+
 ## What's included
 
 | Area | Content |
@@ -15,6 +17,7 @@ Classic (non-block) WordPress theme built as a base for new sites: lightweight, 
 | Options | *Customize → Options* panel: general (with optional site-wide password protection), typography (custom variable fonts with weight ranges), colors, header (5 versions, including transparent-over-hero *Essential*), footer (6 styles, each zone composed from a dropdown of components), buttons, announcement bar, custom code, blog, shop, performance, modules |
 | Blocks | Gutenberg blocks of the Starter Blocks plugin (heroes including a full-height slideshow with slow zoom, slider, side-by-side sections, reviews, team, map, blog, products...) |
 | Legal & cookies | Ready-to-complete Privacy and Cookie policy pages (Italian, GDPR), one-click CookieYes setup (site colors, categories, Google Analytics / Clarity cookies with script blocking), privacy policy opening in a popup from forms, Contact Form 7 forms ready for Flamingo |
+| Anti-spam | Automatic honeypot on every Contact Form 7 form. With the two Cloudflare Turnstile keys entered once in *Options → General → Anti-spam* (copied automatically to Contact Form 7) the widget sits right before the submit button; two checkboxes there also protect the WordPress login page (login, register, lost password) and orders (off by default; tested with the block checkout and WooPayments, so place a test order with each payment method after enabling it) |
 | Modules | **Portfolio** and **Real estate** ("Immobili"): switched on from *Options → Moduli*; when off they are not loaded |
 | Shop | WooCommerce templates, wishlist and shared filters |
 | Performance | AVIF/WebP images, local fonts, compiled CSS and JS, optional CSS/JS merging and HTML minification |
@@ -89,6 +92,8 @@ Tema WordPress classico (non a blocchi) pensato come base per nuovi siti: legger
 - Autore: Denis Burani · Licenza: GPL v2 o successiva
 - Richiede WordPress 6.4+ e PHP 7.4+
 
+> **Per installare scarica lo zip dalla pagina [Releases](https://github.com/BurOrub/StarterThemeWP/releases/latest) (sezione *Assets*), non con il pulsante verde *Code → Download ZIP*.** Lo zip automatico mette il tema in una cartella chiamata `StarterThemeWP-main`, e il tema figlio cerca il padre in una cartella che si chiama esattamente `starter-theme`. Se l'hai già installato così: attiva il tema e premi **Correggi il nome** nell'avviso che compare in amministrazione (rinomina la cartella in `starter-theme` e mantiene tema e opzioni), oppure rinomina tu la cartella in `wp-content/themes/` (File Manager o FTP).
+
 ### Cosa include
 
 | Area | Contenuto |
@@ -96,6 +101,7 @@ Tema WordPress classico (non a blocchi) pensato come base per nuovi siti: legger
 | Opzioni | Pannello *Personalizza → Opzioni*: generale (con protezione del sito con password), tipografia (font variabili caricati da te, con intervalli di peso), colori, header (5 versioni, tra cui *Essential*, trasparente sopra la hero), footer (6 stili, ogni zona si compone da un menu a tendina di componenti), pulsanti, barra annunci, codici e script, blog, shop, prestazioni, moduli |
 | Blocchi | Blocchi Gutenberg del plugin Starter Blocks (hero, anche con slideshow a tutta altezza e zoom lento, slider, sezioni affiancate, recensioni, team, mappa, blog, prodotti...) |
 | Pagine legali e cookie | Pagine Privacy e Cookie policy complete da completare (GDPR), CookieYes adattato al sito con un clic (colori, categorie, cookie di Google Analytics e Clarity con blocco degli script), informativa privacy in una finestra dai moduli, moduli Contact Form 7 pronti per Flamingo |
+| Antispam | Honeypot automatico in tutti i moduli Contact Form 7. Con le due chiavi Cloudflare Turnstile inserite una volta sola in *Opzioni → Generale → Antispam* (si copiano da sole in Contact Form 7) il riquadro sta subito prima del pulsante di invio; due caselle lì proteggono anche la pagina di accesso di WordPress (accesso, registrazione, password dimenticata) e gli ordini (spento di partenza; provato con cassa a blocchi e WooPayments, quindi dopo l'attivazione va fatto un ordine di prova con ogni metodo di pagamento) |
 | Moduli | **Portfolio** e **Immobili**: si accendono da *Opzioni → Moduli*; da spenti non vengono caricati |
 | Shop | Template WooCommerce, preferiti e filtri unificati |
 | Prestazioni | Immagini AVIF/WebP, font in locale, CSS e JS compilati, unione di CSS/JS e HTML compresso (facoltativi) |

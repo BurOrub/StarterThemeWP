@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Evita accesso diretto al file.
 }
 
-define( 'STARTER_THEME_VERSION', '1.0.12' );
+define( 'STARTER_THEME_VERSION', '1.0.13' );
 
 /* Modulo prestazioni (WebP, preload, pulizia head): un file dedicato in inc/. */
 require_once get_template_directory() . '/inc/performance.php';
@@ -41,6 +41,9 @@ require_once get_template_directory() . '/inc/search.php';
 require_once get_template_directory() . '/inc/blog.php';
 require_once get_template_directory() . '/inc/breadcrumbs.php';
 require_once get_template_directory() . '/inc/cf7.php';
+require_once get_template_directory() . '/inc/turnstile.php';
+require_once get_template_directory() . '/inc/checkout-turnstile.php';
+require_once get_template_directory() . '/inc/folder-fix.php';
 require_once get_template_directory() . '/inc/customizer-extra.php';
 require_once get_template_directory() . '/inc/modules.php';
 require_once get_template_directory() . '/inc/shop-setup.php';
@@ -837,6 +840,45 @@ function starter_customize_register( $wp_customize ) {
 				'section'  => 'starter_options_general',
 				'priority' => 200, // Dopo tutti e 5 gli slot.
 			)
+		)
+	);
+
+	// --- Titolo "Antispam" -----------------------------------------------
+	$wp_customize->add_setting(
+		'starter_heading_antispam',
+		array(
+			'sanitize_callback' => '__return_false',
+		)
+	);
+
+	$wp_customize->add_control(
+		new Starter_Customize_Heading_Control(
+			$wp_customize,
+			'starter_heading_antispam',
+			array(
+				'section'  => 'starter_options_general',
+				'label'    => __( 'Antispam', 'slug-theme' ),
+				'priority' => 210,
+			)
+		)
+	);
+
+	$wp_customize->add_setting(
+		'starter_turnstile_orders',
+		array(
+			'default'           => false,
+			'sanitize_callback' => 'starter_sanitize_checkbox',
+		)
+	);
+
+	$wp_customize->add_control(
+		'starter_turnstile_orders',
+		array(
+			'type'        => 'checkbox',
+			'section'     => 'starter_options_general',
+			'label'       => __( 'Cloudflare Turnstile anche sugli ordini', 'slug-theme' ),
+			'description' => __( 'Usa le chiavi di Turnstile inserite qui sopra. Dopo averlo attivato fai un ordine di prova con ogni metodo di pagamento.', 'slug-theme' ),
+			'priority'    => 211,
 		)
 	);
 

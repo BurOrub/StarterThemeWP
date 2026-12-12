@@ -5861,6 +5861,11 @@ body.search-open {
 	overflow: hidden;
 }
 
+/* Riquadro Cloudflare Turnstile, subito prima del pulsante di invio. */
+.wpcf7-form .wpcf7-turnstile {
+	margin: 0 0 16px;
+}
+
 :where(.wpcf7-form) {
 	position: relative;
 	display: grid;
