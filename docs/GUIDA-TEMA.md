@@ -1,6 +1,6 @@
 # Starter Theme · Documentazione
 
-*Versione del tema 1.0.14 · aggiornata al 2 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
+*Versione del tema 1.0.14 · aggiornata al 12 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
 
 
 # Benvenuto
@@ -48,7 +48,7 @@ La guida è pensata per chi conosce WordPress a livello **base o medio**: niente
 | **1 · Installazione e primi passi** | Scaricare e installare tema, tema figlio e plugin; i primi passi su un sito nuovo; aggiornamenti; la skill. |
 | **2 · Le Opzioni** | Il cuore del tema: tutte le sezioni del pannello Opzioni, una per una. |
 | **3 · I moduli (CPT)** | Portfolio, Immobili e i filtri degli elenchi: come si accendono e come si usano. |
-| **4 · I blocchi personalizzati** | I blocchi disponibili nell'editor, a cosa servono e come si impostano. |
+| **4 · I blocchi personalizzati** | I blocchi disponibili nell'editor, a cosa servono e come si impostano. L'elenco completo con i nomi dei campi è in `BLOCCHI.md` su GitHub (repository Starter Blocks). |
 
 **Come leggere i percorsi.** Le indicazioni su dove cliccare sono scritte così: **Aspetto → Personalizza → Opzioni → Generale**. Si legge: nel menu di WordPress a sinistra *Aspetto*, poi *Personalizza*, poi il pannello *Opzioni* e la sezione *Generale*.
 
@@ -68,7 +68,7 @@ La guida è pensata per chi conosce WordPress a livello **base o medio**: niente
 
 ## Cosa serve
 
-- **WordPress 6.4 o successivo** e **PHP 7.4 o successivo** (meglio una versione recente di PHP 8).
+- **WordPress 6.4 o successivo** e **PHP 7.4 o successivo** (meglio una versione recente di PHP 8). Il tema è stato provato con **WordPress 7.2**, **WooCommerce 11.3** e PHP 8.5.
 - Un **sito WordPress vuoto** su cui lavorare: in locale (per esempio con Local) o su un hosting. Il tema è pensato anche per hosting LiteSpeed come Hostinger.
 - Nessuna licenza a pagamento: i blocchi e i campi sono nel plugin **Starter Blocks**, incluso nel sistema.
 - Una ventina di minuti.
@@ -87,6 +87,8 @@ Tutto si scarica dalle pagine **Releases** dei repository su GitHub. Prendi semp
 | Skill per Claude | github.com/BurOrub/StarterSkillWP/releases/latest | `starter-theme-skill.zip` |
 
 > **Attenzione.** Non usare il pulsante verde *Code → Download ZIP* di GitHub. Quello zip non contiene il CSS e il JavaScript compilati (il tema funzionerebbe, ma più lento) e la cartella ha un nome diverso da quello giusto.
+
+> **Nota.** Se l'hai già fatto (la cartella si chiama per esempio `StarterThemeWP-main`), il tema se ne accorge: in amministrazione compare un avviso con il pulsante **Correggi il nome**, che rinomina la cartella in `starter-theme` e tiene attivo il tema con le opzioni già salvate. Se WordPress non può rinominarla, rinominala a mano con il File Manager o con FTP.
 
 ## 1.2 Installare tema e tema figlio
 
@@ -108,7 +110,7 @@ Sul sito si attiva il **tema figlio**; il padre resta installato accanto e fa il
 
 ## 1.3 Il plugin Starter Blocks
 
-I blocchi del tema e i campi di Portfolio e Immobili stanno nel plugin **Starter Blocks** (gratuito, senza licenze). Va installato e attivato insieme al tema: senza, nell'amministrazione compare un avviso e i blocchi non si vedono. Si scarica dalla release del suo repository su GitHub, come gli altri plugin Starter.
+I blocchi del tema e i campi di Portfolio e Immobili stanno nel plugin **Starter Blocks** (gratuito, senza licenze). Va installato e attivato insieme al tema: senza, nell'amministrazione compare un avviso e i blocchi non si vedono. Si scarica dalla release del suo repository su GitHub, come gli altri plugin Starter. L'elenco di tutti i blocchi, con una breve descrizione e i campi di ciascuno, è nel file `BLOCCHI.md` dello stesso repository.
 
 ## 1.4 Installare i plugin in un colpo solo
 
@@ -214,6 +216,7 @@ Il tema e i tre plugin Starter (Blocks, Live, Security) controllano da soli, ogn
 - Per escludere un sito dai controlli: nel suo `wp-config.php` si imposta il repository vuoto (`STARTER_UPDATE_REPO`, `STARTER_BLOCKS_UPDATE_REPO`, `STARTER_LIVE_UPDATE_REPO`, `STARTER_SECURITY_UPDATE_REPO`).
 
 - **Se non vedi l'aggiornamento:** apri **Strumenti → Salute del sito** e guarda il controllo **Aggiornamenti del tema da GitHub**. Dice se il collegamento funziona, quale versione ha trovato su GitHub, quando ha controllato l'ultima volta e, se qualcosa non va, perché (GitHub che non risponde, copia di lavoro protetta). Il controllo si rifà da solo ogni poche ore; il pulsante *Controlla di nuovo* lo fa subito.
+- **Compatibilità con WordPress e WooCommerce.** Il tema dichiara con quali versioni è stato provato (ora WordPress 7.2 e WooCommerce 11.3). Se un sito ne monta una **più nuova**, compare un avviso in *Bacheca*, *Aggiornamenti*, *Temi* e *Plugin*, e un controllo in **Strumenti → Salute del sito**. Non blocca niente: ricorda di controllare il sito (pagine, negozio, moduli) dopo l'aggiornamento.
 
 > **Attenzione.** Sulla **copia di lavoro in locale** (cartella del tema con un repository Git, `.git`, su un sito `.local`, `.test` o `localhost`) la notifica non compare di proposito: un aggiornamento sostituirebbe l'intera cartella e cancellerebbe il repository. Un sito **online** installato con `git clone` si aggiorna invece normalmente.
 
@@ -741,6 +744,7 @@ I blocchi del tema sono blocchi di Gutenberg del plugin **Starter Blocks** (vedi
 - **I pulsanti** dei blocchi hanno un menu **Stile del pulsante**: *Predefinito del blocco*, *Pieno 1*, *Pieno 2*, *Contorno 1*, *Contorno 2* e, sopra le foto, *Chiaro*. I colori di ogni variante si decidono in *Opzioni → Pulsanti*.
 - **Le foto** passano dalla Libreria media e diventano da sole AVIF e WebP (vedi *Prestazioni*).
 - **Con Starter Live** attivo, quasi tutti i testi, le immagini e i link dei blocchi si cambiano direttamente dal sito.
+- **L'elenco completo con i nomi dei campi.** Per ogni blocco (27 in tutto) il file `BLOCCHI.md` nel repository di Starter Blocks su GitHub riporta titolo, breve descrizione e tutti i campi con nome e tipo; si rigenera da solo a ogni blocco nuovo.
 
 ### Spaziature rapide
 
@@ -837,10 +841,10 @@ Compaiono con il modulo **Immobili** acceso (capitolo 3).
 
 ## 4.8 Creare un nuovo blocco
 
-Questa parte è per chi sviluppa. Un blocco nuovo si registra da solo, senza scrivere JavaScript:
+Questa parte è per chi sviluppa. Per vedere come sono fatti i blocchi che esistono già (nomi e tipi di tutti i campi) apri `BLOCCHI.md` nel repository di Starter Blocks su GitHub. Un blocco nuovo si registra da solo, senza scrivere JavaScript:
 
 1. Nella cartella `blocks/` del plugin Starter Blocks (o, per un sito solo, in `blocks/` del **tema figlio**) crea una cartella con il nome del blocco, partendo dall'esempio in `esempi/blocco-esempio` del figlio.
 2. `block.json`: nome e titolo. `fields.json`: l'elenco dei campi (testo, area di testo, scelta, pulsanti, interruttore, numero, link (testo, indirizzo, apertura e icona facoltativa), foto, file, galleria, icona, ripetitore, categoria, contenuti scelti a mano; con schede e condizioni *mostra solo se*). `render.php`: cosa stampa il blocco, leggendo i campi con `starter_bf( 'nome' )`.
 3. Il pannello di modifica (matita, schede, ripetitori) lo disegna il plugin dai campi.
 
-Il blocco compare nella categoria **Starter**. Con lo stesso sistema i campi di un tipo di contenuto (per esempio un Servizio) si dichiarano in un file JSON nella cartella `meta/`: compaiono in un riquadro nella schermata di modifica e nel template si leggono con `starter_field( 'nome' )`.
+Il blocco compare nella categoria **Starter**. Quando ne aggiungi uno al plugin, rigenera `BLOCCHI.md` così l'elenco su GitHub resta allineato. Con lo stesso sistema i campi di un tipo di contenuto (per esempio un Servizio) si dichiarano in un file JSON nella cartella `meta/`: compaiono in un riquadro nella schermata di modifica e nel template si leggono con `starter_field( 'nome' )`.

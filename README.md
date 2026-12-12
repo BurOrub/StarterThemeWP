@@ -82,6 +82,7 @@ On translated pages the theme (`inc/wpml.php`) shows the alt text, title and cap
 In the [`docs/`](docs) folder (Italian):
 
 - [`GUIDA-TEMA.md`](docs/GUIDA-TEMA.md): how to use the theme, option by option
+- [`THEME-GUIDE.md`](docs/THEME-GUIDE.md): the same guide in English
 - [`documentation.pdf`](docs/documentation.pdf): feature guide, also included in the theme zip
 ---
 
@@ -164,4 +165,5 @@ Dopo aver tradotto un prodotto variabile (per esempio "con / senza catenina") la
 Nella cartella [`docs/`](docs):
 
 - [`GUIDA-TEMA.md`](docs/GUIDA-TEMA.md): come usare il tema, voce per voce
+- [`THEME-GUIDE.md`](docs/THEME-GUIDE.md): la stessa guida in inglese
 - [`documentation.pdf`](docs/documentation.pdf): guida alle funzioni, compresa anche nello zip del tema
