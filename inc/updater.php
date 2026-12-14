@@ -230,8 +230,10 @@ add_action(
 	function () {
 		if ( isset( $_GET['force-check'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			delete_transient( 'starter_update_release' );
+			delete_site_transient( 'update_themes' );
 		}
-	}
+	},
+	1 // Prima di wp_update_themes() (priorità 10), altrimenti il primo clic rilegge la risposta vecchia.
 );
 
 /* Dopo un aggiornamento del tema si scarta la cache, così la notifica sparisce subito. */

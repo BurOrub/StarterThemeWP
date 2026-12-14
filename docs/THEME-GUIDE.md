@@ -1,6 +1,6 @@
 # Starter Theme · Documentation
 
-*Theme version 1.0.15 · updated 14 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
+*Theme version 1.0.16 · updated 14 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
 
 > **Note on language.** The labels of the theme's own panels (**Options**, its sections and fields) are currently shown **in Italian** inside WordPress, whatever language the site uses. In this guide each label is given in English, and the on-screen Italian label is listed once in the glossary below. WordPress' own menus (Appearance, Tools, Settings…) follow the language of your admin.
 
@@ -246,7 +246,7 @@ The theme and the Starter plugins (Blocks, Live, Security, Lingue) check on thei
 - **Automatic updates** can also be turned on from the themes and plugins page.
 - To exclude a site from the checks: in its `wp-config.php` set the repository empty (`STARTER_UPDATE_REPO`, `STARTER_BLOCKS_UPDATE_REPO`, `STARTER_LIVE_UPDATE_REPO`, `STARTER_SECURITY_UPDATE_REPO`, `STARTER_LINGUE_UPDATE_REPO`).
 
-- **If you do not see the update:** open **Tools → Site Health** and look at the **Theme updates from GitHub** check. It says whether the connection works, which version it found on GitHub, when it last checked and, if something is wrong, why (GitHub not responding, protected working copy). The check repeats on its own every few hours; the *Check again* link brings it forward (if nothing changes, try again after a minute).
+- **If you do not see the update:** open **Tools → Site Health** and look at the **Theme updates from GitHub** check. It says whether the connection works, which version it found on GitHub, when it last checked and, if something is wrong, why (GitHub not responding, protected working copy). The check repeats on its own every few hours; the *Check again* link brings it forward.
 - **Compatibility with WordPress and WooCommerce.** The theme declares which versions it has been tested with (now WordPress 7.2 and WooCommerce 11.3). If a site runs a **newer** one, a notice appears in *Dashboard*, *Updates*, *Themes* and *Plugins*, and a check in **Tools → Site Health**. It blocks nothing: it reminds you to check the site (pages, shop, modules) after the update.
 
 > **Warning.** On the **local working copy** (theme folder with a Git repository, `.git`, on a `.local`, `.test` or `localhost` site) the notification does not appear on purpose: an update would replace the whole folder and delete the repository. An **online** site installed with `git clone` updates normally instead.
