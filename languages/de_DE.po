@@ -1,0 +1,1055 @@
+# Traduzione tedesca del tema Starter (text domain slug-theme).
+msgid ""
+msgstr ""
+"Project-Id-Version: Starter theme\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d articoli"
+msgstr "%d Artikel"
+
+msgid "%d prodotti"
+msgstr "%d Produkte"
+
+msgid "%d selezionate"
+msgstr "%d ausgewählt"
+
+msgid "%d selezionati"
+msgstr "%d ausgewählt"
+
+msgid "%s: massimo"
+msgstr "%s: Maximum"
+
+msgid "%s: minimo"
+msgstr "%s: Minimum"
+
+msgid "/mese"
+msgstr "/Monat"
+
+msgid "5 stelle su 5"
+msgstr "5 von 5 Sternen"
+
+msgid "A"
+msgstr "Bis"
+
+msgid "A cura di"
+msgstr "Von"
+
+msgid "A gas"
+msgstr "Gas"
+
+msgid "A gasolio"
+msgstr "Öl"
+
+msgid "A metano"
+msgstr "Erdgas"
+
+msgid "A pavimento"
+msgstr "Fußbodenheizung"
+
+msgid "A radiatori"
+msgstr "Heizkörper"
+
+msgid "A vista"
+msgstr "Offen"
+
+msgid "Abitabile"
+msgstr "Wohnküche"
+
+msgid "Accedi o registrati"
+msgstr "Anmelden oder registrieren"
+
+msgid "Aggiungi %s ai preferiti"
+msgstr "%s zu den Favoriten hinzufügen"
+
+msgid "Altri immobili in evidenza"
+msgstr "Weitere ausgewählte Immobilien"
+
+msgid "Altri progetti"
+msgstr "Weitere Projekte"
+
+msgid "Angolo cottura"
+msgstr "Kochnische"
+
+msgid "Animazioni"
+msgstr "Animationen"
+
+msgid "Anno di costruzione"
+msgstr "Baujahr"
+
+msgid "Annunci"
+msgstr "Anzeigen"
+
+msgid "Aperta"
+msgstr "Offen"
+
+msgid "Apri"
+msgstr "Öffnen"
+
+msgid "Apri il menu"
+msgstr "Menü öffnen"
+
+msgid "Archivio"
+msgstr "Archiv"
+
+msgid "Arredamento"
+msgstr "Einrichtung"
+
+msgid "Arredato"
+msgstr "Möbliert"
+
+msgid "Articoli"
+msgstr "Beiträge"
+
+msgid "Ascensore"
+msgstr "Aufzug"
+
+msgid "Aumenta la quantità"
+msgstr "Menge erhöhen"
+
+msgid "Autonoma"
+msgstr "Separat"
+
+msgid "Autonomo"
+msgstr "Separat"
+
+msgid "Autore"
+msgstr "Autor"
+
+msgid "Azzera i filtri"
+msgstr "Filter zurücksetzen"
+
+msgid "Bagni"
+msgstr "Badezimmer"
+
+msgid "Balcone"
+msgstr "Balkon"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Blog: guide, consigli e novità"
+msgstr "Blog: Ratgeber, Tipps und Neuigkeiten"
+
+msgid "Box auto"
+msgstr "Garage"
+
+msgid "Box incluso"
+msgstr "Garage inklusive"
+
+msgid "Briciole di pane"
+msgstr "Brotkrümelnavigation"
+
+msgid "Bus e tram"
+msgstr "Bus und Straßenbahn"
+
+msgid "Caldo"
+msgstr "Heizung"
+
+msgid "Cambia lingua"
+msgstr "Sprache wechseln"
+
+msgid "Camere da letto"
+msgstr "Schlafzimmer"
+
+msgid "Cancella"
+msgstr "Löschen"
+
+msgid "Cantina"
+msgstr "Keller"
+
+msgid "Caratteristiche"
+msgstr "Ausstattung"
+
+msgid "Caricamento"
+msgstr "Laden"
+
+msgid "Caricamento…"
+msgstr "Wird geladen …"
+
+msgid "Carrello"
+msgstr "Warenkorb"
+
+msgid "Categoria"
+msgstr "Kategorie"
+
+msgid "Categoria portfolio"
+msgstr "Portfolio-Kategorie"
+
+msgid "Categorie"
+msgstr "Kategorien"
+
+msgid "Categorie del portfolio"
+msgstr "Portfolio-Kategorien"
+
+msgid "Categorie portfolio"
+msgstr "Portfolio-Kategorien"
+
+msgid "Cauzione"
+msgstr "Kaution"
+
+msgid "Centralizzata"
+msgstr "Zentral"
+
+msgid "Centralizzato"
+msgstr "Zentral"
+
+msgid "Cerca"
+msgstr "Suchen"
+
+msgid "Cerca immobili"
+msgstr "Immobilien suchen"
+
+msgid "Cerca nel sito"
+msgstr "Website durchsuchen"
+
+msgid "Cerca progetti"
+msgstr "Projekte suchen"
+
+msgid "Cerca un prodotto, una pagina o un articolo"
+msgstr "Produkt, Seite oder Beitrag suchen"
+
+msgid "Cerca una pagina o un articolo"
+msgstr "Seite oder Beitrag suchen"
+
+msgid "Chiudi"
+msgstr "Schließen"
+
+msgid "Chiudi i filtri"
+msgstr "Filter schließen"
+
+msgid "Chiudi la ricerca"
+msgstr "Suche schließen"
+
+msgid "Classe %s"
+msgstr "Klasse %s"
+
+msgid "Classe energetica"
+msgstr "Energieklasse"
+
+msgid "Classe signorile"
+msgstr "Gehobenes Wohngebäude"
+
+msgid "Climatizzazione"
+msgstr "Klimaanlage"
+
+msgid "Codice SDI"
+msgstr "SDI-Code"
+
+msgid "Codice fiscale"
+msgstr "Steuernummer"
+
+msgid "Collaboratori"
+msgstr "Mitwirkende"
+
+msgid "Colore"
+msgstr "Farbe"
+
+msgid "Colore %d"
+msgstr "Farbe %d"
+
+msgid "Con balcone"
+msgstr "Mit Balkon"
+
+msgid "Condividi"
+msgstr "Teilen"
+
+msgid "Consulente"
+msgstr "Berater"
+
+msgid "Contattaci"
+msgstr "Kontakt aufnehmen"
+
+msgid "Contattami"
+msgstr "Kontakt aufnehmen"
+
+msgid "Contatti"
+msgstr "Kontakt"
+
+msgid "Continua a leggere"
+msgstr "Weiterlesen"
+
+msgid "Contratto"
+msgstr "Vertrag"
+
+msgid "Crediti"
+msgstr "Credits"
+
+msgid "Cucina"
+msgstr "Küche"
+
+msgid "Cucinotto"
+msgstr "Kleine Küche"
+
+msgid "Da"
+msgstr "Von"
+
+msgid "Da letto"
+msgstr "Schlafzimmer"
+
+msgid "Descrizione"
+msgstr "Beschreibung"
+
+msgid "Diminuisci la quantità"
+msgstr "Menge verringern"
+
+msgid "Disponibile da subito"
+msgstr "Sofort verfügbar"
+
+msgid "Disponibilità"
+msgstr "Verfügbarkeit"
+
+msgid "Doppio ascensore"
+msgstr "Zwei Aufzüge"
+
+msgid "Errore 404"
+msgstr "Fehler 404"
+
+msgid "Esclusiva"
+msgstr "Exklusiv"
+
+msgid "Esposizione"
+msgstr "Ausrichtung"
+
+msgid "Farmacia"
+msgstr "Apotheke"
+
+msgid "Fibra ottica"
+msgstr "Glasfaser"
+
+msgid "Filtra gli immobili"
+msgstr "Immobilien filtern"
+
+msgid "Filtra i prodotti"
+msgstr "Produkte filtern"
+
+msgid "Filtra prodotti"
+msgstr "Produkte filtern"
+
+msgid "Filtri"
+msgstr "Filter"
+
+msgid "Filtri e ricerca"
+msgstr "Filter und Suche"
+
+msgid "Foto"
+msgstr "Fotos"
+
+msgid "Foto dell'immobile"
+msgstr "Fotos der Immobilie"
+
+msgid "Foto precedenti"
+msgstr "Vorherige Fotos"
+
+msgid "Foto successive"
+msgstr "Nächste Fotos"
+
+msgid "Freddo"
+msgstr "Kühlung"
+
+msgid "Galleria immagini"
+msgstr "Bildergalerie"
+
+msgid "Giardino"
+msgstr "Garten"
+
+msgid "Home"
+msgstr "Startseite"
+
+msgid "Il carrello è vuoto."
+msgstr "Ihr Warenkorb ist leer."
+
+msgid "Il codice SDI deve avere 7 caratteri."
+msgstr "Der SDI-Code muss 7 Zeichen haben."
+
+msgid "Il codice fiscale deve avere 16 caratteri (11 cifre per le società)."
+msgstr "Die Steuernummer muss 16 Zeichen haben (11 Ziffern bei Unternehmen)."
+
+msgid "Il mio account"
+msgstr "Mein Konto"
+
+msgid "Il tuo consulente"
+msgstr "Ihr Berater"
+
+msgid "Immobile"
+msgstr "Immobilie"
+
+msgid "Immobili"
+msgstr "Immobilien"
+
+msgid "Immobili in evidenza"
+msgstr "Ausgewählte Immobilien"
+
+msgid "In %s"
+msgstr "Zur %s"
+
+msgid "In evidenza"
+msgstr "Empfohlen"
+
+msgid "In evidenza · %s"
+msgstr "Empfohlen · %s"
+
+msgid "In sintesi"
+msgstr "Auf einen Blick"
+
+msgid "Indicazioni stradali"
+msgstr "Route planen"
+
+msgid "Indipendente"
+msgstr "Separat"
+
+msgid "Infissi"
+msgstr "Fenster"
+
+msgid "Ingrandisci: %s"
+msgstr "Vergrößern: %s"
+
+msgid "Inizia a digitare…"
+msgstr "Suchbegriff eingeben …"
+
+msgid "Inserisci un indirizzo PEC valido."
+msgstr "Geben Sie eine gültige PEC-Adresse ein."
+
+msgid "Instagram"
+msgstr "Instagram"
+
+msgid "La pagina che stai cercando non esiste o è stata spostata. Prova a cercare quello che ti serve."
+msgstr "Die gesuchte Seite existiert nicht oder wurde verschoben. Nutzen Sie die Suche, um das Gewünschte zu finden."
+
+msgid "La partita IVA deve avere 11 cifre."
+msgstr "Die USt-IdNr. muss 11 Ziffern haben."
+
+msgid "La ricerca non è disponibile in questo momento. Premi Invio per cercare nella pagina dei risultati."
+msgstr "Die Suche ist derzeit nicht verfügbar. Drücken Sie die Eingabetaste, um auf der Ergebnisseite zu suchen."
+
+msgid "La zona"
+msgstr "Die Umgebung"
+
+msgid "Lascia questo campo vuoto"
+msgstr "Dieses Feld bitte leer lassen"
+
+msgid "Leggi tutto"
+msgstr "Weiterlesen"
+
+msgid "Lingua: %s"
+msgstr "Sprache: %s"
+
+msgid "Link"
+msgstr "Links"
+
+msgid "Link legali"
+msgstr "Rechtliche Links"
+
+msgid "Locali"
+msgstr "Zimmer"
+
+msgid "Mappa"
+msgstr "Karte"
+
+msgid "Mappa: %s"
+msgstr "Karte: %s"
+
+msgid "Menu"
+msgstr "Menü"
+
+msgid "Menu del footer"
+msgstr "Footer-Menü"
+
+msgid "Menu principale"
+msgstr "Hauptmenü"
+
+msgid "Menu principale (mobile)"
+msgstr "Hauptmenü (mobil)"
+
+msgid "Metropolitana"
+msgstr "U-Bahn"
+
+msgid "Negozio"
+msgstr "Shop"
+
+msgid "Negozio in modalità test."
+msgstr "Shop im Testmodus."
+
+msgid "Negozio in modalità test: gli ordini non vengono evasi e nessun pagamento è reale."
+msgstr "Shop im Testmodus: Bestellungen werden nicht ausgeführt und Zahlungen sind nicht echt."
+
+msgid "Negozio online: prodotti selezionati"
+msgstr "Online-Shop: ausgewählte Produkte"
+
+msgid "Nelle vicinanze"
+msgstr "In der Nähe"
+
+msgid "Nessun contenuto trovato."
+msgstr "Keine Inhalte gefunden."
+
+msgid "Nessun immobile corrisponde alla tua ricerca"
+msgstr "Keine Immobilie entspricht Ihrer Suche"
+
+msgid "Nessun prodotto corrisponde ai filtri scelti."
+msgstr "Kein Produkt entspricht den gewählten Filtern."
+
+msgid "Nessun progetto da mostrare."
+msgstr "Keine Projekte vorhanden."
+
+msgid "Nessun progetto trovato"
+msgstr "Keine Projekte gefunden"
+
+msgid "Nessun risultato per"
+msgstr "Keine Ergebnisse für"
+
+msgid "Nessun risultato per questa ricerca. Prova con altre parole."
+msgstr "Keine Ergebnisse für diese Suche. Versuchen Sie es mit anderen Begriffen."
+
+msgid "Nessuna spesa condominiale"
+msgstr "Kein Hausgeld"
+
+msgid "No"
+msgstr "Nein"
+
+msgid "Nome"
+msgstr "Name"
+
+msgid "Nome del prodotto…"
+msgstr "Produktname …"
+
+msgid "Nome e cognome"
+msgstr "Vor- und Nachname"
+
+msgid "Non hai ancora prodotti tra i preferiti."
+msgstr "Sie haben noch keine Favoriten gespeichert."
+
+msgid "Non è stato possibile creare la scheda in PDF. Riprova tra qualche istante."
+msgstr "Das PDF konnte nicht erstellt werden. Bitte versuchen Sie es gleich noch einmal."
+
+msgid "Ordina per"
+msgstr "Sortieren nach"
+
+msgid "Ordine"
+msgstr "Reihenfolge"
+
+msgid "Ordine predefinito"
+msgstr "Standardsortierung"
+
+msgid "Ospedale"
+msgstr "Krankenhaus"
+
+msgid "PEC"
+msgstr "PEC"
+
+msgid "Pagina non trovata"
+msgstr "Seite nicht gefunden"
+
+msgid "Paginazione"
+msgstr "Seitennavigation"
+
+msgid "Paginazione immobili"
+msgstr "Seitennavigation Immobilien"
+
+msgid "Pagine"
+msgstr "Seiten"
+
+msgid "Pagine:"
+msgstr "Seiten:"
+
+msgid "Parco"
+msgstr "Park"
+
+msgid "Partita IVA"
+msgstr "USt-IdNr."
+
+msgid "Partner"
+msgstr "Partner"
+
+msgid "Parziale"
+msgstr "Teilweise"
+
+msgid "Parzialmente arredato"
+msgstr "Teilmöbliert"
+
+msgid "Percorso"
+msgstr "Navigationspfad"
+
+msgid "Piani edificio"
+msgstr "Etagen im Gebäude"
+
+msgid "Piano"
+msgstr "Etage"
+
+msgid "Piscina"
+msgstr "Schwimmbad"
+
+msgid "Più recenti"
+msgstr "Neueste"
+
+msgid "Più venduti"
+msgstr "Meistverkauft"
+
+msgid "Più votati"
+msgstr "Bestbewertet"
+
+msgid "Planimetria"
+msgstr "Grundriss"
+
+msgid "Planimetria precedente"
+msgstr "Vorheriger Grundriss"
+
+msgid "Planimetria successiva"
+msgstr "Nächster Grundriss"
+
+msgid "Pompa di calore"
+msgstr "Wärmepumpe"
+
+msgid "Porta blindata"
+msgstr "Sicherheitstür"
+
+msgid "Portineria"
+msgstr "Concierge"
+
+msgid "Potrebbero interessarti"
+msgstr "Das könnte Sie auch interessieren"
+
+msgid "Precedente"
+msgstr "Zurück"
+
+msgid "Precedenti"
+msgstr "Zurück"
+
+msgid "Predisposizione"
+msgstr "Vorbereitet"
+
+msgid "Preferiti"
+msgstr "Favoriten"
+
+msgid "Prezzo"
+msgstr "Preis"
+
+msgid "Prezzo (%s)"
+msgstr "Preis (%s)"
+
+msgid "Prezzo (€)"
+msgstr "Preis (€)"
+
+msgid "Prezzo al m²"
+msgstr "Preis pro m²"
+
+msgid "Prezzo massimo"
+msgstr "Höchstpreis"
+
+msgid "Prezzo minimo"
+msgstr "Mindestpreis"
+
+msgid "Prezzo: dal più alto"
+msgstr "Preis: absteigend"
+
+msgid "Prezzo: dal più basso"
+msgstr "Preis: aufsteigend"
+
+msgid "Privacy"
+msgstr "Datenschutz"
+
+msgid "Prodotti"
+msgstr "Produkte"
+
+msgid "Progetti correlati"
+msgstr "Ähnliche Projekte"
+
+msgid "Prova a modificare o togliere qualche filtro."
+msgstr "Ändern oder entfernen Sie einige Filter."
+
+msgid "Punti di forza"
+msgstr "Vorzüge"
+
+msgid "Qualsiasi"
+msgstr "Beliebig"
+
+msgid "Realizziamo progetti di"
+msgstr "Wir realisieren Projekte in"
+
+msgid "Recensione precedente"
+msgstr "Vorherige Bewertung"
+
+msgid "Recensione successiva"
+msgstr "Nächste Bewertung"
+
+msgid "Recensioni"
+msgstr "Bewertungen"
+
+msgid "Recensioni (%d)"
+msgstr "Bewertungen (%d)"
+
+msgid "Recensioni dei clienti"
+msgstr "Kundenbewertungen"
+
+msgid "Riassunto"
+msgstr "Zusammenfassung"
+
+msgid "Richiedi informazioni"
+msgstr "Informationen anfordern"
+
+msgid "Riferimenti"
+msgstr "Referenzen"
+
+msgid "Riscaldamento"
+msgstr "Heizung"
+
+msgid "Ristoranti"
+msgstr "Restaurants"
+
+msgid "Ristrutturato"
+msgstr "Renoviert"
+
+msgid "Ristrutturato a nuovo"
+msgstr "Kernsaniert"
+
+msgid "Risultati di ricerca"
+msgstr "Suchergebnisse"
+
+msgid "Risultati per “%s”"
+msgstr "Ergebnisse für „%s“"
+
+msgid "Ruolo"
+msgstr "Rolle"
+
+msgid "Salute e servizi"
+msgstr "Gesundheit und Dienstleistungen"
+
+msgid "Scarica la planimetria"
+msgstr "Grundriss herunterladen"
+
+msgid "Scarica le planimetrie"
+msgstr "Grundrisse herunterladen"
+
+msgid "Scarica scheda immobile"
+msgstr "Exposé herunterladen"
+
+msgid "Scopri gli immobili"
+msgstr "Immobilien entdecken"
+
+msgid "Scopri i prodotti"
+msgstr "Produkte entdecken"
+
+msgid "Scopri il negozio"
+msgstr "Shop entdecken"
+
+msgid "Scrivici su WhatsApp"
+msgstr "Schreiben Sie uns auf WhatsApp"
+
+msgid "Scuola"
+msgstr "Schule"
+
+msgid "Seguici su %s"
+msgstr "Folgen Sie uns auf %s"
+
+msgid "Semi abitabile"
+msgstr "Kleine Wohnküche"
+
+msgid "Servizi"
+msgstr "Leistungen"
+
+msgid "Sfondo"
+msgstr "Hintergrund"
+
+msgid "Shop"
+msgstr "Shop"
+
+msgid "Shopping"
+msgstr "Einkaufen"
+
+msgid "Sommario"
+msgstr "Inhalt"
+
+msgid "Sottocategoria"
+msgstr "Unterkategorie"
+
+msgid "Spedizione gratuita"
+msgstr "Kostenloser Versand"
+
+msgid "Spedizione in Italia"
+msgstr "Versand innerhalb Italiens"
+
+msgid "Spese condominio"
+msgstr "Hausgeld"
+
+msgid "Stato"
+msgstr "Zustand"
+
+msgid "Stazione ferroviaria"
+msgstr "Bahnhof"
+
+msgid "Subtotale"
+msgstr "Zwischensumme"
+
+msgid "Successiva"
+msgstr "Weiter"
+
+msgid "Successivi"
+msgstr "Weiter"
+
+msgid "Successivi →"
+msgstr "Weiter →"
+
+msgid "Superficie"
+msgstr "Fläche"
+
+msgid "Superficie (mq)"
+msgstr "Fläche (m²)"
+
+msgid "Supermercati"
+msgstr "Supermärkte"
+
+msgid "Sì"
+msgstr "Ja"
+
+msgid "Tag"
+msgstr "Schlagwörter"
+
+msgid "Teleriscaldamento"
+msgstr "Fernwärme"
+
+msgid "Tema"
+msgstr "Theme"
+
+msgid "Tema base di lavoro"
+msgstr "Basis-Theme"
+
+msgid "Terrazza panoramica"
+msgstr "Panoramaterrasse"
+
+msgid "Terrazzo"
+msgstr "Terrasse"
+
+msgid "Testo"
+msgstr "Text"
+
+msgid "Ti interessa questo immobile?"
+msgstr "Interessieren Sie sich für diese Immobilie?"
+
+msgid "Tipo"
+msgstr "Typ"
+
+msgid "Tipo di cliente"
+msgstr "Kundentyp"
+
+msgid "Tipo di contratto"
+msgstr "Vertragsart"
+
+msgid "Tipo proprietà"
+msgstr "Eigentumsart"
+
+msgid "Tipologia"
+msgstr "Typ"
+
+msgid "Tocca il cuore su un prodotto per salvarlo qui e ritrovarlo quando vuoi."
+msgstr "Tippen Sie bei einem Produkt auf das Herz, um es hier zu speichern und jederzeit wiederzufinden."
+
+msgid "Torna alla home"
+msgstr "Zur Startseite"
+
+msgid "Tour virtuale 3D"
+msgstr "Virtueller 3D-Rundgang"
+
+msgid "Tour virtuale 3D: %s"
+msgstr "Virtueller 3D-Rundgang: %s"
+
+msgid "Trattativa riservata"
+msgstr "Preis auf Anfrage"
+
+msgid "Tutte"
+msgstr "Alle"
+
+msgid "Tutti"
+msgstr "Alle"
+
+msgid "Tutti i progetti"
+msgstr "Alle Projekte"
+
+msgid "Ultimi articoli"
+msgstr "Neueste Beiträge"
+
+msgid "Un tema WordPress classico e leggero, pensato come base pronta da personalizzare: header e footer configurabili…"
+msgstr "Ein klassisches, schlankes WordPress-Theme als fertige Basis zum Anpassen."
+
+msgid "Una selezione attenta, di gusto e di valore"
+msgstr "Eine sorgfältige Auswahl mit Stil und Wert"
+
+msgid "Vai al blog"
+msgstr "Zum Blog"
+
+msgid "Vai al contenuto"
+msgstr "Zum Inhalt springen"
+
+msgid "Vedi tutti i risultati"
+msgstr "Alle Ergebnisse ansehen"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Video: %s"
+msgstr "Video: %s"
+
+msgid "Virtual tour"
+msgstr "Virtueller Rundgang"
+
+msgid "Visita il progetto"
+msgstr "Projekt ansehen"
+
+msgid "Zona"
+msgstr "Lage"
+
+msgid "Zona, via, caratteristica…"
+msgstr "Lage, Straße, Merkmal …"
+
+msgid "a %s"
+msgstr "in %s"
+
+msgid "bagni"
+msgstr "Badezimmer"
+
+msgid "bagno"
+msgstr "Badezimmer"
+
+msgid "camera"
+msgstr "Schlafzimmer"
+
+msgid "camere"
+msgstr "Schlafzimmer"
+
+msgid "di %s"
+msgstr "von %s"
+
+msgid "in %s"
+msgstr "zur %s"
+
+msgid "locale"
+msgstr "Zimmer"
+
+msgid "locali"
+msgstr "Zimmer"
+
+msgid "© {anno} {sito}. Tutti i diritti riservati."
+msgstr "© {anno} {sito}. Alle Rechte vorbehalten."
+
+msgid "“%s”"
+msgstr "„%s“"
+
+msgid "← Precedenti"
+msgstr "← Zurück"
+
+msgid "%d immobile trovato"
+msgid_plural "%d immobili trovati"
+msgstr[0] "%d Immobilie gefunden"
+msgstr[1] "%d Immobilien gefunden"
+
+msgid "%d prodotto"
+msgid_plural "%d prodotti"
+msgstr[0] "%d Produkt"
+msgstr[1] "%d Produkte"
+
+msgid "Agenzia"
+msgid_plural "Agenzie"
+msgstr[0] "Agentur"
+msgstr[1] "Agenturen"
+
+msgid "Carrello, %d articolo"
+msgid_plural "Carrello, %d articoli"
+msgstr[0] "Warenkorb, %d Artikel"
+msgstr[1] "Warenkorb, %d Artikel"
+
+msgid "Vedi la foto"
+msgid_plural "Vedi tutte le %d foto"
+msgstr[0] "Foto ansehen"
+msgstr[1] "Alle %d Fotos ansehen"
+
+msgid "e altro %d prodotto"
+msgid_plural "e altri %d prodotti"
+msgstr[0] "und %d weiteres Produkt"
+msgstr[1] "und %d weitere Produkte"
+
+msgid "Controllo di sicurezza non superato. Ricarica la pagina e riprova; se il problema continua, contattaci."
+msgstr "Sicherheitsprüfung fehlgeschlagen. Laden Sie die Seite neu und versuchen Sie es erneut; wenn das Problem weiterhin besteht, kontaktieren Sie uns."
+
+msgid "Vedi tutte le recensioni"
+msgstr "Alle Bewertungen ansehen"
+
+msgid "I commenti sono chiusi."
+msgstr "Die Kommentare sind geschlossen."
+
+msgid "Scorri le immagini"
+msgstr "Bilder durchblättern"
+
+msgid "Immagine precedente"
+msgstr "Vorheriges Bild"
+
+msgid "Immagine successiva"
+msgstr "Nächstes Bild"
+
+msgid "Immagine %d"
+msgstr "Bild %d"
+
+msgid "carosello"
+msgstr "Karussell"
+
+msgid "Categorie del blog"
+msgstr "Blog-Kategorien"
+
+msgid "Video e tour virtuale"
+msgstr "Video und virtueller Rundgang"
+
+msgid "Scheda immobile"
+msgstr "Exposé"
+
+msgid "Scorri per sfogliare"
+msgstr "Zum Blättern scrollen"
+
+msgid "Progetti"
+msgstr "Projekte"
+
+msgid "Progetto precedente"
+msgstr "Vorheriges Projekt"
+
+msgid "Progetto successivo"
+msgstr "Nächstes Projekt"
+
+msgid "Tutti i prodotti"
+msgstr "Alle Produkte"
+
+msgid "Accesso riservato"
+msgstr "Geschützter Bereich"
+
+msgid "Questo sito è protetto da password. Inserisci la password per entrare."
+msgstr "Diese Website ist passwortgeschützt. Geben Sie das Passwort ein, um fortzufahren."
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "Entra"
+msgstr "Anmelden"
+
+msgid "Password errata. Riprova."
+msgstr "Falsches Passwort. Bitte versuchen Sie es erneut."
+
+msgid "Troppi tentativi. Riprova tra qualche minuto."
+msgstr "Zu viele Versuche. Bitte versuchen Sie es in einigen Minuten erneut."
+
+msgid "Chi siamo"
+msgstr "Über uns"
+
+msgid "Credits"
+msgstr "Credits"
+
+msgid "Portfolio"
+msgstr "Portfolio"
+
+msgid "Progetto"
+msgstr "Projekt"
+
+msgid "%s commento"
+msgid_plural "%s commenti"
+msgstr[0] "%s Kommentar"
+msgstr[1] "%s Kommentare"
+
+msgid "Scheda"
+msgstr "Expose"

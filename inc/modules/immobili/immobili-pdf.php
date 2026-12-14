@@ -154,7 +154,7 @@ function starter_imm_pdf_html( $post_id ) {
 	ob_start();
 	?>
 <!doctype html>
-<html lang="it">
+<html lang="<?php echo esc_attr( str_replace( '_', '-', determine_locale() ) ); ?>">
 <head>
 <meta charset="utf-8">
 <title><?php echo $e( $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></title>
@@ -428,7 +428,8 @@ function starter_imm_pdf_build( $post_id ) {
 	$uploads = wp_upload_dir();
 	$dir     = trailingslashit( $uploads['basedir'] ) . 'schede-immobili';
 	$key     = md5( $html );
-	$file    = $dir . '/' . (int) $post_id . '-' . $key . '.pdf';
+	$name    = (int) $post_id . '-' . sanitize_key( determine_locale() ) . '-'; // Una scheda per ogni lingua.
+	$file    = $dir . '/' . $name . $key . '.pdf';
 
 	if ( file_exists( $file ) ) {
 		return $file;
@@ -468,8 +469,11 @@ function starter_imm_pdf_build( $post_id ) {
 
 	$output = $dompdf->output();
 
+	// Via le versioni vecchie di questa lingua (e quelle senza lingua nel nome, di prima).
 	foreach ( (array) glob( $dir . '/' . (int) $post_id . '-*.pdf' ) as $old ) {
-		@unlink( $old ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		if ( 0 === strpos( basename( $old ), $name ) || 1 === substr_count( basename( $old ), '-' ) ) {
+			@unlink( $old ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		}
 	}
 
 	file_put_contents( $file, $output ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
@@ -492,7 +496,7 @@ function starter_imm_pdf_download() {
 
 	nocache_headers();
 	header( 'Content-Type: application/pdf' );
-	header( 'Content-Disposition: attachment; filename="' . sanitize_file_name( get_post_field( 'post_name', $post_id ) . '-scheda.pdf' ) . '"' );
+	header( 'Content-Disposition: attachment; filename="' . sanitize_file_name( basename( untrailingslashit( get_permalink( $post_id ) ) ) . '-' . sanitize_title( __( 'Scheda', 'slug-theme' ) ) . '.pdf' ) . '"' );
 	header( 'Content-Length: ' . filesize( $file ) );
 	header( 'X-Robots-Tag: noindex, nofollow' );
 	readfile( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile

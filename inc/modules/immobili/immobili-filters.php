@@ -267,8 +267,8 @@ add_filter(
 
 		foreach ( $words as $word ) {
 			$like   = '%' . $wpdb->esc_like( $word ) . '%';
-			$where .= $wpdb->prepare(
-				" AND ( {$wpdb->posts}.post_title LIKE %s
+			$sql  = $wpdb->prepare(
+				"( {$wpdb->posts}.post_title LIKE %s
 					OR EXISTS ( SELECT 1 FROM {$wpdb->postmeta} sm WHERE sm.post_id = {$wpdb->posts}.ID AND sm.meta_key REGEXP %s AND sm.meta_value LIKE %s )
 					OR EXISTS ( SELECT 1 FROM {$wpdb->term_relationships} sr
 						INNER JOIN {$wpdb->term_taxonomy} st ON st.term_taxonomy_id = sr.term_taxonomy_id
@@ -279,6 +279,14 @@ add_filter(
 				$like,
 				$like
 			);
+
+			/**
+			 * Condizione SQL per una parola cercata: in un'altra lingua si cercano i testi tradotti.
+			 *
+			 * @param string $sql  Condizione tra parentesi.
+			 * @param string $word Parola.
+			 */
+			$where .= ' AND ' . apply_filters( 'starter_imm_search_word', $sql, $word );
 		}
 
 		return $where;

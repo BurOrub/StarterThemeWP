@@ -149,6 +149,7 @@ function starter_cookieyes_set_italian() {
 
 	wp_cache_flush();
 	update_option( 'starter_cookieyes_it', 1 );
+	do_action( 'starter_cookieyes_updated' ); // Starter Lingue rimette le traduzioni.
 
 	return true;
 }
@@ -444,6 +445,7 @@ function starter_cookieyes_apply_brand() {
 	}
 
 	wp_cache_flush();
+	do_action( 'starter_cookieyes_updated' );
 
 	return true;
 }

@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Evita accesso diretto al file.
 }
 
-define( 'STARTER_THEME_VERSION', '1.0.14' );
+define( 'STARTER_THEME_VERSION', '1.0.15' );
 
 /* Modulo prestazioni (WebP, preload, pulizia head): un file dedicato in inc/. */
 require_once get_template_directory() . '/inc/performance.php';
@@ -2726,6 +2726,40 @@ function starter_customize_controls_enqueue_scripts() {
 	);
 }
 add_action( 'customize_controls_enqueue_scripts', 'starter_customize_controls_enqueue_scripts' );
+
+/* Personalizza → Opzioni: un'icona a sinistra del nome di ogni sezione (Dashicons, già caricate da WordPress). Filtrabile dai plugin. */
+function starter_customize_section_icons() {
+	$icons = (array) apply_filters(
+		'starter_customize_section_icons',
+		array(
+			'starter_options_general'    => 'f108', // Ingranaggio.
+			'starter_options_typography' => 'f215', // Lettere.
+			'starter_options_text_style' => 'f478', // Formato del testo.
+			'starter_options_colors'     => 'f309', // Tavolozza.
+			'starter_options_buttons'    => 'f11a', // Pulsante.
+			'starter_options_header'     => 'f10b', // Riga in alto.
+			'starter_options_topbar'     => 'f488', // Megafono.
+			'starter_options_shop'       => 'f174', // Carrello.
+			'starter_options_modules'    => 'f106', // Spina.
+			'starter_options_blog'       => 'f119', // Articolo.
+			'starter_options_portfolio'  => 'f322', // Cartella.
+			'starter_options_immobili'   => 'f102', // Casa.
+			'starter_options_perf'       => 'f226', // Tachimetro.
+			'starter_options_footer'     => 'f10a', // Riga in basso.
+			'starter_options_code'       => 'f475', // Codice.
+		)
+	);
+	$css   = '';
+
+	foreach ( $icons as $section => $code ) {
+		if ( preg_match( '/^[a-z0-9_-]+$/i', $section ) && preg_match( '/^f[0-9a-f]{3}$/', $code ) ) {
+			$css .= '#accordion-section-' . $section . '>.accordion-section-title .accordion-trigger::before{content:"\\' . $code . '";display:inline-block;width:20px;margin-right:10px;font:normal 20px/1 dashicons;vertical-align:middle;opacity:.7}';
+		}
+	}
+
+	wp_add_inline_style( 'customize-controls', $css );
+}
+add_action( 'customize_controls_enqueue_scripts', 'starter_customize_section_icons', 20 );
 
 /* Consente upload SVG solo a chi può modificare le opzioni tema, non a tutti gli utenti. */
 function starter_allow_svg_upload( $mimes ) {

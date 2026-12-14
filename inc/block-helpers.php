@@ -249,7 +249,7 @@ function starter_breadcrumb( $items ) {
 function starter_page_breadcrumb() {
 	$items = array( array( __( 'Home', 'slug-theme' ), home_url( '/' ) ) );
 
-	foreach ( array_reverse( get_post_ancestors( get_the_ID() ) ) as $ancestor ) {
+	foreach ( apply_filters( 'starter_breadcrumb_ancestors', array_reverse( get_post_ancestors( get_the_ID() ) ) ) as $ancestor ) {
 		$items[] = array( get_the_title( $ancestor ), get_permalink( $ancestor ) );
 	}
 

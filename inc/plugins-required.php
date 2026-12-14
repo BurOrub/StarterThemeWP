@@ -3,7 +3,7 @@
  * Plugin richiesti e consigliati: schermata "Installa plugin" in Aspetto (libreria TGM Plugin Activation, in inc/tgmpa/).
  * Un solo elenco, qui sotto: da lì si installano e si attivano tutti i plugin in un colpo solo.
  * - Plugin del catalogo di WordPress: si scaricano da soli (basta lo slug).
- * - Starter Blocks (obbligatorio), Starter Live e Starter Security: pacchetto allegato all'ultima release del loro repository GitHub.
+ * - Starter Blocks (obbligatorio), Starter Live, Starter Security e Starter Lingue: pacchetto allegato all'ultima release del loro repository GitHub.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -67,6 +67,12 @@ function starter_register_required_plugins() {
 				'name'     => 'Starter Security (sicurezza)',
 				'slug'     => 'starter-security',
 				'source'   => 'https://github.com/BurOrub/StarterSecurityWP/releases/latest/download/starter-security.zip',
+				'required' => false,
+			),
+			array(
+				'name'     => 'Starter Lingue (solo per i siti in più lingue)',
+				'slug'     => 'starter-lingue',
+				'source'   => 'https://github.com/BurOrub/StarterLingueWP/releases/latest/download/starter-lingue.zip',
 				'required' => false,
 			),
 		)

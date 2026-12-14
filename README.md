@@ -34,6 +34,7 @@ The theme works with the plugins below. After activating the theme, *Appearance 
 | Flamingo, Yoast SEO, CookieYes, LiteSpeed Cache, WooCommerce | Recommended |
 | [Starter Live](https://github.com/BurOrub/StarterLiveWP) | Edit texts, images and links straight from the frontend |
 | [Starter Security](https://github.com/BurOrub/StarterSecurityWP) | Basic hardening (headers, login, XML-RPC, API rate limits) |
+| [Starter Lingue](https://github.com/BurOrub/StarterLingueWP) | Multilingual sites: one content, one translation per language, Excel export/import |
 
 ## Installation
 
@@ -119,6 +120,7 @@ Il tema funziona con questi plugin. Dopo l'attivazione, *Aspetto → Installa pl
 | Flamingo, Yoast SEO, CookieYes, LiteSpeed Cache, WooCommerce | Consigliati |
 | [Starter Live](https://github.com/BurOrub/StarterLiveWP) | Modifica di testi, immagini e link direttamente dal frontend |
 | [Starter Security](https://github.com/BurOrub/StarterSecurityWP) | Protezioni di base (header, login, XML-RPC, limiti alle API) |
+| [Starter Lingue](https://github.com/BurOrub/StarterLingueWP) | Siti in più lingue: un solo contenuto, una traduzione per lingua, esporta/importa in Excel |
 
 ### Installazione
 

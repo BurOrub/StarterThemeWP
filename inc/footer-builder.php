@@ -557,7 +557,7 @@ function starter_footer_render_component( $c, $key ) {
 			$title = starter_footer_text_value( $c, 'title', $key );
 			$items = '';
 
-			foreach ( preg_split( '/\r\n|\r|\n/', (string) ( isset( $c['links'] ) ? $c['links'] : '' ) ) as $line ) {
+			foreach ( preg_split( '/\r\n|\r|\n/', starter_footer_text_value( $c, 'links', $key ) ) as $line ) {
 				list( $label, $url ) = starter_footer_split_link( $line );
 
 				if ( '' === $label ) {

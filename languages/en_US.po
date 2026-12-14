@@ -74,10 +74,6 @@ msgstr "Eat-in"
 msgid "Accedi o registrati"
 msgstr "Log in or sign up"
 
-#: inc/portfolio.php
-msgid "Agenzia"
-msgstr "Agency"
-
 #: inc/wishlist.php template-parts/content/card-product.php
 msgid "Aggiungi %s ai preferiti"
 msgstr "Add %s to favorites"
@@ -1162,7 +1158,7 @@ msgstr "bedrooms"
 
 #: inc/blog.php
 msgid "di %s"
-msgstr "of %s"
+msgstr "by %s"
 
 #: inc/modules/immobili/immobili-helpers.php
 msgid "in %s"
@@ -1233,3 +1229,86 @@ msgstr "Cloudflare Turnstile on orders too"
 #: functions.php
 msgid "Usa le chiavi di Contatto → Integrazione. Dopo averlo attivato fai un ordine di prova con ogni metodo di pagamento."
 msgstr "Uses the keys in Contact → Integration. After enabling it, place a test order with each payment method."
+
+msgid "Vedi tutte le recensioni"
+msgstr "See all reviews"
+
+msgid "I commenti sono chiusi."
+msgstr "Comments are closed."
+
+msgid "Scorri le immagini"
+msgstr "Browse the images"
+
+msgid "Immagine precedente"
+msgstr "Previous image"
+
+msgid "Immagine successiva"
+msgstr "Next image"
+
+msgid "Immagine %d"
+msgstr "Image %d"
+
+msgid "carosello"
+msgstr "carousel"
+
+msgid "Categorie del blog"
+msgstr "Blog categories"
+
+msgid "Video e tour virtuale"
+msgstr "Video and virtual tour"
+
+msgid "Scheda immobile"
+msgstr "Property sheet"
+
+msgid "Scorri per sfogliare"
+msgstr "Scroll to browse"
+
+msgid "Progetti"
+msgstr "Projects"
+
+msgid "Progetto precedente"
+msgstr "Previous project"
+
+msgid "Progetto successivo"
+msgstr "Next project"
+
+msgid "Tutti i prodotti"
+msgstr "All products"
+
+msgid "Accesso riservato"
+msgstr "Restricted access"
+
+msgid "Questo sito è protetto da password. Inserisci la password per entrare."
+msgstr "This site is password protected. Enter the password to continue."
+
+msgid "Password"
+msgstr "Password"
+
+msgid "Entra"
+msgstr "Enter"
+
+msgid "Password errata. Riprova."
+msgstr "Wrong password. Please try again."
+
+msgid "Troppi tentativi. Riprova tra qualche minuto."
+msgstr "Too many attempts. Please try again in a few minutes."
+
+msgid "Chi siamo"
+msgstr "About us"
+
+msgid "Credits"
+msgstr "Credits"
+
+msgid "Portfolio"
+msgstr "Portfolio"
+
+msgid "Progetto"
+msgstr "Project"
+
+msgid "%s commento"
+msgid_plural "%s commenti"
+msgstr[0] "%s comment"
+msgstr[1] "%s comments"
+
+msgid "Scheda"
+msgstr "Details"

@@ -142,6 +142,13 @@ function starter_header_icon_btn( $args ) {
 function starter_wpml_languages() {
 	global $sitepress;
 
+	// Plugin Starter Lingue: fornisce lui l'elenco (stesso formato).
+	$provided = apply_filters( 'starter_languages', null );
+
+	if ( is_array( $provided ) ) {
+		return count( $provided ) > 1 ? $provided : array();
+	}
+
 	if ( ! is_object( $sitepress ) || ! method_exists( $sitepress, 'get_active_languages' ) ) {
 		return array();
 	}

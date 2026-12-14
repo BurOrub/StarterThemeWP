@@ -56,7 +56,7 @@ function starter_breadcrumb_items() {
 	if ( is_singular() ) {
 		$post = get_queried_object();
 
-		foreach ( array_reverse( get_post_ancestors( $post ) ) as $ancestor_id ) {
+		foreach ( apply_filters( 'starter_breadcrumb_ancestors', array_reverse( get_post_ancestors( $post ) ) ) as $ancestor_id ) {
 			$items[] = array( get_the_title( $ancestor_id ), get_permalink( $ancestor_id ) );
 		}
 

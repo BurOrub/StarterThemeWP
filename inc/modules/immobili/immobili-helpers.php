@@ -21,8 +21,8 @@ function starter_imm_get_price_label( $post_id = null ) {
 
 	$label = starter_imm_format_price( $price );
 
-	// Affitto
-	if ( 'affitto' === sanitize_title( starter_imm_get_term_name( 'contratto', $post_id ) ) ) {
+	// Affitto: si guarda lo slug, il nome cambia con la lingua.
+	if ( has_term( 'affitto', 'contratto', $post_id ) ) {
 		$label .= ' ' . __( '/mese', 'slug-theme' );
 	}
 
@@ -84,6 +84,15 @@ function starter_imm_get_term_name( $taxonomy, $post_id = null ) {
 	return ( $terms && ! is_wp_error( $terms ) ) ? $terms[0]->name : '';
 }
 
+/* Scelta da elenco ("Esclusiva", "Ascensore", "Sì"…): è salvata in italiano, qui diventa quella della lingua corrente. */
+function starter_imm_choice( $value ) {
+	if ( is_array( $value ) ) {
+		return array_map( 'starter_imm_choice', $value );
+	}
+
+	return is_string( $value ) && '' !== $value ? translate( $value, 'slug-theme' ) : $value; // phpcs:ignore WordPress.WP.I18n
+}
+
 /* Badge dell'immobile */
 function starter_imm_get_badges( $post_id = null ) {
 	$rows   = starter_imm_field( 'etichette', $post_id );
@@ -91,7 +100,7 @@ function starter_imm_get_badges( $post_id = null ) {
 
 	if ( is_array( $rows ) ) {
 		foreach ( $rows as $row ) {
-			$label = ! empty( $row['etichette_elenco'] ) ? $row['etichette_scelta'] : $row['etichette_testo'];
+			$label = ! empty( $row['etichette_elenco'] ) ? starter_imm_choice( $row['etichette_scelta'] ) : $row['etichette_testo'];
 
 			if ( ! empty( $label ) ) {
 				$badges[] = $label;
@@ -472,9 +481,11 @@ function starter_imm_immobile_extra_items( $post_id ) {
 		$name      = 'altri_dati_valore';
 
 		if ( $from_list && isset( $value_keys[ $label ] ) && ! empty( $row[ $value_keys[ $label ] ] ) ) {
-			$value = $row[ $value_keys[ $label ] ];
+			$value = starter_imm_choice( $row[ $value_keys[ $label ] ] );
 			$name  = $value_keys[ $label ];
 		}
+
+		$label = $from_list ? starter_imm_choice( $label ) : $label; // Dopo i confronti qui sopra, che usano le etichette dell'elenco.
 
 		$value = trim( is_array( $value ) ? starter_imm_join_choices( $value ) : (string) $value );
 
