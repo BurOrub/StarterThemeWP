@@ -1,6 +1,6 @@
 # Starter Theme · Documentation
 
-*Theme version 1.0.17 · updated 14 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
+*Theme version 1.0.18 · updated 14 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
 
 > **Note on language.** The labels of the theme's own panels (**Options**, its sections and fields) are currently shown **in Italian** inside WordPress, whatever language the site uses. In this guide each label is given in English, and the on-screen Italian label is listed once in the glossary below. WordPress' own menus (Appearance, Tools, Settings…) follow the language of your admin.
 
@@ -925,9 +925,11 @@ Menus, header, footer, forms, categories, shop texts and cookie banner are trans
 
 **Export** (*Esporta*) and **Import** (*Importa*) are at the bottom of **Appearance → Customize → Options → Translations**.
 
-1. **Export** downloads a CSV file with all the texts of a language, or only those to translate or update. It opens in Excel, Numbers, LibreOffice and Google Sheets.
+1. **Export** downloads a CSV file with all the texts of the site: titles, addresses, excerpts, content, Yoast title and description, menus and the rest. Choose **one language** or **all together** (one column per language); existing translations are already filled in. You can also export only the texts to translate or update. It opens in Excel, Numbers, LibreOffice and Google Sheets.
 2. The translator fills in the language column, next to the original, and saves as **CSV UTF-8**.
-3. **Import** loads the file back. Before changing anything it tells you what it found. Cells left empty change nothing.
+3. **Import** loads the file back. Before changing anything it tells you what it found. Missing pages are created **as drafts**, the others are updated. Cells left empty change nothing; an empty address comes from the translated title.
+
+> **Note.** With Yoast SEO active the *Meta description* row is always there, even when the page has none. You can write it in the file both in the other languages and in the main one: there it is only added where missing, it never replaces an existing one.
 
 > **Warning.** Do not delete the first row and the last column (the codes) of the file: they are needed to put each text back in its place.
 

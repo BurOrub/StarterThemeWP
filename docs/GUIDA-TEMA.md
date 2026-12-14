@@ -1,6 +1,6 @@
 # Starter Theme · Documentazione
 
-*Versione del tema 1.0.17 · aggiornata al 14 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
+*Versione del tema 1.0.18 · aggiornata al 14 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
 
 
 # Benvenuto
@@ -898,9 +898,11 @@ Menu, header, footer, moduli, categorie, testi del negozio e banner dei cookie s
 
 In **Aspetto → Personalizza → Opzioni → Traduzioni**, in fondo, ci sono **Esporta** e **Importa**.
 
-1. **Esporta** scarica un file CSV con tutti i testi di una lingua, oppure solo quelli da tradurre o aggiornare. Si apre con Excel, Numbers, LibreOffice e Fogli Google.
+1. **Esporta** scarica un file CSV con tutti i testi del sito: titoli, indirizzi, riassunti, contenuti, titolo e descrizione di Yoast, menu e il resto. Scegli **una lingua** o **tutte insieme** (una colonna per lingua); le traduzioni che ci sono già sono compilate. Puoi anche esportare solo i testi da tradurre o aggiornare. Si apre con Excel, Numbers, LibreOffice e Fogli Google.
 2. Chi traduce compila la colonna della lingua, accanto all'originale, e salva come **CSV UTF-8**.
-3. **Importa** ricarica il file. Prima di cambiare qualcosa ti dice che cosa ha trovato. Le caselle lasciate vuote non cambiano niente.
+3. **Importa** ricarica il file. Prima di cambiare qualcosa ti dice che cosa ha trovato. Le pagine che mancano si creano **in bozza**, le altre si aggiornano. Le caselle lasciate vuote non cambiano niente; un indirizzo vuoto nasce dal titolo tradotto.
+
+> **Nota.** Con Yoast SEO attivo la riga *Meta description* c'è sempre, anche se la pagina non ne ha una. Si può scrivere nel file sia nelle altre lingue sia in quella principale: lì si aggiunge solo dove manca, non sostituisce mai quella che c'è già.
 
 > **Attenzione.** Nel file non vanno cancellate la prima riga e l'ultima colonna (i codici): servono a rimettere ogni testo al suo posto.
 
