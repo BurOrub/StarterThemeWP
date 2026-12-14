@@ -1,6 +1,6 @@
 # Starter Theme · Documentation
 
-*Theme version 1.0.14 · updated 12 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
+*Theme version 1.0.15 · updated 14 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
 
 > **Note on language.** The labels of the theme's own panels (**Options**, its sections and fields) are currently shown **in Italian** inside WordPress, whatever language the site uses. In this guide each label is given in English, and the on-screen Italian label is listed once in the glossary below. WordPress' own menus (Appearance, Tools, Settings…) follow the language of your admin.
 
@@ -39,7 +39,7 @@
 - **an Options panel** inside *Customize*, to decide header, footer, colors, fonts, buttons, blog, shop and performance without touching code;
 - **a collection of ready-made blocks** (hero, slider, side-by-side sections, reviews, team, map, lists…) to build pages in the WordPress editor, with no page builder.
 
-It also comes with two **optional modules**, Portfolio and Real estate, which you turn on only when needed, and it works together with two plugins from the same system: one to **edit content directly on the site** and one for **basic security**.
+It also comes with two **optional modules**, Portfolio and Real estate, which you turn on only when needed, and it works together with two plugins from the same system: one to **edit content directly on the site** and one for **basic security**. For multilingual sites there is a third plugin, to install only when needed.
 
 ## What it is for
 
@@ -55,7 +55,7 @@ It is meant for people who build **many sites on the same base**: you set everyt
 
 ## How the system is made
 
-The system has four pieces, each with its own repository on GitHub:
+The system is made of these pieces, each with its own repository on GitHub:
 
 | Piece | What it does |
 |---|---|
@@ -63,12 +63,13 @@ The system has four pieces, each with its own repository on GitHub:
 | **Starter Theme Child** (child theme) | The theme you activate on the site. Holds that site's customizations. |
 | **Starter Live** (plugin) | Edit texts, images and links directly on the site. |
 | **Starter Security** (plugin) | Basic protections: security headers, login, XML-RPC, API limits. |
+| **Starter Lingue** (plugin, optional) | The site in more than one language. Only needed if you translate. |
 
 There is also an optional **skill for Claude** that explains to the assistant how the theme is built, useful for anyone developing with its help.
 
 ## How to use this guide
 
-The guide is written for people who know WordPress at a **basic or intermediate** level: no code, just "where do I click to change this". It is split into four chapters, to read in order the first time and to consult freely afterwards.
+The guide is written for people who know WordPress at a **basic or intermediate** level: no code, just "where do I click to change this". It is split into five chapters, to read in order the first time and to consult freely afterwards.
 
 | Chapter | What you will find |
 |---|---|
@@ -76,6 +77,7 @@ The guide is written for people who know WordPress at a **basic or intermediate*
 | **2 · The Options** | The heart of the theme: every section of the Options panel, one by one. |
 | **3 · The modules (CPT)** | Portfolio, Real estate and list filters: how to turn them on and how to use them. |
 | **4 · The custom blocks** | The blocks available in the editor, what they are for and how to set them up. The complete list with the field names is in `BLOCCHI.md` on GitHub (Starter Blocks repository). |
+| **5 · The multilingual site** | The Starter Lingue plugin: turning languages on, translating, export and import. |
 
 **How to read paths.** Directions on where to click are written like this: **Appearance → Customize → Options → General**. Read it as: in the WordPress menu on the left *Appearance*, then *Customize*, then the *Options* panel and the *General* section.
 
@@ -111,6 +113,7 @@ Everything is downloaded from the **Releases** pages of the repositories on GitH
 | Starter Blocks | github.com/BurOrub/StarterBlocksWP/releases/latest | `starter-blocks.zip` (usually not needed: the theme installs it) |
 | Starter Live | github.com/BurOrub/StarterLiveWP/releases/latest | `starter-live.zip` (usually not needed: the theme installs it) |
 | Starter Security | github.com/BurOrub/StarterSecurityWP/releases/latest | `starter-security.zip` (same) |
+| Starter Lingue | github.com/BurOrub/StarterLingueWP/releases/latest | `starter-lingue.zip` (multilingual sites only; the theme installs it) |
 | Skill for Claude | github.com/BurOrub/StarterSkillWP/releases/latest | `starter-theme-skill.zip` |
 
 > **Warning.** Do not use GitHub's green *Code → Download ZIP* button. That zip does not contain the compiled CSS and JavaScript (the theme would work, but slower) and the folder has a different name from the right one.
@@ -158,10 +161,11 @@ After activation, WordPress shows the notice *"This theme requires the following
 | LiteSpeed Cache | Page cache on LiteSpeed hosting (e.g. Hostinger) | Recommended |
 | **Starter Live** | Edit from the site | Recommended |
 | **Starter Security** | Basic security | Recommended |
+| **Starter Lingue** | Translations (see chapter 5) | Recommended, only for multilingual sites |
 
-> **Tip.** "Required" plugins make the notice appear while they are missing; "recommended" ones do not. You can install only those the site needs: for a site without a shop, for example, skip WooCommerce.
+> **Tip.** "Required" plugins make the notice appear while they are missing; "recommended" ones do not. You can install only those the site needs: for a site without a shop, for example, skip WooCommerce; for a single-language site, skip Starter Lingue.
 
-## 1.5 The two Starter plugins
+## 1.5 Starter Live and Starter Security
 
 ### Starter Live · edit from the site
 
@@ -235,14 +239,14 @@ A checklist to get a new site going, in the most convenient order.
 
 ## 1.8 Updates
 
-The theme and the three Starter plugins (Blocks, Live, Security) check on their own, every 6 hours, the latest release on GitHub. When a newer one exists, WordPress shows the **normal notification** in **Dashboard → Updates** and on the Themes or Plugins page, with the **Update** button.
+The theme and the Starter plugins (Blocks, Live, Security, Lingue) check on their own, every 6 hours, the latest release on GitHub. When a newer one exists, WordPress shows the **normal notification** in **Dashboard → Updates** and on the Themes or Plugins page, with the **Update** button.
 
 - **The parent is updated**, not the child: the site's customizations stay intact.
-- To force the check right away: **Dashboard → Updates** and *Check again*.
+- To force the check right away: **Dashboard → Updates** and the *Check again* link at the top.
 - **Automatic updates** can also be turned on from the themes and plugins page.
-- To exclude a site from the checks: in its `wp-config.php` set the repository empty (`STARTER_UPDATE_REPO`, `STARTER_BLOCKS_UPDATE_REPO`, `STARTER_LIVE_UPDATE_REPO`, `STARTER_SECURITY_UPDATE_REPO`).
+- To exclude a site from the checks: in its `wp-config.php` set the repository empty (`STARTER_UPDATE_REPO`, `STARTER_BLOCKS_UPDATE_REPO`, `STARTER_LIVE_UPDATE_REPO`, `STARTER_SECURITY_UPDATE_REPO`, `STARTER_LINGUE_UPDATE_REPO`).
 
-- **If you do not see the update:** open **Tools → Site Health** and look at the **Theme updates from GitHub** check. It says whether the connection works, which version it found on GitHub, when it last checked and, if something is wrong, why (GitHub not responding, protected working copy). The check repeats on its own every few hours; the *Check again* button does it immediately.
+- **If you do not see the update:** open **Tools → Site Health** and look at the **Theme updates from GitHub** check. It says whether the connection works, which version it found on GitHub, when it last checked and, if something is wrong, why (GitHub not responding, protected working copy). The check repeats on its own every few hours; the *Check again* link brings it forward (if nothing changes, try again after a minute).
 - **Compatibility with WordPress and WooCommerce.** The theme declares which versions it has been tested with (now WordPress 7.2 and WooCommerce 11.3). If a site runs a **newer** one, a notice appears in *Dashboard*, *Updates*, *Themes* and *Plugins*, and a check in **Tools → Site Health**. It blocks nothing: it reminds you to check the site (pages, shop, modules) after the update.
 
 > **Warning.** On the **local working copy** (theme folder with a Git repository, `.git`, on a `.local`, `.test` or `localhost` site) the notification does not appear on purpose: an update would replace the whole folder and delete the repository. An **online** site installed with `git clone` updates normally instead.
@@ -875,3 +879,67 @@ This part is for developers. To see how the existing blocks are made (names and 
 3. The editing panel (pencil, tabs, repeaters) is drawn by the plugin from the fields.
 
 The block appears in the **Starter** category. When you add one to the plugin, regenerate `BLOCCHI.md` so the list on GitHub stays aligned. With the same system the fields of a content type (for example a Service) are declared in a JSON file in the `meta/` folder: they appear in a box on the edit screen and in the template they are read with `starter_field( 'name' )`.
+
+# 5 · The multilingual site
+
+*The Starter Lingue plugin: turning languages on, translating pages and texts, sending everything to a translator.*
+
+## 5.1 Turning languages on
+
+A site in more than one language uses the **Starter Lingue** plugin. It is optional: a single-language site does not need it. If it stays installed with no other language on, the site does not change.
+
+1. Install and activate **Starter Lingue** from **Appearance → Install plugins**.
+2. Open **Appearance → Customize → Options → Translations** (*Traduzioni* on screen).
+3. Turn on the languages you need and publish. The switcher with the flags appears in the header.
+
+| Option | On screen | What it does |
+|---|---|---|
+| **Site languages** | *Lingue del sito* | The languages besides the main one, which is the language set in WordPress. |
+| **The language switcher leads to** | *Il selettore di lingua porta* | The same page translated, or the home page of that language. |
+| **Open the site in the browser's language on the first visit** | *Alla prima visita apri il sito nella lingua del browser* | First-time visitors get the site in their language, if available. |
+
+**Available languages:** Italian, English, French, German, Spanish, Portuguese, Dutch, Polish, Romanian, Russian, Ukrainian, Czech, Swedish, Danish, Chinese, Japanese and Arabic.
+
+Each language has its own address: `/en/…`, `/de/…`, `/ar/…`. With **Arabic** the page turns right to left by itself.
+
+> **Warning.** Starter Lingue and WPML do not work together: if WPML is active, Starter Lingue stays off.
+
+## 5.2 Translating pages and detail pages
+
+This applies to pages, posts, projects, properties and products. The content stays **one**: the translation is attached to the original and does not show up in the lists as an extra page.
+
+1. Open the original content. On the right you find the **Translations** box (*Traduzioni*), with one row per language.
+2. Choose the language, then **Start from a duplicate** (*Parti da un duplicato*: blocks, photos and texts are already there, you only translate) or **Start from scratch** (*Parti da zero*: an empty page).
+3. Translate in the normal editor and publish. While it is a draft, it is not visible on the site.
+
+**When the original changes**, the translation shows a notice with the list of changes. Bring them over one by one with *Riporta*, or remove them from the list with *Archivia*. Texts already translated do not change.
+
+## 5.3 All the other texts
+
+Menus, header, footer, forms, categories, shop texts, cookie banner and image texts are translated in **Appearance → Translated texts** (*Testi tradotti*): original on the left, translation on the right.
+
+- The theme's **fixed texts** (buttons, messages, shop) come ready in **English and German**. In the other languages they show in English until you translate them here.
+- For **images** you can translate alternative text, title, caption and description, also from the Media Library.
+
+## 5.4 Sending the texts to a translator
+
+**Appearance → Translated texts** also has **Export / Import** (*Esporta / Importa*).
+
+1. **Export** downloads an Excel file with all the texts of a language, or only those to translate or update.
+2. The translator fills in the translation column.
+3. **Import** loads the file back. Before changing anything it tells you what it found.
+
+> **Warning.** Do not delete the first row and the first (hidden) column of the file: they are needed to put each text back in its place.
+
+## 5.5 Search engines
+
+There is nothing to set up. On every page the plugin writes by itself:
+
+- the **page language**, in the `<html lang="…">` tag;
+- the links to the **other languages** (`hreflang`), in the head: they tell Google which version to show to people searching in another language;
+- with **Yoast SEO** active, the title and description of each language and the translations in the sitemap.
+
+## 5.6 Good to know
+
+- **Shop:** products, cart, checkout, account and customer emails come out in the language of the order.
+- **Property PDF sheet:** its font has Latin letters only. In Chinese, Japanese, Arabic, Russian and Ukrainian the characters do not print.

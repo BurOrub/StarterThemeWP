@@ -1,6 +1,6 @@
 # Starter Theme · Documentazione
 
-*Versione del tema 1.0.14 · aggiornata al 12 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
+*Versione del tema 1.0.15 · aggiornata al 14 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
 
 
 # Benvenuto
@@ -12,7 +12,7 @@
 - **un pannello Opzioni** dentro *Personalizza*, con cui si decidono header, footer, colori, font, pulsanti, blog, negozio e prestazioni senza toccare il codice;
 - **una raccolta di blocchi pronti** (hero, slider, sezioni affiancate, recensioni, team, mappa, elenchi…) con cui si compongono le pagine dall'editor di WordPress, senza page builder.
 
-In più porta con sé due **moduli facoltativi**, Portfolio e Immobili, che si accendono solo se servono, e funziona insieme a due plugin dello stesso sistema: uno per **modificare i contenuti direttamente dal sito** e uno per la **sicurezza di base**.
+In più porta con sé due **moduli facoltativi**, Portfolio e Immobili, che si accendono solo se servono, e funziona insieme a due plugin dello stesso sistema: uno per **modificare i contenuti direttamente dal sito** e uno per la **sicurezza di base**. Per i siti in più lingue c'è un terzo plugin, da installare solo quando serve.
 
 ## A cosa serve
 
@@ -28,7 +28,7 @@ Starter Theme va bene per:
 
 ## Com'è fatto il sistema
 
-Il sistema ha quattro pezzi, che trovi ognuno con il suo repository su GitHub:
+Il sistema è fatto di questi pezzi, che trovi ognuno con il suo repository su GitHub:
 
 | Pezzo | A cosa serve |
 |---|---|
@@ -36,12 +36,13 @@ Il sistema ha quattro pezzi, che trovi ognuno con il suo repository su GitHub:
 | **Starter Theme Child** (tema figlio) | Il tema che si attiva sul sito. Contiene le personalizzazioni di quel sito. |
 | **Starter Live** (plugin) | Modifica testi, immagini e link direttamente dal sito. |
 | **Starter Security** (plugin) | Protezioni di base: header di sicurezza, login, XML-RPC, limiti alle API. |
+| **Starter Lingue** (plugin, facoltativo) | Il sito in più lingue. Serve solo a chi traduce. |
 
 C'è anche una **skill per Claude** (facoltativa) che spiega all'assistente com'è fatto il tema, utile a chi sviluppa con il suo aiuto.
 
 ## Come usare questa guida
 
-La guida è pensata per chi conosce WordPress a livello **base o medio**: niente codice, solo "dove clicco per cambiare questa cosa". È divisa in quattro capitoli, da leggere nell'ordine la prima volta e da consultare a piacere dopo.
+La guida è pensata per chi conosce WordPress a livello **base o medio**: niente codice, solo "dove clicco per cambiare questa cosa". È divisa in cinque capitoli, da leggere nell'ordine la prima volta e da consultare a piacere dopo.
 
 | Capitolo | Che cosa trovi |
 |---|---|
@@ -49,6 +50,7 @@ La guida è pensata per chi conosce WordPress a livello **base o medio**: niente
 | **2 · Le Opzioni** | Il cuore del tema: tutte le sezioni del pannello Opzioni, una per una. |
 | **3 · I moduli (CPT)** | Portfolio, Immobili e i filtri degli elenchi: come si accendono e come si usano. |
 | **4 · I blocchi personalizzati** | I blocchi disponibili nell'editor, a cosa servono e come si impostano. L'elenco completo con i nomi dei campi è in `BLOCCHI.md` su GitHub (repository Starter Blocks). |
+| **5 · Il sito in più lingue** | Il plugin Starter Lingue: accendere le lingue, tradurre, esporta e importa. |
 
 **Come leggere i percorsi.** Le indicazioni su dove cliccare sono scritte così: **Aspetto → Personalizza → Opzioni → Generale**. Si legge: nel menu di WordPress a sinistra *Aspetto*, poi *Personalizza*, poi il pannello *Opzioni* e la sezione *Generale*.
 
@@ -84,6 +86,7 @@ Tutto si scarica dalle pagine **Releases** dei repository su GitHub. Prendi semp
 | Starter Blocks | github.com/BurOrub/StarterBlocksWP/releases/latest | `starter-blocks.zip` (di solito non serve: lo installa il tema) |
 | Starter Live | github.com/BurOrub/StarterLiveWP/releases/latest | `starter-live.zip` (di solito non serve: lo installa il tema) |
 | Starter Security | github.com/BurOrub/StarterSecurityWP/releases/latest | `starter-security.zip` (idem) |
+| Starter Lingue | github.com/BurOrub/StarterLingueWP/releases/latest | `starter-lingue.zip` (solo per i siti in più lingue; lo installa il tema) |
 | Skill per Claude | github.com/BurOrub/StarterSkillWP/releases/latest | `starter-theme-skill.zip` |
 
 > **Attenzione.** Non usare il pulsante verde *Code → Download ZIP* di GitHub. Quello zip non contiene il CSS e il JavaScript compilati (il tema funzionerebbe, ma più lento) e la cartella ha un nome diverso da quello giusto.
@@ -131,10 +134,11 @@ Dopo l'attivazione, WordPress mostra l'avviso *"Questo tema richiede i seguenti 
 | LiteSpeed Cache | Cache di pagina su hosting LiteSpeed (es. Hostinger) | Consigliato |
 | **Starter Live** | Modifica dal sito | Consigliato |
 | **Starter Security** | Sicurezza di base | Consigliato |
+| **Starter Lingue** | Traduzioni (vedi il capitolo 5) | Consigliato, solo per i siti in più lingue |
 
-> **Consiglio.** I plugin "obbligatori" fanno comparire l'avviso finché mancano; quelli "consigliati" no. Puoi installare solo quelli che servono al sito: per un sito senza negozio, per esempio, salta WooCommerce.
+> **Consiglio.** I plugin "obbligatori" fanno comparire l'avviso finché mancano; quelli "consigliati" no. Puoi installare solo quelli che servono al sito: per un sito senza negozio, per esempio, salta WooCommerce; per un sito in una lingua sola, salta Starter Lingue.
 
-## 1.5 I due plugin Starter
+## 1.5 Starter Live e Starter Security
 
 ### Starter Live · modificare dal sito
 
@@ -208,14 +212,14 @@ Una checklist per partire con il sito nuovo, nell'ordine più comodo.
 
 ## 1.8 Gli aggiornamenti
 
-Il tema e i tre plugin Starter (Blocks, Live, Security) controllano da soli, ogni 6 ore, l'ultima release su GitHub. Quando ce n'è una più nuova, WordPress mostra la **notifica normale** in **Bacheca → Aggiornamenti** e nella pagina dei Temi o dei Plugin, con il pulsante **Aggiorna**.
+Il tema e i plugin Starter (Blocks, Live, Security, Lingue) controllano da soli, ogni 6 ore, l'ultima release su GitHub. Quando ce n'è una più nuova, WordPress mostra la **notifica normale** in **Bacheca → Aggiornamenti** e nella pagina dei Temi o dei Plugin, con il pulsante **Aggiorna**.
 
 - **Si aggiorna il padre**, non il figlio: le personalizzazioni del sito restano intatte.
-- Per forzare subito il controllo: **Bacheca → Aggiornamenti** e *Controlla di nuovo*.
+- Per forzare subito il controllo: **Bacheca → Aggiornamenti** e il link *Verifica di nuovo*, in alto.
 - Si possono attivare anche gli **aggiornamenti automatici** dalla pagina dei temi e dei plugin.
-- Per escludere un sito dai controlli: nel suo `wp-config.php` si imposta il repository vuoto (`STARTER_UPDATE_REPO`, `STARTER_BLOCKS_UPDATE_REPO`, `STARTER_LIVE_UPDATE_REPO`, `STARTER_SECURITY_UPDATE_REPO`).
+- Per escludere un sito dai controlli: nel suo `wp-config.php` si imposta il repository vuoto (`STARTER_UPDATE_REPO`, `STARTER_BLOCKS_UPDATE_REPO`, `STARTER_LIVE_UPDATE_REPO`, `STARTER_SECURITY_UPDATE_REPO`, `STARTER_LINGUE_UPDATE_REPO`).
 
-- **Se non vedi l'aggiornamento:** apri **Strumenti → Salute del sito** e guarda il controllo **Aggiornamenti del tema da GitHub**. Dice se il collegamento funziona, quale versione ha trovato su GitHub, quando ha controllato l'ultima volta e, se qualcosa non va, perché (GitHub che non risponde, copia di lavoro protetta). Il controllo si rifà da solo ogni poche ore; il pulsante *Controlla di nuovo* lo fa subito.
+- **Se non vedi l'aggiornamento:** apri **Strumenti → Salute del sito** e guarda il controllo **Aggiornamenti del tema da GitHub**. Dice se il collegamento funziona, quale versione ha trovato su GitHub, quando ha controllato l'ultima volta e, se qualcosa non va, perché (GitHub che non risponde, copia di lavoro protetta). Il controllo si rifà da solo ogni poche ore; il link *Verifica di nuovo* lo anticipa (se non cambia niente, riprova dopo un minuto).
 - **Compatibilità con WordPress e WooCommerce.** Il tema dichiara con quali versioni è stato provato (ora WordPress 7.2 e WooCommerce 11.3). Se un sito ne monta una **più nuova**, compare un avviso in *Bacheca*, *Aggiornamenti*, *Temi* e *Plugin*, e un controllo in **Strumenti → Salute del sito**. Non blocca niente: ricorda di controllare il sito (pagine, negozio, moduli) dopo l'aggiornamento.
 
 > **Attenzione.** Sulla **copia di lavoro in locale** (cartella del tema con un repository Git, `.git`, su un sito `.local`, `.test` o `localhost`) la notifica non compare di proposito: un aggiornamento sostituirebbe l'intera cartella e cancellerebbe il repository. Un sito **online** installato con `git clone` si aggiorna invece normalmente.
@@ -848,3 +852,67 @@ Questa parte è per chi sviluppa. Per vedere come sono fatti i blocchi che esist
 3. Il pannello di modifica (matita, schede, ripetitori) lo disegna il plugin dai campi.
 
 Il blocco compare nella categoria **Starter**. Quando ne aggiungi uno al plugin, rigenera `BLOCCHI.md` così l'elenco su GitHub resta allineato. Con lo stesso sistema i campi di un tipo di contenuto (per esempio un Servizio) si dichiarano in un file JSON nella cartella `meta/`: compaiono in un riquadro nella schermata di modifica e nel template si leggono con `starter_field( 'nome' )`.
+
+# 5 · Il sito in più lingue
+
+*Il plugin Starter Lingue: accendere le lingue, tradurre pagine e testi, mandare tutto a un traduttore.*
+
+## 5.1 Accendere le lingue
+
+Per un sito in più lingue si usa il plugin **Starter Lingue**. È facoltativo: su un sito in una lingua sola non serve. Se resta installato senza altre lingue accese, il sito non cambia.
+
+1. Installa e attiva **Starter Lingue** da **Aspetto → Installa plugin**.
+2. Apri **Aspetto → Personalizza → Opzioni → Traduzioni**.
+3. Accendi le lingue che ti servono e pubblica. Nell'header compare il selettore con le bandiere.
+
+| Opzione | Cosa fa |
+|---|---|
+| **Lingue del sito** | Le lingue oltre a quella principale, che è la lingua impostata in WordPress. |
+| **Il selettore di lingua porta** | Alla stessa pagina tradotta, oppure alla home della lingua. |
+| **Alla prima visita apri il sito nella lingua del browser** | Chi arriva per la prima volta trova il sito nella sua lingua, se c'è. |
+
+**Lingue disponibili:** italiano, inglese, francese, tedesco, spagnolo, portoghese, olandese, polacco, rumeno, russo, ucraino, ceco, svedese, danese, cinese, giapponese e arabo.
+
+Ogni lingua ha il suo indirizzo: `/en/…`, `/de/…`, `/ar/…`. Con l'**arabo** la pagina si gira da sola da destra a sinistra.
+
+> **Attenzione.** Starter Lingue e WPML non lavorano insieme: se WPML è attivo, Starter Lingue resta spento.
+
+## 5.2 Tradurre pagine e schede
+
+Vale per pagine, articoli, progetti, immobili e prodotti. Il contenuto resta **uno solo**: la traduzione è collegata all'originale e non compare negli elenchi come una pagina in più.
+
+1. Apri il contenuto originale. A destra trovi il riquadro **Traduzioni**, con una riga per lingua.
+2. Scegli la lingua e poi **Parti da un duplicato** (trovi già blocchi, foto e testi: devi solo tradurre) oppure **Parti da zero** (una pagina vuota).
+3. Traduci nell'editor normale e pubblica. Finché è in bozza, sul sito non si vede.
+
+**Quando l'originale cambia**, nella traduzione compare un avviso con l'elenco delle modifiche. Le riporti una per una con **Riporta**, oppure le togli dall'elenco con **Archivia**. I testi già tradotti non cambiano.
+
+## 5.3 Tutti gli altri testi
+
+Menu, header, footer, moduli, categorie, testi del negozio, banner dei cookie e testi delle immagini si traducono in **Aspetto → Testi tradotti**: a sinistra l'originale, a destra la traduzione.
+
+- I **testi fissi del tema** (pulsanti, messaggi, negozio) sono già pronti in **inglese e tedesco**. Nelle altre lingue escono in inglese finché non li traduci qui.
+- Delle **immagini** si traducono testo alternativo, titolo, didascalia e descrizione, anche dalla Libreria media.
+
+## 5.4 Mandare i testi a un traduttore
+
+In **Aspetto → Testi tradotti** c'è anche **Esporta / Importa**.
+
+1. **Esporta** scarica un file Excel con tutti i testi di una lingua, oppure solo quelli da tradurre o aggiornare.
+2. Chi traduce compila la colonna della traduzione.
+3. **Importa** ricarica il file. Prima di cambiare qualcosa ti dice che cosa ha trovato.
+
+> **Attenzione.** Nel file non vanno cancellate la prima riga e la prima colonna (nascosta): servono a rimettere ogni testo al suo posto.
+
+## 5.5 Motori di ricerca
+
+Non c'è niente da impostare. In ogni pagina il plugin scrive da solo:
+
+- la **lingua della pagina**, nel tag `<html lang="…">`;
+- i collegamenti alle **altre lingue** (`hreflang`), nell'head: dicono a Google quale versione mostrare a chi cerca in un'altra lingua;
+- con **Yoast SEO** attivo, il titolo e la descrizione di ogni lingua e le traduzioni nella sitemap.
+
+## 5.6 Da sapere
+
+- **Negozio:** prodotti, carrello, pagamento, account ed email al cliente escono nella lingua dell'ordine.
+- **Scheda PDF degli immobili:** il suo font ha solo le lettere latine. In cinese, giapponese, arabo, russo e ucraino i caratteri non si stampano.
