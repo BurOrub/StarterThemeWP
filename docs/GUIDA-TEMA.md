@@ -1,6 +1,6 @@
 # Starter Theme · Documentazione
 
-*Versione del tema 1.0.16 · aggiornata al 14 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
+*Versione del tema 1.0.17 · aggiornata al 14 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
 
 
 # Benvenuto
@@ -889,20 +889,20 @@ Vale per pagine, articoli, progetti, immobili e prodotti. Il contenuto resta **u
 
 ## 5.3 Tutti gli altri testi
 
-Menu, header, footer, moduli, categorie, testi del negozio, banner dei cookie e testi delle immagini si traducono in **Aspetto → Testi tradotti**: a sinistra l'originale, a destra la traduzione.
+Menu, header, footer, moduli, categorie, testi del negozio e banner dei cookie si traducono in **Aspetto → Testi tradotti**: a sinistra l'originale, a destra la traduzione.
 
 - I **testi fissi del tema** (pulsanti, messaggi, negozio) sono già pronti in **inglese e tedesco**. Nelle altre lingue escono in inglese finché non li traduci qui.
-- Delle **immagini** si traducono testo alternativo, titolo, didascalia e descrizione, anche dalla Libreria media.
+- Le **immagini** si traducono dalla Libreria media: apri l'immagine e trovi testo alternativo, titolo, didascalia e descrizione per ogni lingua. In fondo a *Testi tradotti* c'è l'elenco di quelle da tradurre: un clic apre l'immagine nei Media.
 
 ## 5.4 Mandare i testi a un traduttore
 
-In **Aspetto → Testi tradotti** c'è anche **Esporta / Importa**.
+In **Aspetto → Personalizza → Opzioni → Traduzioni**, in fondo, ci sono **Esporta** e **Importa**.
 
-1. **Esporta** scarica un file Excel con tutti i testi di una lingua, oppure solo quelli da tradurre o aggiornare.
-2. Chi traduce compila la colonna della traduzione.
-3. **Importa** ricarica il file. Prima di cambiare qualcosa ti dice che cosa ha trovato.
+1. **Esporta** scarica un file CSV con tutti i testi di una lingua, oppure solo quelli da tradurre o aggiornare. Si apre con Excel, Numbers, LibreOffice e Fogli Google.
+2. Chi traduce compila la colonna della lingua, accanto all'originale, e salva come **CSV UTF-8**.
+3. **Importa** ricarica il file. Prima di cambiare qualcosa ti dice che cosa ha trovato. Le caselle lasciate vuote non cambiano niente.
 
-> **Attenzione.** Nel file non vanno cancellate la prima riga e la prima colonna (nascosta): servono a rimettere ogni testo al suo posto.
+> **Attenzione.** Nel file non vanno cancellate la prima riga e l'ultima colonna (i codici): servono a rimettere ogni testo al suo posto.
 
 ## 5.5 Motori di ricerca
 

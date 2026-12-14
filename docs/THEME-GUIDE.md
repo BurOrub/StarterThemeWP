@@ -1,6 +1,6 @@
 # Starter Theme · Documentation
 
-*Theme version 1.0.16 · updated 14 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
+*Theme version 1.0.17 · updated 14 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
 
 > **Note on language.** The labels of the theme's own panels (**Options**, its sections and fields) are currently shown **in Italian** inside WordPress, whatever language the site uses. In this guide each label is given in English, and the on-screen Italian label is listed once in the glossary below. WordPress' own menus (Appearance, Tools, Settings…) follow the language of your admin.
 
@@ -916,20 +916,20 @@ This applies to pages, posts, projects, properties and products. The content sta
 
 ## 5.3 All the other texts
 
-Menus, header, footer, forms, categories, shop texts, cookie banner and image texts are translated in **Appearance → Translated texts** (*Testi tradotti*): original on the left, translation on the right.
+Menus, header, footer, forms, categories, shop texts and cookie banner are translated in **Appearance → Translated texts** (*Testi tradotti*): original on the left, translation on the right.
 
 - The theme's **fixed texts** (buttons, messages, shop) come ready in **English and German**. In the other languages they show in English until you translate them here.
-- For **images** you can translate alternative text, title, caption and description, also from the Media Library.
+- **Images** are translated from the Media Library: open the image and you find alternative text, title, caption and description for each language. At the bottom of *Testi tradotti* there is the list of those still to translate: a click opens the image in the Media Library.
 
 ## 5.4 Sending the texts to a translator
 
-**Appearance → Translated texts** also has **Export / Import** (*Esporta / Importa*).
+**Export** (*Esporta*) and **Import** (*Importa*) are at the bottom of **Appearance → Customize → Options → Translations**.
 
-1. **Export** downloads an Excel file with all the texts of a language, or only those to translate or update.
-2. The translator fills in the translation column.
-3. **Import** loads the file back. Before changing anything it tells you what it found.
+1. **Export** downloads a CSV file with all the texts of a language, or only those to translate or update. It opens in Excel, Numbers, LibreOffice and Google Sheets.
+2. The translator fills in the language column, next to the original, and saves as **CSV UTF-8**.
+3. **Import** loads the file back. Before changing anything it tells you what it found. Cells left empty change nothing.
 
-> **Warning.** Do not delete the first row and the first (hidden) column of the file: they are needed to put each text back in its place.
+> **Warning.** Do not delete the first row and the last column (the codes) of the file: they are needed to put each text back in its place.
 
 ## 5.5 Search engines
 
