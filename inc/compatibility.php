@@ -82,7 +82,7 @@ add_action(
 
 		printf(
 			'<div class="notice notice-warning"><p><strong>%1$s</strong> %2$s %3$s</p></div>',
-			esc_html__( 'Tema Starter:', 'slug-theme' ),
+			esc_html__( 'Orub Starter Theme:', 'slug-theme' ),
 			esc_html( sprintf( /* translators: %s: elenco versioni. */ __( 'questo sito usa versioni più recenti di quelle con cui il tema è stato provato: %s.', 'slug-theme' ), starter_compat_message( $ahead ) ) ),
 			esc_html__( 'Controlla il sito (pagine, negozio, moduli) dopo l\'aggiornamento.', 'slug-theme' )
 		);
@@ -93,7 +93,7 @@ add_filter(
 	'site_status_tests',
 	function ( $tests ) {
 		$tests['direct']['starter_compat'] = array(
-			'label' => __( 'Compatibilità del Tema Starter', 'slug-theme' ),
+			'label' => __( 'Compatibilità di Orub Starter Theme', 'slug-theme' ),
 			'test'  => function () {
 				$ahead  = starter_compat_ahead();
 				$result = array(

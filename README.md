@@ -1,4 +1,4 @@
-# Starter Theme
+# Orub Starter Theme
 
 **English** · [Italiano](#italiano)
 
@@ -15,7 +15,7 @@ Classic (non-block) WordPress theme built as a base for new sites: lightweight, 
 | Area | Content |
 |---|---|
 | Options | *Customize → Options* panel: general (with optional site-wide password protection), typography (custom variable fonts with weight ranges), colors, header (5 versions, including transparent-over-hero *Essential*), footer (6 styles, each zone composed from a dropdown of components), buttons, announcement bar, custom code, blog, shop, performance, modules |
-| Blocks | Gutenberg blocks of the Starter Blocks plugin (heroes including a full-height slideshow with slow zoom, slider, side-by-side sections, reviews, team, map, blog, products...) |
+| Blocks | Gutenberg blocks of the Orub Blocks plugin (heroes including a full-height slideshow with slow zoom, slider, side-by-side sections, reviews, team, map, blog, products...) |
 | Legal & cookies | Ready-to-complete Privacy and Cookie policy pages (Italian, GDPR), one-click CookieYes setup (site colors, categories, Google Analytics / Clarity cookies with script blocking), privacy policy opening in a popup from forms, Contact Form 7 forms ready for Flamingo |
 | Anti-spam | Automatic honeypot on every Contact Form 7 form. With the two Cloudflare Turnstile keys entered once in *Options → General → Anti-spam* (copied automatically to Contact Form 7) the widget sits right before the submit button; two checkboxes there also protect the WordPress login page (login, register, lost password) and orders (off by default; tested with the block checkout and WooPayments, so place a test order with each payment method after enabling it) |
 | Modules | **Portfolio** and **Real estate** ("Immobili"): switched on from *Options → Moduli*; when off they are not loaded |
@@ -29,12 +29,12 @@ The theme works with the plugins below. After activating the theme, *Appearance 
 
 | Plugin | Role |
 |---|---|
-| **Starter Blocks** | Required: the theme's blocks and the Portfolio / Property fields (free, no license) |
+| **Orub Blocks** | Required: the theme's blocks and the Portfolio / Property fields (free, no license) |
 | **Contact Form 7** | Required (forms) |
 | Flamingo, Yoast SEO, CookieYes, LiteSpeed Cache, WooCommerce | Recommended |
-| [Starter Live](https://github.com/BurOrub/StarterLiveWP) | Edit texts, images and links straight from the frontend |
-| [Starter Security](https://github.com/BurOrub/StarterSecurityWP) | Basic hardening (headers, login, XML-RPC, API rate limits) |
-| [Starter Lingue](https://github.com/BurOrub/StarterLingueWP) | Multilingual sites: one content, one translation per language, CSV export/import for translators |
+| [Orub Live](https://github.com/BurOrub/StarterLiveWP) | Edit texts, images and links straight from the frontend |
+| [Orub Security](https://github.com/BurOrub/StarterSecurityWP) | Basic hardening (headers, login, XML-RPC, API rate limits) |
+| [Orub Lingue](https://github.com/BurOrub/StarterLingueWP) | Multilingual sites: one content, one translation per language, CSV export/import for translators |
 
 ## Installation
 
@@ -42,7 +42,7 @@ The theme works with the plugins below. After activating the theme, *Appearance 
    - `starter-pacchetto-completo.zip`: theme + child theme. WordPress's *Upload Theme* accepts only one theme per zip, so this one is unzipped into `wp-content/themes/` (File Manager or FTP);
    - or, to upload from WordPress, `starter-theme.zip` and [`starter-theme-child.zip`](https://github.com/BurOrub/StarterChildWP/releases/latest) separately, with *Appearance → Themes → Add New → Upload Theme*.
 2. In *Appearance → Themes* **activate the child theme** (the parent stays installed).
-3. Go to *Appearance → Installa plugin* and install Starter Blocks.
+3. Go to *Appearance → Installa plugin* and install Orub Blocks.
 4. Configure the site in *Appearance → Customize → Options*.
 
 Do not use the *Code → Download ZIP* button: GitHub's automatic zip has no compiled CSS/JS (the theme would still work, only slower) and the folder has a different name.
@@ -101,7 +101,7 @@ Tema WordPress classico (non a blocchi) pensato come base per nuovi siti: legger
 | Area | Contenuto |
 |---|---|
 | Opzioni | Pannello *Personalizza → Opzioni*: generale (con protezione del sito con password), tipografia (font variabili caricati da te, con intervalli di peso), colori, header (5 versioni, tra cui *Essential*, trasparente sopra la hero), footer (6 stili, ogni zona si compone da un menu a tendina di componenti), pulsanti, barra annunci, codici e script, blog, shop, prestazioni, moduli |
-| Blocchi | Blocchi Gutenberg del plugin Starter Blocks (hero, anche con slideshow a tutta altezza e zoom lento, slider, sezioni affiancate, recensioni, team, mappa, blog, prodotti...) |
+| Blocchi | Blocchi Gutenberg del plugin Orub Blocks (hero, anche con slideshow a tutta altezza e zoom lento, slider, sezioni affiancate, recensioni, team, mappa, blog, prodotti...) |
 | Pagine legali e cookie | Pagine Privacy e Cookie policy complete da completare (GDPR), CookieYes adattato al sito con un clic (colori, categorie, cookie di Google Analytics e Clarity con blocco degli script), informativa privacy in una finestra dai moduli, moduli Contact Form 7 pronti per Flamingo |
 | Antispam | Honeypot automatico in tutti i moduli Contact Form 7. Con le due chiavi Cloudflare Turnstile inserite una volta sola in *Opzioni → Generale → Antispam* (si copiano da sole in Contact Form 7) il riquadro sta subito prima del pulsante di invio; due caselle lì proteggono anche la pagina di accesso di WordPress (accesso, registrazione, password dimenticata) e gli ordini (spento di partenza; provato con cassa a blocchi e WooPayments, quindi dopo l'attivazione va fatto un ordine di prova con ogni metodo di pagamento) |
 | Moduli | **Portfolio** e **Immobili**: si accendono da *Opzioni → Moduli*; da spenti non vengono caricati |
@@ -115,12 +115,12 @@ Il tema funziona con questi plugin. Dopo l'attivazione, *Aspetto → Installa pl
 
 | Plugin | Ruolo |
 |---|---|
-| **Starter Blocks** | Obbligatorio: i blocchi del tema e i campi di Portfolio e Immobili (gratuito, senza licenze) |
+| **Orub Blocks** | Obbligatorio: i blocchi del tema e i campi di Portfolio e Immobili (gratuito, senza licenze) |
 | **Contact Form 7** | Obbligatorio (moduli) |
 | Flamingo, Yoast SEO, CookieYes, LiteSpeed Cache, WooCommerce | Consigliati |
-| [Starter Live](https://github.com/BurOrub/StarterLiveWP) | Modifica di testi, immagini e link direttamente dal frontend |
-| [Starter Security](https://github.com/BurOrub/StarterSecurityWP) | Protezioni di base (header, login, XML-RPC, limiti alle API) |
-| [Starter Lingue](https://github.com/BurOrub/StarterLingueWP) | Siti in più lingue: un solo contenuto, una traduzione per lingua, esporta/importa in CSV per chi traduce |
+| [Orub Live](https://github.com/BurOrub/StarterLiveWP) | Modifica di testi, immagini e link direttamente dal frontend |
+| [Orub Security](https://github.com/BurOrub/StarterSecurityWP) | Protezioni di base (header, login, XML-RPC, limiti alle API) |
+| [Orub Lingue](https://github.com/BurOrub/StarterLingueWP) | Siti in più lingue: un solo contenuto, una traduzione per lingua, esporta/importa in CSV per chi traduce |
 
 ### Installazione
 
@@ -128,7 +128,7 @@ Il tema funziona con questi plugin. Dopo l'attivazione, *Aspetto → Installa pl
    - `starter-pacchetto-completo.zip`: tema + tema figlio. WordPress da *Carica tema* accetta un solo tema per zip, quindi questo si decomprime in `wp-content/themes/` (File Manager o FTP);
    - oppure, per caricare da WordPress, `starter-theme.zip` e [`starter-theme-child.zip`](https://github.com/BurOrub/StarterChildWP/releases/latest) separati, con *Aspetto → Temi → Aggiungi → Carica tema*.
 2. In *Aspetto → Temi* **attiva il tema figlio** (il padre resta installato).
-3. Vai in *Aspetto → Installa plugin* e installa Starter Blocks.
+3. Vai in *Aspetto → Installa plugin* e installa Orub Blocks.
 4. Configura il sito da *Aspetto → Personalizza → Opzioni*.
 
 Non usare il pulsante *Code → Download ZIP*: lo zip automatico di GitHub non contiene CSS e JS compilati (il tema funzionerebbe, ma più lento) e ha la cartella con un altro nome.

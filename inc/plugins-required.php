@@ -52,25 +52,25 @@ function starter_register_required_plugins() {
 				'required' => false,
 			),
 			array(
-				'name'     => 'Starter Blocks (blocchi e campi del tema)',
+				'name'     => 'Orub Blocks (blocchi e campi del tema)',
 				'slug'     => 'starter-blocks',
 				'source'   => 'https://github.com/BurOrub/StarterBlocksWP/releases/latest/download/starter-blocks.zip',
 				'required' => true,
 			),
 			array(
-				'name'     => 'Starter Live (modifica dal frontend)',
+				'name'     => 'Orub Live (modifica dal frontend)',
 				'slug'     => 'starter-live',
 				'source'   => 'https://github.com/BurOrub/StarterLiveWP/releases/latest/download/starter-live.zip',
 				'required' => false,
 			),
 			array(
-				'name'     => 'Starter Security (sicurezza)',
+				'name'     => 'Orub Security (sicurezza)',
 				'slug'     => 'starter-security',
 				'source'   => 'https://github.com/BurOrub/StarterSecurityWP/releases/latest/download/starter-security.zip',
 				'required' => false,
 			),
 			array(
-				'name'     => 'Starter Lingue (solo per i siti in più lingue)',
+				'name'     => 'Orub Lingue (solo per i siti in più lingue)',
 				'slug'     => 'starter-lingue',
 				'source'   => 'https://github.com/BurOrub/StarterLingueWP/releases/latest/download/starter-lingue.zip',
 				'required' => false,
@@ -106,7 +106,7 @@ function starter_blocks_plugin_notice() {
 
 	printf(
 		'<div class="notice notice-warning"><p>%s</p></div>',
-		esc_html__( 'Il plugin Starter Blocks non è attivo: senza di lui mancano i blocchi del tema e i campi di Portfolio e Immobili.', 'slug-theme' )
+		esc_html__( 'Il plugin Orub Blocks non è attivo: senza di lui mancano i blocchi del tema e i campi di Portfolio e Immobili.', 'slug-theme' )
 	);
 }
 add_action( 'admin_notices', 'starter_blocks_plugin_notice' );

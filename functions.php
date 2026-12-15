@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Evita accesso diretto al file.
 }
 
-define( 'STARTER_THEME_VERSION', '1.0.18' );
+define( 'STARTER_THEME_VERSION', '1.0.19' );
 
 /* Modulo prestazioni (WebP, preload, pulizia head): un file dedicato in inc/. */
 require_once get_template_directory() . '/inc/performance.php';
@@ -4759,7 +4759,7 @@ function starter_block_categories( $categories ) {
 		$categories,
 		array(
 			'slug'  => 'starter',
-			'title' => __( 'Starter', 'slug-theme' ),
+			'title' => __( 'Orub', 'slug-theme' ),
 		)
 	);
 

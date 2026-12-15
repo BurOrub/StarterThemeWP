@@ -74,7 +74,7 @@ add_action(
 
 		$url = wp_nonce_url( admin_url( 'admin-post.php?action=starter_fix_folder' ), 'starter_fix_folder' );
 
-		echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'Starter Theme: la cartella del tema ha un nome sbagliato.', 'slug-theme' ) . '</strong> ';
+		echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'Orub Starter Theme: la cartella del tema ha un nome sbagliato.', 'slug-theme' ) . '</strong> ';
 		/* translators: 1: nome attuale della cartella, 2: nome giusto */
 		echo esc_html( sprintf( __( 'Si chiama "%1$s" ma deve chiamarsi "%2$s": senza, il tema figlio non trova il padre. Il tema resta attivo e le opzioni salvate si mantengono.', 'slug-theme' ), get_template(), starter_theme_folder_slug() ) );
 		echo '</p><p><a class="button button-primary" href="' . esc_url( $url ) . '">' . esc_html__( 'Correggi il nome', 'slug-theme' ) . '</a></p></div>';

@@ -1,13 +1,13 @@
-# Starter Theme · Documentazione
+# Orub Starter Theme · Documentazione
 
-*Versione del tema 1.0.18 · aggiornata al 14 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
+*Versione del tema 1.0.19 · aggiornata al 15 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
 
 
 # Benvenuto
 
-## Che cos'è Starter Theme
+## Che cos'è Orub Starter Theme
 
-**Starter Theme** è un tema WordPress pensato come **punto di partenza per costruire siti nuovi** senza ripartire ogni volta da zero. È un tema "classico" (non a blocchi), leggero e veloce, che unisce due cose:
+**Orub Starter Theme** è un tema WordPress pensato come **punto di partenza per costruire siti nuovi** senza ripartire ogni volta da zero. È un tema "classico" (non a blocchi), leggero e veloce, che unisce due cose:
 
 - **un pannello Opzioni** dentro *Personalizza*, con cui si decidono header, footer, colori, font, pulsanti, blog, negozio e prestazioni senza toccare il codice;
 - **una raccolta di blocchi pronti** (hero, slider, sezioni affiancate, recensioni, team, mappa, elenchi…) con cui si compongono le pagine dall'editor di WordPress, senza page builder.
@@ -16,7 +16,7 @@ In più porta con sé due **moduli facoltativi**, Portfolio e Immobili, che si a
 
 ## A cosa serve
 
-Starter Theme va bene per:
+Orub Starter Theme va bene per:
 
 - **siti vetrina** di aziende, studi e professionisti;
 - **portfolio** di creativi, agenzie e fotografi;
@@ -32,11 +32,11 @@ Il sistema è fatto di questi pezzi, che trovi ognuno con il suo repository su G
 
 | Pezzo | A cosa serve |
 |---|---|
-| **Starter Theme** (tema padre) | Il tema vero e proprio: opzioni, blocchi, moduli. Si aggiorna da solo. |
-| **Starter Theme Child** (tema figlio) | Il tema che si attiva sul sito. Contiene le personalizzazioni di quel sito. |
-| **Starter Live** (plugin) | Modifica testi, immagini e link direttamente dal sito. |
-| **Starter Security** (plugin) | Protezioni di base: header di sicurezza, login, XML-RPC, limiti alle API. |
-| **Starter Lingue** (plugin, facoltativo) | Il sito in più lingue. Serve solo a chi traduce. |
+| **Orub Starter Theme** (tema padre) | Il tema vero e proprio: opzioni, blocchi, moduli. Si aggiorna da solo. |
+| **Orub Child Theme** (tema figlio) | Il tema che si attiva sul sito. Contiene le personalizzazioni di quel sito. |
+| **Orub Live** (plugin) | Modifica testi, immagini e link direttamente dal sito. |
+| **Orub Security** (plugin) | Protezioni di base: header di sicurezza, login, XML-RPC, limiti alle API. |
+| **Orub Lingue** (plugin, facoltativo) | Il sito in più lingue. Serve solo a chi traduce. |
 
 C'è anche una **skill per Claude** (facoltativa) che spiega all'assistente com'è fatto il tema, utile a chi sviluppa con il suo aiuto.
 
@@ -49,8 +49,8 @@ La guida è pensata per chi conosce WordPress a livello **base o medio**: niente
 | **1 · Installazione e primi passi** | Scaricare e installare tema, tema figlio e plugin; i primi passi su un sito nuovo; aggiornamenti; la skill. |
 | **2 · Le Opzioni** | Il cuore del tema: tutte le sezioni del pannello Opzioni, una per una. |
 | **3 · I moduli (CPT)** | Portfolio, Immobili e i filtri degli elenchi: come si accendono e come si usano. |
-| **4 · I blocchi personalizzati** | I blocchi disponibili nell'editor, a cosa servono e come si impostano. L'elenco completo con i nomi dei campi è in `BLOCCHI.md` su GitHub (repository Starter Blocks). |
-| **5 · Il sito in più lingue** | Il plugin Starter Lingue: accendere le lingue, tradurre, esporta e importa. |
+| **4 · I blocchi personalizzati** | I blocchi disponibili nell'editor, a cosa servono e come si impostano. L'elenco completo con i nomi dei campi è in `BLOCCHI.md` su GitHub (repository Orub Blocks). |
+| **5 · Il sito in più lingue** | Il plugin Orub Lingue: accendere le lingue, tradurre, esporta e importa. |
 
 **Come leggere i percorsi.** Le indicazioni su dove cliccare sono scritte così: **Aspetto → Personalizza → Opzioni → Generale**. Si legge: nel menu di WordPress a sinistra *Aspetto*, poi *Personalizza*, poi il pannello *Opzioni* e la sezione *Generale*.
 
@@ -72,7 +72,7 @@ La guida è pensata per chi conosce WordPress a livello **base o medio**: niente
 
 - **WordPress 6.4 o successivo** e **PHP 7.4 o successivo** (meglio una versione recente di PHP 8). Il tema è stato provato con **WordPress 7.2**, **WooCommerce 11.3** e PHP 8.5.
 - Un **sito WordPress vuoto** su cui lavorare: in locale (per esempio con Local) o su un hosting. Il tema è pensato anche per hosting LiteSpeed come Hostinger.
-- Nessuna licenza a pagamento: i blocchi e i campi sono nel plugin **Starter Blocks**, incluso nel sistema.
+- Nessuna licenza a pagamento: i blocchi e i campi sono nel plugin **Orub Blocks**, incluso nel sistema.
 - Una ventina di minuti.
 
 ## 1.1 Scaricare il sistema
@@ -83,10 +83,10 @@ Tutto si scarica dalle pagine **Releases** dei repository su GitHub. Prendi semp
 |---|---|---|
 | Tema + tema figlio | github.com/BurOrub/StarterThemeWP/releases/latest | `starter-pacchetto-completo.zip`, oppure `starter-theme.zip` |
 | Tema figlio da solo | github.com/BurOrub/StarterChildWP/releases/latest | `starter-theme-child.zip` |
-| Starter Blocks | github.com/BurOrub/StarterBlocksWP/releases/latest | `starter-blocks.zip` (di solito non serve: lo installa il tema) |
-| Starter Live | github.com/BurOrub/StarterLiveWP/releases/latest | `starter-live.zip` (di solito non serve: lo installa il tema) |
-| Starter Security | github.com/BurOrub/StarterSecurityWP/releases/latest | `starter-security.zip` (idem) |
-| Starter Lingue | github.com/BurOrub/StarterLingueWP/releases/latest | `starter-lingue.zip` (solo per i siti in più lingue; lo installa il tema) |
+| Orub Blocks | github.com/BurOrub/StarterBlocksWP/releases/latest | `starter-blocks.zip` (di solito non serve: lo installa il tema) |
+| Orub Live | github.com/BurOrub/StarterLiveWP/releases/latest | `starter-live.zip` (di solito non serve: lo installa il tema) |
+| Orub Security | github.com/BurOrub/StarterSecurityWP/releases/latest | `starter-security.zip` (idem) |
+| Orub Lingue | github.com/BurOrub/StarterLingueWP/releases/latest | `starter-lingue.zip` (solo per i siti in più lingue; lo installa il tema) |
 | Skill per Claude | github.com/BurOrub/StarterSkillWP/releases/latest | `starter-theme-skill.zip` |
 
 > **Attenzione.** Non usare il pulsante verde *Code → Download ZIP* di GitHub. Quello zip non contiene il CSS e il JavaScript compilati (il tema funzionerebbe, ma più lento) e la cartella ha un nome diverso da quello giusto.
@@ -101,19 +101,19 @@ Sul sito si attiva il **tema figlio**; il padre resta installato accanto e fa il
 
 1. **Aspetto → Temi → Aggiungi → Carica tema**: carica `starter-theme.zip`. **Non attivarlo.**
 2. Di nuovo **Aspetto → Temi → Aggiungi → Carica tema**: carica `starter-theme-child.zip`.
-3. Attiva **Starter Theme Child**.
+3. Attiva **Orub Child Theme**.
 
 ### Modo B · Pacchetto completo
 
 1. Decomprimi `starter-pacchetto-completo.zip`: dentro ci sono due cartelle, `starter-theme` e `starter-theme-child`.
 2. Copiale entrambe in `wp-content/themes/` del sito (con il File Manager dell'hosting o con FTP).
-3. In **Aspetto → Temi** attiva **Starter Theme Child**.
+3. In **Aspetto → Temi** attiva **Orub Child Theme**.
 
 > **Nota.** Perché non caricare il pacchetto completo da *Carica tema*? Perché WordPress da quella schermata accetta un solo tema per zip. Il pacchetto completo va quindi decompresso direttamente nella cartella dei temi.
 
-## 1.3 Il plugin Starter Blocks
+## 1.3 Il plugin Orub Blocks
 
-I blocchi del tema e i campi di Portfolio e Immobili stanno nel plugin **Starter Blocks** (gratuito, senza licenze). Va installato e attivato insieme al tema: senza, nell'amministrazione compare un avviso e i blocchi non si vedono. Si scarica dalla release del suo repository su GitHub, come gli altri plugin Starter. L'elenco di tutti i blocchi, con una breve descrizione e i campi di ciascuno, è nel file `BLOCCHI.md` dello stesso repository.
+I blocchi del tema e i campi di Portfolio e Immobili stanno nel plugin **Orub Blocks** (gratuito, senza licenze). Va installato e attivato insieme al tema: senza, nell'amministrazione compare un avviso e i blocchi non si vedono. Si scarica dalla release del suo repository su GitHub, come gli altri plugin Starter. L'elenco di tutti i blocchi, con una breve descrizione e i campi di ciascuno, è nel file `BLOCCHI.md` dello stesso repository.
 
 ## 1.4 Installare i plugin in un colpo solo
 
@@ -125,24 +125,24 @@ Dopo l'attivazione, WordPress mostra l'avviso *"Questo tema richiede i seguenti 
 
 | Plugin | Ruolo | Livello |
 |---|---|---|
-| **Starter Blocks** | Blocchi del tema e campi di Portfolio e Immobili | Obbligatorio |
+| **Orub Blocks** | Blocchi del tema e campi di Portfolio e Immobili | Obbligatorio |
 | **Contact Form 7** | Moduli di contatto e newsletter | Obbligatorio |
 | Flamingo | Archivio dei messaggi inviati dai moduli | Consigliato |
 | Yoast SEO | SEO; fornisce anche le briciole di pane | Consigliato |
 | WooCommerce | Negozio online | Consigliato, solo per i siti con negozio |
 | CookieYes | Avviso cookie (il tema lo traduce in italiano) | Consigliato |
 | LiteSpeed Cache | Cache di pagina su hosting LiteSpeed (es. Hostinger) | Consigliato |
-| **Starter Live** | Modifica dal sito | Consigliato |
-| **Starter Security** | Sicurezza di base | Consigliato |
-| **Starter Lingue** | Traduzioni (vedi il capitolo 5) | Consigliato, solo per i siti in più lingue |
+| **Orub Live** | Modifica dal sito | Consigliato |
+| **Orub Security** | Sicurezza di base | Consigliato |
+| **Orub Lingue** | Traduzioni (vedi il capitolo 5) | Consigliato, solo per i siti in più lingue |
 
-> **Consiglio.** I plugin "obbligatori" fanno comparire l'avviso finché mancano; quelli "consigliati" no. Puoi installare solo quelli che servono al sito: per un sito senza negozio, per esempio, salta WooCommerce; per un sito in una lingua sola, salta Starter Lingue.
+> **Consiglio.** I plugin "obbligatori" fanno comparire l'avviso finché mancano; quelli "consigliati" no. Puoi installare solo quelli che servono al sito: per un sito senza negozio, per esempio, salta WooCommerce; per un sito in una lingua sola, salta Orub Lingue.
 
-## 1.5 Starter Live e Starter Security
+## 1.5 Orub Live e Orub Security
 
-### Starter Live · modificare dal sito
+### Orub Live · modificare dal sito
 
-Dopo aver installato Starter Live, chi ha il permesso di modificare una pagina vede in basso al centro il pulsante **✎ Modifica contenuti** (anche nella barra di amministrazione).
+Dopo aver installato Orub Live, chi ha il permesso di modificare una pagina vede in basso al centro il pulsante **✎ Modifica contenuti** (anche nella barra di amministrazione).
 
 1. Passa il mouse sopra un elemento: si evidenzia con la sua etichetta.
 2. Cliccalo e cambia il contenuto, poi premi **Applica**: l'anteprima è immediata.
@@ -152,9 +152,9 @@ Si modificano testi (con grassetto, corsivo, sottolineato e link), immagini, vid
 
 > **Nota.** Su schermi fino a 782 px (telefono) la modifica dal sito è disattivata, perché troppo scomoda: si usa da tablet in su. Con LiteSpeed Cache, se il pulsante non compare, escludi `starter-live` da Minimizza / Combina / Ritarda JS.
 
-### Starter Security · protezioni di base
+### Orub Security · protezioni di base
 
-Ogni misura si accende e spegne da **Impostazioni → Starter Security**. Disattivando il plugin tutto torna come prima.
+Ogni misura si accende e spegne da **Impostazioni → Orub Security**. Disattivando il plugin tutto torna come prima.
 
 | Misura | Cosa fa |
 |---|---|
@@ -226,7 +226,7 @@ Il tema e i plugin Starter (Blocks, Live, Security, Lingue) controllano da soli,
 
 ## 1.9 La skill per Claude (facoltativa)
 
-Chi sviluppa con l'aiuto di **Claude** può installare la skill di Starter Theme: Claude impara com'è fatto il tema, dove si lavora e quali regole non rompere, senza doverlo rispiegare a ogni sessione. La skill si attiva da sola quando si lavora su un progetto con questo tema.
+Chi sviluppa con l'aiuto di **Claude** può installare la skill di Orub Starter Theme: Claude impara com'è fatto il tema, dove si lavora e quali regole non rompere, senza doverlo rispiegare a ogni sessione. La skill si attiva da sola quando si lavora su un progetto con questo tema.
 
 1. Scarica `starter-theme-skill.zip` dall'ultima release di **StarterSkillWP**.
 2. **Claude Code:** decomprimi lo zip in modo che la cartella `starter-theme` (quella con dentro `SKILL.md`) stia in `~/.claude/skills/` per tutti i progetti, oppure in `.claude/skills/` dentro un singolo progetto.
@@ -698,7 +698,7 @@ Le stesse animazioni (nessuna, dissolvenza, tenda) si possono usare **all'apertu
 
 ### Modifica dal sito e contenuti di prova
 
-Con **Starter Live** attivo, dalla testata di un progetto si modificano titolo, riassunto, testo sotto il titolo, nomi e link delle agenzie e link al progetto, e i blocchi *Progetto —* come tutti gli altri blocchi. **Strumenti → Contenuti di prova** crea la pagina **Portfolio** (intestazione e blocco Elenco progetti), 3 schede complete con strutture diverse (identità visiva, sito web con video, logo e grafica) e 6 progetti brevi, con immagini segnaposto e i video di esempio del tema. *Elimina* toglie i progetti di prova; la pagina resta.
+Con **Orub Live** attivo, dalla testata di un progetto si modificano titolo, riassunto, testo sotto il titolo, nomi e link delle agenzie e link al progetto, e i blocchi *Progetto —* come tutti gli altri blocchi. **Strumenti → Contenuti di prova** crea la pagina **Portfolio** (intestazione e blocco Elenco progetti), 3 schede complete con strutture diverse (identità visiva, sito web con video, logo e grafica) e 6 progetti brevi, con immagini segnaposto e i video di esempio del tema. *Elimina* toglie i progetti di prova; la pagina resta.
 
 
 ## 3.3 Immobili
@@ -716,7 +716,7 @@ Con **Starter Live** attivo, dalla testata di un progetto si modificano titolo, 
 ### Come si lavora
 
 - **Opzioni → Immobili:** lo shortcode del modulo *Richiedi informazioni*, creato da solo con Contact Form 7 quando si accende il modulo.
-- **Modificabile dal sito con Starter Live:** nella scheda si cambiano titolo, apertura, prezzo, superficie, locali, camere, bagni, note, piano, altri dati, descrizioni, punti di forza, indirizzo, zona, punti di interesse, foto della galleria e planimetria. I numeri si scrivono "puliti" (per esempio `1500000`) e la pagina li formatta da sola.
+- **Modificabile dal sito con Orub Live:** nella scheda si cambiano titolo, apertura, prezzo, superficie, locali, camere, bagni, note, piano, altri dati, descrizioni, punti di forza, indirizzo, zona, punti di interesse, foto della galleria e planimetria. I numeri si scrivono "puliti" (per esempio `1500000`) e la pagina li formatta da sola.
 - **Contenuti di prova:** 3 immobili (uno in vendita, uno in affitto e uno all'asta, con locali, bagni, prezzi, tipologie e zone diverse per provare i filtri), 4 foto e una planimetria neutra, con tutti i campi compilati.
 
 ## 3.4 I filtri degli elenchi
@@ -739,7 +739,7 @@ Questa parte è per chi sviluppa. Un modulo è una voce nell'elenco `starter_mod
 
 ## 4.1 Come si usano
 
-I blocchi del tema sono blocchi di Gutenberg del plugin **Starter Blocks** (vedi il capitolo 1): si inseriscono dall'editor di WordPress come qualsiasi altro blocco, ma sono sezioni complete con i loro campi.
+I blocchi del tema sono blocchi di Gutenberg del plugin **Orub Blocks** (vedi il capitolo 1): si inseriscono dall'editor di WordPress come qualsiasi altro blocco, ma sono sezioni complete con i loro campi.
 
 - **Dove si trovano.** Nel pulsante **+** dell'editor, nella categoria **Starter**. La pagina *Blocchi di prova* (dai *Contenuti di prova*) li mostra tutti.
 - **Come si compilano.** Selezionato il blocco, la **matita** nella barra del blocco apre una finestra con tutti i campi, divisi per schede (Contenuto, Layout, Avanzate…); *Salva* aggiorna l'anteprima, *Annulla* scarta. Le opzioni di sfondo e le classi CSS sono anche nella colonna a destra.
@@ -747,8 +747,8 @@ I blocchi del tema sono blocchi di Gutenberg del plugin **Starter Blocks** (vedi
 - **I testi** ammettono grassetto, corsivo e link; in molti blocchi anche il sottolineato (barra **B / I / U**).
 - **I pulsanti** dei blocchi hanno un menu **Stile del pulsante**: *Predefinito del blocco*, *Pieno 1*, *Pieno 2*, *Contorno 1*, *Contorno 2* e, sopra le foto, *Chiaro*. I colori di ogni variante si decidono in *Opzioni → Pulsanti*.
 - **Le foto** passano dalla Libreria media e diventano da sole AVIF e WebP (vedi *Prestazioni*).
-- **Con Starter Live** attivo, quasi tutti i testi, le immagini e i link dei blocchi si cambiano direttamente dal sito.
-- **L'elenco completo con i nomi dei campi.** Per ogni blocco (27 in tutto) il file `BLOCCHI.md` nel repository di Starter Blocks su GitHub riporta titolo, breve descrizione e tutti i campi con nome e tipo; si rigenera da solo a ogni blocco nuovo.
+- **Con Orub Live** attivo, quasi tutti i testi, le immagini e i link dei blocchi si cambiano direttamente dal sito.
+- **L'elenco completo con i nomi dei campi.** Per ogni blocco (27 in tutto) il file `BLOCCHI.md` nel repository di Orub Blocks su GitHub riporta titolo, breve descrizione e tutti i campi con nome e tipo; si rigenera da solo a ogni blocco nuovo.
 
 ### Spaziature rapide
 
@@ -845,9 +845,9 @@ Compaiono con il modulo **Immobili** acceso (capitolo 3).
 
 ## 4.8 Creare un nuovo blocco
 
-Questa parte è per chi sviluppa. Per vedere come sono fatti i blocchi che esistono già (nomi e tipi di tutti i campi) apri `BLOCCHI.md` nel repository di Starter Blocks su GitHub. Un blocco nuovo si registra da solo, senza scrivere JavaScript:
+Questa parte è per chi sviluppa. Per vedere come sono fatti i blocchi che esistono già (nomi e tipi di tutti i campi) apri `BLOCCHI.md` nel repository di Orub Blocks su GitHub. Un blocco nuovo si registra da solo, senza scrivere JavaScript:
 
-1. Nella cartella `blocks/` del plugin Starter Blocks (o, per un sito solo, in `blocks/` del **tema figlio**) crea una cartella con il nome del blocco, partendo dall'esempio in `esempi/blocco-esempio` del figlio.
+1. Nella cartella `blocks/` del plugin Orub Blocks (o, per un sito solo, in `blocks/` del **tema figlio**) crea una cartella con il nome del blocco, partendo dall'esempio in `esempi/blocco-esempio` del figlio.
 2. `block.json`: nome e titolo. `fields.json`: l'elenco dei campi (testo, area di testo, scelta, pulsanti, interruttore, numero, link (testo, indirizzo, apertura e icona facoltativa), foto, file, galleria, icona, ripetitore, categoria, contenuti scelti a mano; con schede e condizioni *mostra solo se*). `render.php`: cosa stampa il blocco, leggendo i campi con `starter_bf( 'nome' )`.
 3. Il pannello di modifica (matita, schede, ripetitori) lo disegna il plugin dai campi.
 
@@ -855,13 +855,13 @@ Il blocco compare nella categoria **Starter**. Quando ne aggiungi uno al plugin,
 
 # 5 · Il sito in più lingue
 
-*Il plugin Starter Lingue: accendere le lingue, tradurre pagine e testi, mandare tutto a un traduttore.*
+*Il plugin Orub Lingue: accendere le lingue, tradurre pagine e testi, mandare tutto a un traduttore.*
 
 ## 5.1 Accendere le lingue
 
-Per un sito in più lingue si usa il plugin **Starter Lingue**. È facoltativo: su un sito in una lingua sola non serve. Se resta installato senza altre lingue accese, il sito non cambia.
+Per un sito in più lingue si usa il plugin **Orub Lingue**. È facoltativo: su un sito in una lingua sola non serve. Se resta installato senza altre lingue accese, il sito non cambia.
 
-1. Installa e attiva **Starter Lingue** da **Aspetto → Installa plugin**.
+1. Installa e attiva **Orub Lingue** da **Aspetto → Installa plugin**.
 2. Apri **Aspetto → Personalizza → Opzioni → Traduzioni**.
 3. Accendi le lingue che ti servono e pubblica. Nell'header compare il selettore con le bandiere.
 
@@ -875,7 +875,7 @@ Per un sito in più lingue si usa il plugin **Starter Lingue**. È facoltativo: 
 
 Ogni lingua ha il suo indirizzo: `/en/…`, `/de/…`, `/ar/…`. Con l'**arabo** la pagina si gira da sola da destra a sinistra.
 
-> **Attenzione.** Starter Lingue e WPML non lavorano insieme: se WPML è attivo, Starter Lingue resta spento.
+> **Attenzione.** Orub Lingue e WPML non lavorano insieme: se WPML è attivo, Orub Lingue resta spento.
 
 ## 5.2 Tradurre pagine e schede
 
@@ -884,6 +884,8 @@ Vale per pagine, articoli, progetti, immobili e prodotti. Il contenuto resta **u
 1. Apri il contenuto originale. A destra trovi il riquadro **Traduzioni**, con una riga per lingua.
 2. Scegli la lingua e poi **Parti da un duplicato** (trovi già blocchi, foto e testi: devi solo tradurre) oppure **Parti da zero** (una pagina vuota).
 3. Traduci nell'editor normale e pubblica. Finché è in bozza, sul sito non si vede.
+
+**Vedere solo le voci tradotte.** Nella barra nera in alto c'è la voce delle lingue. Scegli una lingua dal menu e gli elenchi di pagine, articoli, progetti, immobili e prodotti mostrano solo le voci tradotte in quella lingua (anche in bozza), con il titolo tradotto: il clic apre la traduzione. **Tutte le lingue** toglie il filtro. La scelta resta finché non la cambi.
 
 **Quando l'originale cambia**, nella traduzione compare un avviso con l'elenco delle modifiche. Le riporti una per una con **Riporta**, oppure le togli dall'elenco con **Archivia**. I testi già tradotti non cambiano.
 
