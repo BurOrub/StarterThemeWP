@@ -1,6 +1,6 @@
 # Orub Starter Theme · Documentation
 
-*Theme version 1.0.22 · updated 18 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
+*Theme version 1.0.23 · updated 18 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
 
 > **Note on language.** The labels of the theme's own panels (**Options**, its sections and fields) are currently shown **in Italian** inside WordPress, whatever language the site uses. In this guide each label is given in English, and the on-screen Italian label is listed once in the glossary below. WordPress' own menus (Appearance, Tools, Settings…) follow the language of your admin.
 
@@ -733,17 +733,29 @@ With **Orub Live** active, from a project's header you can edit title, summary, 
 
 ### What it includes
 
-- **Property content type** (title and image; the rest are fields) and the categories **Type**, **Contract**, **Area**, **Consultant** and **Featured** (the latter decides which properties appear in *Hero home* and *Featured*).
+- **Property content type** (title and image; the rest are fields) and the categories **Type**, **Contract**, **Construction status** (planned, under construction, built), **Area**, **Consultant** and **Featured** (the latter decides which properties appear in *Hero home* and *Featured*).
 - **The property page**: scrolling gallery with zoom, summary data, strengths, features and other data, **floor plan** (with download), **3D virtual tour** (link or iframe code, for example Matterport), video, map and points of interest, consultant and *Request information* form, *Other properties* section.
 - **PDF sheet** (*Download property sheet* button): generated on the fly with the theme's colors and logo, then cached.
-- **The Real estate page** with the *Real estate — List* block: filter box identical to the shop's; **keyword search** only on properties; filters by type, contract, area, price, surface, rooms and bathrooms; 9 per page with pagination.
-- **The three blocks** (in the editor they have the *Immobili —* prefix): *List*, *Featured* and *Hero home* (featured property with a card). See chapter 4.
+- **The Real estate page** with the *Real estate — List* block: filter box identical to the shop's; **keyword search** only on properties; filters by type, contract, construction status (shown once at least one property uses it), area, price, surface, rooms and bathrooms; 9 per page with pagination.
+- **The four blocks** (in the editor they have the *Immobili —* prefix): *List*, *Map*, *Featured* and *Hero home* (featured property with a card). See chapter 4.
 
 ### How to work with it
 
 - **Options → Real estate:** the shortcode of the *Request information* form, created by itself with Contact Form 7 when the module is turned on.
 - **Editable from the site with Orub Live:** on the page you can change title, opening, price, surface, rooms, bedrooms, bathrooms, notes, floor, other data, descriptions, strengths, address, area, points of interest, gallery photos and floor plan. Numbers are written "clean" (for example `1500000`) and the page formats them itself.
 - **Demo content:** 3 properties (one for sale, one for rent and one at auction, with different rooms, bathrooms, prices, types and areas to try the filters), 4 photos and a neutral floor plan, with all the fields filled in.
+
+### The property map
+
+The *Real estate — Map* block (*Immobili — Mappa*) shows on a map the properties that have a position. Clicking a marker opens a card with photo, area, main details, price and link.
+
+- **Position of a property:** in its page, *Posizione* tab, type the address and press *Trova sulla mappa* (find on the map); if needed drag the marker or click the right spot. If you change the address later, search again. A property without a position is not on the map.
+- **Area only:** with *Sul sito si vede → Solo la zona* an area of about 400 metres is shown. The address and the exact point never leave the site, not even in the property page and its PDF (take care not to write them in the texts).
+- **Filters:** colored buttons for a category of your choice (contract, type, construction status or area) and drop-downs for the others. The map frames the results by itself.
+- **Look:** light, colored or dark style, height, width, category colors, grouping of nearby properties; HTML tag and size of the title.
+- **Provider:** maps come from OpenFreeMap (OpenStreetMap data), free and without keys, but with no service guarantee. If it does not answer, the list of properties appears in place of the map. In *Options → Real estate* you can enter the style of another provider.
+
+> **Note.** The map connects to an external service: mention it in the privacy policy. The base text created by the theme already does; a page created earlier must be updated by hand.
 
 ## 3.4 List filters
 
@@ -776,7 +788,7 @@ The theme's blocks are Gutenberg blocks of the **Orub Blocks** plugin (see chapt
 - **The buttons** of the blocks have a **Button style** menu: *Block default*, *Filled 1*, *Filled 2*, *Outline 1*, *Outline 2* and, over photos, *Light*. The colors of each variant are decided in *Options → Buttons*.
 - **Photos** go through the Media Library and automatically become AVIF and WebP (see *Performance*).
 - **With Orub Live** active, almost all the blocks' texts, images and links can be changed directly from the site.
-- **The complete list with the field names.** For each block (28 in all) the `BLOCCHI.md` file in the Orub Blocks repository on GitHub gives title, short description and all the fields with name and type; it is regenerated every time a block is added.
+- **The complete list with the field names.** For each block (29 in all) the `BLOCCHI.md` file in the Orub Blocks repository on GitHub gives title, short description and all the fields with name and type; it is regenerated every time a block is added.
 
 ### Quick spacing
 
@@ -880,6 +892,7 @@ They appear with the **Real estate** module on (chapter 3).
 | Block | What it does | Main options |
 |---|---|---|
 | **Real estate — List** (*Immobili — Elenco*) | All the properties with filters and pagination, 9 per page. | Eyebrow, title, text |
+| **Real estate — Map** (*Immobili — Mappa*) | The properties on a map, with category filters and the details on click. | See chapter 3.3 |
 | **Real estate — Featured** (*Immobili — In evidenza*) | Grid with the 3 most recent properties marked *Featured on home*. | Title, link |
 | **Real estate — Hero home** (*Immobili — Hero home*) | First section of the home: text, buttons, image and the featured property card. | Title, two buttons |
 

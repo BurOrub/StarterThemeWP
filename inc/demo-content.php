@@ -280,6 +280,8 @@ function starter_legal_vars() {
 		'{{DATA}}'            => esc_html( wp_date( 'j F Y' ) ),
 		'{{PRIVACY_URL}}'     => esc_url( $privacy ? get_permalink( $privacy ) : home_url( '/privacy-policy/' ) ),
 		'{{COOKIE_URL}}'      => esc_url( $cookie ? get_permalink( $cookie ) : home_url( '/cookie-policy/' ) ),
+		// Solo con il modulo Immobili acceso: la mappa scarica le immagini da un servizio esterno.
+		'{{MAPPA}}'           => function_exists( 'starter_imm_map_canvas' ) ? "<!-- wp:list-item -->\n<li>Hyperknot Software Kft. (Ungheria), che fornisce le mappe degli immobili con il servizio OpenFreeMap: quando una mappa compare sullo schermo, il browser scarica le immagini dai suoi server e trasmette l’indirizzo IP. Il servizio non usa cookie (<a href=\"https://openfreemap.org/privacy/\" target=\"_blank\" rel=\"noopener\">informativa</a>);</li>\n<!-- /wp:list-item -->\n" : '',
 	);
 }
 

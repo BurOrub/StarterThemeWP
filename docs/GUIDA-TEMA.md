@@ -1,6 +1,6 @@
 # Orub Starter Theme · Documentazione
 
-*Versione del tema 1.0.22 · aggiornata al 18 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
+*Versione del tema 1.0.23 · aggiornata al 18 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
 
 
 # Benvenuto
@@ -707,17 +707,29 @@ Con **Orub Live** attivo, dalla testata di un progetto si modificano titolo, ria
 
 ### Cosa include
 
-- **Tipo di contenuto Immobile** (titolo e immagine; il resto sono campi) e le categorie **Tipologia**, **Contratto**, **Zona**, **Consulente** ed **Evidenza** (quest'ultima decide chi compare nella *Hero home* e in *In evidenza*).
+- **Tipo di contenuto Immobile** (titolo e immagine; il resto sono campi) e le categorie **Tipologia**, **Contratto**, **Stato dei lavori** (in progetto, in costruzione, costruita), **Zona**, **Consulente** ed **Evidenza** (quest'ultima decide chi compare nella *Hero home* e in *In evidenza*).
 - **La scheda dell'immobile**: galleria a scorrimento con ingrandimento, dati in sintesi, punti di forza, caratteristiche e altri dati, **planimetria** (con download), **tour virtuale 3D** (link o codice iframe, per esempio Matterport), video, mappa e punti di interesse, consulente e modulo *Richiedi informazioni*, sezione *Altri immobili*.
 - **Scheda in PDF** (pulsante *Scarica scheda immobile*): generata al volo con i colori e il logo del tema, poi messa in cache.
-- **La pagina Immobili** con il blocco *Immobili — Elenco*: riquadro dei filtri uguale a quello dello shop; **ricerca per parola chiave** solo sugli immobili; filtri per tipologia, contratto, zona, prezzo, superficie, locali e bagni; 9 per pagina con paginazione.
-- **I tre blocchi** (nell'editor hanno il prefisso *Immobili —*): *Elenco*, *In evidenza* e *Hero home* (immobile in evidenza con card). Vedi il capitolo 4.
+- **La pagina Immobili** con il blocco *Immobili — Elenco*: riquadro dei filtri uguale a quello dello shop; **ricerca per parola chiave** solo sugli immobili; filtri per tipologia, contratto, stato dei lavori (compare quando almeno un immobile lo usa), zona, prezzo, superficie, locali e bagni; 9 per pagina con paginazione.
+- **I quattro blocchi** (nell'editor hanno il prefisso *Immobili —*): *Elenco*, *Mappa*, *In evidenza* e *Hero home* (immobile in evidenza con card). Vedi il capitolo 4.
 
 ### Come si lavora
 
 - **Opzioni → Immobili:** lo shortcode del modulo *Richiedi informazioni*, creato da solo con Contact Form 7 quando si accende il modulo.
 - **Modificabile dal sito con Orub Live:** nella scheda si cambiano titolo, apertura, prezzo, superficie, locali, camere, bagni, note, piano, altri dati, descrizioni, punti di forza, indirizzo, zona, punti di interesse, foto della galleria e planimetria. I numeri si scrivono "puliti" (per esempio `1500000`) e la pagina li formatta da sola.
 - **Contenuti di prova:** 3 immobili (uno in vendita, uno in affitto e uno all'asta, con locali, bagni, prezzi, tipologie e zone diverse per provare i filtri), 4 foto e una planimetria neutra, con tutti i campi compilati.
+
+### La mappa degli immobili
+
+Il blocco *Immobili — Mappa* mostra su una mappa gli immobili che hanno una posizione. Cliccando un segnaposto si apre la scheda con foto, zona, dati principali, prezzo e link.
+
+- **Posizione dell'immobile:** nella scheda, *Posizione*, scrivi l'indirizzo e premi *Trova sulla mappa*; se serve trascina il segnaposto o clicca sul punto giusto. Se poi cambi l'indirizzo, ripeti la ricerca. Senza posizione l'immobile non compare sulla mappa.
+- **Solo la zona:** con *Sul sito si vede → Solo la zona* compare un'area di circa 400 metri. L'indirizzo e il punto esatto non escono dal sito, nemmeno nella scheda e nel PDF (attenzione a non scriverli nei testi).
+- **Filtri:** pulsanti colorati per una categoria a scelta (contratto, tipologia, stato dei lavori o zona) e tendine per le altre. La mappa si inquadra da sola sui risultati.
+- **Aspetto:** stile chiaro, colorato o scuro, altezza, larghezza, colori delle categorie, raggruppamento degli immobili vicini; tag HTML e dimensione del titolo.
+- **Fornitore:** le mappe sono di OpenFreeMap (dati OpenStreetMap), gratuite e senza chiavi, ma senza garanzia di servizio. Se non rispondono, al posto della mappa compare l'elenco degli immobili. In *Opzioni → Immobili* puoi indicare lo stile di un altro fornitore.
+
+> **Nota.** La mappa si collega a un servizio esterno: va citata nell'informativa privacy. Il testo di base creato dal tema lo fa già; una pagina creata prima va aggiornata a mano.
 
 ## 3.4 I filtri degli elenchi
 
@@ -748,7 +760,7 @@ I blocchi del tema sono blocchi di Gutenberg del plugin **Orub Blocks** (vedi il
 - **I pulsanti** dei blocchi hanno un menu **Stile del pulsante**: *Predefinito del blocco*, *Pieno 1*, *Pieno 2*, *Contorno 1*, *Contorno 2* e, sopra le foto, *Chiaro*. I colori di ogni variante si decidono in *Opzioni → Pulsanti*.
 - **Le foto** passano dalla Libreria media e diventano da sole AVIF e WebP (vedi *Prestazioni*).
 - **Con Orub Live** attivo, quasi tutti i testi, le immagini e i link dei blocchi si cambiano direttamente dal sito.
-- **L'elenco completo con i nomi dei campi.** Per ogni blocco (28 in tutto) il file `BLOCCHI.md` nel repository di Orub Blocks su GitHub riporta titolo, breve descrizione e tutti i campi con nome e tipo; si rigenera da solo a ogni blocco nuovo.
+- **L'elenco completo con i nomi dei campi.** Per ogni blocco (29 in tutto) il file `BLOCCHI.md` nel repository di Orub Blocks su GitHub riporta titolo, breve descrizione e tutti i campi con nome e tipo; si rigenera da solo a ogni blocco nuovo.
 
 ### Spaziature rapide
 
@@ -853,6 +865,7 @@ Compaiono con il modulo **Immobili** acceso (capitolo 3).
 | Blocco | Cosa fa | Opzioni principali |
 |---|---|---|
 | **Immobili — Elenco** | Tutti gli immobili con filtri e paginazione, 9 per pagina. | Occhiello, titolo, testo |
+| **Immobili — Mappa** | Gli immobili su una mappa, con filtri per categoria e le informazioni al clic. | Vedi il capitolo 3.3 |
 | **Immobili — In evidenza** | Griglia con i 3 immobili più recenti marcati *In evidenza home*. | Titolo, link |
 | **Immobili — Hero home** | Prima sezione della home: testo, pulsanti, immagine e card dell'immobile in evidenza. | Titolo, due pulsanti |
 

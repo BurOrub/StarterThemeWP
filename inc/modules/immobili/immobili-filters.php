@@ -29,6 +29,13 @@ function starter_imm_immobili_filters() {
 			'taxonomy' => 'contratto',
 			'all'      => __( 'Tutti', 'slug-theme' ),
 		),
+		'stato_lavori'    => array(
+			'type'     => 'tax_select',
+			'label'    => __( 'Stato dei lavori', 'slug-theme' ),
+			'taxonomy' => 'stato_lavori',
+			'all'      => __( 'Tutti', 'slug-theme' ),
+			'optional' => true, // Compare solo se almeno un immobile lo usa.
+		),
 		'zona'            => array(
 			'type'     => 'tax_select',
 			'label'    => __( 'Zona', 'slug-theme' ),
@@ -273,7 +280,7 @@ add_filter(
 					OR EXISTS ( SELECT 1 FROM {$wpdb->term_relationships} sr
 						INNER JOIN {$wpdb->term_taxonomy} st ON st.term_taxonomy_id = sr.term_taxonomy_id
 						INNER JOIN {$wpdb->terms} sx ON sx.term_id = st.term_id
-						WHERE sr.object_id = {$wpdb->posts}.ID AND st.taxonomy IN ( 'tipologia', 'contratto', 'zona' ) AND sx.name LIKE %s ) )",
+						WHERE sr.object_id = {$wpdb->posts}.ID AND st.taxonomy IN ( 'tipologia', 'contratto', 'zona', 'stato_lavori' ) AND sx.name LIKE %s ) )",
 				$like,
 				$fields,
 				$like,
@@ -306,7 +313,7 @@ function starter_imm_filter_term_options( $taxonomy ) {
 		array(
 			'taxonomy'   => $taxonomy,
 			'hide_empty' => true,
-			'orderby'    => 'name',
+			'orderby'    => 'stato_lavori' === $taxonomy ? 'term_id' : 'name', // Lo stato dei lavori segue l'ordine del cantiere, non l'alfabeto.
 		)
 	);
 
@@ -374,6 +381,10 @@ function starter_imm_filters_render_form( $values, $action_url, $found = null ) 
 
 					case 'tax_select':
 						$options = starter_imm_filter_term_options( $filter['taxonomy'] );
+
+						if ( ! $options && ! empty( $filter['optional'] ) ) {
+							break;
+						}
 						?>
 						<div class="filters__field">
 							<label class="filters__label" for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $filter['label'] ); ?></label>

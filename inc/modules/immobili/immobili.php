@@ -6,8 +6,9 @@
  * opzioni del tema, nessun colore o font del sito di origine.
  *
  * Contiene:
- * - il tipo di contenuto Immobile (solo titolo e immagine; il resto sono campi) e le sue tassonomie (Tipologia, Contratto, Zona, Consulente, Evidenza);
+ * - il tipo di contenuto Immobile (solo titolo e immagine; il resto sono campi) e le sue tassonomie (Tipologia, Contratto, Stato dei lavori, Zona, Consulente, Evidenza);
  * - la scheda dell'immobile (templates/single-immobile.php): galleria con lightbox, dati, planimetria, tour virtuale 3D, video, mappa, consulente e modulo;
+ * - la mappa degli immobili (immobili-map.php, blocco Immobili — Mappa) con la posizione nella scheda;
  * - la scheda in PDF (immobili-pdf.php + libreria Dompdf in dompdf/, caricata solo quando si crea un PDF);
  * - i filtri dell'elenco (immobili-filters.php) e i blocchi Elenco immobili, Immobili in evidenza e Hero home (template-parts/);
  * - la pagina "Immobili" (creata all'accensione) e un immobile di esempio (sample/).
@@ -23,6 +24,7 @@ require_once __DIR__ . '/immobili-helpers.php';
 require_once __DIR__ . '/immobili-cpt.php';
 require_once __DIR__ . '/immobili-taxonomies.php';
 require_once __DIR__ . '/immobili-filters.php';
+require_once __DIR__ . '/immobili-map.php';
 require_once __DIR__ . '/immobili-pdf.php';
 
 /* ------------------------------------------------------------------ Icone */
@@ -91,14 +93,14 @@ add_filter(
 
 /* Vero se la pagina ha bisogno degli stili e degli script degli immobili. */
 function starter_imm_needs_assets() {
-	return is_singular( 'immobile' ) || starter_page_has_block( 'elenco-immobili' ) || starter_page_has_block( 'immobili-in-evidenza' ) || starter_page_has_block( 'immobili-hero-home' );
+	return is_singular( 'immobile' ) || starter_page_has_block( 'elenco-immobili' ) || starter_page_has_block( 'immobili-in-evidenza' ) || starter_page_has_block( 'immobili-hero-home' ) || starter_page_has_block( 'immobili-mappa' );
 }
 
 /* Il blocco Elenco immobili usa i filtri comuni del tema (CSS/filters.css). */
 add_filter(
 	'starter_needs_filters_css',
 	static function ( $needed ) {
-		return $needed || starter_page_has_block( 'elenco-immobili' );
+		return $needed || starter_page_has_block( 'elenco-immobili' ) || starter_page_has_block( 'immobili-mappa' );
 	}
 );
 
@@ -441,11 +443,14 @@ function starter_imm_demo_variants( $base_id ) {
 				'classe_energetica' => 'C',
 				'epi'               => '95,00 kWh/m² anno',
 				'indirizzo'         => 'Via dell\'Esempio 12',
+				'posizione'         => '45.489695,9.186766',
+				'posizione_tipo'    => 'zona',
 				'titolo_zona'       => 'Un quartiere vivace',
 			),
 			'terms'  => array(
 				'tipologia' => array( 'Appartamento' ),
 				'contratto' => array( 'Affitto' ),
+				'stato_lavori' => array( 'Costruita' ),
 				'zona'      => array( 'Milano', 'Isola' ),
 				'evidenza'  => array( 'In evidenza home' ),
 			),
@@ -469,11 +474,14 @@ function starter_imm_demo_variants( $base_id ) {
 				'classe_energetica' => 'G',
 				'epi'               => '210,00 kWh/m² anno',
 				'indirizzo'         => 'Via del Campo 3',
+				'posizione'         => '45.696612,9.668663',
+				'posizione_tipo'    => 'punto',
 				'titolo_zona'       => 'Tra verde e servizi',
 			),
 			'terms'  => array(
 				'tipologia' => array( 'Villa' ),
 				'contratto' => array( 'Asta' ),
+				'stato_lavori' => array( 'In progetto' ),
 				'zona'      => array( 'Bergamo' ),
 				'evidenza'  => array( 'In evidenza home' ),
 			),

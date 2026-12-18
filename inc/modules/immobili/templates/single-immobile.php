@@ -13,7 +13,8 @@ while ( have_posts() ) :
 	$starter_id        = get_the_ID();
 	$starter_gallery   = starter_imm_field( 'galleria', $starter_id );
 	$starter_plan      = starter_imm_field( 'planimetria', $starter_id );
-	$starter_address   = trim( (string) starter_imm_field( 'indirizzo', $starter_id ) );
+	$starter_address   = starter_imm_public_address( $starter_id ); // Vuoto se la posizione è approssimativa.
+	$starter_area      = starter_imm_is_approximate( $starter_id ) ? starter_imm_map_point( $starter_id ) : null;
 	$starter_zone      = starter_imm_get_zone_label( $starter_id );
 	$starter_badges    = array_filter( array_merge( array_slice( starter_imm_get_badges( $starter_id ), 0, 1 ), array( starter_imm_get_contract_badge( $starter_id ) ), array_slice( starter_imm_get_badges( $starter_id ), 1 ) ) );
 	$starter_price     = starter_imm_field( 'prezzo', $starter_id );
@@ -319,7 +320,7 @@ while ( have_posts() ) :
 				</div>
 			<?php endif; ?>
 
-			<?php if ( $starter_address || $starter_zone_h || $starter_zone_t || $starter_poi ) : ?>
+			<?php if ( $starter_address || $starter_area || $starter_zone_h || $starter_zone_t || $starter_poi ) : ?>
 				<div class="immobile-block" data-reveal>
 					<span class="eyebrow"><?php esc_html_e( 'La zona', 'slug-theme' ); ?></span>
 					<?php if ( $starter_zone_h ) : ?>
@@ -349,6 +350,18 @@ while ( have_posts() ) :
 					<?php if ( $starter_address ) : ?>
 						<div class="immobile-map">
 							<iframe src="<?php echo esc_url( 'https://maps.google.com/maps?q=' . rawurlencode( $starter_address ) . '&output=embed' ); ?>" title="<?php echo esc_attr( sprintf( /* translators: %s: indirizzo. */ __( 'Mappa: %s', 'slug-theme' ), $starter_address ) ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+						</div>
+					<?php elseif ( $starter_area ) : ?>
+						<div class="immobile-map imm-map" data-imm-map>
+							<?php
+							starter_imm_map_canvas(
+								array( $starter_area + array( 'id' => $starter_id, 'terms' => new stdClass() ) ),
+								array(
+									'single' => true,
+									'label'  => __( 'Mappa: posizione approssimativa', 'slug-theme' ),
+								)
+							);
+							?>
 						</div>
 					<?php endif; ?>
 				</div>

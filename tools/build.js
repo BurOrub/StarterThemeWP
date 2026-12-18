@@ -83,7 +83,7 @@ esbuild.buildSync({
 });
 
 // JS dei moduli e dei blocchi (file singoli, caricati solo dove servono).
-for (const name of ['immobili', 'bg-list']) {
+for (const name of ['immobili', 'immobili-map', 'bg-list']) {
 	const file = path.join(root, `JS/${name}.js`);
 	if (fs.existsSync(file)) {
 		esbuild.buildSync({ entryPoints: [file], outfile: path.join(root, `JS/dist/${name}.min.js`), minify: true, target: 'es2019' });

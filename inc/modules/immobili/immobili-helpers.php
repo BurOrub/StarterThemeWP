@@ -392,6 +392,7 @@ function starter_imm_immobile_data_rows( $post_id ) {
 
 	$starter_add( __( 'Tipologia', 'slug-theme' ), starter_imm_get_term_name( 'tipologia', $starter_id ) );
 	$starter_add( __( 'Contratto', 'slug-theme' ), starter_imm_get_term_name( 'contratto', $starter_id ) );
+	$starter_add( __( 'Stato dei lavori', 'slug-theme' ), starter_imm_get_term_name( 'stato_lavori', $starter_id ) );
 	$starter_add( __( 'Prezzo', 'slug-theme' ), starter_imm_get_price_label( $starter_id ), 'prezzo' );
 	// Solo per le vendite e le aste: in affitto il prezzo è il canone, quindi dividerlo per i m² non ha senso.
 	if ( $starter_price && $starter_mq && ! has_term( 'affitto', 'contratto', $starter_id ) ) {

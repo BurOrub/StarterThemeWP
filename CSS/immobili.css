@@ -1156,3 +1156,380 @@ h1.imm-hero__badge {
 	color: inherit;
 	text-decoration: underline;
 }
+
+/* ==========================================================================
+   Mappa degli immobili (blocco "Immobili — Mappa" e scheda con posizione approssimativa)
+   I campi dei filtri usano lo stile unico del sito (CSS/filters.css, .filters-toolbar).
+   ========================================================================== */
+.imm-map {
+	--imm-map-area: var(--color-text);
+}
+
+/* Titolo su tutta la larghezza: con i 640px delle altre testate andrebbe a capo */
+.imm-map .section-head__text {
+	flex: 1 1 0;
+	min-width: min(100%, 320px);
+	max-width: none;
+}
+
+.imm-map__bar {
+	gap: 12px;
+}
+
+.imm-map__bar .filters-toolbar__count {
+	margin: 0 0 0 auto;
+}
+
+@media (scripting: none) {
+	.imm-map__bar,
+	.imm-map__canvas {
+		display: none;
+	}
+}
+
+.imm-map__bar select {
+	font-family: inherit;
+}
+
+.imm-map__pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.imm-map__pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 48px;
+	padding: 0 18px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-button);
+	background-color: var(--color-background);
+	color: var(--color-text);
+	font-family: inherit;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
+}
+
+.imm-map__pill:hover {
+	border-color: var(--color-text);
+}
+
+.imm-map__pill[aria-pressed="true"] {
+	border-color: var(--color-text);
+	background-color: var(--color-text);
+	color: var(--color-background);
+}
+
+.imm-map__dot {
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background-color: var(--imm-map-color, var(--color-text));
+	box-shadow: 0 0 0 2px var(--color-background);
+}
+
+.imm-map__number {
+	font-weight: 400;
+	opacity: 0.75;
+}
+
+/* Riquadro: l'altezza è fissa prima che la mappa arrivi, così la pagina non si sposta */
+.imm-map__frame {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	background-color: color-mix(in srgb, var(--color-text) 6%, var(--color-background));
+}
+
+.imm-map__canvas {
+	width: 100%;
+	height: var(--imm-map-height, 640px);
+}
+
+/* Più specifica dello stile di MapLibre, che arriva dopo */
+.imm-map .imm-map__canvas {
+	font-family: inherit;
+}
+
+.imm-map--box .imm-map__frame {
+	border-radius: var(--radius-lg);
+}
+
+.imm-map__frame:fullscreen .imm-map__canvas {
+	height: 100%;
+}
+
+.imm-map__empty {
+	position: absolute;
+	inset: 20px auto auto 50%;
+	z-index: 2;
+	margin: 0;
+	padding: 10px 18px;
+	border-radius: var(--radius-button);
+	background-color: var(--color-text);
+	color: var(--color-background);
+	font-size: var(--wp--preset--font-size--small);
+	transform: translateX(-50%);
+}
+
+.imm-map__list {
+	max-height: var(--imm-map-height, 640px);
+	margin: 0;
+	padding: clamp(20px, 4vw, 48px);
+	overflow: auto;
+	list-style: none;
+}
+
+.imm-map__list li {
+	padding: 12px 0;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.imm-map__list a {
+	color: inherit;
+	font-weight: 600;
+}
+
+/* Segnaposti */
+.imm-map__pin,
+.imm-map__group {
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+.imm-map__pin {
+	width: 32px;
+	height: 40px;
+}
+
+.imm-map__pin::before {
+	position: absolute;
+	inset: 0 0 auto;
+	width: 32px;
+	height: 32px;
+	border: 3px solid #fff;
+	border-radius: 50% 50% 50% 0;
+	background-color: var(--imm-map-color, var(--color-text));
+	background-image: radial-gradient(circle, #fff 4px, transparent 4.5px);
+	box-shadow: -2px 2px 8px rgba(0, 0, 0, 0.35);
+	content: "";
+	transform: rotate(-45deg);
+	transition: scale var(--transition-base);
+}
+
+.imm-map__pin.is-area {
+	width: 32px;
+	height: 32px;
+}
+
+.imm-map__pin.is-area::before {
+	border-radius: 50%;
+	background-image: none;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+	scale: 0.75;
+}
+
+.imm-map__pin:hover::before,
+.imm-map__pin.is-active::before {
+	scale: 1.15;
+}
+
+.imm-map__group {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border: 3px solid #fff;
+	border-radius: 50%;
+	background-color: var(--color-text);
+	color: var(--color-background);
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.imm-map__pin:focus-visible,
+.imm-map__group:focus-visible {
+	z-index: 2;
+	border-radius: 8px;
+	outline: 3px solid var(--color-primary);
+	outline-offset: 3px;
+}
+
+/* Scheda con le informazioni */
+.imm-map__popup {
+	z-index: 3;
+}
+
+.imm-map__popup .maplibregl-popup-content {
+	width: min(290px, calc(100vw - 48px));
+	padding: 0;
+	overflow: hidden;
+	border-radius: var(--radius-lg);
+	background-color: var(--color-background);
+	color: var(--color-text);
+	font-family: inherit;
+	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.imm-map__popup .maplibregl-popup-tip {
+	border-top-color: var(--color-background);
+}
+
+.imm-map__popup .maplibregl-popup-close-button {
+	top: 10px;
+	right: 10px;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background-color: var(--color-background);
+	color: var(--color-text);
+	font-size: 22px;
+	line-height: 1;
+}
+
+.imm-map__cards.is-list {
+	max-height: 340px;
+	padding-top: 52px;
+	overflow: auto;
+}
+
+.imm-map__card {
+	display: block;
+	color: inherit;
+	text-decoration: none;
+}
+
+.imm-map__card img {
+	display: block;
+	width: 100%;
+	height: 150px;
+	object-fit: cover;
+}
+
+.imm-map__card-body {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+	padding: 16px 18px 18px;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.4;
+}
+
+.imm-map__card-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 600;
+}
+
+.imm-map__card-label::before {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background-color: var(--imm-map-color, currentColor);
+	content: "";
+}
+
+.imm-map__card-title {
+	font-size: 20px;
+	line-height: 1.2;
+}
+
+.imm-map__card-place,
+.imm-map__card-facts {
+	color: color-mix(in srgb, var(--color-text) 75%, transparent);
+}
+
+.imm-map__card-price {
+	font-size: 18px;
+	font-weight: 700;
+}
+
+.imm-map__card-more {
+	margin-top: 6px;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.imm-map__card:hover .imm-map__card-more {
+	color: var(--color-primary);
+}
+
+.imm-map__cards.is-list .imm-map__card {
+	display: grid;
+	grid-template-columns: 90px 1fr;
+	border-top: 1px solid var(--color-border);
+}
+
+.imm-map__cards.is-list .imm-map__card img {
+	height: 100%;
+}
+
+/* Nella scheda dell'immobile: stesso riquadro della mappa di Google */
+.immobile-map .imm-map__frame {
+	position: absolute;
+	inset: 0;
+}
+
+.immobile-map .imm-map__canvas {
+	height: 100%;
+}
+
+/* Anteprima nell'editor */
+.imm-map__preview {
+	display: grid;
+	place-items: center;
+	height: min(var(--imm-map-height, 640px), 360px);
+	margin: 0;
+	padding: 24px;
+	background-color: color-mix(in srgb, var(--color-text) 6%, var(--color-background));
+	text-align: center;
+}
+
+@media (max-width: 782px) {
+	.imm-map__canvas {
+		height: min(var(--imm-map-height, 640px), 75svh);
+	}
+
+	.imm-map__pill {
+		min-height: 44px;
+		padding: 0 14px;
+	}
+
+	.filters-toolbar.imm-map__bar select {
+		width: 100%;
+		min-width: 0;
+		padding: 0 30px 0 12px;
+		background-position: right 12px center;
+	}
+
+	.imm-map__select {
+		flex: 1 1 140px;
+	}
+
+	.imm-map__bar .filters-toolbar__count {
+		width: 100%;
+		margin: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.imm-map__pill,
+	.imm-map__pin::before {
+		transition: none;
+	}
+}

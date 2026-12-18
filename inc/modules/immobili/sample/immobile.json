@@ -609,7 +609,9 @@
   "altri_dati_3_altri_dati_valore_riscaldamento": "a:0:{}",
   "_altri_dati_3_altri_dati_valore_riscaldamento": "field_imm_altri_dati_valore_riscaldamento",
   "altri_dati_3_altri_dati_valore_clima": "a:0:{}",
-  "_altri_dati_3_altri_dati_valore_clima": "field_imm_altri_dati_valore_clima"
+  "_altri_dati_3_altri_dati_valore_clima": "field_imm_altri_dati_valore_clima",
+  "posizione": "45.478748,9.194927",
+  "posizione_tipo": "punto"
  },
  "refs": {
   "immagine_hero": "field_imm_immagine_hero",
@@ -629,6 +631,9 @@
   "evidenza": [
    "In evidenza home",
    "Hero home"
+  ],
+  "stato_lavori": [
+   "In costruzione"
   ]
  },
  "images": {

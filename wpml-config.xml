@@ -17,6 +17,7 @@
 		<taxonomy translate="1">tipologia</taxonomy>
 		<taxonomy translate="1">contratto</taxonomy>
 		<taxonomy translate="1">zona</taxonomy>
+		<taxonomy translate="1">stato_lavori</taxonomy>
 		<taxonomy translate="1">evidenza</taxonomy>
 		<taxonomy translate="0">consulente</taxonomy>
 	</taxonomies>
@@ -64,6 +65,8 @@
 		<custom-field action="copy">classe_energetica</custom-field>
 		<custom-field action="copy">epi</custom-field>
 		<custom-field action="copy">indirizzo</custom-field>
+		<custom-field action="copy">posizione</custom-field>
+		<custom-field action="copy">posizione_tipo</custom-field>
 		<custom-field action="copy">immagine_hero</custom-field>
 		<custom-field action="copy">galleria</custom-field>
 		<custom-field action="copy">planimetria</custom-field>

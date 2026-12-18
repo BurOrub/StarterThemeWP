@@ -112,7 +112,7 @@ function starter_imm_pdf_html( $post_id ) {
 	$e       = 'esc_html';
 	$title   = trim( wp_strip_all_tags( (string) starter_imm_field( 'titolo_pagina', $post_id ) ) );
 	$title   = '' !== $title ? $title : get_the_title( $post_id );
-	$address = trim( (string) starter_imm_field( 'indirizzo', $post_id ) );
+	$address = starter_imm_public_address( $post_id );
 	$zone    = starter_imm_get_zone_label( $post_id );
 	$badges  = array_filter( array_merge( array_slice( starter_imm_get_badges( $post_id ), 0, 1 ), array( starter_imm_get_contract_badge( $post_id ) ), array_slice( starter_imm_get_badges( $post_id ), 1 ) ) );
 	$opening = trim( (string) starter_imm_field( 'apertura', $post_id ) );

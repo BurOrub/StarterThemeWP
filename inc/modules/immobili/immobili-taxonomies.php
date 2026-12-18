@@ -23,6 +23,11 @@ function starter_imm_immobile_taxonomies() {
 			'plural'       => __( 'Zone', 'slug-theme' ),
 			'hierarchical' => true, // Comune › quartiere.
 		),
+		'stato_lavori'    => array(
+			'singular'     => __( 'Stato dei lavori', 'slug-theme' ),
+			'plural'       => __( 'Stato dei lavori', 'slug-theme' ),
+			'hierarchical' => true,
+		),
 		'consulente'      => array(
 			'singular'     => __( 'Consulente', 'slug-theme' ),
 			'plural'       => __( 'Consulenti', 'slug-theme' ),
@@ -42,6 +47,7 @@ function starter_imm_immobile_initial_terms() {
 	return array(
 		'tipologia'       => array( 'Appartamento', 'Attico', 'Villa', 'Casa indipendente', 'Loft', 'Ufficio', 'Negozio' ),
 		'contratto'       => array( 'Vendita', 'Affitto', 'Asta' ),
+		'stato_lavori'    => array( 'In progetto', 'In costruzione', 'Costruita' ), // Nell'ordine in cui compaiono nei filtri.
 		'consulente'      => array( 'Team' ),
 		'evidenza'        => array( 'Hero home', 'In evidenza home' ),
 	);
@@ -86,13 +92,19 @@ function starter_imm_register_immobile_taxonomies() {
 }
 add_action( 'init', 'starter_imm_register_immobile_taxonomies' );
 
-/* Crea i termini iniziali mancanti, una volta sola (la prima volta che il modulo è acceso). */
+/* Crea i termini iniziali mancanti, una volta sola (la prima volta che il modulo è acceso). I siti già avviati ricevono solo quelli dello Stato dei lavori, arrivato dopo. */
 function starter_imm_seed_initial_terms() {
-	if ( get_option( 'starter_imm_terms_seeded' ) ) {
+	$done = (int) get_option( 'starter_imm_terms_seeded' );
+
+	if ( $done >= 2 ) {
 		return;
 	}
 
 	foreach ( starter_imm_immobile_initial_terms() as $taxonomy => $names ) {
+		if ( 1 === $done && 'stato_lavori' !== $taxonomy ) {
+			continue;
+		}
+
 		foreach ( $names as $name ) {
 			if ( ! term_exists( $name, $taxonomy ) ) {
 				wp_insert_term( $name, $taxonomy );
@@ -100,6 +112,6 @@ function starter_imm_seed_initial_terms() {
 		}
 	}
 
-	update_option( 'starter_imm_terms_seeded', 1 );
+	update_option( 'starter_imm_terms_seeded', 2 );
 }
 add_action( 'init', 'starter_imm_seed_initial_terms', 20 );

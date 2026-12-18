@@ -53,7 +53,7 @@ function starter_modules() {
 				'label'       => 'Immobili',
 				'description' => 'Immobili con filtri, scheda con galleria, planimetria, tour virtuale e PDF, e i blocchi Immobili — Hero home, In evidenza ed Elenco. Crea la pagina Immobili.',
 				'file'        => 'inc/modules/immobili/immobili.php',
-				'blocks'      => array( 'immobili-hero-home', 'immobili-in-evidenza', 'elenco-immobili' ),
+				'blocks'      => array( 'immobili-hero-home', 'immobili-in-evidenza', 'elenco-immobili', 'immobili-mappa' ),
 				'page'        => array(
 					'slug'    => 'immobili',
 					'title'   => 'Immobili',
