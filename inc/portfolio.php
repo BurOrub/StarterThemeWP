@@ -840,21 +840,9 @@ function starter_portfolio_font_size_choices() {
 	return $groups;
 }
 
-/* Classe CSS di una misura: i titoli usano le classi .title-hN del tema, le misure di Gutenberg .has-…-font-size. */
+/* Classe CSS di una misura (funzione comune a tutti i blocchi in inc/block-helpers.php). */
 function starter_portfolio_size_class( $slug ) {
-	if ( 'display' === $slug ) {
-		return 'title-display';
-	}
-
-	if ( 'eyebrow' === $slug ) {
-		return 'title-h6';
-	}
-
-	if ( preg_match( '/^title-([1-5])$/', (string) $slug, $m ) ) {
-		return 'title-h' . $m[1];
-	}
-
-	return in_array( $slug, array( 'xx-large', 'x-large', 'large', 'medium', 'small' ), true ) ? 'has-' . $slug . '-font-size' : 'title-h5';
+	return starter_font_size_class( $slug );
 }
 
 /**

@@ -1,6 +1,6 @@
 # Orub Starter Theme · Documentazione
 
-*Versione del tema 1.0.21 · aggiornata al 18 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
+*Versione del tema 1.0.22 · aggiornata al 18 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
 
 
 # Benvenuto
@@ -748,7 +748,7 @@ I blocchi del tema sono blocchi di Gutenberg del plugin **Orub Blocks** (vedi il
 - **I pulsanti** dei blocchi hanno un menu **Stile del pulsante**: *Predefinito del blocco*, *Pieno 1*, *Pieno 2*, *Contorno 1*, *Contorno 2* e, sopra le foto, *Chiaro*. I colori di ogni variante si decidono in *Opzioni → Pulsanti*.
 - **Le foto** passano dalla Libreria media e diventano da sole AVIF e WebP (vedi *Prestazioni*).
 - **Con Orub Live** attivo, quasi tutti i testi, le immagini e i link dei blocchi si cambiano direttamente dal sito.
-- **L'elenco completo con i nomi dei campi.** Per ogni blocco (27 in tutto) il file `BLOCCHI.md` nel repository di Orub Blocks su GitHub riporta titolo, breve descrizione e tutti i campi con nome e tipo; si rigenera da solo a ogni blocco nuovo.
+- **L'elenco completo con i nomi dei campi.** Per ogni blocco (28 in tutto) il file `BLOCCHI.md` nel repository di Orub Blocks su GitHub riporta titolo, breve descrizione e tutti i campi con nome e tipo; si rigenera da solo a ogni blocco nuovo.
 
 ### Spaziature rapide
 
@@ -787,6 +787,7 @@ La sezione di apertura può essere anche un normale blocco **Cover** di Gutenber
 | **Striscia valori** | Riga di voci con icona e titolo (garanzia, spedizione, assistenza…). | Icona + titolo |
 | **Due riquadri** | Due (o più) riquadri affiancati su sfondo chiaro; il secondo evidenziato con il colore d'accento. | Occhiello, titolo, testo |
 | **Elenco servizi** | Un menu laterale che segue lo scroll (su tablet e telefono diventa una barra di icone fissa in basso) e una scheda per servizio: ancora, icona, occhiello, titolo, foto, elenco con spunte, pulsante. | Icona, foto, pulsante |
+| **Elenco con sfondo** | I nomi di progetti, immobili, articoli (o di un altro tipo di contenuto) in grande, uno sotto l'altro: al passaggio del mouse lo sfondo diventa la copertina o il video di quella voce. Su telefono la voce si accende scorrendo. | Vedi sotto |
 | **Slider** | Slider singolo o carosello di immagini e video. | Vedi sotto |
 | **Team** | Griglia delle persone: foto quadrata, nome, ruolo e breve bio. | Foto, nome, ruolo, bio |
 | **Recensioni** | Carosello di testimonianze con 5 stelle, scorrevole con le frecce o trascinando con il mouse, in ciclo continuo. | Nome, testo, data, video |
@@ -804,6 +805,18 @@ Il più configurabile. Si usa una **galleria** (le didascalie vengono dalla Libr
 - **scorrimento automatico**, ricomincio dall'inizio e didascalie.
 
 Scorre con frecce, puntini, tastiera, dito e trascinamento con il mouse.
+
+### Il blocco Elenco con sfondo
+
+Un elenco di nomi grandi su uno sfondo a tutta larghezza. Serve per presentare pochi contenuti scelti, anche come apertura della pagina (in quel caso vale come hero). Nella finestra della matita:
+
+- **Contenuto**: cosa mostrare (Portfolio, Immobili, Articoli o un altro tipo di contenuto pubblico; non i prodotti), quali voci (tutte, per categoria o scelte a mano), quante e in che ordine, un'immagine per chi non ha la copertina e il link sotto l'elenco.
+- **Testi**: tag HTML e dimensione del nome, tra le misure già presenti nel tema; colori; maiuscolo. Nella **riga sotto il nome** può stare la categoria o il ruolo (per gli immobili la zona): *Sempre, con la descrizione di fianco* oppure *Solo al passaggio*. La **descrizione** è il riassunto del contenuto, si accende a parte e compare dopo un pallino; con il mouse resta su una riga.
+- **Aspetto**: lo **sfondo iniziale**, cioè quello che si vede quando nessuna voce è accesa: un **colore** della palette (senza scelta è nero; su un colore chiaro i testi diventano scuri da soli) oppure un'**immagine** caricata da te. Poi il cambio dello sfondo (dissolvenza, tendina o immagine che segue il mouse), il velo nero sopra foto e video, l'altezza minima, l'allineamento e la lineetta accanto alla voce attiva.
+
+Se il contenuto ha un video, lo sfondo è il video (muto, sotto il velo). Foto e video si caricano solo quando servono. Con "riduci movimento" i video non partono.
+
+> **Consiglio.** Dai a ogni voce una copertina diversa: se due contenuti hanno la stessa immagine, passando dall'uno all'altro lo sfondo non cambia.
 
 ## 4.4 Contatti e mappa
 

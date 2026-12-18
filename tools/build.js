@@ -15,6 +15,7 @@ const rules = [
 	['blog', /^(blog-|sidebar|widget|tagcloud|trust-row|contact-form)/],
 	['blocks', /^(content-block|block-wrap|panel|section-head|eyebrow|text-balance|pill-button|round-button|icon-circle|breadcrumb|split|checklist|list-block|reviews|map-block|page-header|mission-vision|block-placeholder|hero-slider|hero-slideshow|slider-block|hero-video|hero-split|hero-media|values-strip|latest-posts|featured-products|insta-grid|team-grid|contacts-block|section-foot)/],
 	['portfolio', /^project-/],
+	['bg-list', /^bg-list/],
 ];
 
 const bucketOf = (selector) => {
@@ -81,8 +82,8 @@ esbuild.buildSync({
 	target: 'es2019',
 });
 
-// JS dei moduli (file singoli, caricati solo dove servono).
-for (const name of ['immobili']) {
+// JS dei moduli e dei blocchi (file singoli, caricati solo dove servono).
+for (const name of ['immobili', 'bg-list']) {
 	const file = path.join(root, `JS/${name}.js`);
 	if (fs.existsSync(file)) {
 		esbuild.buildSync({ entryPoints: [file], outfile: path.join(root, `JS/dist/${name}.min.js`), minify: true, target: 'es2019' });

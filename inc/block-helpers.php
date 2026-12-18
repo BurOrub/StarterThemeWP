@@ -292,6 +292,30 @@ function starter_block_head( $title, $text, $eyebrow = '' ) {
 	<?php
 }
 
+/* Classe CSS di una misura scelta in un campo "Dimensione": i titoli usano le classi .title-hN del tema, le misure di Gutenberg .has-…-font-size. */
+function starter_font_size_class( $slug ) {
+	if ( 'display' === $slug ) {
+		return 'title-display';
+	}
+
+	if ( 'eyebrow' === $slug ) {
+		return 'title-h6';
+	}
+
+	if ( preg_match( '/^title-([1-5])$/', (string) $slug, $m ) ) {
+		return 'title-h' . $m[1];
+	}
+
+	return in_array( $slug, array( 'xx-large', 'x-large', 'large', 'medium', 'small' ), true ) ? 'has-' . $slug . '-font-size' : 'title-h5';
+}
+
+/* Script del blocco "Elenco con sfondo": si carica solo nelle pagine che lo contengono. */
+function starter_bg_list_assets() {
+	$file = starter_dist_ready() && file_exists( get_template_directory() . '/JS/dist/bg-list.min.js' ) ? 'JS/dist/bg-list.min.js' : 'JS/bg-list.js';
+
+	wp_enqueue_script( 'starter-bg-list', get_template_directory_uri() . '/' . $file, array(), starter_asset_version( $file ), true );
+}
+
 /* Pulsante centrato sotto una griglia (campo "Link"). */
 function starter_block_center_link( $link, $class = 'button button--outline', $style = '' ) {
 	if ( ! is_array( $link ) || empty( $link['url'] ) ) {
@@ -427,7 +451,12 @@ function starter_page_has_own_header() {
 		}
 	}
 
-	return false;
+	return starter_page_starts_with_bg_list();
+}
+
+/* Vero se la pagina comincia con "Elenco con sfondo": vale come hero (header trasparente) e l'H1, nascosto alla vista, lo stampa il blocco. */
+function starter_page_starts_with_bg_list() {
+	return is_singular() && str_starts_with( ltrim( (string) get_post_field( 'post_content', get_queried_object_id() ) ), '<!-- wp:starter-theme/elenco-sfondo' );
 }
 
 /* ============================================================ Slideshow (blocco "Hero con slideshow") */

@@ -196,6 +196,11 @@
 				<key name="link"><key name="title" /></key>
 			</key>
 		</gutenberg-block>
+		<gutenberg-block type="starter-theme/elenco-sfondo" translate="1">
+			<key name="data">
+				<key name="link"><key name="title" /></key>
+			</key>
+		</gutenberg-block>
 		<gutenberg-block type="starter-theme/prodotti-in-evidenza" translate="1">
 			<key name="data">
 				<key name="occhiello" />

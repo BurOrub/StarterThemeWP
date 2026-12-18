@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Evita accesso diretto al file.
 }
 
-define( 'STARTER_THEME_VERSION', '1.0.21' );
+define( 'STARTER_THEME_VERSION', '1.0.22' );
 
 /* Modulo prestazioni (WebP, preload, pulizia head): un file dedicato in inc/. */
 require_once get_template_directory() . '/inc/performance.php';
@@ -100,7 +100,7 @@ add_action( 'after_setup_theme', 'starter_setup' );
 function starter_content_has_hero( $content ) {
 	$content = (string) $content;
 	$markers = (array) apply_filters( 'starter_hero_markers', array( 'hero-section', 'wp:starter-theme/hero-slider', 'wp:starter-theme/hero-slideshow', 'fullbleed', 'cover-hero' ) );
-	$starts  = (array) apply_filters( 'starter_hero_start_markers', array( '<!-- wp:starter-theme/hero-video' ) );
+	$starts  = (array) apply_filters( 'starter_hero_start_markers', array( '<!-- wp:starter-theme/hero-video', '<!-- wp:starter-theme/elenco-sfondo' ) );
 
 	foreach ( $markers as $marker ) {
 		if ( '' !== (string) $marker && str_contains( $content, (string) $marker ) ) {
@@ -4592,6 +4592,7 @@ function starter_css_buckets() {
 		'shop'      => starter_needs_shop_css(),
 		'filters'   => starter_needs_filters_css(),
 		'portfolio' => is_singular( 'portfolio' ) || starter_page_has_block( 'progett' ), // Blocchi "Elenco progetti" (progetti) e "Progetto — …" (progetto-…).
+		'bg-list'   => starter_page_has_block( 'elenco-sfondo' ),
 	);
 }
 

@@ -1,6 +1,6 @@
 # Orub Starter Theme · Documentation
 
-*Theme version 1.0.21 · updated 18 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
+*Theme version 1.0.22 · updated 18 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
 
 > **Note on language.** The labels of the theme's own panels (**Options**, its sections and fields) are currently shown **in Italian** inside WordPress, whatever language the site uses. In this guide each label is given in English, and the on-screen Italian label is listed once in the glossary below. WordPress' own menus (Appearance, Tools, Settings…) follow the language of your admin.
 
@@ -776,7 +776,7 @@ The theme's blocks are Gutenberg blocks of the **Orub Blocks** plugin (see chapt
 - **The buttons** of the blocks have a **Button style** menu: *Block default*, *Filled 1*, *Filled 2*, *Outline 1*, *Outline 2* and, over photos, *Light*. The colors of each variant are decided in *Options → Buttons*.
 - **Photos** go through the Media Library and automatically become AVIF and WebP (see *Performance*).
 - **With Orub Live** active, almost all the blocks' texts, images and links can be changed directly from the site.
-- **The complete list with the field names.** For each block (27 in all) the `BLOCCHI.md` file in the Orub Blocks repository on GitHub gives title, short description and all the fields with name and type; it is regenerated every time a block is added.
+- **The complete list with the field names.** For each block (28 in all) the `BLOCCHI.md` file in the Orub Blocks repository on GitHub gives title, short description and all the fields with name and type; it is regenerated every time a block is added.
 
 ### Quick spacing
 
@@ -815,6 +815,7 @@ The opening section can also be a normal Gutenberg **Cover** block with the `her
 | **Values strip** (*Striscia valori*) | Row of items with icon and title (warranty, shipping, support…). | Icon + title |
 | **Two boxes** (*Due riquadri*) | Two (or more) boxes side by side on a light background; the second one highlighted with the accent color. | Eyebrow, title, text |
 | **Services list** (*Elenco servizi*) | A side menu that follows the scroll (on tablet and phone it becomes a fixed icon bar at the bottom) and a card per service: anchor, icon, eyebrow, title, photo, checked list, button. | Icon, photo, button |
+| **List with background** (*Elenco con sfondo*) | The names of projects, properties, posts (or another content type) in large type, one below the other: on hover the background becomes that item's cover or video. On phones the item lights up while scrolling. | See below |
 | **Slider** | Single slider or carousel of images and videos. | See below |
 | **Team** | Grid of people: square photo, name, role and short bio. | Photo, name, role, bio |
 | **Reviews** (*Recensioni*) | Carousel of testimonials with 5 stars, scrollable with arrows or by dragging with the mouse, in a continuous loop. | Name, text, date, video |
@@ -831,6 +832,18 @@ The most configurable one. It uses a **gallery** (captions come from the Media L
 - **pagination**: dots (the active one stretches), counter or bar, centered;
 - **automatic scrolling**, restart from the beginning and captions.
 It scrolls with arrows, dots, keyboard, finger and mouse dragging.
+
+### The List with background block
+
+A list of large names over a full-width background. It presents a few selected items, also as the page opening (in that case it counts as a hero). In the pencil window:
+
+- **Content** (*Contenuto*): what to show (Portfolio, Real estate, Posts or another public content type; not products), which items (all, by category or hand-picked), how many and in what order, an image for items without a cover and the link below the list.
+- **Texts** (*Testi*): HTML tag and size of the name, among the sizes already in the theme; colors; uppercase. The **line below the name** can hold the category or role (for properties, the area): *always, with the description beside it* or *only on hover*. The **description** is the item's excerpt, it is switched on separately and appears after a dot; with the mouse it stays on one line.
+- **Appearance** (*Aspetto*): the **initial background**, shown when no item is lit: a palette **color** (black if none is chosen; on a light color the texts turn dark by themselves) or an **image** you upload. Then the background change (fade, curtain or image following the mouse), the black veil over photos and videos, the minimum height, the alignment and the dash beside the active item.
+
+If the item has a video, the background is the video (muted, under the veil). Photos and videos load only when needed. With "reduce motion" the videos do not start.
+
+> **Tip.** Give every item a different cover: if two items share the same image, the background does not change when moving from one to the other.
 
 ## 4.4 Contacts and map
 

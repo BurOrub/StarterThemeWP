@@ -11116,3 +11116,342 @@ body:not(.has-hero) .htr--single-logo .htr__img--dark {
 html.starter-popup-open {
 	overflow: hidden;
 }
+
+/* ==========================================================================
+   Elenco con sfondo (blocco elenco-sfondo, plugin Starter Blocks)
+   Nomi grandi uno sotto l'altro; la voce attiva cambia lo sfondo. Lo sfondo resta fermo (sticky) e alto al massimo quanto lo schermo.
+   Variabili sul blocco: --bg-list-veil (forza del velo nero), --bg-list-color, --bg-list-active (colore della voce attiva).
+   ========================================================================== */
+.bg-list {
+	--bg-list-dash: clamp(36px, 5vw, 80px);
+	--bg-list-ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+	position: relative;
+	isolation: isolate;
+	margin-bottom: 0;
+	background-color: #000;
+	color: var(--bg-list-color, #fff);
+	transition: color 0.4s linear;
+}
+
+/* Sfondo iniziale a colore pieno: si vede com'è, senza velo, e il testo prende il colore che si legge */
+.bg-list--start-color .bg-list__layer:first-child {
+	background-color: var(--bg-list-start, #000);
+}
+
+.bg-list--start-color:not(.has-active) {
+	color: var(--bg-list-color, var(--bg-list-start-text, #fff));
+}
+
+.bg-list--start-color:not(.has-active) .bg-list__veil {
+	opacity: 0;
+}
+
+.entry-content > section.bg-list {
+	padding: 0;
+}
+
+.bg-list__media {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.bg-list__stage {
+	position: sticky;
+	top: 0;
+	height: min(100vh, 100%);
+	overflow: hidden;
+}
+
+.bg-list__layers,
+.bg-list__layer,
+.bg-list__veil {
+	position: absolute;
+	inset: 0;
+}
+
+.bg-list__layers {
+	isolation: isolate;
+}
+
+.bg-list__veil {
+	background-color: rgb(0 0 0 / var(--bg-list-veil, 0.65));
+	transition: opacity 0.5s linear;
+}
+
+/* Le immagini già viste restano sotto finché la nuova non le copre del tutto: mai un lampo nero tra una e l'altra. L'ordine (z-index) lo dà JS/bg-list.js. */
+.bg-list__layer {
+	visibility: hidden;
+	overflow: hidden;
+	opacity: 0;
+	background-color: #000;
+}
+
+.bg-list__layer.is-on {
+	visibility: visible;
+	opacity: 1;
+	transition: opacity 0.8s var(--bg-list-ease), clip-path 0.9s cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+.bg-list__layer :is(img, video) {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+
+.bg-list__layer img {
+	transform: scale(1.07);
+}
+
+.bg-list__layer.is-on img {
+	transform: none;
+	transition: transform 1.8s var(--bg-list-ease);
+}
+
+.bg-list__layer video {
+	opacity: 0;
+	transition: opacity 0.6s linear;
+}
+
+.bg-list__layer.is-playing video {
+	opacity: 1;
+}
+
+/* Tendina: la nuova immagine scopre la precedente, dall'alto o dal basso secondo il verso in cui ci si muove nell'elenco */
+.bg-list--fx-tendina .bg-list__layer {
+	opacity: 1;
+	clip-path: inset(100% 0 0 0);
+}
+
+.bg-list--fx-tendina[data-dir="up"] .bg-list__layer {
+	clip-path: inset(0 0 100% 0);
+}
+
+.bg-list--fx-tendina .bg-list__layer.is-on {
+	clip-path: inset(0);
+}
+
+/* Segui il mouse: lo sfondo si sposta appena, al contrario del cursore */
+.bg-list--fx-segui .bg-list__layers {
+	inset: -3%;
+	transform: translate3d(calc(var(--bg-list-x, 0) * -2%), calc(var(--bg-list-y, 0) * -2%), 0);
+	transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.bg-list__body {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	/* Aria sopra e sotto i nomi: sopra conta anche l'header fisso, che copre il bordo della sezione mentre si scorre */
+	padding-block: calc(var(--header-height) + clamp(56px, 8vh, 96px)) clamp(112px, 16vh, 180px);
+}
+
+/* In cima alla pagina i nomi partono sotto l'header, che sta sopra lo sfondo */
+.has-hero .entry-content > .bg-list:first-child .bg-list__body {
+	padding-top: calc(var(--header-height) + clamp(88px, 12vh, 140px));
+}
+
+.bg-list--h-100 .bg-list__body {
+	min-height: 100svh;
+}
+
+.bg-list--h-80 .bg-list__body {
+	min-height: 80svh;
+}
+
+.bg-list__items {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bg-list__item {
+	margin: 0;
+}
+
+.bg-list__link,
+.bg-list__link:hover,
+.bg-list__link:focus {
+	display: block;
+	width: fit-content;
+	max-width: 100%;
+	color: inherit;
+	text-decoration: none;
+	transition: opacity 0.4s linear;
+}
+
+.bg-list__link:focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: 4px;
+}
+
+.bg-list.has-active .bg-list__item:not(.is-active) .bg-list__link {
+	opacity: 0.65;
+}
+
+.bg-list__item.is-active .bg-list__link {
+	color: var(--bg-list-active, inherit);
+}
+
+.bg-list__title {
+	width: fit-content;
+	max-width: 100%;
+	margin: 0;
+	padding-block: 0.35rem;
+	color: inherit;
+	overflow-wrap: anywhere;
+}
+
+.bg-list--upper .bg-list__title {
+	text-transform: uppercase;
+}
+
+/* Anche nell'editor, dove i titoli e i paragrafi hanno margini propri */
+.bg-list :is(.bg-list__title, .bg-list__subtitle) {
+	margin-block: 0;
+}
+
+/* Riga sotto il nome: ruolo, categoria o zona e, di fianco, la descrizione */
+.bg-list__info {
+	display: flex;
+	align-items: baseline;
+	gap: 0.25rem 1.25rem;
+	padding-bottom: 1.25rem;
+	line-height: 1.4;
+}
+
+.bg-list__label {
+	flex: none;
+	font-weight: 600;
+}
+
+.bg-list__subtitle {
+	max-width: 90ch;
+	margin: 0;
+	color: inherit;
+	line-height: 1.4;
+}
+
+.bg-list__foot {
+	margin-top: clamp(28px, 4vh, 48px);
+}
+
+.bg-list--centro :is(.bg-list__link, .bg-list__title, .bg-list__foot) {
+	margin-inline: auto;
+	text-align: center;
+}
+
+.bg-list--centro .bg-list__info {
+	justify-content: center;
+}
+
+/* Con il mouse: la descrizione ha già il suo posto e appare in dissolvenza, così l'elenco non si muove mai. La lineetta cresce da ferma a sinistra, alla base del nome,
+   e lo spinge a destra. Su telefono e tablet la riga sotto il nome è sempre tutta visibile. */
+@media (hover: hover) and (pointer: fine) {
+	/* Accende la voce solo ciò che si vede: lo spazio vuoto (anche quello della descrizione nascosta) no */
+	.bg-list__link {
+		pointer-events: none;
+	}
+
+	.bg-list__title,
+	.bg-list__label,
+	.bg-list__item.is-active .bg-list__info {
+		pointer-events: auto;
+	}
+
+	/* Una riga sola: la distanza tra le voci resta uguale anche con descrizioni lunghe */
+	.bg-list__subtitle {
+		min-width: 0;
+		max-width: none;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.bg-list__subtitle,
+	.bg-list--label-hover .bg-list__label {
+		visibility: hidden;
+		opacity: 0;
+		transition: opacity 0.3s linear, visibility 0s 0.3s;
+	}
+
+	.bg-list__item.is-active :is(.bg-list__subtitle, .bg-list__label) {
+		visibility: visible;
+		opacity: 1;
+		transition: opacity 0.4s linear 0.1s, visibility 0s;
+	}
+
+	/* Pallino tra zona (o ruolo) e descrizione, a metà altezza: compare insieme alla descrizione */
+	.bg-list__label + .bg-list__subtitle::before {
+		content: "";
+		display: inline-block;
+		width: 0.36em;
+		height: 0.36em;
+		margin-right: 0.8rem;
+		border-radius: 50%;
+		background: currentColor;
+		vertical-align: middle;
+	}
+
+	.bg-list__info {
+		column-gap: 0.8rem;
+	}
+
+	/* Spazio a destra già pronto: il nome che si sposta non va a capo */
+	.bg-list--dash .bg-list__title {
+		padding-right: calc(var(--bg-list-dash) + 0.75rem);
+	}
+
+	.bg-list--dash .bg-list__title::before {
+		content: "";
+		display: inline-block;
+		width: var(--bg-list-dash);
+		height: max(3px, 0.06em);
+		margin-right: calc(var(--bg-list-dash) * -1); /* Non occupa spazio: la sua base è quella del testo */
+		background-color: currentcolor;
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 0.5s var(--bg-list-ease);
+	}
+
+	.bg-list--dash .bg-list__name {
+		position: relative;
+		left: 0;
+		transition: left 0.5s var(--bg-list-ease);
+	}
+
+	.bg-list--dash .bg-list__item.is-active .bg-list__title::before {
+		transform: none;
+	}
+
+	.bg-list--dash .bg-list__item.is-active .bg-list__name {
+		left: calc(var(--bg-list-dash) + 0.75rem);
+	}
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 782px) {
+	.bg-list__info {
+		flex-wrap: wrap;
+		padding-bottom: 1.5rem;
+	}
+
+	.bg-list__subtitle {
+		flex-basis: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bg-list *,
+	.bg-list *::before {
+		transition-duration: 0.01s !important;
+		transition-delay: 0s !important;
+	}
+
+	.bg-list .bg-list__layer img {
+		transform: none;
+	}
+}
