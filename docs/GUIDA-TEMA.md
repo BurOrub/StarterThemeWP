@@ -1,6 +1,6 @@
 # Orub Starter Theme · Documentazione
 
-*Versione del tema 1.0.19 · aggiornata al 15 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
+*Versione del tema 1.0.21 · aggiornata al 18 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
 
 
 # Benvenuto
@@ -70,7 +70,7 @@ La guida è pensata per chi conosce WordPress a livello **base o medio**: niente
 
 ## Cosa serve
 
-- **WordPress 6.4 o successivo** e **PHP 7.4 o successivo** (meglio una versione recente di PHP 8). Il tema è stato provato con **WordPress 7.2**, **WooCommerce 11.3** e PHP 8.5.
+- **WordPress 6.4 o successivo** e **PHP 7.4 o successivo** (meglio una versione recente di PHP 8). Il tema è stato provato con **WordPress 7.2**, **WooCommerce 11.4** e PHP 8.5.
 - Un **sito WordPress vuoto** su cui lavorare: in locale (per esempio con Local) o su un hosting. Il tema è pensato anche per hosting LiteSpeed come Hostinger.
 - Nessuna licenza a pagamento: i blocchi e i campi sono nel plugin **Orub Blocks**, incluso nel sistema.
 - Una ventina di minuti.
@@ -220,7 +220,7 @@ Il tema e i plugin Starter (Blocks, Live, Security, Lingue) controllano da soli,
 - Per escludere un sito dai controlli: nel suo `wp-config.php` si imposta il repository vuoto (`STARTER_UPDATE_REPO`, `STARTER_BLOCKS_UPDATE_REPO`, `STARTER_LIVE_UPDATE_REPO`, `STARTER_SECURITY_UPDATE_REPO`, `STARTER_LINGUE_UPDATE_REPO`).
 
 - **Se non vedi l'aggiornamento:** apri **Strumenti → Salute del sito** e guarda il controllo **Aggiornamenti del tema da GitHub**. Dice se il collegamento funziona, quale versione ha trovato su GitHub, quando ha controllato l'ultima volta e, se qualcosa non va, perché (GitHub che non risponde, copia di lavoro protetta). Il controllo si rifà da solo ogni poche ore; il link *Verifica di nuovo* lo anticipa.
-- **Compatibilità con WordPress e WooCommerce.** Il tema dichiara con quali versioni è stato provato (ora WordPress 7.2 e WooCommerce 11.3). Se un sito ne monta una **più nuova**, compare un avviso in *Bacheca*, *Aggiornamenti*, *Temi* e *Plugin*, e un controllo in **Strumenti → Salute del sito**. Non blocca niente: ricorda di controllare il sito (pagine, negozio, moduli) dopo l'aggiornamento.
+- **Compatibilità con WordPress e WooCommerce.** Il tema dichiara con quali versioni è stato provato (ora WordPress 7.2 e WooCommerce 11.4). Se un sito ne monta una **più nuova**, compare un avviso in *Bacheca*, *Aggiornamenti*, *Temi* e *Plugin*, e un controllo in **Strumenti → Salute del sito**. Non blocca niente: ricorda di controllare il sito (pagine, negozio, moduli) dopo l'aggiornamento.
 
 > **Attenzione.** Sulla **copia di lavoro in locale** (cartella del tema con un repository Git, `.git`, su un sito `.local`, `.test` o `localhost`) la notifica non compare di proposito: un aggiornamento sostituirebbe l'intera cartella e cancellerebbe il repository. Un sito **online** installato con `git clone` si aggiorna invece normalmente.
 
