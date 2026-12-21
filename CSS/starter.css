@@ -1357,12 +1357,16 @@ body.header-minimal .site-header__inner {
 }
 
 /* Allineamenti standard blocchi core (necessari per align-wide/full) */
-/* alignwide sfonda oltre la colonna normale restando centrato: margin-left 50% + transform, non max-width da solo */
+/* alignwide sfonda oltre la colonna normale restando centrato: margine iniziale 50% + transform (al contrario da destra a sinistra), non max-width da solo */
 .alignwide {
 	width: calc(100vw - 3em);
 	max-width: var(--wide-width);
-	margin-left: 50%;
+	margin-inline-start: 50%;
 	transform: translateX(-50%);
+}
+
+[dir="rtl"] .alignwide {
+	transform: translateX(50%);
 }
 
 .alignfull {
@@ -7361,7 +7365,7 @@ body.header-minimal .main-navigation .sub-menu a {
 
 .project-row__side {
 	justify-self: end;
-	max-width: 30ch;
+	max-width: min(30ch, 100%);
 	overflow: hidden;
 	text-align: right;
 	text-overflow: ellipsis;
@@ -7505,21 +7509,24 @@ body.header-minimal .main-navigation .sub-menu a {
 	color: var(--row-fg, inherit);
 }
 
-.project-rows--inline .project-row .project-row__title {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	white-space: nowrap;
-	text-wrap: nowrap;
-}
+/* Solo da 1101px in su: sotto, il nome va a capo (regole qui sopra) */
+@media (min-width: 1101px) {
+	.project-rows--inline .project-row .project-row__title {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		white-space: nowrap;
+		text-wrap: nowrap;
+	}
 
-/* Lo spazio tra le parole diviso a metà tra le due parti del nome (con una parola sola il nome si taglia a metà senza spazio) */
-.project-rows--inline .project-row__title--words .project-row__a {
-	padding-right: 0.14em;
-}
+	/* Lo spazio tra le parole diviso a metà tra le due parti del nome (con una parola sola il nome si taglia a metà senza spazio) */
+	.project-rows--inline .project-row__title--words .project-row__a {
+		padding-right: 0.14em;
+	}
 
-.project-rows--inline .project-row__title--words .project-row__b {
-	padding-left: 0.14em;
+	.project-rows--inline .project-row__title--words .project-row__b {
+		padding-left: 0.14em;
+	}
 }
 
 .project-row__gap {

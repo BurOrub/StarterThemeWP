@@ -61,22 +61,6 @@ function starter_footer_menu_title( $location, $fallback ) {
 	return ( $menu && $menu->name ) ? starter_wpml_translate_string( 'footer_menu_' . $location, $menu->name ) : $fallback;
 }
 
-/**
- * Spazio libero del footer (al posto della vecchia newsletter finta), uguale in tutti gli stili: titolo facoltativo
- * sottotitolo facoltativo e contenuto scritto in Opzioni → Footer → "Spazio libero". Può essere uno shortcode (es. il form di Contact Form 7
- * o di un servizio di newsletter), ma anche testo, un link, un'immagine: qualunque HTML. Se il contenuto è vuoto
- * non si stampa nulla e il footer resta senza quella colonna.
- *
- * @return string HTML (vuoto se non c'è contenuto).
- */
-function starter_footer_free_html() {
-	return starter_footer_form_html(
-		(string) starter_wpml_translate_string( 'footer_free_title', (string) get_theme_mod( 'starter_footer_newsletter_title', '' ) ),
-		(string) starter_wpml_translate_string( 'footer_free_subtitle', (string) get_theme_mod( 'starter_footer_newsletter_subtitle', '' ) ),
-		(string) starter_wpml_translate_string( 'footer_free_content', (string) get_theme_mod( 'starter_footer_newsletter_shortcode', '' ) )
-	);
-}
-
 /* Blocco "form o shortcode" del footer: titolo e sottotitolo facoltativi e contenuto (shortcode, testo o HTML); vuoto se manca il contenuto. */
 function starter_footer_form_html( $title, $subtitle, $content ) {
 	$content = trim( (string) $content );

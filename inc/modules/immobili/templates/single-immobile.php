@@ -10,6 +10,11 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 
+	if ( post_password_required() ) {
+		echo '<main class="site-content starter-container" id="site-content">' . get_the_password_form() . '</main>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		continue;
+	}
+
 	$starter_id        = get_the_ID();
 	$starter_gallery   = starter_imm_field( 'galleria', $starter_id );
 	$starter_plan      = starter_imm_field( 'planimetria', $starter_id );
@@ -143,10 +148,12 @@ while ( have_posts() ) :
 
 			<div class="immobile-gallery__bar">
 				<div class="immobile-gallery__actions">
+					<?php if ( starter_imm_pdf_available() ) : ?>
 					<a class="button button immobile-pdf" href="<?php echo esc_url( starter_imm_pdf_url( $starter_id ) ); ?>" rel="nofollow">
 						<?php echo starter_icon( 'file-down', 17, 2 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						<?php echo starter_flip_text( __( 'Scarica scheda immobile', 'slug-theme' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</a>
+					<?php endif; ?>
 					<button type="button" class="button button--outline" data-lightbox-index="0">
 						<?php echo starter_icon( 'images', 16, 1.9 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						<?php echo starter_flip_text( sprintf( /* translators: %d: numero di foto. */ _n( 'Vedi la foto', 'Vedi tutte le %d foto', count( $starter_photos ), 'slug-theme' ), count( $starter_photos ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

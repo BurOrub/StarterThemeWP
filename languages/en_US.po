@@ -13,6 +13,10 @@ msgstr ""
 msgid "%d articoli"
 msgstr "%d items"
 
+#: starter-blocks/blocks/immobili-mappa/render.php
+msgid "%d immobili"
+msgstr "%d properties"
+
 #: inc/demo-content.php
 msgid "%d prodotti"
 msgstr "%d products"
@@ -36,6 +40,10 @@ msgstr "%s: minimum"
 #: inc/modules/immobili/immobili-helpers.php
 msgid "/mese"
 msgstr "/month"
+
+#: starter-blocks/blocks/immobili-mappa/render.php
+msgid "1 immobile"
+msgstr "1 property"
 
 #: template-parts/recensioni/render.php
 msgid "5 stelle su 5"
@@ -377,6 +385,10 @@ msgstr "Two lifts"
 msgid "Errore 404"
 msgstr "Error 404"
 
+#: inc/modules/immobili/immobili-map.php
+msgid "Esci dallo schermo intero"
+msgstr "Exit full screen"
+
 msgid "Esclusiva"
 msgstr "Exclusive"
 
@@ -497,6 +509,10 @@ msgstr "Separate"
 msgid "Infissi"
 msgstr "Windows"
 
+#: inc/modules/immobili/immobili-map.php
+msgid "Ingrandisci"
+msgstr "Zoom in"
+
 #: inc/modules/immobili/templates/single-immobile.php
 msgid "Ingrandisci: %s"
 msgstr "Enlarge: %s"
@@ -555,9 +571,17 @@ msgstr "Rooms"
 msgid "Mappa"
 msgstr "Map"
 
+#: starter-blocks/blocks/immobili-mappa/render.php
+msgid "Mappa degli immobili"
+msgstr "Property map"
+
 #: inc/modules/immobili/templates/single-immobile.php template-parts/mappa/render.php
 msgid "Mappa: %s"
 msgstr "Map: %s"
+
+#: inc/modules/immobili/templates/single-immobile.php
+msgid "Mappa: posizione approssimativa"
+msgstr "Map: approximate location"
 
 #: header.php
 msgid "Menu"
@@ -578,6 +602,10 @@ msgstr "Main menu (mobile)"
 #: inc/modules/immobili/immobili-helpers.php
 msgid "Metropolitana"
 msgstr "Underground"
+
+#: inc/modules/immobili/immobili-map.php
+msgid "Mostra o nascondi i crediti della mappa"
+msgstr "Show or hide the map credits"
 
 #: inc/menu.php
 msgid "Negozio"
@@ -602,6 +630,10 @@ msgstr "Nearby"
 #: index.php template-parts/blog/list.php
 msgid "Nessun contenuto trovato."
 msgstr "No content found."
+
+#: inc/modules/immobili/immobili-map.php
+msgid "Nessun immobile con questi filtri"
+msgstr "No properties match these filters"
 
 #: template-parts/elenco-immobili/render.php
 msgid "Nessun immobile corrisponde alla tua ricerca"
@@ -758,6 +790,10 @@ msgstr "Security door"
 msgid "Portineria"
 msgstr "Concierge"
 
+#: inc/modules/immobili/immobili-map.php
+msgid "Posizione approssimativa"
+msgstr "Approximate location"
+
 #: inc/modules/immobili/templates/single-immobile.php
 msgid "Potrebbero interessarti"
 msgstr "You may also like"
@@ -864,6 +900,10 @@ msgstr "Summary"
 msgid "Richiedi informazioni"
 msgstr "Request information"
 
+#: inc/modules/immobili/immobili-map.php
+msgid "Riduci"
+msgstr "Zoom out"
+
 #: template-parts/footer/footer-style-4.php
 msgid "Riferimenti"
 msgstr "References"
@@ -909,6 +949,14 @@ msgstr "Download the floor plans"
 msgid "Scarica scheda immobile"
 msgstr "Download property sheet"
 
+#: inc/portfolio.php
+msgid "Scegli la posizione"
+msgstr "Choose the position"
+
+#: inc/modules/immobili/immobili-map.php
+msgid "Schermo intero"
+msgstr "Full screen"
+
 #: inc/modules/immobili/templates/single-immobile.php template-parts/immobili-in-evidenza/render.php
 msgid "Scopri gli immobili"
 msgstr "Discover the properties"
@@ -952,6 +1000,10 @@ msgstr "Shop"
 msgid "Shopping"
 msgstr "Shopping"
 
+#: inc/password-gate.php
+msgid "Sito protetto da password."
+msgstr "This site is password protected."
+
 #: inc/blog.php inc/customizer-extra.php
 msgid "Sommario"
 msgstr "Contents"
@@ -973,6 +1025,14 @@ msgstr "Condominium fees"
 
 msgid "Stato"
 msgstr "Condition"
+
+#: inc/modules/immobili/immobili-filters.php
+msgid "Stato dei lavori"
+msgstr "Construction status"
+
+#: inc/modules/immobili/immobili-map.php
+msgid "Stato dei lavori: tutti"
+msgstr "Construction status: all"
 
 #: inc/modules/immobili/immobili-helpers.php
 msgid "Stazione ferroviaria"
@@ -1081,9 +1141,21 @@ msgstr "Price on request"
 msgid "Tutte"
 msgstr "All"
 
+#: inc/modules/immobili/immobili-map.php
+msgid "Tutte le tipologie"
+msgstr "All property types"
+
+#: inc/modules/immobili/immobili-map.php
+msgid "Tutte le zone"
+msgstr "All areas"
+
 #: inc/modules/immobili/immobili-filters.php inc/portfolio.php
 msgid "Tutti"
 msgstr "All"
+
+#: inc/modules/immobili/immobili-map.php
+msgid "Tutti i contratti"
+msgstr "All contracts"
 
 #: inc/portfolio.php
 msgid "Tutti i progetti"
@@ -1100,6 +1172,18 @@ msgstr "A classic, lightweight WordPress theme, designed as a ready-made base to
 msgid "Una selezione attenta, di gusto e di valore"
 msgstr "A careful selection, of taste and value"
 
+#: inc/modules/immobili/immobili-map.php
+msgid "Usa Ctrl + rotellina per ingrandire la mappa"
+msgstr "Use Ctrl + scroll to zoom the map"
+
+#: inc/modules/immobili/immobili-map.php
+msgid "Usa due dita per spostare la mappa"
+msgstr "Use two fingers to move the map"
+
+#: inc/modules/immobili/immobili-map.php
+msgid "Usa ⌘ + rotellina per ingrandire la mappa"
+msgstr "Use ⌘ + scroll to zoom the map"
+
 #: 404.php
 msgid "Vai al blog"
 msgstr "Go to the blog"
@@ -1107,6 +1191,14 @@ msgstr "Go to the blog"
 #: header.php
 msgid "Vai al contenuto"
 msgstr "Skip to content"
+
+#: inc/modules/immobili/immobili-map.php
+msgid "Vedi l'immobile"
+msgstr "View property"
+
+#: starter-blocks/blocks/elenco-sfondo/render.php
+msgid "Vedi tutti"
+msgstr "View all"
 
 #: inc/search.php
 msgid "Vedi tutti i risultati"

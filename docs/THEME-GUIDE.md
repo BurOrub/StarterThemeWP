@@ -1,6 +1,6 @@
 # Orub Starter Theme · Documentation
 
-*Theme version 1.0.23 · updated 18 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
+*Theme version 1.0.24 · updated 21 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
 
 > **Note on language.** The labels of the theme's own panels (**Options**, its sections and fields) are currently shown **in Italian** inside WordPress, whatever language the site uses. In this guide each label is given in English, and the on-screen Italian label is listed once in the glossary below. WordPress' own menus (Appearance, Tools, Settings…) follow the language of your admin.
 
@@ -735,7 +735,7 @@ With **Orub Live** active, from a project's header you can edit title, summary, 
 
 - **Property content type** (title and image; the rest are fields) and the categories **Type**, **Contract**, **Construction status** (planned, under construction, built), **Area**, **Consultant** and **Featured** (the latter decides which properties appear in *Hero home* and *Featured*).
 - **The property page**: scrolling gallery with zoom, summary data, strengths, features and other data, **floor plan** (with download), **3D virtual tour** (link or iframe code, for example Matterport), video, map and points of interest, consultant and *Request information* form, *Other properties* section.
-- **PDF sheet** (*Download property sheet* button): generated on the fly with the theme's colors and logo, then cached.
+- **PDF sheet** (*Download property sheet* button): generated on the first request with the theme's colors and logo, then kept; it is rebuilt when you save the property.
 - **The Real estate page** with the *Real estate — List* block: filter box identical to the shop's; **keyword search** only on properties; filters by type, contract, construction status (shown once at least one property uses it), area, price, surface, rooms and bathrooms; 9 per page with pagination.
 - **The four blocks** (in the editor they have the *Immobili —* prefix): *List*, *Map*, *Featured* and *Hero home* (featured property with a card). See chapter 4.
 
@@ -972,4 +972,4 @@ There is nothing to set up. On every page the plugin writes by itself:
 ## 5.6 Good to know
 
 - **Shop:** products, cart, checkout, account and customer emails come out in the language of the order.
-- **Property PDF sheet:** its font has Latin letters only. In Chinese, Japanese, Arabic, Russian and Ukrainian the characters do not print.
+- **Property PDF sheet:** it works in languages with Latin and Cyrillic letters. In Chinese, Japanese and Arabic the button does not appear, because those characters would not print.

@@ -156,3 +156,15 @@ add_filter(
 		return $columns;
 	}
 );
+
+/* Immobili con una password: non compaiono in elenchi, mappa, evidenza e correlati (la card mostrerebbe prezzo e zona). Restano raggiungibili dal loro indirizzo. */
+add_action(
+	'pre_get_posts',
+	function ( $query ) {
+		if ( is_admin() || $query->is_singular() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || array( 'immobile' ) !== (array) $query->get( 'post_type' ) || isset( $query->query['has_password'] ) ) {
+			return;
+		}
+
+		$query->set( 'has_password', false );
+	}
+);

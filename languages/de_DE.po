@@ -11,6 +11,9 @@ msgstr ""
 msgid "%d articoli"
 msgstr "%d Artikel"
 
+msgid "%d immobili"
+msgstr "%d Immobilien"
+
 msgid "%d prodotti"
 msgstr "%d Produkte"
 
@@ -28,6 +31,9 @@ msgstr "%s: Minimum"
 
 msgid "/mese"
 msgstr "/Monat"
+
+msgid "1 immobile"
+msgstr "1 Immobilie"
 
 msgid "5 stelle su 5"
 msgstr "5 von 5 Sternen"
@@ -308,6 +314,9 @@ msgstr "Zwei Aufzüge"
 msgid "Errore 404"
 msgstr "Fehler 404"
 
+msgid "Esci dallo schermo intero"
+msgstr "Vollbild beenden"
+
 msgid "Esclusiva"
 msgstr "Exklusiv"
 
@@ -404,6 +413,9 @@ msgstr "Separat"
 msgid "Infissi"
 msgstr "Fenster"
 
+msgid "Ingrandisci"
+msgstr "Vergrößern"
+
 msgid "Ingrandisci: %s"
 msgstr "Vergrößern: %s"
 
@@ -449,8 +461,14 @@ msgstr "Zimmer"
 msgid "Mappa"
 msgstr "Karte"
 
+msgid "Mappa degli immobili"
+msgstr "Immobilienkarte"
+
 msgid "Mappa: %s"
 msgstr "Karte: %s"
+
+msgid "Mappa: posizione approssimativa"
+msgstr "Karte: ungefähre Lage"
 
 msgid "Menu"
 msgstr "Menü"
@@ -466,6 +484,9 @@ msgstr "Hauptmenü (mobil)"
 
 msgid "Metropolitana"
 msgstr "U-Bahn"
+
+msgid "Mostra o nascondi i crediti della mappa"
+msgstr "Kartenangaben ein- oder ausblenden"
 
 msgid "Negozio"
 msgstr "Shop"
@@ -484,6 +505,9 @@ msgstr "In der Nähe"
 
 msgid "Nessun contenuto trovato."
 msgstr "Keine Inhalte gefunden."
+
+msgid "Nessun immobile con questi filtri"
+msgstr "Keine Immobilien mit diesen Filtern"
 
 msgid "Nessun immobile corrisponde alla tua ricerca"
 msgstr "Keine Immobilie entspricht Ihrer Suche"
@@ -608,6 +632,9 @@ msgstr "Sicherheitstür"
 msgid "Portineria"
 msgstr "Concierge"
 
+msgid "Posizione approssimativa"
+msgstr "Ungefähre Lage"
+
 msgid "Potrebbero interessarti"
 msgstr "Das könnte Sie auch interessieren"
 
@@ -689,6 +716,9 @@ msgstr "Zusammenfassung"
 msgid "Richiedi informazioni"
 msgstr "Informationen anfordern"
 
+msgid "Riduci"
+msgstr "Verkleinern"
+
 msgid "Riferimenti"
 msgstr "Referenzen"
 
@@ -725,6 +755,12 @@ msgstr "Grundrisse herunterladen"
 msgid "Scarica scheda immobile"
 msgstr "Exposé herunterladen"
 
+msgid "Scegli la posizione"
+msgstr "Position wählen"
+
+msgid "Schermo intero"
+msgstr "Vollbild"
+
 msgid "Scopri gli immobili"
 msgstr "Immobilien entdecken"
 
@@ -758,6 +794,9 @@ msgstr "Shop"
 msgid "Shopping"
 msgstr "Einkaufen"
 
+msgid "Sito protetto da password."
+msgstr "Diese Website ist passwortgeschützt."
+
 msgid "Sommario"
 msgstr "Inhalt"
 
@@ -775,6 +814,12 @@ msgstr "Hausgeld"
 
 msgid "Stato"
 msgstr "Zustand"
+
+msgid "Stato dei lavori"
+msgstr "Baufortschritt"
+
+msgid "Stato dei lavori: tutti"
+msgstr "Baufortschritt: alle"
 
 msgid "Stazione ferroviaria"
 msgstr "Bahnhof"
@@ -860,8 +905,17 @@ msgstr "Preis auf Anfrage"
 msgid "Tutte"
 msgstr "Alle"
 
+msgid "Tutte le tipologie"
+msgstr "Alle Objektarten"
+
+msgid "Tutte le zone"
+msgstr "Alle Lagen"
+
 msgid "Tutti"
 msgstr "Alle"
+
+msgid "Tutti i contratti"
+msgstr "Alle Vertragsarten"
 
 msgid "Tutti i progetti"
 msgstr "Alle Projekte"
@@ -875,11 +929,26 @@ msgstr "Ein klassisches, schlankes WordPress-Theme als fertige Basis zum Anpasse
 msgid "Una selezione attenta, di gusto e di valore"
 msgstr "Eine sorgfältige Auswahl mit Stil und Wert"
 
+msgid "Usa Ctrl + rotellina per ingrandire la mappa"
+msgstr "Zum Zoomen der Karte Strg + Mausrad verwenden"
+
+msgid "Usa due dita per spostare la mappa"
+msgstr "Karte mit zwei Fingern verschieben"
+
+msgid "Usa ⌘ + rotellina per ingrandire la mappa"
+msgstr "Zum Zoomen der Karte ⌘ + Mausrad verwenden"
+
 msgid "Vai al blog"
 msgstr "Zum Blog"
 
 msgid "Vai al contenuto"
 msgstr "Zum Inhalt springen"
+
+msgid "Vedi l'immobile"
+msgstr "Immobilie ansehen"
+
+msgid "Vedi tutti"
+msgstr "Alle ansehen"
 
 msgid "Vedi tutti i risultati"
 msgstr "Alle Ergebnisse ansehen"

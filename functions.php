@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Evita accesso diretto al file.
 }
 
-define( 'STARTER_THEME_VERSION', '1.0.23' );
+define( 'STARTER_THEME_VERSION', '1.0.24' );
 
 /* Modulo prestazioni (WebP, preload, pulizia head): un file dedicato in inc/. */
 require_once get_template_directory() . '/inc/performance.php';
@@ -3131,11 +3131,6 @@ function starter_header_layout() {
 	return in_array( $layout, $builtins, true ) ? $layout : 'extended';
 }
 
-/* Descrizione tema nel footer: testo semplice troncato a 180 caratteri. */
-function starter_sanitize_footer_description( $value ) {
-	return mb_substr( sanitize_textarea_field( $value ), 0, 180 );
-}
-
 /* Whitelist HTML ristretta per il testo privacy footer, condivisa da sanitizzazione e stampa per restare coerenti. */
 function starter_footer_consent_allowed_html() {
 	return array(
@@ -3150,11 +3145,6 @@ function starter_footer_consent_allowed_html() {
 		'em'     => array( 'class' => true ),
 		'span'   => array( 'class' => true ),
 	);
-}
-
-/* Testo accettazione privacy: solo i tag/attributi whitelistati, resto rimosso da wp_kses(). */
-function starter_sanitize_footer_consent_text( $value ) {
-	return wp_kses( $value, starter_footer_consent_allowed_html() );
 }
 
 /* Voci contatti footer: stessa whitelist HTML del testo privacy, per link/classi oltre al testo semplice. */
@@ -4559,16 +4549,6 @@ function starter_dist_ready() {
 		&& $built >= filemtime( get_theme_file_path( 'CSS/shop.css' ) )
 		&& $built >= filemtime( get_theme_file_path( 'CSS/filters.css' ) )
 		&& filemtime( get_theme_file_path( 'JS/dist/scripts.min.js' ) ) >= filemtime( get_theme_file_path( 'JS/scripts.js' ) );
-}
-
-/* Vero se in pagina c'è almeno uno dei blocchi in template-parts/ (vedi inc/block-options.php). */
-function starter_has_content_block() {
-	if ( ! is_singular() ) {
-		return false;
-	}
-
-	// Qualunque blocco del tema (template-parts/*): "<!-- wp:starter-theme/nome ... -->" nel contenuto.
-	return str_contains( (string) get_post_field( 'post_content', get_queried_object_id() ), 'wp:starter-theme/' );
 }
 
 /* Vero se la pagina corrente contiene il blocco del tema indicato (es. 'ultimi-articoli'). */

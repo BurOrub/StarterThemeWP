@@ -105,7 +105,12 @@ add_filter(
 			return $vars;
 		}
 
-		$path = get_page_uri( starter_portfolio_page_id() ) . '/' . $vars['portfolio'];
+		// Percorso nella lingua principale: è l'unico che WordPress conosce (in un'altra lingua get_page_uri() dà quello tradotto).
+		$path = starter_default_lang_call(
+			static function () {
+				return get_page_uri( starter_portfolio_page_id() );
+			}
+		) . '/' . $vars['portfolio'];
 
 		if ( get_page_by_path( $path, OBJECT, 'page' ) ) {
 			return array( 'pagename' => $path );
@@ -699,13 +704,6 @@ function starter_portfolio_transition_config() {
 	}
 
 	return $config;
-}
-
-/* Solo il tipo di transizione (nessuna | cover | tendina | dissolvenza). */
-function starter_portfolio_transition() {
-	$config = starter_portfolio_transition_config();
-
-	return $config['mode'];
 }
 
 add_action(

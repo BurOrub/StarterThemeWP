@@ -45,24 +45,6 @@ function starter_icon_paths_base() {
 	);
 }
 
-/* Scelte per i campi "Icona" (es. voci della Sezione voci in stile "icone"). */
-function starter_icon_choices() {
-	return array(
-		'key'       => __( 'Chiave', 'slug-theme' ),
-		'chart'     => __( 'Grafico', 'slug-theme' ),
-		'building'  => __( 'Edificio', 'slug-theme' ),
-		'handshake' => __( 'Stretta di mano', 'slug-theme' ),
-		'shield'    => __( 'Scudo', 'slug-theme' ),
-		'sparkles'  => __( 'Stelle', 'slug-theme' ),
-		'users'     => __( 'Persone', 'slug-theme' ),
-		'star'         => __( 'Stella', 'slug-theme' ),
-		'shield-check' => __( 'Scudo (garanzia)', 'slug-theme' ),
-		'truck'        => __( 'Spedizione', 'slug-theme' ),
-		'gift'         => __( 'Regalo', 'slug-theme' ),
-		'heart'        => __( 'Cuore', 'slug-theme' ),
-	);
-}
-
 /* ------------------------------------------------------------------------------------------------------------------
  * Libreria completa (inc/icons-data/, generata da tools/build-icons.js): ~1.900 icone Lucide + loghi dei brand.
  * Le icone qui sopra (starter_icon_paths) hanno la precedenza: così l'aspetto di quelle già usate nel tema non cambia.

@@ -12,8 +12,8 @@
  * - Con la casella spuntata ma il campo vuoto la protezione NON si attiva (così non ci si chiude fuori per errore).
  * - La pagina della password e il sito protetto dicono ai motori di ricerca di non indicizzare (intestazione e meta "noindex", robots.txt con
  *   "Disallow: /"); le pagine non vengono salvate nella cache di pagina finché la protezione è attiva.
- * - L'anteprima di Personalizza non è mai bloccata. Non sono bloccati: l'amministrazione, wp-login.php, AJAX, cron, le API dei plugin
- *   (per esempio il modulo di contatto). Le API di contenuto di WordPress (/wp/v2) sì.
+ * - L'anteprima di Personalizza non è mai bloccata. Non sono bloccati: l'amministrazione, wp-login.php, cron, le API dei plugin
+ *   (per esempio il modulo di contatto). Le API di contenuto di WordPress (/wp/v2), la sitemap e le richieste AJAX del negozio sì.
  * - Dopo 8 password sbagliate dallo stesso indirizzo si aspettano 15 minuti.
  * - Non protegge i file diretti (immagini, PDF caricati): chi conosce l'indirizzo esatto li apre.
  *
@@ -46,9 +46,10 @@ function starter_pw_cookie_ok() {
 	return isset( $_COOKIE[ STARTER_PW_COOKIE ] ) && hash_equals( starter_pw_token(), (string) wp_unslash( $_COOKIE[ STARTER_PW_COOKIE ] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- confronto con hash_equals.
 }
 
-/* Chi non deve vedere la pagina della password: utenti collegati, chi l'ha già inserita, anteprima di Personalizza, AJAX e cron. */
+/* Chi non deve vedere la pagina della password: utenti collegati, chi l'ha già inserita, anteprima di Personalizza e cron.
+   Non wp_doing_ajax(): WooCommerce la rende vera per qualunque indirizzo con ?wc-ajax=…, e basterebbe aggiungerlo per entrare. */
 function starter_pw_bypass() {
-	return is_user_logged_in() || starter_pw_cookie_ok() || is_customize_preview() || wp_doing_ajax() || wp_doing_cron();
+	return is_user_logged_in() || starter_pw_cookie_ok() || is_customize_preview() || wp_doing_cron();
 }
 
 /* ============================================================ Opzioni (Personalizza → Opzioni → Generale, in fondo) */
@@ -94,6 +95,35 @@ add_action(
 
 /* ============================================================ Il blocco */
 
+/* Sitemap di WordPress e di Yoast: rispondono prima della pagina della password, quindi si chiudono qui. */
+add_action(
+	'parse_request',
+	function ( $wp ) {
+		if ( ( ! empty( $wp->query_vars['sitemap'] ) || ! empty( $wp->query_vars['sitemap-stylesheet'] ) ) && starter_pw_active() && ! starter_pw_bypass() ) {
+			nocache_headers();
+			status_header( 404 );
+			exit;
+		}
+	},
+	1
+);
+
+/* Richieste AJAX pubbliche che mostrano prodotti: quelle del negozio (admin-ajax e ?wc-ajax=…) e i preferiti. */
+function starter_pw_block_ajax() {
+	$action = isset( $_REQUEST['action'] ) && is_string( $_REQUEST['action'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+	$shop   = is_admin() ? wp_doing_ajax() && preg_match( '/^(starter_wishlist|woocommerce_)/', $action ) : ! empty( $_GET['wc-ajax'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+	if ( ! $shop || ! starter_pw_active() || starter_pw_bypass() ) {
+		return;
+	}
+
+	nocache_headers();
+	wp_send_json_error( array( 'message' => __( 'Sito protetto da password.', 'slug-theme' ) ), 401 );
+}
+add_action( 'admin_init', 'starter_pw_block_ajax', 1 );
+add_action( 'template_redirect', 'starter_pw_block_ajax', -1 ); // WooCommerce risponde a ?wc-ajax= a priorità 0.
+
 /* Dopo il reindirizzamento canonico (www / non www, priorità 10): così la password si inserisce sempre sullo stesso indirizzo. */
 add_action( 'template_redirect', 'starter_pw_gate', 11 );
 
@@ -127,6 +157,7 @@ function starter_pw_gate() {
 	// phpcs:disable WordPress.Security.NonceVerification.Missing -- modulo di accesso pubblico, protetto dal limite di tentativi.
 	if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['starter_pw'] ) ) {
 		$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		$ip    = method_exists( 'Starter_Security', 'client' ) ? Starter_Security::client() : $ip; // Orub Security sa se il sito è dietro un proxy.
 		$key   = 'starter_pw_fail_' . md5( $ip );
 		$fails = (int) get_transient( $key );
 
@@ -168,7 +199,7 @@ function starter_pw_gate() {
 	exit;
 }
 
-/* Le API di contenuto di WordPress (/wp/v2) restano chiuse a chi non ha la password; quelle dei plugin (modulo di contatto…) no. */
+/* Le API che mostrano contenuti (WordPress, ricerca del tema, prodotti, Yoast) restano chiuse a chi non ha la password; quelle dei plugin (modulo di contatto…) no. */
 add_filter(
 	'rest_authentication_errors',
 	function ( $result ) {
@@ -178,7 +209,8 @@ add_filter(
 
 		$route = isset( $GLOBALS['wp']->query_vars['rest_route'] ) ? (string) $GLOBALS['wp']->query_vars['rest_route'] : '';
 
-		if ( 0 === strpos( $route, '/wp/v2' ) ) {
+		// WordPress non distingue maiuscole e minuscole nelle rotte (/WP/v2 vale /wp/v2).
+		if ( preg_match( '~^/(wp/v2|starter/v1|wc/store|yoast|oembed)(/|$)~i', $route ) ) {
 			return new WP_Error( 'starter_pw_protected', __( 'Sito protetto da password.', 'slug-theme' ), array( 'status' => 401 ) );
 		}
 

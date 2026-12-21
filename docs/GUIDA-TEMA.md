@@ -1,6 +1,6 @@
 # Orub Starter Theme · Documentazione
 
-*Versione del tema 1.0.23 · aggiornata al 18 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
+*Versione del tema 1.0.24 · aggiornata al 21 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
 
 
 # Benvenuto
@@ -709,7 +709,7 @@ Con **Orub Live** attivo, dalla testata di un progetto si modificano titolo, ria
 
 - **Tipo di contenuto Immobile** (titolo e immagine; il resto sono campi) e le categorie **Tipologia**, **Contratto**, **Stato dei lavori** (in progetto, in costruzione, costruita), **Zona**, **Consulente** ed **Evidenza** (quest'ultima decide chi compare nella *Hero home* e in *In evidenza*).
 - **La scheda dell'immobile**: galleria a scorrimento con ingrandimento, dati in sintesi, punti di forza, caratteristiche e altri dati, **planimetria** (con download), **tour virtuale 3D** (link o codice iframe, per esempio Matterport), video, mappa e punti di interesse, consulente e modulo *Richiedi informazioni*, sezione *Altri immobili*.
-- **Scheda in PDF** (pulsante *Scarica scheda immobile*): generata al volo con i colori e il logo del tema, poi messa in cache.
+- **Scheda in PDF** (pulsante *Scarica scheda immobile*): generata alla prima richiesta con i colori e il logo del tema, poi conservata; si rifà da sola quando salvi l'immobile.
 - **La pagina Immobili** con il blocco *Immobili — Elenco*: riquadro dei filtri uguale a quello dello shop; **ricerca per parola chiave** solo sugli immobili; filtri per tipologia, contratto, stato dei lavori (compare quando almeno un immobile lo usa), zona, prezzo, superficie, locali e bagni; 9 per pagina con paginazione.
 - **I quattro blocchi** (nell'editor hanno il prefisso *Immobili —*): *Elenco*, *Mappa*, *In evidenza* e *Hero home* (immobile in evidenza con card). Vedi il capitolo 4.
 
@@ -945,4 +945,4 @@ Non c'è niente da impostare. In ogni pagina il plugin scrive da solo:
 ## 5.6 Da sapere
 
 - **Negozio:** prodotti, carrello, pagamento, account ed email al cliente escono nella lingua dell'ordine.
-- **Scheda PDF degli immobili:** il suo font ha solo le lettere latine. In cinese, giapponese, arabo, russo e ucraino i caratteri non si stampano.
+- **Scheda PDF degli immobili:** funziona nelle lingue con lettere latine e cirilliche. In cinese, giapponese e arabo il pulsante non compare, perché quei caratteri non si stamperebbero.

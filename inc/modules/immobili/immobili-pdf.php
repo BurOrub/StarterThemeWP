@@ -10,6 +10,65 @@ function starter_imm_pdf_url( $post_id = null ) {
 	return add_query_arg( 'scheda-pdf', '1', get_permalink( $post_id ? $post_id : get_the_ID() ) );
 }
 
+/* Il PDF si può scrivere in tutte le lingue tranne quelle che Dompdf non sa comporre: cinese e giapponese (niente caratteri), arabo (lettere staccate e al contrario). */
+function starter_imm_pdf_available() {
+	return ! in_array( substr( determine_locale(), 0, 2 ), array( 'zh', 'ja', 'ar' ), true );
+}
+
+/**
+ * Segnaposto di un'immagine del PDF ('' se il file non c'è). La foto vera si prepara solo se il PDF va creato (starter_imm_pdf_images):
+ * il nome del segnaposto cambia se cambia il file, quindi basta per capire se il PDF già pronto è ancora valido.
+ * Senza argomenti restituisce tutti i segnaposto usati.
+ */
+function starter_imm_pdf_src( $attachment_id = null, $width = 0, $height = 0, $crop = false ) {
+	static $used = array();
+
+	if ( null === $attachment_id ) {
+		return $used;
+	}
+
+	$file = $attachment_id ? get_attached_file( $attachment_id ) : '';
+
+	if ( ! $file || ! file_exists( $file ) ) {
+		return '';
+	}
+
+	$args         = array( (int) $attachment_id, $width, $height, $crop );
+	$key          = 'starter-pdf-' . md5( wp_json_encode( array( $args, $file, filemtime( $file ), filesize( $file ) ) ) );
+	$used[ $key ] = $args;
+
+	return $key;
+}
+
+/* Mette le foto vere al posto dei segnaposto (un punto trasparente se una foto non si riesce a leggere). */
+function starter_imm_pdf_images( $html ) {
+	foreach ( starter_imm_pdf_src() as $key => $args ) {
+		if ( false !== strpos( $html, $key ) ) {
+			$image = starter_imm_pdf_image( ...$args );
+			$html  = str_replace( $key, '' !== $image ? $image : 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', $html );
+		}
+	}
+
+	return $html;
+}
+
+/* Helvetica ha solo i caratteri dell'Europa occidentale: per polacco, rumeno, ceco, russo… si passa a DejaVu Sans, compreso in Dompdf. */
+function starter_imm_pdf_font( $html ) {
+	$html  = str_replace( array( "\u{202F}", "\u{2009}" ), "\u{00A0}", $html ); // Spazi sottili (numeri in francese).
+	$plain = html_entity_decode( $html, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+
+	if ( mb_convert_encoding( mb_convert_encoding( $plain, 'Windows-1252', 'UTF-8' ), 'UTF-8', 'Windows-1252' ) === $plain ) {
+		return $html;
+	}
+
+	// DejaVu è più largo: il prezzo, che sta su una riga, si riduce.
+	return str_replace(
+		array( 'font-family: Helvetica, sans-serif', '</style>' ),
+		array( "font-family: 'DejaVu Sans', sans-serif", '.price-value { font-size: 14pt; } h1 { font-size: 22pt; } .head .price { width: 170px; }</style>' ),
+		$html
+	);
+}
+
 /* Immagine come data URI (JPEG ridimensionato, con ritaglio opzionale), così il PDF non dipende da percorsi o permessi dei file. */
 function starter_imm_pdf_image( $attachment_id, $width, $height = 0, $crop = false ) {
 	$file = $attachment_id ? get_attached_file( $attachment_id ) : '';
@@ -148,8 +207,8 @@ function starter_imm_pdf_html( $post_id ) {
 		$cover_id = isset( $first['ID'] ) ? (int) $first['ID'] : 0;
 	}
 
-	$cover = starter_imm_pdf_image( $cover_id, 1600, 800, true );
-	$logo  = starter_imm_pdf_image( (int) get_theme_mod( 'custom_logo' ), 500 );
+	$cover = starter_imm_pdf_src( $cover_id, 1600, 800, true );
+	$logo  = starter_imm_pdf_src( (int) get_theme_mod( 'custom_logo' ), 500 );
 
 	ob_start();
 	?>
@@ -373,7 +432,7 @@ function starter_imm_pdf_html( $post_id ) {
 <?php endif; ?>
 
 <?php if ( '' !== trim( (string) $adv['name'] ) ) : ?>
-	<?php $photo = ( ! empty( $adv['photo'] ) && is_array( $adv['photo'] ) && ! empty( $adv['photo']['ID'] ) ) ? starter_imm_pdf_image( (int) $adv['photo']['ID'], 240, 240, true ) : ''; ?>
+	<?php $photo = ( ! empty( $adv['photo'] ) && is_array( $adv['photo'] ) && ! empty( $adv['photo']['ID'] ) ) ? starter_imm_pdf_src( (int) $adv['photo']['ID'], 240, 240, true ) : ''; ?>
 	<table class="advisor"><tr>
 		<?php if ( $photo ) : ?>
 			<td class="photo"><img src="<?php echo $photo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>" alt=""></td>
@@ -398,7 +457,7 @@ function starter_imm_pdf_html( $post_id ) {
 
 <?php if ( is_array( $plans ) && $plans ) : ?>
 	<?php foreach ( $plans as $plan ) : ?>
-		<?php $plan_src = starter_imm_pdf_image( isset( $plan['ID'] ) ? (int) $plan['ID'] : 0, 1800 ); ?>
+		<?php $plan_src = starter_imm_pdf_src( isset( $plan['ID'] ) ? (int) $plan['ID'] : 0, 1800 ); ?>
 		<?php if ( $plan_src ) : ?>
 			<div class="plan">
 				<div class="eyebrow"><?php esc_html_e( 'Planimetria', 'slug-theme' ); ?></div>
@@ -416,6 +475,20 @@ function starter_imm_pdf_html( $post_id ) {
 	return (string) ob_get_clean();
 }
 
+/* PDF già pronti di un immobile, in tutte le lingue. */
+function starter_imm_pdf_files( $post_id ) {
+	return (array) glob( trailingslashit( wp_upload_dir()['basedir'] ) . 'schede-immobili/' . (int) $post_id . '-*.pdf' );
+}
+
+/* Immobile modificato o tolto dal sito: i PDF con i dati di prima non devono restare tra i file pubblici (si ricreano alla prima richiesta). */
+function starter_imm_pdf_clear( $post_id ) {
+	if ( 'immobile' === get_post_type( $post_id ) && ! wp_is_post_revision( $post_id ) ) {
+		array_map( 'wp_delete_file', starter_imm_pdf_files( $post_id ) );
+	}
+}
+add_action( 'save_post_immobile', 'starter_imm_pdf_clear', 99 );
+add_action( 'before_delete_post', 'starter_imm_pdf_clear' );
+
 /* Genera (o riusa dalla cache) il PDF e restituisce il percorso del file. */
 function starter_imm_pdf_build( $post_id ) {
 	$autoload = get_template_directory() . '/inc/modules/immobili/dompdf/autoload.inc.php';
@@ -424,7 +497,7 @@ function starter_imm_pdf_build( $post_id ) {
 		return '';
 	}
 
-	$html    = starter_imm_pdf_html( $post_id );
+	$html    = starter_imm_pdf_font( starter_imm_pdf_html( $post_id ) );
 	$uploads = wp_upload_dir();
 	$dir     = trailingslashit( $uploads['basedir'] ) . 'schede-immobili';
 	$key     = md5( $html );
@@ -459,31 +532,38 @@ function starter_imm_pdf_build( $post_id ) {
 
 	$dompdf = new \Dompdf\Dompdf( $options );
 	$dompdf->setPaper( 'A4', 'portrait' );
-	$dompdf->loadHtml( $html, 'UTF-8' );
+	$dompdf->loadHtml( starter_imm_pdf_images( $html ), 'UTF-8' );
 	$dompdf->render();
 
 	// Numero di pagina in basso a destra.
 	$canvas = $dompdf->getCanvas();
-	$font   = $dompdf->getFontMetrics()->getFont( 'Helvetica' );
+	$font   = $dompdf->getFontMetrics()->getFont( false !== strpos( $html, "'DejaVu Sans'" ) ? 'DejaVu Sans' : 'Helvetica' );
 	$canvas->page_text( $canvas->get_width() - 60, $canvas->get_height() - 36, '{PAGE_NUM} / {PAGE_COUNT}', $font, 8, array( 0.35, 0.42, 0.48 ) );
 
 	$output = $dompdf->output();
 
+	// Prima si scrive tutto in un file a parte, poi gli si dà il nome giusto: chi scarica nello stesso momento non trova mai un PDF a metà.
+	$part = $file . '.' . wp_generate_password( 8, false ) . '.tmp';
+
+	if ( ! $output || strlen( $output ) !== file_put_contents( $part, $output ) || ! rename( $part, $file ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
+		@unlink( $part ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+
+		return '';
+	}
+
 	// Via le versioni vecchie di questa lingua (e quelle senza lingua nel nome, di prima).
-	foreach ( (array) glob( $dir . '/' . (int) $post_id . '-*.pdf' ) as $old ) {
-		if ( 0 === strpos( basename( $old ), $name ) || 1 === substr_count( basename( $old ), '-' ) ) {
+	foreach ( starter_imm_pdf_files( $post_id ) as $old ) {
+		if ( $old !== $file && ( 0 === strpos( basename( $old ), $name ) || 1 === substr_count( basename( $old ), '-' ) ) ) {
 			@unlink( $old ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 		}
 	}
-
-	file_put_contents( $file, $output ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 
 	return $file;
 }
 
 /* Scarica il PDF all'indirizzo della scheda con ?scheda-pdf=1 */
 function starter_imm_pdf_download() {
-	if ( ! is_singular( 'immobile' ) || ! isset( $_GET['scheda-pdf'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( ! is_singular( 'immobile' ) || ! isset( $_GET['scheda-pdf'] ) || post_password_required() || ! starter_imm_pdf_available() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		return;
 	}
 
@@ -502,4 +582,4 @@ function starter_imm_pdf_download() {
 	readfile( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile
 	exit;
 }
-add_action( 'template_redirect', 'starter_imm_pdf_download' );
+add_action( 'template_redirect', 'starter_imm_pdf_download', 12 ); // Dopo la password del sito (inc/password-gate.php, 11).

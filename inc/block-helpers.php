@@ -17,7 +17,10 @@ function starter_field( $name, $post_id = null, $option = false ) {
 		return get_option( 'options_' . $name, '' );
 	}
 
-	return is_string( $target ) && 0 === strpos( $target, 'term_' ) ? get_term_meta( (int) substr( $target, 5 ), $name, true ) : get_post_meta( (int) $target, $name, true );
+	$value = is_string( $target ) && 0 === strpos( $target, 'term_' ) ? get_term_meta( (int) substr( $target, 5 ), $name, true ) : get_post_meta( (int) $target, $name, true );
+
+	// Gallerie ed elenchi grezzi sono solo ID: chi li usa si aspetta foto e righe complete, quindi senza il plugin si lasciano vuoti.
+	return is_array( $value ) && ! isset( $value['url'] ) ? '' : $value;
 }
 
 /* Campo del blocco che si sta disegnando (plugin Starter Blocks). $raw = valore grezzo salvato. */

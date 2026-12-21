@@ -256,7 +256,7 @@ function starter_imm_filters_query_args( $values, $paged = 1 ) {
 
 /**
  * Ricerca per parola chiave solo sugli immobili: ogni parola deve comparire nel titolo, in un campo di testo della scheda
- * (indirizzo, descrizione, zona, etichette, altri dati, punti di interesse…) o nel nome di una categoria (tipologia, contratto, zona).
+ * (indirizzo se è pubblico, descrizione, zona, etichette, altri dati, punti di interesse…) o nel nome di una categoria (tipologia, contratto, zona).
  */
 add_filter(
 	'posts_where',
@@ -276,7 +276,8 @@ add_filter(
 			$like   = '%' . $wpdb->esc_like( $word ) . '%';
 			$sql  = $wpdb->prepare(
 				"( {$wpdb->posts}.post_title LIKE %s
-					OR EXISTS ( SELECT 1 FROM {$wpdb->postmeta} sm WHERE sm.post_id = {$wpdb->posts}.ID AND sm.meta_key REGEXP %s AND sm.meta_value LIKE %s )
+					OR EXISTS ( SELECT 1 FROM {$wpdb->postmeta} sm WHERE sm.post_id = {$wpdb->posts}.ID AND sm.meta_key REGEXP %s AND sm.meta_value LIKE %s
+						AND ( sm.meta_key <> 'indirizzo' OR NOT EXISTS ( SELECT 1 FROM {$wpdb->postmeta} sz WHERE sz.post_id = sm.post_id AND sz.meta_key = 'posizione_tipo' AND sz.meta_value = 'zona' ) ) )
 					OR EXISTS ( SELECT 1 FROM {$wpdb->term_relationships} sr
 						INNER JOIN {$wpdb->term_taxonomy} st ON st.term_taxonomy_id = sr.term_taxonomy_id
 						INNER JOIN {$wpdb->terms} sx ON sx.term_id = st.term_id
