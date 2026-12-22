@@ -1,6 +1,6 @@
 # Orub Starter Theme · Documentazione
 
-*Versione del tema 1.0.24 · aggiornata al 21 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
+*Versione del tema 1.0.25 · aggiornata al 22 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
 
 
 # Benvenuto
@@ -350,6 +350,7 @@ L'SVG viene "letto" e trattato come le altre icone, ereditando i colori del tema
 | **Stile delle icone** | Con bordo e animazione (come i social), semplici, semplici e vicine. Vale per social e icone. |
 | **Ordine e divisore** | Prima i social o prima le icone, con un divisore facoltativo. |
 | **Icone nell'header** | Ricerca, Account, Preferiti, Carrello: ciascuna si accende o spegne. Account, Preferiti e Carrello compaiono solo con WooCommerce. |
+| **Menu traduzioni** | Solo con Orub Lingue o WPML. **Mostra il selettore lingua** lo accende o lo spegne (spento, se ne può usare un altro, per esempio quello di WPML nel menu). **Aspetto**: pulsante con icona, elenco o menu a tendina; elenco e tendina hanno colori, testo e tendina del menu. Per elenco e tendina si scelgono anche la **posizione** (dopo il menu, dopo i social o per ultimo), il **testo** (nome, per esempio *English*, o sigla, *EN*), le **bandierine** e se mostrare la **lingua corrente**. |
 | **Logo scrollando** | Quando si scorre la pagina il logo resta uguale, diventa più piccolo o diventa un'icona caricata da te. |
 
 > **Attenzione.** Con "le voci con sottomenu si aprono col click" la voce madre **non porta più alla sua pagina**. Aggiungila come prima sottovoce (per esempio *Vedi tutto*). Se disattivi l'opzione tornano i link normali, con le sottovoci sempre visibili su mobile.

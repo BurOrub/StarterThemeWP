@@ -923,7 +923,9 @@ a.wp-block-button__link:hover .button__text--clone {
     font-weight: 500;
 }
 
-.main-navigation .sub-menu {
+/* Anche la tendina delle lingue (Opzioni → Header) è uguale ai sottomenu del menu */
+.main-navigation .sub-menu,
+.lang-nav ul.lang-nav__menu {
 	display: none;
 	flex-direction: column;
 	/* Azzera il gap ereditato da ".main-navigation ul", altrimenti resta vuoto tra le voci */
@@ -948,7 +950,8 @@ a.wp-block-button__link:hover .button__text--clone {
 	display: flex;
 }
 
-.main-navigation .sub-menu a {
+.main-navigation .sub-menu a,
+.lang-nav .lang-nav__menu a {
 	display: block;
 	padding: 0.5rem 1rem;
 	white-space: nowrap;
@@ -6037,8 +6040,162 @@ body.search-open {
 	order: 5;
 }
 
-.header-tip--lang {
+.header-tip--lang,
+.site-header__lang--last {
 	order: 6;
+}
+
+/* Selettore lingua a elenco o a tendina, Orub Lingue o WPML (Opzioni → Header): stesso testo, colori e tendina del menu; accanto ai social segue il loro ordine */
+.site-header__lang {
+	display: flex;
+	align-items: center;
+}
+
+.lang-nav ul {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-unit);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lang-nav li {
+	position: relative;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 500;
+}
+
+.lang-nav a,
+.lang-nav__toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45em;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.lang-nav__flag,
+.lang-nav .starter-flag {
+	display: block;
+	flex: none;
+	width: 18px;
+	height: auto;
+	border-radius: 2px;
+}
+
+/* Il codice (es. "EN") prende il posto del nome con "Testo della lingua: Sigla", e sempre nella barra dell'header su telefono, dove il nome non ci starebbe */
+.lang-nav__code,
+.lang-nav--code .lang-nav__name {
+	display: none;
+}
+
+.lang-nav--code .lang-nav__code {
+	display: inline;
+}
+
+@media (max-width: 600px) {
+	.site-header__tools .lang-nav > ul > li > :is(a, .lang-nav__toggle) .lang-nav__name {
+		display: none;
+	}
+
+	.site-header__tools .lang-nav > ul > li > :is(a, .lang-nav__toggle) .lang-nav__code {
+		display: inline;
+	}
+
+	/* Nella barra c'è poco spazio (con ricerca, preferiti e carrello il pulsante del menu usciva dallo schermo): niente linea prima della lingua,
+	   niente bandierina e, nell'elenco, solo le altre lingue. Nella tendina e nel pannello del menu resta tutto. */
+	body .site-header__tools .header-divider--lang,
+	.site-header__tools .lang-nav > ul > li > :is(a, .lang-nav__toggle) :is(.lang-nav__flag, .starter-flag),
+	.site-header__tools .lang-nav--list .current-menu-item {
+		display: none;
+	}
+}
+
+/* Orub Lingue senza bandiera per quella lingua: il codice (es. "CA") */
+.lang-nav .starter-flag--code {
+	width: auto;
+	font-size: 0.75em;
+	letter-spacing: 0.04em;
+}
+
+/* Tendina: stessa struttura dei sottomenu del menu (regole condivise con .main-navigation .sub-menu e initSubmenus in JS):
+   la voce è alta quanto l'header così la tendina parte sotto, si apre al passaggio del mouse e col clic */
+.site-header__tools:has(.lang-nav--dropdown),
+.lang-nav--dropdown,
+.lang-nav--dropdown > ul,
+.lang-nav--dropdown .lang-nav__item--parent {
+	align-self: stretch;
+}
+
+.lang-nav--dropdown .lang-nav__item--parent {
+	display: flex;
+	align-items: center;
+}
+
+/* Come .main-navigation: supera il margine della barra, così la tendina parte dal fondo dell'header */
+.lang-nav--dropdown {
+	margin-block: calc(-1 * var(--header-pad-y));
+}
+
+/* Unica differenza dai sottomenu: larga quanto il suo contenuto (i nomi delle lingue sono corti) */
+.lang-nav ul.lang-nav__menu {
+	align-items: stretch;
+	left: auto;
+	right: 0;
+	width: max-content;
+	min-width: 0;
+}
+
+.lang-nav .lang-nav__menu a {
+	display: flex;
+	align-items: center;
+	gap: 0.45em;
+}
+
+.lang-nav li:hover > ul.lang-nav__menu,
+.lang-nav .is-open > ul.lang-nav__menu {
+	display: flex;
+}
+
+.lang-nav li.is-closed:hover > ul.lang-nav__menu {
+	display: none;
+}
+
+.lang-nav li:is(:hover, .is-open) > .submenu-toggle .submenu-toggle__icon {
+	margin-top: 3px;
+	transform: rotate(-135deg);
+}
+
+.lang-nav li.is-closed:hover > .submenu-toggle .submenu-toggle__icon {
+	margin-top: -3px;
+	transform: rotate(45deg);
+}
+
+/* Menu con i sottomenu a passaggio del mouse (non "col click"): la freccina a triangolo come le sue voci */
+body:not(.submenu-click) .lang-nav li .submenu-toggle .submenu-toggle__icon {
+	width: 0;
+	height: 0;
+	margin: 0 0 0 0.4em;
+	border: 0;
+	border-left: 4px solid transparent;
+	border-right: 4px solid transparent;
+	border-top: 5px solid currentColor;
+	transform: none;
+}
+
+.site-header__lang--after-social {
+	order: 0;
+}
+
+body.tools-icons-first .site-header__lang--after-social {
+	order: 2;
 }
 
 .icon-btn--lang .icon-btn__icon {

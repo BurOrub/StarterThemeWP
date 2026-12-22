@@ -1151,7 +1151,7 @@
 	 * mouse non esce (classe is-closed). Esc o click fuori chiudono tutto.
 	 */
 	function initSubmenus() {
-		var toggles = document.querySelectorAll( '.main-navigation .submenu-toggle' );
+		var toggles = document.querySelectorAll( '.main-navigation .submenu-toggle, .lang-nav .submenu-toggle' );
 
 		if ( ! toggles.length ) {
 			return;
@@ -1198,7 +1198,7 @@
 		} );
 
 		document.addEventListener( 'click', function ( event ) {
-			if ( ! event.target.closest( '.main-navigation .menu-item-has-children' ) ) {
+			if ( ! event.target.closest( '.main-navigation .menu-item-has-children, .lang-nav__item--parent' ) ) {
 				closeAll();
 			}
 		} );

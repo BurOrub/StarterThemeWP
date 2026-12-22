@@ -1404,3 +1404,6 @@ msgstr[1] "%s comments"
 
 msgid "Scheda"
 msgstr "Details"
+
+msgid "Lingua"
+msgstr "Language"

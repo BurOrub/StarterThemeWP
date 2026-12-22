@@ -190,6 +190,78 @@ function starter_customize_register_extra( $wp_customize ) {
 		);
 	}
 
+	$starter_has_langs = defined( 'ICL_SITEPRESS_VERSION' ) || function_exists( 'starter_lingue_enabled' ); // Opzioni delle lingue solo con WPML o Orub Lingue.
+
+	if ( $starter_has_langs ) {
+		/* Menu traduzioni */
+		starter_customizer_heading( $wp_customize, 'starter_heading_header_lang', 'starter_options_header', __( 'Menu traduzioni', 'slug-theme' ), 34 );
+
+		starter_customizer_checkbox(
+			$wp_customize,
+			'starter_header_show_lang',
+			'starter_options_header',
+			__( 'Mostra il selettore lingua', 'slug-theme' ),
+			true,
+			__( 'Spento, se ne può usare un altro (es. quello di WPML nel menu).', 'slug-theme' ),
+			35
+		);
+
+		starter_customizer_select(
+			$wp_customize,
+			'starter_header_lang_style',
+			'starter_options_header',
+			__( 'Aspetto del selettore lingua', 'slug-theme' ),
+			array(
+				'button'   => __( 'Pulsante con icona', 'slug-theme' ),
+				'list'     => __( 'Elenco', 'slug-theme' ),
+				'dropdown' => __( 'Menu a tendina', 'slug-theme' ),
+			),
+			'button',
+			__( 'Elenco e tendina hanno lo stile del menu.', 'slug-theme' ),
+			36
+		);
+
+		starter_customizer_select(
+			$wp_customize,
+			'starter_header_lang_place',
+			'starter_options_header',
+			__( 'Posizione del selettore lingua', 'slug-theme' ),
+			array(
+				'after-menu'   => __( 'Dopo il menu', 'slug-theme' ),
+				'after-social' => __( 'Dopo i social', 'slug-theme' ),
+				'last'         => __( 'Per ultimo', 'slug-theme' ),
+			),
+			'last',
+			'',
+			37
+		);
+
+		starter_customizer_checkbox( $wp_customize, 'starter_header_lang_flags', 'starter_options_header', __( 'Mostra le bandierine', 'slug-theme' ), false, '', 38 );
+		starter_customizer_checkbox( $wp_customize, 'starter_header_lang_current', 'starter_options_header', __( 'Mostra anche la lingua corrente', 'slug-theme' ), true, __( 'Nella tendina la lingua corrente è comunque il titolo.', 'slug-theme' ), 39 );
+
+		starter_customizer_select(
+			$wp_customize,
+			'starter_header_lang_text',
+			'starter_options_header',
+			__( 'Testo della lingua', 'slug-theme' ),
+			array(
+				'name' => __( 'Nome (es. English)', 'slug-theme' ),
+				'code' => __( 'Sigla (es. EN)', 'slug-theme' ),
+			),
+			'name',
+			'',
+			37
+		);
+
+		// Spento il selettore, le altre opzioni spariscono; posizione, testo, bandierine e lingua corrente valgono per elenco e tendina, non per il pulsante con icona.
+		foreach ( array( 'starter_header_lang_style', 'starter_header_lang_place', 'starter_header_lang_text', 'starter_header_lang_flags', 'starter_header_lang_current' ) as $starter_id ) {
+			$wp_customize->get_control( $starter_id )->active_callback = static function () use ( $wp_customize, $starter_id ) {
+				return $wp_customize->get_setting( 'starter_header_show_lang' )->value()
+					&& ( 'starter_header_lang_style' === $starter_id || 'button' !== (string) $wp_customize->get_setting( 'starter_header_lang_style' )->value() );
+			};
+		}
+	}
+
 	/* Logo che cambia scrollando */
 	starter_customizer_heading( $wp_customize, 'starter_heading_header_logo', 'starter_options_header', __( 'Logo scrollando', 'slug-theme' ), 40 );
 

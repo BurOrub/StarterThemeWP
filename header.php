@@ -40,6 +40,8 @@ $starter_show_cart    = starter_header_shop_enabled( 'cart' ) && $starter_shop_u
 $starter_wishlist_url = starter_header_shop_enabled( 'wishlist' ) ? starter_wishlist_url() : '';
 $starter_show_search  = starter_header_search_enabled();
 $starter_has_icons    = $starter_show_search || $starter_show_account || $starter_wishlist_url || $starter_show_cart;
+$starter_lang_place   = starter_header_lang_place();
+$starter_lang_html    = starter_header_lang_html(); // Selettore lingua (Opzioni → Header): dopo il menu, dopo i social o per ultimo.
 ?>
 <header class="site-header" id="site-header">
 	<div class="site-header__inner">
@@ -97,6 +99,12 @@ $starter_has_icons    = $starter_show_search || $starter_show_account || $starte
 				);
 				?>
 			</nav>
+
+			<?php
+			if ( 'after-menu' === $starter_lang_place ) {
+				echo $starter_lang_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			?>
 
 			<?php if ( has_nav_menu( 'mobile' ) ) : ?>
 				<?php
@@ -170,8 +178,8 @@ $starter_has_icons    = $starter_show_search || $starter_show_account || $starte
 
 		</div>
 
-		<?php $starter_lang_html = starter_header_lang_html(); ?>
-		<?php if ( $starter_social_links || $starter_has_icons || $starter_lang_html ) : ?>
+		<?php $starter_lang_tools = 'after-menu' !== $starter_lang_place ? $starter_lang_html : ''; ?>
+		<?php if ( $starter_social_links || $starter_has_icons || $starter_lang_tools ) : ?>
 			<?php
 			/**
 			 * Social e icone, in due gruppi: l'ordine (social prima o icone prima) e il divisore si scelgono in
@@ -185,6 +193,12 @@ $starter_has_icons    = $starter_show_search || $starter_show_account || $starte
 						<?php starter_render_social_links_items( $starter_social_links ); ?>
 					</ul>
 				<?php endif; ?>
+
+				<?php
+				if ( 'after-social' === $starter_lang_place ) {
+					echo $starter_lang_tools; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				}
+				?>
 
 				<?php if ( $starter_social_links && $starter_has_icons ) : ?>
 					<span class="header-divider" aria-hidden="true"></span>
@@ -256,12 +270,13 @@ $starter_has_icons    = $starter_show_search || $starter_show_account || $starte
 					</div>
 				<?php endif; ?>
 
-				<?php if ( $starter_lang_html ) : ?>
-					<?php // Lingua (WPML): sempre per ultima, dopo la sua linea di divisione. ?>
+				<?php $starter_lang_last = 'last' === $starter_lang_place ? $starter_lang_tools : ''; ?>
+				<?php if ( $starter_lang_last ) : ?>
+					<?php // Lingua "per ultimo": dopo la sua linea di divisione. ?>
 					<?php if ( $starter_social_links || $starter_has_icons ) : ?>
 						<span class="header-divider header-divider--lang" aria-hidden="true"></span>
 					<?php endif; ?>
-					<?php echo $starter_lang_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo $starter_lang_last; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>

@@ -135,9 +135,9 @@ function starter_header_icon_btn( $args ) {
 
 /**
  * Lingue di WPML per il selettore dell'header (vuoto se WPML non c'è o c'è una sola lingua).
- * Ogni voce porta alla HOME della lingua scelta (non alla traduzione della pagina corrente).
+ * Ogni voce porta alla traduzione della pagina corrente; se manca, alla home di quella lingua.
  *
- * @return array[] code, name, active, url.
+ * @return array[] code, name, active, url (con WPML anche flag).
  */
 function starter_wpml_languages() {
 	global $sitepress;
@@ -161,6 +161,7 @@ function starter_wpml_languages() {
 	}
 
 	$current = (string) apply_filters( 'wpml_current_language', null );
+	$links   = apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0 ) ); // Con skip_missing 0 una traduzione mancante porta alla home della lingua.
 	$out     = array();
 
 	foreach ( $langs as $code => $lang ) {
@@ -168,20 +169,93 @@ function starter_wpml_languages() {
 			'code'   => (string) $code,
 			'name'   => ! empty( $lang['native_name'] ) ? $lang['native_name'] : strtoupper( $code ),
 			'active' => (string) $code === $current,
-			'url'    => (string) apply_filters( 'wpml_permalink', home_url( '/' ), $code ), // La home nella lingua $code ("wpml_home_url" non accetta la lingua: darebbe sempre quella corrente).
+			'flag'   => ! empty( $links[ $code ]['country_flag_url'] ) ? (string) $links[ $code ]['country_flag_url'] : '',
+			'url'    => ! empty( $links[ $code ]['url'] ) ? (string) $links[ $code ]['url'] : (string) apply_filters( 'wpml_permalink', home_url( '/' ), $code ), // Ripiego: la home nella lingua $code.
 		);
 	}
 
 	return $out;
 }
 
+/* Aspetto del selettore lingua (Opzioni → Header): 'button' = pulsante con icona (le sole altre lingue, per ultimo), 'list' = elenco, 'dropdown' = menu a tendina. */
+function starter_header_lang_style() {
+	$style = (string) get_theme_mod( 'starter_header_lang_style', 'button' );
+
+	return in_array( $style, array( 'list', 'dropdown' ), true ) ? $style : 'button';
+}
+
+/* Dove va il selettore lingua: 'after-menu', 'after-social' o 'last'. Il pulsante con icona sta sempre per ultimo. */
+function starter_header_lang_place() {
+	$place = (string) get_theme_mod( 'starter_header_lang_place', 'last' );
+
+	return 'button' !== starter_header_lang_style() && in_array( $place, array( 'after-menu', 'after-social' ), true ) ? $place : 'last';
+}
+
 /**
- * Selettore di lingua: mostra solo le ALTRE lingue (mai quella in cui si è).
+ * Selettore lingua a elenco o a tendina, con lo stile del menu: lingue da Orub Lingue o da WPML (starter_wpml_languages),
+ * bandierine e lingua corrente a scelta, nomi solo nella loro lingua ("English", non "English (Inglese)").
+ */
+function starter_header_lang_nav_html( $langs ) {
+	$dropdown = 'dropdown' === starter_header_lang_style();
+	$flags    = (bool) get_theme_mod( 'starter_header_lang_flags', false );
+	$current  = (bool) get_theme_mod( 'starter_header_lang_current', true );
+	$label    = static function ( $lang ) use ( $flags ) {
+		$flag = '';
+
+		if ( $flags && ! empty( $lang['flag'] ) ) {
+			$flag = '<img class="lang-nav__flag" src="' . esc_url( $lang['flag'] ) . '" alt="" width="18" height="12">'; // WPML.
+		} elseif ( $flags && function_exists( 'starter_lingue_flag' ) ) {
+			$flag = starter_lingue_flag( $lang['code'] ); // Orub Lingue: bandiera disegnata (SVG).
+		}
+
+		return $flag . '<span class="lang-nav__name">' . esc_html( $lang['name'] ) . '</span><span class="lang-nav__code">' . esc_html( strtoupper( $lang['code'] ) ) . '</span>';
+	};
+	$items    = '';
+	$active   = null;
+
+	foreach ( $langs as $lang ) {
+		if ( $lang['active'] ) {
+			$active = $lang;
+
+			if ( ! $current ) {
+				continue;
+			}
+		}
+
+		$items .= sprintf(
+			'<li class="lang-nav__item%1$s"><a href="%2$s" hreflang="%3$s" lang="%3$s"%4$s>%5$s</a></li>',
+			$lang['active'] ? ' current-menu-item' : '',
+			esc_url( $lang['url'] ),
+			esc_attr( $lang['code'] ),
+			$lang['active'] ? ' aria-current="page"' : '',
+			$label( $lang )
+		);
+	}
+
+	if ( $dropdown && $active ) {
+		$items = '<li class="lang-nav__item lang-nav__item--parent"><button type="button" class="lang-nav__toggle submenu-toggle" aria-expanded="false">' . $label( $active ) . '<span class="submenu-toggle__icon" aria-hidden="true"></span></button><ul class="lang-nav__menu">' . $items . '</ul></li>';
+	}
+
+	return '<nav class="site-header__lang site-header__lang--' . esc_attr( starter_header_lang_place() ) . ' lang-nav lang-nav--' . ( $dropdown ? 'dropdown' : 'list' ) . ( 'code' === get_theme_mod( 'starter_header_lang_text', 'name' ) ? ' lang-nav--code' : '' ) . '" aria-label="' . esc_attr__( 'Lingua', 'slug-theme' ) . '"><ul>' . $items . '</ul></nav>';
+}
+
+/**
+ * Selettore di lingua (Orub Lingue o WPML). Elenco e tendina: starter_header_lang_nav_html(). Pulsante con icona: mostra solo le ALTRE lingue (mai quella in cui si è).
  * - una sola altra lingua: link diretto col suo codice (es. "EN");
  * - più lingue: icona che apre la tendina con i codici (es. "EN", "FR").
  * Senza WPML o con una sola lingua non stampa nulla.
  */
 function starter_header_lang_html() {
+	if ( ! get_theme_mod( 'starter_header_show_lang', true ) ) {
+		return '';
+	}
+
+	if ( 'button' !== starter_header_lang_style() ) {
+		$langs = starter_wpml_languages();
+
+		return $langs ? starter_header_lang_nav_html( $langs ) : '';
+	}
+
 	$others = array_values(
 		array_filter(
 			starter_wpml_languages(),

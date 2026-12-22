@@ -1122,3 +1122,6 @@ msgstr[1] "%s Kommentare"
 
 msgid "Scheda"
 msgstr "Expose"
+
+msgid "Lingua"
+msgstr "Sprache"

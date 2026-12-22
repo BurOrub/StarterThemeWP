@@ -1,6 +1,6 @@
 # Orub Starter Theme · Documentation
 
-*Theme version 1.0.24 · updated 21 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
+*Theme version 1.0.25 · updated 22 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
 
 > **Note on language.** The labels of the theme's own panels (**Options**, its sections and fields) are currently shown **in Italian** inside WordPress, whatever language the site uses. In this guide each label is given in English, and the on-screen Italian label is listed once in the glossary below. WordPress' own menus (Appearance, Tools, Settings…) follow the language of your admin.
 
@@ -377,6 +377,7 @@ The SVG is "read" and treated like the other icons, inheriting the theme's color
 | **Icon style** | With border and animation (like the social ones), simple, simple and close together. Applies to social and icons. |
 | **Order and divider** | Social first or icons first, with an optional divider. |
 | **Icons in the header** | Search, Account, Wishlist, Cart: each one is turned on or off. Account, Wishlist and Cart appear only with WooCommerce. |
+| **Translations menu** | Only with Orub Lingue or WPML. **Show the language switcher** turns it on or off (off, you can use another one, for example WPML's switcher in the menu). **Look**: button with icon, list or dropdown menu; list and dropdown take the colours, text and dropdown of the menu. For list and dropdown you also choose the **position** (after the menu, after the social icons or last), the **text** (name, for example *English*, or code, *EN*), the **flags** and whether to show the **current language**. |
 | **Logo on scroll** | When the page is scrolled the logo stays the same, gets smaller or becomes an icon you uploaded. |
 
 > **Warning.** With "items with submenus open on click" the parent item **no longer leads to its page**. Add it as the first sub-item (for example *See all*). If you turn the option off, normal links return, with the sub-items always visible on mobile.

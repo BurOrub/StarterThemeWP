@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Evita accesso diretto al file.
 }
 
-define( 'STARTER_THEME_VERSION', '1.0.24' );
+define( 'STARTER_THEME_VERSION', '1.0.25' );
 
 /* Modulo prestazioni (WebP, preload, pulizia head): un file dedicato in inc/. */
 require_once get_template_directory() . '/inc/performance.php';
@@ -3762,11 +3762,11 @@ function starter_colors_css() {
 		'h6'                => array( 'selector' => 'h6' ),
 		// Solo header: il footer ha il proprio campo "--footer-current-page" per restare indipendente. hover=true perché la pagina corrente è più simile a uno stato hover permanente.
 		'current_page'      => array(
-			'selector' => '.main-navigation .current_page_item > a, .main-navigation .current-menu-item > a',
+			'selector' => '.main-navigation .current_page_item > a, .main-navigation .current-menu-item > a, .lang-nav .current-menu-item > a',
 			'hover'    => true,
 		),
 		'menu_hover'        => array(
-			'selector' => '.main-navigation a:hover, .main-navigation .sub-menu a:hover',
+			'selector' => '.main-navigation a:hover, .main-navigation .sub-menu a:hover, .lang-nav a:hover, .lang-nav__toggle:hover',
 			'hover'    => true,
 		),
 		// Qualunque link nel footer tranne le icone social, che hanno un proprio sistema colori dedicato.
