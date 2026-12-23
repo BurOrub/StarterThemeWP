@@ -1,6 +1,6 @@
 # Orub Starter Theme · Documentation
 
-*Theme version 1.0.26 · updated 23 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
+*Theme version 1.0.27 · updated 23 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
 
 > **Note on language.** The labels of the theme's own panels (**Options**, its sections and fields) are currently shown **in Italian** inside WordPress, whatever language the site uses. In this guide each label is given in English, and the on-screen Italian label is listed once in the glossary below. WordPress' own menus (Appearance, Tools, Settings…) follow the language of your admin.
 
@@ -765,7 +765,7 @@ Shop, Real estate and every future content type with filters use **the same filt
 
 | | How it behaves |
 |---|---|
-| **Desktop** | 12-column grid, 3 fields per row; the two buttons (*Search* and *Reset filters*) in the last column of their row. |
+| **Desktop** | 12-column grid, 3 fields per row (for Real estate you pick 2, 3 or 4 in the block's *Filters* tab); the two buttons (*Search* and *Reset filters*) in the last column of their row (with 2 or 4 fields per row, in the right half). |
 | **Tablet and mobile** (up to 1024 px) | A *Filters* button next to the sorting opens a panel from the left, with the buttons fixed at the bottom and a shadow above that shows the filters continue. |
 | **Multiple choice** | Drop-downs with several choices (type, area…) work the same way everywhere. |
 
@@ -975,3 +975,11 @@ There is nothing to set up. On every page the plugin writes by itself:
 
 - **Shop:** products, cart, checkout, account and customer emails come out in the language of the order.
 - **Property PDF sheet:** it works in languages with Latin and Cyrillic letters. In Chinese, Japanese and Arabic the button does not appear, because those characters would not print.
+
+## 5.7 The admin language
+
+The theme and the Orub plugins speak Italian. With WordPress in any other language (Settings → General → Site Language), options, blocks, fields, messages and site texts switch to **English**. To add a language (for example Spanish), put its file in the `languages` folder of the theme or plugin: any missing sentence stays in English.
+
+The **sample content** (standard pages, posts, products, projects, properties, contact forms, Privacy and Cookie Policy, terms such as Types and Contracts) is also created in the site language: in English when WordPress is in a language other than Italian. Addresses (slugs) stay Italian. Whatever you write yourself stays as you wrote it. The **Install Plugins** screen also follows the WordPress language.
+
+**For developers:** after adding or changing texts, run `python3 tools/i18n/build.py --missing` from the theme folder. The script regenerates the `.pot`, `.po` and `.mo` files of the theme and the 4 plugins, and writes the sentences still without English to `tools/i18n/missing/`. Add the translations to `tools/i18n/en/<domain>.json` and run the script again.

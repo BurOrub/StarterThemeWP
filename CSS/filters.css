@@ -164,6 +164,23 @@ html body .filters-wrap .button.filters-toggle {
 	text-transform: var(--btn-transform, none);
 }
 
+/* Campi per riga scelti nel blocco (2 o 4; 3 è la base). Solo desktop: da tablet in giù i filtri sono un pannello. */
+@media (min-width: 1025px) {
+	.filters__grid--cols-2 > .filters__field {
+		grid-column: span 6;
+	}
+
+	.filters__grid--cols-4 > .filters__field {
+		grid-column: span 3;
+	}
+
+	/* Una colonna su quattro è troppo stretta per i due pulsanti: ne prendono due. */
+	.filters__grid--cols-2 > .filters__actions,
+	.filters__grid--cols-4 > .filters__actions {
+		grid-column: 7 / -1;
+	}
+}
+
 /* Variante larga (Shop): i pulsanti occupano tutta l'ultima riga, Cerca più largo di Azzera */
 .filters__actions--wide {
 	grid-template-columns: 3fr 2fr;

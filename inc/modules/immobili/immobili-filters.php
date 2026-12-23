@@ -402,8 +402,9 @@ function starter_imm_filter_term_options( $taxonomy ) {
 }
 
 /* Stampa il form dei filtri (GET, ricarica la pagina, nessun AJAX). */
-function starter_imm_filters_render_form( $values, $action_url, $found = null, $keys = null ) {
+function starter_imm_filters_render_form( $values, $action_url, $found = null, $keys = null, $cols = 3 ) {
 	$active = starter_imm_filters_active_count( $values );
+	$cols   = in_array( $cols, array( 2, 4 ), true ) ? $cols : 3; // Campi per riga su desktop; da tablet in giù i filtri sono un pannello.
 	?>
 	<div class="filters-wrap">
 	<div class="filters__overlay" data-filters-close></div>
@@ -412,7 +413,7 @@ function starter_imm_filters_render_form( $values, $action_url, $found = null, $
 			<p class="filters__title title-h4"><?php esc_html_e( 'Filtra gli immobili', 'slug-theme' ); ?></p>
 			<button type="button" class="icon-btn" data-filters-close aria-label="<?php esc_attr_e( 'Chiudi i filtri', 'slug-theme' ); ?>"><?php echo starter_icon( 'x', 22, 1.5 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 		</div>
-		<div class="filters__grid">
+		<div class="filters__grid<?php echo 3 === $cols ? '' : ' filters__grid--cols-' . (int) $cols; ?>">
 			<?php foreach ( null === $keys ? starter_imm_immobili_filters() : array_intersect_key( starter_imm_immobili_filters(), array_flip( $keys ) ) as $key => $filter ) : // $keys = solo i filtri scelti nel blocco. ?>
 				<?php
 				$value = $values[ $key ];
@@ -654,7 +655,7 @@ function starter_imm_features_used() {
 
 	foreach ( array_keys( starter_imm_features_map() ) as $feature ) {
 		if ( false !== strpos( $stored, '|' . $feature . '|' ) ) {
-			$used[ $feature ] = $feature;
+			$used[ $feature ] = starter_imm_choice( $feature ); // Valore in italiano (come salvato), testo nella lingua del sito.
 		}
 	}
 

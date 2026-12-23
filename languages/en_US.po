@@ -1,1409 +1,6399 @@
-# Traduzione inglese del tema Starter (text domain slug-theme).
-# Le stringhe senza traduzione restano nell'italiano originale.
 msgid ""
 msgstr ""
-"Project-Id-Version: Starter theme\n"
-"Language: en_US\n"
+"Project-Id-Version: slug-theme\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Language: en_US\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: slug-theme\n"
 
-#: inc/demo-content.php
-msgid "%d articoli"
-msgstr "%d items"
-
-#: starter-blocks/blocks/immobili-mappa/render.php
-msgid "%d immobili"
-msgstr "%d properties"
-
-#: inc/demo-content.php
-msgid "%d prodotti"
-msgstr "%d products"
-
-#: inc/modules/immobili/immobili-filters.php
-msgid "%d selezionate"
-msgstr "%d selected"
-
-#: inc/shop-filters.php
-msgid "%d selezionati"
-msgstr "%d selected"
-
-#: inc/modules/immobili/immobili-filters.php
-msgid "%s: massimo"
-msgstr "%s: maximum"
-
-#: inc/modules/immobili/immobili-filters.php
-msgid "%s: minimo"
-msgstr "%s: minimum"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "/mese"
-msgstr "/month"
-
-#: starter-blocks/blocks/immobili-mappa/render.php
-msgid "1 immobile"
-msgstr "1 property"
-
-#: template-parts/recensioni/render.php
-msgid "5 stelle su 5"
-msgstr "5 stars out of 5"
-
-#: inc/modules/immobili/immobili-filters.php inc/shop-filters.php
-msgid "A"
-msgstr "To"
-
-#: inc/blog.php
-msgid "A cura di"
-msgstr "Edited by"
-
-msgid "A gas"
-msgstr "Gas"
-
-msgid "A gasolio"
-msgstr "Oil"
-
-msgid "A metano"
-msgstr "Natural gas"
-
-msgid "A pavimento"
-msgstr "Underfloor"
-
-msgid "A radiatori"
-msgstr "Radiators"
-
-msgid "A vista"
-msgstr "Open-plan"
-
-msgid "Abitabile"
-msgstr "Eat-in"
-
-#: header.php
-msgid "Accedi o registrati"
-msgstr "Log in or sign up"
-
-#: inc/wishlist.php template-parts/content/card-product.php
-msgid "Aggiungi %s ai preferiti"
-msgstr "Add %s to favorites"
-
-#: inc/modules/immobili/templates/single-immobile.php
-msgid "Altri immobili in evidenza"
-msgstr "More featured properties"
-
-#: inc/portfolio.php
-msgid "Altri progetti"
-msgstr "More projects"
-
-msgid "Angolo cottura"
-msgstr "Kitchenette"
-
-#: functions.php inc/portfolio.php
-msgid "Animazioni"
-msgstr "Animations"
-
-msgid "Anno di costruzione"
-msgstr "Year built"
-
-#: inc/topbar.php
-msgid "Annunci"
-msgstr "Listings"
-
-msgid "Aperta"
-msgstr "Open"
-
-#: inc/blog.php
-msgid "Apri"
-msgstr "Open"
-
-#: header.php
-msgid "Apri il menu"
-msgstr "Open menu"
-
-#: inc/blog.php
-msgid "Archivio"
-msgstr "Archive"
-
-msgid "Arredamento"
-msgstr "Furnishings"
-
-msgid "Arredato"
-msgstr "Furnished"
-
-#: inc/search.php
-msgid "Articoli"
-msgstr "Posts"
-
-msgid "Ascensore"
-msgstr "Lift"
-
-#: inc/woocommerce.php
-msgid "Aumenta la quantità"
-msgstr "Increase quantity"
-
-msgid "Autonoma"
-msgstr "Independent"
-
-msgid "Autonomo"
-msgstr "Independent"
-
-#: inc/blog.php
-msgid "Autore"
-msgstr "Author"
-
-#: inc/modules/immobili/immobili-filters.php inc/shop-filters.php template-parts/elenco-immobili/render.php
-msgid "Azzera i filtri"
-msgstr "Reset filters"
-
-#: inc/modules/immobili/immobili-filters.php inc/modules/immobili/immobili-helpers.php
-msgid "Bagni"
-msgstr "Bathrooms"
-
-msgid "Balcone"
-msgstr "Balcony"
-
-#: inc/blog.php inc/breadcrumbs.php inc/customizer-extra.php
-msgid "Blog"
-msgstr "Blog"
-
-#: inc/blog.php
-msgid "Blog: guide, consigli e novità"
-msgstr "Blog: guides, tips and news"
-
-msgid "Box auto"
-msgstr "Garage"
-
-msgid "Box incluso"
-msgstr "Garage included"
-
-#: inc/breadcrumbs.php inc/customizer-extra.php inc/woocommerce.php
-msgid "Briciole di pane"
-msgstr "Breadcrumb"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "Bus e tram"
-msgstr "Bus and tram"
-
-msgid "Caldo"
-msgstr "Heating"
-
-msgid "Cambia lingua"
-msgstr "Change language"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "Camere da letto"
-msgstr "Bedrooms"
-
-#: inc/search.php
-msgid "Cancella"
-msgstr "Clear"
-
-msgid "Cantina"
-msgstr "Cellar"
-
-#: inc/modules/immobili/immobili-pdf.php inc/modules/immobili/templates/single-immobile.php
-msgid "Caratteristiche"
-msgstr "Features"
-
-#: inc/portfolio.php
-msgid "Caricamento"
-msgstr "Loading"
-
-#: functions.php
-msgid "Caricamento…"
-msgstr "Loading…"
-
-#: inc/menu.php
-msgid "Carrello"
-msgstr "Cart"
-
-#: inc/blog.php inc/shop-filters.php
-msgid "Categoria"
-msgstr "Category"
-
-#: inc/portfolio.php
-msgid "Categoria portfolio"
-msgstr "Portfolio category"
-
-#: inc/portfolio.php sidebar-blog.php
-msgid "Categorie"
-msgstr "Categories"
-
-#: inc/portfolio.php
-msgid "Categorie del portfolio"
-msgstr "Portfolio categories"
-
-#: inc/portfolio.php
-msgid "Categorie portfolio"
-msgstr "Portfolio categories"
-
-msgid "Cauzione"
-msgstr "Deposit"
-
-msgid "Centralizzata"
-msgstr "Central"
-
-msgid "Centralizzato"
-msgstr "Central"
-
-#: inc/modules/immobili/immobili-filters.php inc/shop-filters.php sidebar-blog.php
-msgid "Cerca"
-msgstr "Search"
-
-#: inc/modules/immobili/immobili-cpt.php inc/modules/immobili/immobili-filters.php
-msgid "Cerca immobili"
-msgstr "Search properties"
-
-#: header.php inc/search.php
-msgid "Cerca nel sito"
-msgstr "Search the site"
-
-#: inc/portfolio.php
-msgid "Cerca progetti"
-msgstr "Search projects"
-
-#: inc/search.php
-msgid "Cerca un prodotto, una pagina o un articolo"
-msgstr "Search for a product, a page or a post"
-
-#: inc/search.php
-msgid "Cerca una pagina o un articolo"
-msgstr "Search for a page or a post"
-
-#: footer.php inc/blog.php
-msgid "Chiudi"
-msgstr "Close"
-
-#: inc/modules/immobili/immobili-filters.php inc/shop-filters.php
-msgid "Chiudi i filtri"
-msgstr "Close filters"
-
-#: inc/search.php
-msgid "Chiudi la ricerca"
-msgstr "Close search"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "Classe %s"
-msgstr "Class %s"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "Classe energetica"
-msgstr "Energy class"
-
-msgid "Classe signorile"
-msgstr "Upscale building"
-
-msgid "Climatizzazione"
-msgstr "Air conditioning"
-
-#: inc/woocommerce.php
-msgid "Codice SDI"
-msgstr "SDI code"
-
-#: inc/woocommerce.php
-msgid "Codice fiscale"
-msgstr "Tax code"
-
-#: inc/portfolio.php
-msgid "Collaboratori"
-msgstr "Collaborators"
-
-#: functions.php inc/portfolio.php
-msgid "Colore"
-msgstr "Colour"
-
-#: functions.php
-msgid "Colore %d"
-msgstr "Colour %d"
-
-msgid "Con balcone"
-msgstr "With balcony"
-
-#: template-parts/blog/share.php
-msgid "Condividi"
-msgstr "Share"
-
-#: inc/modules/immobili/immobili-taxonomies.php
-msgid "Consulente"
-msgstr "Consultant"
-
-#: template-parts/sezione-voci/render.php
-msgid "Contattaci"
-msgstr "Contact us"
-
-#: functions.php header.php
-msgid "Contattami"
-msgstr "Contact me"
-
-#: functions.php inc/demo-content.php
-msgid "Contatti"
-msgstr "Contact"
-
-#: inc/blog.php
-msgid "Continua a leggere"
-msgstr "Continue reading"
-
-#: inc/modules/immobili/immobili-cpt.php inc/modules/immobili/immobili-filters.php inc/modules/immobili/immobili-helpers.php
-msgid "Contratto"
-msgstr "Contract"
-
-#: inc/portfolio.php
-msgid "Crediti"
-msgstr "Credits"
-
-msgid "Cucina"
-msgstr "Kitchen"
-
-msgid "Cucinotto"
-msgstr "Small kitchen"
-
-#: inc/modules/immobili/immobili-filters.php inc/shop-filters.php
-msgid "Da"
-msgstr "From"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "Da letto"
-msgstr "Bedrooms"
-
-#: inc/modules/immobili/immobili-pdf.php inc/modules/immobili/templates/single-immobile.php
-msgid "Descrizione"
-msgstr "Description"
-
-#: inc/woocommerce.php
-msgid "Diminuisci la quantità"
-msgstr "Decrease quantity"
-
-msgid "Disponibile da subito"
-msgstr "Available immediately"
-
-msgid "Disponibilità"
-msgstr "Availability"
-
-msgid "Doppio ascensore"
-msgstr "Two lifts"
-
-#: 404.php
+#: 404.php:21
 msgid "Errore 404"
 msgstr "Error 404"
 
-#: inc/modules/immobili/immobili-map.php
-msgid "Esci dallo schermo intero"
-msgstr "Exit full screen"
-
-msgid "Esclusiva"
-msgstr "Exclusive"
-
-msgid "Esposizione"
-msgstr "Exposure"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "Farmacia"
-msgstr "Pharmacy"
-
-msgid "Fibra ottica"
-msgstr "Fibre optic"
-
-#: inc/modules/immobili/immobili-filters.php
-msgid "Filtra gli immobili"
-msgstr "Filter properties"
-
-#: inc/shop-filters.php
-msgid "Filtra i prodotti"
-msgstr "Filter products"
-
-#: inc/shop-filters.php
-msgid "Filtra prodotti"
-msgstr "Filter products"
-
-#: inc/customizer-extra.php inc/modules/immobili/immobili-filters.php inc/portfolio.php
-msgid "Filtri"
-msgstr "Filters"
-
-#: inc/blog.php sidebar-blog.php
-msgid "Filtri e ricerca"
-msgstr "Filters and search"
-
-msgid "Foto"
-msgstr "Photos"
-
-#: inc/modules/immobili/templates/single-immobile.php
-msgid "Foto dell'immobile"
-msgstr "Property photos"
-
-#: inc/modules/immobili/templates/single-immobile.php
-msgid "Foto precedenti"
-msgstr "Previous photos"
-
-#: inc/modules/immobili/templates/single-immobile.php
-msgid "Foto successive"
-msgstr "Next photos"
-
-msgid "Freddo"
-msgstr "Cooling"
-
-#: footer.php
-msgid "Galleria immagini"
-msgstr "Image gallery"
-
-msgid "Giardino"
-msgstr "Garden"
-
-#: inc/block-helpers.php inc/breadcrumbs.php inc/starter-pages.php
-msgid "Home"
-msgstr "Home"
-
-#: inc/woocommerce.php
-msgid "Il carrello è vuoto."
-msgstr "Your cart is empty."
-
-#: inc/woocommerce.php
-msgid "Il codice SDI deve avere 7 caratteri."
-msgstr "The SDI code must have 7 characters."
-
-#: inc/woocommerce.php
-msgid "Il codice fiscale deve avere 16 caratteri (11 cifre per le società)."
-msgstr "The tax code must have 16 characters (11 digits for companies)."
-
-#: header.php inc/menu.php
-msgid "Il mio account"
-msgstr "My account"
-
-#: inc/modules/immobili/immobili-pdf.php inc/modules/immobili/templates/single-immobile.php
-msgid "Il tuo consulente"
-msgstr "Your consultant"
-
-#: inc/modules/immobili/immobili-cpt.php inc/modules/immobili/immobili-helpers.php
-msgid "Immobile"
-msgstr "Property"
-
-#: inc/modules/immobili/immobili-cpt.php inc/modules/immobili/immobili.php
-msgid "Immobili"
-msgstr "Real estate"
-
-#: inc/modules/immobili/immobili.php
-msgid "Immobili in evidenza"
-msgstr "Featured properties"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "In %s"
-msgstr "For %s"
-
-#: template-parts/immobili-hero-home/render.php
-msgid "In evidenza"
-msgstr "Featured"
-
-#: template-parts/immobili-hero-home/render.php
-msgid "In evidenza · %s"
-msgstr "Featured · %s"
-
-#: inc/modules/immobili/immobili-pdf.php inc/modules/immobili/templates/single-immobile.php
-msgid "In sintesi"
-msgstr "At a glance"
-
-#: template-parts/mappa/render.php
-msgid "Indicazioni stradali"
-msgstr "Get directions"
-
-msgid "Indipendente"
-msgstr "Separate"
-
-msgid "Infissi"
-msgstr "Windows"
-
-#: inc/modules/immobili/immobili-map.php
-msgid "Ingrandisci"
-msgstr "Zoom in"
-
-#: inc/modules/immobili/templates/single-immobile.php
-msgid "Ingrandisci: %s"
-msgstr "Enlarge: %s"
-
-#: inc/search.php
-msgid "Inizia a digitare…"
-msgstr "Start typing…"
-
-#: inc/woocommerce.php
-msgid "Inserisci un indirizzo PEC valido."
-msgstr "Enter a valid PEC address."
-
-msgid "Instagram"
-msgstr "Instagram"
-
-#: 404.php
-msgid "La pagina che stai cercando non esiste o è stata spostata. Prova a cercare quello che ti serve."
-msgstr "The page you are looking for does not exist or has been moved. Try searching for what you need."
-
-#: inc/woocommerce.php
-msgid "La partita IVA deve avere 11 cifre."
-msgstr "The VAT number must have 11 digits."
-
-#: inc/search.php
-msgid "La ricerca non è disponibile in questo momento. Premi Invio per cercare nella pagina dei risultati."
-msgstr "Search is not available right now. Press Enter to search on the results page."
-
-#: inc/modules/immobili/immobili-pdf.php inc/modules/immobili/templates/single-immobile.php
-msgid "La zona"
-msgstr "The area"
-
-#: inc/cf7.php
-msgid "Lascia questo campo vuoto"
-msgstr "Leave this field empty"
-
-#: template-parts/content/card.php
-msgid "Leggi tutto"
-msgstr "Read more"
-
-#: inc/header.php
-msgid "Lingua: %s"
-msgstr "Language: %s"
-
-#: inc/portfolio.php template-parts/footer/footer-style-4.php
-msgid "Link"
-msgstr "Link"
-
-#: template-parts/footer/footer-style-1.php template-parts/footer/footer-style-2.php template-parts/footer/footer-style-3.php
-msgid "Link legali"
-msgstr "Legal links"
-
-#: inc/modules/immobili/immobili-filters.php inc/modules/immobili/immobili-helpers.php
-msgid "Locali"
-msgstr "Rooms"
-
-msgid "Mappa"
-msgstr "Map"
-
-#: starter-blocks/blocks/immobili-mappa/render.php
-msgid "Mappa degli immobili"
-msgstr "Property map"
-
-#: inc/modules/immobili/templates/single-immobile.php template-parts/mappa/render.php
-msgid "Mappa: %s"
-msgstr "Map: %s"
-
-#: inc/modules/immobili/templates/single-immobile.php
-msgid "Mappa: posizione approssimativa"
-msgstr "Map: approximate location"
-
-#: header.php
-msgid "Menu"
-msgstr "Menu"
-
-#: template-parts/footer/footer-style-2.php template-parts/footer/footer-style-3.php
-msgid "Menu del footer"
-msgstr "Footer menu"
-
-#: header.php
-msgid "Menu principale"
-msgstr "Main menu"
-
-#: header.php
-msgid "Menu principale (mobile)"
-msgstr "Main menu (mobile)"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "Metropolitana"
-msgstr "Underground"
-
-#: inc/modules/immobili/immobili-map.php
-msgid "Mostra o nascondi i crediti della mappa"
-msgstr "Show or hide the map credits"
-
-#: inc/menu.php
-msgid "Negozio"
-msgstr "Shop"
-
-#: inc/shop-setup.php
-msgid "Negozio in modalità test."
-msgstr "Shop in test mode."
-
-#: inc/shop-setup.php
-msgid "Negozio in modalità test: gli ordini non vengono evasi e nessun pagamento è reale."
-msgstr "Shop in test mode: orders are not fulfilled and no payment is real."
-
-#: woocommerce/archive-product.php
-msgid "Negozio online: prodotti selezionati"
-msgstr "Online shop: selected products"
-
-#: inc/modules/immobili/templates/single-immobile.php
-msgid "Nelle vicinanze"
-msgstr "Nearby"
-
-#: index.php template-parts/blog/list.php
-msgid "Nessun contenuto trovato."
-msgstr "No content found."
-
-#: inc/modules/immobili/immobili-map.php
-msgid "Nessun immobile con questi filtri"
-msgstr "No properties match these filters"
-
-#: template-parts/elenco-immobili/render.php
-msgid "Nessun immobile corrisponde alla tua ricerca"
-msgstr "No property matches your search"
-
-#: woocommerce/archive-product.php
-msgid "Nessun prodotto corrisponde ai filtri scelti."
-msgstr "No product matches the selected filters."
-
-#: template-parts/progetti/render.php
-msgid "Nessun progetto da mostrare."
-msgstr "No projects to show."
-
-#: inc/portfolio.php
-msgid "Nessun progetto trovato"
-msgstr "No projects found"
-
-#: inc/search.php
-msgid "Nessun risultato per"
-msgstr "No results for"
-
-#: template-parts/blog/list.php
-msgid "Nessun risultato per questa ricerca. Prova con altre parole."
-msgstr "No results for this search. Try different words."
-
-msgid "Nessuna spesa condominiale"
-msgstr "No condominium fees"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "No"
-msgstr "No"
-
-#: inc/portfolio.php
-msgid "Nome"
-msgstr "Name"
-
-#: inc/shop-filters.php
-msgid "Nome del prodotto…"
-msgstr "Product name…"
-
-msgid "Nome e cognome"
-msgstr "Full name"
-
-#: inc/wishlist.php
-msgid "Non hai ancora prodotti tra i preferiti."
-msgstr "You have no favourite products yet."
-
-#: inc/modules/immobili/immobili-pdf.php
-msgid "Non è stato possibile creare la scheda in PDF. Riprova tra qualche istante."
-msgstr "The PDF sheet could not be created. Please try again in a moment."
-
-#: inc/shop-filters.php
-msgid "Ordina per"
-msgstr "Sort by"
-
-#: inc/modules/immobili/immobili-cpt.php inc/portfolio.php
-msgid "Ordine"
-msgstr "Order"
-
-#: inc/shop-filters.php
-msgid "Ordine predefinito"
-msgstr "Default sorting"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "Ospedale"
-msgstr "Hospital"
-
-#: inc/woocommerce.php
-msgid "PEC"
-msgstr "PEC"
-
-#: 404.php inc/breadcrumbs.php
+#: 404.php:22
+#: inc/breadcrumbs.php:81
 msgid "Pagina non trovata"
 msgstr "Page not found"
 
-#: functions.php template-parts/progetti/render.php
-msgid "Paginazione"
-msgstr "Pagination"
-
-#: template-parts/elenco-immobili/render.php
-msgid "Paginazione immobili"
-msgstr "Property pagination"
-
-#: inc/search.php
-msgid "Pagine"
-msgstr "Pages"
-
-#: page.php single.php
-msgid "Pagine:"
-msgstr "Pages:"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "Parco"
-msgstr "Park"
-
-#: inc/woocommerce.php
-msgid "Partita IVA"
-msgstr "VAT number"
-
-#: inc/portfolio.php template-parts/portfolio/project-head.php
-msgid "Partner"
-msgstr "Partner"
-
-msgid "Parziale"
-msgstr "Partial"
-
-msgid "Parzialmente arredato"
-msgstr "Partially furnished"
-
-#: inc/block-helpers.php
-msgid "Percorso"
-msgstr "Breadcrumb"
-
-msgid "Piani edificio"
-msgstr "Building floors"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "Piano"
-msgstr "Floor"
-
-msgid "Piscina"
-msgstr "Swimming pool"
-
-#: inc/shop-filters.php
-msgid "Più recenti"
-msgstr "Latest"
-
-#: inc/shop-filters.php
-msgid "Più venduti"
-msgstr "Best selling"
-
-#: inc/shop-filters.php
-msgid "Più votati"
-msgstr "Top rated"
-
-#: inc/modules/immobili/immobili-pdf.php inc/modules/immobili/templates/single-immobile.php
-msgid "Planimetria"
-msgstr "Floor plan"
-
-#: inc/modules/immobili/templates/single-immobile.php
-msgid "Planimetria precedente"
-msgstr "Previous floor plan"
-
-#: inc/modules/immobili/templates/single-immobile.php
-msgid "Planimetria successiva"
-msgstr "Next floor plan"
-
-msgid "Pompa di calore"
-msgstr "Heat pump"
-
-msgid "Porta blindata"
-msgstr "Security door"
-
-msgid "Portineria"
-msgstr "Concierge"
-
-#: inc/modules/immobili/immobili-map.php
-msgid "Posizione approssimativa"
-msgstr "Approximate location"
-
-#: inc/modules/immobili/templates/single-immobile.php
-msgid "Potrebbero interessarti"
-msgstr "You may also like"
-
-#: footer.php template-parts/slider/render.php
-msgid "Precedente"
-msgstr "Previous"
-
-#: index.php
-msgid "Precedenti"
-msgstr "Previous"
-
-msgid "Predisposizione"
-msgstr "Pre-installed"
-
-#: header.php inc/menu.php inc/starter-pages.php
-msgid "Preferiti"
-msgstr "Favorites"
-
-#: inc/modules/immobili/immobili-cpt.php inc/modules/immobili/immobili-helpers.php inc/modules/immobili/immobili-pdf.php
-msgid "Prezzo"
-msgstr "Price"
-
-#: inc/shop-filters.php
-msgid "Prezzo (%s)"
-msgstr "Price (%s)"
-
-#: inc/modules/immobili/immobili-filters.php
-msgid "Prezzo (€)"
-msgstr "Price (€)"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "Prezzo al m²"
-msgstr "Price per m²"
-
-#: inc/shop-filters.php
-msgid "Prezzo massimo"
-msgstr "Maximum price"
-
-#: inc/shop-filters.php
-msgid "Prezzo minimo"
-msgstr "Minimum price"
-
-#: inc/shop-filters.php
-msgid "Prezzo: dal più alto"
-msgstr "Price: high to low"
-
-#: inc/shop-filters.php
-msgid "Prezzo: dal più basso"
-msgstr "Price: low to high"
-
-#: functions.php
-msgid "Privacy"
-msgstr "Privacy"
-
-#: inc/search.php woocommerce/archive-product.php
-msgid "Prodotti"
-msgstr "Products"
-
-#: inc/portfolio.php
-msgid "Progetti correlati"
-msgstr "Related projects"
-
-#: template-parts/elenco-immobili/render.php
-msgid "Prova a modificare o togliere qualche filtro."
-msgstr "Try changing or removing some filters."
-
-#: inc/modules/immobili/immobili-pdf.php inc/modules/immobili/templates/single-immobile.php
-msgid "Punti di forza"
-msgstr "Strengths"
-
-#: inc/modules/immobili/immobili-filters.php inc/shop-filters.php
-msgid "Qualsiasi"
-msgstr "Any"
-
-#: template-parts/progetti/render.php
-msgid "Realizziamo progetti di"
-msgstr "We create projects in"
-
-#: template-parts/recensioni/render.php
-msgid "Recensione precedente"
-msgstr "Previous review"
-
-#: template-parts/recensioni/render.php
-msgid "Recensione successiva"
-msgstr "Next review"
-
-msgid "Recensioni"
-msgstr "Reviews"
-
-#: inc/woocommerce.php
-msgid "Recensioni (%d)"
-msgstr "Reviews (%d)"
-
-#: template-parts/recensioni/render.php
-msgid "Recensioni dei clienti"
-msgstr "Customer reviews"
-
-#: template-parts/portfolio/project-head.php
-msgid "Riassunto"
-msgstr "Summary"
-
-#: inc/modules/immobili/templates/single-immobile.php
-msgid "Richiedi informazioni"
-msgstr "Request information"
-
-#: inc/modules/immobili/immobili-map.php
-msgid "Riduci"
-msgstr "Zoom out"
-
-#: template-parts/footer/footer-style-4.php
-msgid "Riferimenti"
-msgstr "References"
-
-msgid "Riscaldamento"
-msgstr "Heating"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "Ristoranti"
-msgstr "Restaurants"
-
-msgid "Ristrutturato"
-msgstr "Renovated"
-
-msgid "Ristrutturato a nuovo"
-msgstr "Newly renovated"
-
-#: inc/blog.php
-msgid "Risultati di ricerca"
-msgstr "Search results"
-
-#: inc/breadcrumbs.php
-msgid "Risultati per “%s”"
-msgstr "Results for “%s”"
-
-#: inc/portfolio.php
-msgid "Ruolo"
-msgstr "Role"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "Salute e servizi"
-msgstr "Health and services"
-
-#: inc/modules/immobili/templates/single-immobile.php
-msgid "Scarica la planimetria"
-msgstr "Download the floor plan"
-
-#: inc/modules/immobili/templates/single-immobile.php
-msgid "Scarica le planimetrie"
-msgstr "Download the floor plans"
-
-#: inc/modules/immobili/templates/single-immobile.php
-msgid "Scarica scheda immobile"
-msgstr "Download property sheet"
-
-#: inc/portfolio.php
-msgid "Scegli la posizione"
-msgstr "Choose the position"
-
-#: inc/modules/immobili/immobili-map.php
-msgid "Schermo intero"
-msgstr "Full screen"
-
-#: inc/modules/immobili/templates/single-immobile.php template-parts/immobili-in-evidenza/render.php
-msgid "Scopri gli immobili"
-msgstr "Discover the properties"
-
-#: inc/wishlist.php
-msgid "Scopri i prodotti"
-msgstr "Discover the products"
-
-#: 404.php
-msgid "Scopri il negozio"
-msgstr "Discover the shop"
-
-#: template-parts/footer/whatsapp-button.php
-msgid "Scrivici su WhatsApp"
-msgstr "Write to us on WhatsApp"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "Scuola"
-msgstr "School"
-
-#: template-parts/footer/footer-style-1.php
-msgid "Seguici su %s"
-msgstr "Follow us on %s"
-
-msgid "Semi abitabile"
-msgstr "Semi eat-in"
-
-#: inc/starter-pages.php template-parts/elenco-servizi/render.php
-msgid "Servizi"
-msgstr "Services"
-
-#: functions.php
-msgid "Sfondo"
-msgstr "Background"
-
-#: inc/customizer-extra.php inc/demo-content.php template-parts/footer/footer-style-4.php
-msgid "Shop"
-msgstr "Shop"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "Shopping"
-msgstr "Shopping"
-
-#: inc/password-gate.php
-msgid "Sito protetto da password."
-msgstr "This site is password protected."
-
-#: inc/blog.php inc/customizer-extra.php
-msgid "Sommario"
-msgstr "Contents"
-
-#: inc/shop-filters.php
-msgid "Sottocategoria"
-msgstr "Subcategory"
-
-#: inc/shop-setup.php
-msgid "Spedizione gratuita"
-msgstr "Free shipping"
-
-#: inc/shop-setup.php
-msgid "Spedizione in Italia"
-msgstr "Shipping in Italy"
-
-msgid "Spese condominio"
-msgstr "Condominium fees"
-
-msgid "Stato"
-msgstr "Condition"
-
-#: inc/modules/immobili/immobili-filters.php
-msgid "Stato dei lavori"
-msgstr "Construction status"
-
-#: inc/modules/immobili/immobili-map.php
-msgid "Stato dei lavori: tutti"
-msgstr "Construction status: all"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "Stazione ferroviaria"
-msgstr "Railway station"
-
-#: inc/woocommerce.php
-msgid "Subtotale"
-msgstr "Subtotal"
-
-#: footer.php template-parts/slider/render.php
-msgid "Successiva"
-msgstr "Next"
-
-#: index.php
-msgid "Successivi"
-msgstr "Next"
-
-#: inc/blog.php template-parts/elenco-immobili/render.php template-parts/progetti/render.php
-msgid "Successivi →"
-msgstr "Next →"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "Superficie"
-msgstr "Area"
-
-#: inc/modules/immobili/immobili-filters.php
-msgid "Superficie (mq)"
-msgstr "Area (sq m)"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "Supermercati"
-msgstr "Supermarkets"
-
-#: inc/media-optimizer.php inc/modules/immobili/immobili-helpers.php
-msgid "Sì"
-msgstr "Yes"
-
-#: inc/blog.php sidebar-blog.php
-msgid "Tag"
-msgstr "Tags"
-
-msgid "Teleriscaldamento"
-msgstr "District heating"
-
-#: inc/compatibility.php
-msgid "Tema"
-msgstr "Theme"
-
-#: functions.php template-parts/footer/footer-style-1.php
-msgid "Tema base di lavoro"
-msgstr "Base working theme"
-
-msgid "Terrazza panoramica"
-msgstr "Panoramic terrace"
-
-msgid "Terrazzo"
-msgstr "Terrace"
-
-#: functions.php
-msgid "Testo"
-msgstr "Text"
-
-#: inc/modules/immobili/templates/single-immobile.php
-msgid "Ti interessa questo immobile?"
-msgstr "Interested in this property?"
-
-#: inc/portfolio.php
-msgid "Tipo"
-msgstr "Type"
-
-#: inc/portfolio.php
-msgid "Tipo di cliente"
-msgstr "Client type"
-
-msgid "Tipo di contratto"
-msgstr "Contract type"
-
-msgid "Tipo proprietà"
-msgstr "Property type"
-
-#: inc/modules/immobili/immobili-filters.php inc/modules/immobili/immobili-helpers.php inc/modules/immobili/immobili-taxonomies.php
-msgid "Tipologia"
-msgstr "Type"
-
-#: inc/wishlist.php
-msgid "Tocca il cuore su un prodotto per salvarlo qui e ritrovarlo quando vuoi."
-msgstr "Tap the heart on a product to save it here and find it again whenever you want."
-
-#: 404.php
+#: 404.php:23
+msgid "La pagina che stai cercando non esiste o è stata spostata. Prova a cercare quello che ti serve."
+msgstr "The page you are looking for does not exist or has been moved. Try searching for what you need."
+
+#: 404.php:32
 msgid "Torna alla home"
 msgstr "Back to home"
 
-#: inc/modules/immobili/immobili-helpers.php inc/modules/immobili/templates/single-immobile.php
-msgid "Tour virtuale 3D"
-msgstr "3D virtual tour"
-
-#: inc/modules/immobili/templates/single-immobile.php
-msgid "Tour virtuale 3D: %s"
-msgstr "3D virtual tour: %s"
-
-#: inc/modules/immobili/immobili-helpers.php
-msgid "Trattativa riservata"
-msgstr "Price on request"
-
-#: inc/modules/immobili/immobili-filters.php inc/shop-filters.php
-msgid "Tutte"
-msgstr "All"
-
-#: inc/modules/immobili/immobili-map.php
-msgid "Tutte le tipologie"
-msgstr "All property types"
-
-#: inc/modules/immobili/immobili-map.php
-msgid "Tutte le zone"
-msgstr "All areas"
-
-#: inc/modules/immobili/immobili-filters.php inc/portfolio.php
-msgid "Tutti"
-msgstr "All"
-
-#: inc/modules/immobili/immobili-map.php
-msgid "Tutti i contratti"
-msgstr "All contracts"
-
-#: inc/portfolio.php
-msgid "Tutti i progetti"
-msgstr "All projects"
-
-#: sidebar-blog.php
-msgid "Ultimi articoli"
-msgstr "Latest posts"
-
-msgid "Un tema WordPress classico e leggero, pensato come base pronta da personalizzare: header e footer configurabili…"
-msgstr "A classic, lightweight WordPress theme, designed as a ready-made base to customise."
-
-#: inc/modules/immobili/immobili.php
-msgid "Una selezione attenta, di gusto e di valore"
-msgstr "A careful selection, of taste and value"
-
-#: inc/modules/immobili/immobili-map.php
-msgid "Usa Ctrl + rotellina per ingrandire la mappa"
-msgstr "Use Ctrl + scroll to zoom the map"
-
-#: inc/modules/immobili/immobili-map.php
-msgid "Usa due dita per spostare la mappa"
-msgstr "Use two fingers to move the map"
-
-#: inc/modules/immobili/immobili-map.php
-msgid "Usa ⌘ + rotellina per ingrandire la mappa"
-msgstr "Use ⌘ + scroll to zoom the map"
-
-#: 404.php
+#: 404.php:35
 msgid "Vai al blog"
 msgstr "Go to the blog"
 
-#: header.php
-msgid "Vai al contenuto"
-msgstr "Skip to content"
+#: 404.php:39
+msgid "Scopri il negozio"
+msgstr "Discover the shop"
 
-#: inc/modules/immobili/immobili-map.php
-msgid "Vedi l'immobile"
-msgstr "View property"
+#: blocks/contatti/render.php:44
+msgid "Contatti: compila i recapiti del footer e inserisci lo shortcode del modulo."
+msgstr "Contacts: fill in the footer contact details and enter the form shortcode."
 
-#: starter-blocks/blocks/elenco-sfondo/render.php
+#: blocks/elenco-immobili/render.php:69
+msgid "Paginazione immobili"
+msgstr "Property pagination"
+
+#: blocks/elenco-immobili/render.php:91
+msgid "Nessun immobile corrisponde alla tua ricerca"
+msgstr "No property matches your search"
+
+#: blocks/elenco-immobili/render.php:92
+msgid "Prova a modificare o togliere qualche filtro."
+msgstr "Try changing or removing some filters."
+
+#: blocks/elenco-sfondo/render.php:17
+msgid "Elenco con sfondo: serve Orub Starter Theme 1.0.22 o successivo."
+msgstr "List with background: requires Orub Starter Theme 1.0.22 or later."
+
+#: blocks/elenco-sfondo/render.php:171
 msgid "Vedi tutti"
 msgstr "View all"
 
-#: inc/search.php
-msgid "Vedi tutti i risultati"
-msgstr "See all results"
+#: blocks/elenco-sfondo/render.php:24
+msgid "Elenco con sfondo: scegli cosa mostrare (matita nella barra del blocco)."
+msgstr "List with background: choose what to show (pencil in the block toolbar)."
 
-#: inc/modules/immobili/templates/single-immobile.php inc/portfolio.php
-msgid "Video"
-msgstr "Video"
+#: blocks/elenco-sfondo/render.php:51
+msgid "Elenco con sfondo: nessun contenuto da mostrare con queste scelte."
+msgstr "List with background: no content to show with these choices."
 
-#: inc/modules/immobili/templates/single-immobile.php
-msgid "Video: %s"
-msgstr "Video: %s"
+#: blocks/hero-media/render.php:31
+msgid "Hero con foto e video: compila i campi del blocco."
+msgstr "Hero with photo and video: fill in the block fields."
 
-#: inc/modules/immobili/templates/single-immobile.php
-msgid "Virtual tour"
-msgstr "Virtual tour"
+#: blocks/hero-slider/render.php:23
+msgid "Hero con slider: aggiungi le foto e il titolo."
+msgstr "Hero with slider: add the photos and the title."
 
-#: template-parts/portfolio/project-head.php
-msgid "Visita il progetto"
-msgstr "Visit the project"
+#: blocks/hero-slideshow/render.php:20
+msgid "Hero con slideshow: aggiungi le foto e il titolo."
+msgstr "Hero with slideshow: add the photos and the title."
 
-#: inc/modules/immobili/immobili-cpt.php inc/modules/immobili/immobili-filters.php inc/modules/immobili/immobili-taxonomies.php
-msgid "Zona"
-msgstr "Area"
+#: blocks/hero-split/render.php:23
+msgid "Hero testo + foto: compila i campi del blocco."
+msgstr "Hero text + photo: fill in the block fields."
 
-#: inc/modules/immobili/immobili-filters.php
-msgid "Zona, via, caratteristica…"
-msgstr "Area, street, feature…"
+#: blocks/hero-video/render.php:26
+msgid "Hero con video: aggiungi il video e il titolo."
+msgstr "Hero with video: add the video and the title."
 
-#: inc/modules/immobili/immobili-helpers.php
-msgid "a %s"
-msgstr "in %s"
+#: blocks/immobili-hero-home/render.php:106
+msgid "In evidenza · %s"
+msgstr "Featured · %s"
 
-#: inc/modules/immobili/immobili-helpers.php
-msgid "bagni"
-msgstr "bathrooms"
+#: blocks/immobili-hero-home/render.php:107
+msgid "In evidenza"
+msgstr "Featured"
 
-#: inc/modules/immobili/immobili-helpers.php
-msgid "bagno"
-msgstr "bathroom"
+#: blocks/immobili-hero-home/render.php:25
+msgid "Hero home: compila i campi del blocco."
+msgstr "Home hero: fill in the block fields."
 
-#: inc/modules/immobili/immobili-helpers.php
-msgid "camera"
-msgstr "bedroom"
+#: blocks/immobili-in-evidenza/render.php:12
+msgid "Immobili in evidenza: nessun immobile con Evidenza “In evidenza home”, il blocco non stampa nulla sul sito."
+msgstr "Featured properties: no property with Highlight “Featured on home”, the block prints nothing on the site."
 
-#: inc/modules/immobili/immobili-helpers.php
-msgid "camere"
-msgstr "bedrooms"
+#: blocks/immobili-mappa/render.php:149
+msgid "La mappa si vede sul sito. Immobili sulla mappa: %1$d. Senza posizione: %2$d."
+msgstr "The map shows on the site. Properties on the map: %1$d. Without position: %2$d."
 
-#: inc/blog.php
-msgid "di %s"
-msgstr "by %s"
+#: blocks/immobili-mappa/render.php:15
+msgid "Immobili — Mappa: serve Orub Starter Theme 1.0.23 o successivo, con il modulo Immobili acceso."
+msgstr "Real estate — Map: requires Orub Starter Theme 1.0.23 or later, with the Real estate module on."
 
-#: inc/modules/immobili/immobili-helpers.php
-msgid "in %s"
-msgstr "for %s"
+#: blocks/immobili-mappa/render.php:166
+msgid "Mappa degli immobili"
+msgstr "Property map"
 
-#: inc/modules/immobili/immobili-helpers.php
-msgid "locale"
-msgstr "room"
+#: blocks/immobili-mappa/render.php:34
+msgid "Immobili — Mappa: nessun immobile ha una posizione. Si mette nella scheda dell'immobile, “Posizione”."
+msgstr "Real estate — Map: no property has a position. Set it in the property record, “Position”."
 
-#: inc/modules/immobili/immobili-helpers.php
-msgid "locali"
-msgstr "rooms"
+#: blocks/instagram/render.php:19
+msgid "Instagram: aggiungi le foto."
+msgstr "Instagram: add the photos."
 
-#: functions.php template-parts/footer/footer-style-1.php template-parts/footer/footer-style-2.php
-msgid "© {anno} {sito}. Tutti i diritti riservati."
-msgstr "© {anno} {sito}. All rights reserved."
+#: blocks/intestazione-pagina/render.php:15
+msgid "Intestazione pagina: compila il titolo."
+msgstr "Page header: fill in the title."
 
-#: inc/blog.php
-msgid "“%s”"
-msgstr "“%s”"
+#: blocks/mappa/render.php:13
+msgid "Mappa: inserisci l'indirizzo."
+msgstr "Map: enter the address."
 
-#: inc/blog.php template-parts/elenco-immobili/render.php template-parts/progetti/render.php
-msgid "← Precedenti"
-msgstr "← Previous"
+#: blocks/missione-visione/render.php:12
+msgid "Due riquadri: aggiungi almeno un riquadro."
+msgstr "Two boxes: add at least one box."
 
-msgid "%d immobile trovato"
-msgid_plural "%d immobili trovati"
-msgstr[0] "%d property found"
-msgstr[1] "%d properties found"
+#: blocks/prodotti-in-evidenza/render.php:14
+msgid "Prodotti in evidenza: serve WooCommerce."
+msgstr "Featured products: requires WooCommerce."
 
-msgid "%d prodotto"
-msgid_plural "%d prodotti"
-msgstr[0] "%d product"
-msgstr[1] "%d products"
+#: blocks/prodotti-in-evidenza/render.php:54
+msgid "Prodotti in evidenza: nessun prodotto trovato con questa scelta."
+msgstr "Featured products: no products found with this choice."
 
-msgid "Agenzia"
-msgid_plural "Agenzie"
-msgstr[0] "Agency"
-msgstr[1] "Agencies"
+#: blocks/progetti/render.php:15
+msgid "Elenco progetti: il Portfolio è spento (Opzioni → Portfolio)."
+msgstr "Projects list: the Portfolio is off (Options → Portfolio)."
 
-msgid "Carrello, %d articolo"
-msgid_plural "Carrello, %d articoli"
-msgstr[0] "Cart, %d item"
-msgstr[1] "Cart, %d items"
+#: blocks/progetti/render.php:299
+msgid "Nessun progetto da mostrare."
+msgstr "No projects to show."
 
-msgid "Vedi la foto"
-msgid_plural "Vedi tutte le %d foto"
-msgstr[0] "See the photo"
-msgstr[1] "See all %d photos"
+#: blocks/progetti/render.php:85
+msgid "Realizziamo progetti di"
+msgstr "We create projects in"
 
-msgid "e altro %d prodotto"
-msgid_plural "e altri %d prodotti"
-msgstr[0] "and %d more product"
-msgstr[1] "and %d more products"
+#: blocks/progetto-crediti/render.php:15
+msgid "Progetto — crediti: aggiungi almeno un credito."
+msgstr "Project — credits: add at least one credit."
 
-#: inc/checkout-turnstile.php
-msgid "Controllo di sicurezza non superato. Ricarica la pagina e riprova; se il problema continua, contattaci."
-msgstr "Security check failed. Please reload the page and try again; if the problem persists, contact us."
+#: blocks/progetto-media/render.php:15
+msgid "Progetto — media: aggiungi almeno un'immagine o un video."
+msgstr "Project — media: add at least one image or video."
 
-#: functions.php
-msgid "Antispam"
-msgstr "Anti-spam"
+#: blocks/progetto-testo/render.php:18
+msgid "Progetto — testo: compila occhiello, titolo o testo."
+msgstr "Project — text: fill in eyebrow, title or text."
 
-#: functions.php
-msgid "Cloudflare Turnstile anche sugli ordini"
-msgstr "Cloudflare Turnstile on orders too"
+#: blocks/recensioni/render.php:15
+msgid "Recensioni: aggiungi almeno una recensione."
+msgstr "Reviews: add at least one review."
 
-#: functions.php
-msgid "Usa le chiavi di Contatto → Integrazione. Dopo averlo attivato fai un ordine di prova con ogni metodo di pagamento."
-msgstr "Uses the keys in Contact → Integration. After enabling it, place a test order with each payment method."
-
+#: blocks/recensioni/render.php:39
 msgid "Vedi tutte le recensioni"
 msgstr "See all reviews"
 
-msgid "I commenti sono chiusi."
-msgstr "Comments are closed."
+#: blocks/recensioni/render.php:41
+msgid "Recensione precedente"
+msgstr "Previous review"
 
-msgid "Scorri le immagini"
-msgstr "Browse the images"
+#: blocks/recensioni/render.php:42
+msgid "Recensione successiva"
+msgstr "Next review"
 
-msgid "Immagine precedente"
-msgstr "Previous image"
+#: blocks/recensioni/render.php:47
+msgid "Recensioni dei clienti"
+msgstr "Customer reviews"
 
-msgid "Immagine successiva"
-msgstr "Next image"
+#: blocks/recensioni/render.php:50
+msgid "5 stelle su 5"
+msgstr "5 stars out of 5"
 
-msgid "Immagine %d"
-msgstr "Image %d"
+#: blocks/sezione-affiancata/render.php:44
+msgid "Aggiungi 1 o 2 foto dalla barra laterale."
+msgstr "Add 1 or 2 photos from the sidebar."
 
+#: blocks/sezione-voci/render.php:20
+msgid "Sezione voci: aggiungi almeno una voce."
+msgstr "Items section: add at least one item."
+
+#: blocks/slider/render.php:16
+msgid "Slider: aggiungi almeno un'immagine."
+msgstr "Slider: add at least one image."
+
+#: blocks/slider/render.php:94
 msgid "carosello"
 msgstr "carousel"
 
-msgid "Categorie del blog"
-msgstr "Blog categories"
+#: blocks/striscia-valori/render.php:15
+msgid "Striscia valori: aggiungi le voci."
+msgstr "Values strip: add the items."
 
-msgid "Video e tour virtuale"
-msgstr "Video and virtual tour"
+#: blocks/team/render.php:16
+msgid "Team: aggiungi almeno una persona."
+msgstr "Team: add at least one person."
 
-msgid "Scheda immobile"
-msgstr "Property sheet"
+#: blocks/testo-affiancato/render.php:20
+msgid "Testo affiancato: compila i campi del blocco."
+msgstr "Side-by-side text: fill in the block fields."
 
-msgid "Scorri per sfogliare"
-msgstr "Scroll to browse"
+#: blocks/ultimi-articoli/render.php:27
+msgid "Ultimi articoli: nessun articolo pubblicato."
+msgstr "Latest posts: no published posts."
 
-msgid "Progetti"
-msgstr "Projects"
-
-msgid "Progetto precedente"
-msgstr "Previous project"
-
-msgid "Progetto successivo"
-msgstr "Next project"
-
-msgid "Tutti i prodotti"
-msgstr "All products"
-
-msgid "Accesso riservato"
-msgstr "Restricted access"
-
-msgid "Questo sito è protetto da password. Inserisci la password per entrare."
-msgstr "This site is password protected. Enter the password to continue."
-
-msgid "Password"
-msgstr "Password"
-
-msgid "Entra"
-msgstr "Enter"
-
-msgid "Password errata. Riprova."
-msgstr "Wrong password. Please try again."
-
-msgid "Troppi tentativi. Riprova tra qualche minuto."
-msgstr "Too many attempts. Please try again in a few minutes."
-
-msgid "Chi siamo"
-msgstr "About us"
-
-msgid "Credits"
-msgstr "Credits"
-
-msgid "Portfolio"
-msgstr "Portfolio"
-
-msgid "Progetto"
-msgstr "Project"
-
+#: comments.php:23
 msgid "%s commento"
 msgid_plural "%s commenti"
 msgstr[0] "%s comment"
 msgstr[1] "%s comments"
 
+#: comments.php:35
+msgid "I commenti sono chiusi."
+msgstr "Comments are closed."
+
+#: footer.php:21
+msgid "Galleria immagini"
+msgstr "Image gallery"
+
+#: footer.php:27
+#: blocks/slider/render.php:68
+msgid "Precedente"
+msgstr "Previous"
+
+#: footer.php:29
+#: blocks/slider/render.php:69
+msgid "Successiva"
+msgstr "Next"
+
+#: functions.php:1012
+msgid "Mostra i social"
+msgstr "Show social links"
+
+#: functions.php:1022
+#: functions.php:2473
+msgid "Footer"
+msgstr "Footer"
+
+#: functions.php:1042
+msgid "Versione footer"
+msgstr "Footer version"
+
+#: functions.php:1049
+msgid "Allineamento su mobile"
+msgstr "Alignment on mobile"
+
+#: functions.php:1049
+#: functions.php:3113
+msgid "Centrato"
+msgstr "Centered"
+
+#: functions.php:1049
+#: inc/footer-builder.php:240
+msgid "Sinistra"
+msgstr "Left"
+
+#: functions.php:1067
+#: inc/starter-pages.php:790
+#: inc/footer-builder.php:116
+msgid "Contatti"
+msgstr "Contact"
+
+#: functions.php:1095
+msgid "Voci"
+msgstr "Items"
+
+#: functions.php:1096
+msgid "Una per riga. Telefono ed email diventano link."
+msgstr "One per line. Phone and email become links."
+
+#: functions.php:1115
+msgid "Riga finale"
+msgstr "Bottom line"
+
+#: functions.php:1124
+#: inc/footer-builder.php:694
+#: inc/texts.php:275
+msgid "© {anno} {sito}. Tutti i diritti riservati."
+msgstr "© {anno} {sito}. All rights reserved."
+
+#: functions.php:1134
+msgid "Testo copyright"
+msgstr "Copyright text"
+
+#: functions.php:1136
+msgid "Usa %1$s per l'anno corrente e %2$s per il nome del sito."
+msgstr "Use %1$s for the current year and %2$s for the site name."
+
+#: functions.php:1155
+msgid "Link \"Privacy Policy\""
+msgstr "\"Privacy Policy\" link"
+
+#: functions.php:1175
+#: functions.php:1250
+#: functions.php:1325
+msgid "Vuoto = link nascosto."
+msgstr "Empty = link hidden."
+
+#: functions.php:1193
+#: functions.php:1268
+#: functions.php:1343
+msgid "Indirizzo"
+msgstr "Address"
+
+#: functions.php:1211
+#: functions.php:1286
+#: functions.php:1361
+msgid "Classi CSS (facoltative)"
+msgstr "CSS classes (optional)"
+
+#: functions.php:1212
+#: functions.php:1287
+#: functions.php:1362
+msgid "Es. Iubenda. Separate da spazio."
+msgstr "E.g. Iubenda. Separated by spaces."
+
+#: functions.php:1230
+msgid "Link \"Cookie Policy\""
+msgstr "\"Cookie Policy\" link"
+
+#: functions.php:1305
+msgid "Link \"Termini di servizio\""
+msgstr "\"Terms of service\" link"
+
+#: functions.php:1380
+msgid "Link \"Credits\""
+msgstr "\"Credits\" link"
+
+#: functions.php:1427
+msgid "Tipografia"
+msgstr "Typography"
+
+#: functions.php:1434
+#: functions.php:1964
+msgid "H1"
+msgstr "H1"
+
+#: functions.php:1435
+#: functions.php:1965
+msgid "H2"
+msgstr "H2"
+
+#: functions.php:1436
+#: functions.php:1966
+msgid "H3"
+msgstr "H3"
+
+#: functions.php:1437
+#: functions.php:1967
+msgid "H4"
+msgstr "H4"
+
+#: functions.php:1438
+#: functions.php:1968
+msgid "H5"
+msgstr "H5"
+
+#: functions.php:1439
+#: functions.php:1969
+msgid "H6"
+msgstr "H6"
+
+#: functions.php:1440
+msgid "Body (tutto il sito)"
+msgstr "Body (whole site)"
+
+#: functions.php:1461
+msgid "Font %d"
+msgstr "Font %d"
+
+#: functions.php:1481
+msgid "Font"
+msgstr "Font"
+
+#: functions.php:1484
+msgid "— Seleziona Font —"
+msgstr "— Select Font —"
+
+#: functions.php:1485
+msgid "Font di sistema"
+msgstr "System fonts"
+
+#: functions.php:1486
+msgid "Google Fonts"
+msgstr "Google Fonts"
+
+#: functions.php:1509
+#: functions.php:1738
+#: functions.php:2138
+msgid "Applica a"
+msgstr "Apply to"
+
+#: functions.php:1529
+msgid "File TTF"
+msgstr "TTF file"
+
+#: functions.php:1533
+msgid "File WOFF"
+msgstr "WOFF file"
+
+#: functions.php:1537
+msgid "File WOFF2"
+msgstr "WOFF2 file"
+
+#: functions.php:1541
+msgid "File EOT"
+msgstr "EOT file"
+
+#: functions.php:1545
+msgid "File SVG"
+msgstr "SVG file"
+
+#: functions.php:1565
+msgid "Font %d — caricato da te"
+msgstr "Font %d — uploaded by you"
+
+#: functions.php:1586
+msgid "+ Aggiungi Font %d"
+msgstr "+ Add Font %d"
+
+#: functions.php:1606
+msgid "Nome del font"
+msgstr "Font name"
+
+#: functions.php:1607
+msgid "Vuoto = non caricato."
+msgstr "Empty = not loaded."
+
+#: functions.php:1627
+msgid "Variante %d — peso"
+msgstr "Variant %d — weight"
+
+#: functions.php:1628
+msgid "Font variabile: basta un intervallo (es. da 400 a 900)."
+msgstr "Variable font: a range is enough (e.g. 400 to 900)."
+
+#: functions.php:1648
+msgid "Variante %d — stile"
+msgstr "Variant %d — style"
+
+#: functions.php:1692
+msgid "+ Aggiungi variante"
+msgstr "+ Add variant"
+
+#: functions.php:1713
+msgid "Rimuovi questa variante"
+msgstr "Remove this variant"
+
+#: functions.php:1768
+msgid "Rimuovi questo font"
+msgstr "Remove this font"
+
+#: functions.php:1780
+msgid "Stile testi"
+msgstr "Text styles"
+
+#: functions.php:1781
+msgid "Tablet e Mobile vuoti = come Desktop."
+msgstr "Tablet and Mobile empty = same as Desktop."
+
+#: functions.php:1789
+msgid "Titolo grande hero (.title-display)"
+msgstr "Large hero title (.title-display)"
+
+#: functions.php:1790
+msgid "H1 (h1, .title-h1)"
+msgstr "H1 (h1, .title-h1)"
+
+#: functions.php:1791
+msgid "H2 (h2, .title-h2)"
+msgstr "H2 (h2, .title-h2)"
+
+#: functions.php:1792
+msgid "H3 (h3, .title-h3)"
+msgstr "H3 (h3, .title-h3)"
+
+#: functions.php:1793
+msgid "H4 (h4, .title-h4)"
+msgstr "H4 (h4, .title-h4)"
+
+#: functions.php:1794
+msgid "H5 (h5, .title-h5)"
+msgstr "H5 (h5, .title-h5)"
+
+#: functions.php:1795
+msgid "H6 (h6, .title-h6)"
+msgstr "H6 (h6, .title-h6)"
+
+#: functions.php:1796
+msgid "Paragrafo (.txt)"
+msgstr "Paragraph (.txt)"
+
+#: functions.php:1797
+msgid "Dimensione XXL (.has-xx-large-font-size)"
+msgstr "XXL size (.has-xx-large-font-size)"
+
+#: functions.php:1798
+msgid "Dimensione XL (.has-x-large-font-size)"
+msgstr "XL size (.has-x-large-font-size)"
+
+#: functions.php:1799
+msgid "Dimensione grande (.has-large-font-size)"
+msgstr "Large size (.has-large-font-size)"
+
+#: functions.php:1800
+msgid "Dimensione media (.has-medium-font-size)"
+msgstr "Medium size (.has-medium-font-size)"
+
+#: functions.php:1801
+msgid "Dimensione piccola (.has-small-font-size)"
+msgstr "Small size (.has-small-font-size)"
+
+#: functions.php:1802
+msgid "Pulsanti (.button, .wp-block-button__link)"
+msgstr "Buttons (.button, .wp-block-button__link)"
+
+#: functions.php:1832
+msgid "font-size"
+msgstr "font-size"
+
+#: functions.php:1833
+msgid "line-height"
+msgstr "line-height"
+
+#: functions.php:1834
+msgid "letter-spacing"
+msgstr "letter-spacing"
+
+#: functions.php:1879
+msgid "font-weight"
+msgstr "font-weight"
+
+#: functions.php:1880
+#: functions.php:2981
+msgid "— Non impostato —"
+msgstr "— Not set —"
+
+#: functions.php:1900
+msgid "text-transform: uppercase"
+msgstr "text-transform: uppercase"
+
+#: functions.php:1925
+msgid "margin-bottom"
+msgstr "margin-bottom"
+
+#: functions.php:1944
+msgid "Colori"
+msgstr "Colors"
+
+#: functions.php:1945
+msgid "Parti dalla Tavolozza: cambi lì, cambia ovunque."
+msgstr "Start from the Palette: change it there, it changes everywhere."
+
+#: functions.php:1955
+msgid "Pulsanti"
+msgstr "Buttons"
+
+#: functions.php:1974
+msgid "Pagina corrente (menu header)"
+msgstr "Current page (header menu)"
+
+#: functions.php:1975
+msgid "Hover link menu"
+msgstr "Menu link hover"
+
+#: functions.php:1976
+msgid "Link footer"
+msgstr "Footer links"
+
+#: functions.php:1977
+msgid "Hover link footer"
+msgstr "Footer link hover"
+
+#: functions.php:1983
+msgid "Tavolozza"
+msgstr "Palette"
+
+#: functions.php:1986
+#: functions.php:3044
+msgid "Principale"
+msgstr "Main"
+
+#: functions.php:1987
+#: functions.php:3045
+msgid "Secondario"
+msgstr "Secondary"
+
+#: functions.php:1989
+#: functions.php:3047
+msgid "In risalto"
+msgstr "Highlighted"
+
+#: functions.php:199
+msgid "Sidebar Blog"
+msgstr "Blog Sidebar"
+
+#: functions.php:2005
+msgid "Colore %d · nome"
+msgstr "Color %d · name"
+
+#: functions.php:201
+msgid "Widget visibili nella colonna laterale della pagina blog."
+msgstr "Widgets shown in the side column of the blog page."
+
+#: functions.php:2025
+#: functions.php:2118
+#: functions.php:2179
+msgid "Colore"
+msgstr "Colour"
+
+#: functions.php:2045
+msgid "Rimuovi"
+msgstr "Remove"
+
+#: functions.php:2067
+msgid "+ Aggiungi colore"
+msgstr "+ Add color"
+
+#: functions.php:2074
+msgid "Sfondi, testi e link"
+msgstr "Backgrounds, texts and links"
+
+#: functions.php:2081
+msgid "Sfondo del sito"
+msgstr "Site background"
+
+#: functions.php:2083
+#: functions.php:2091
+msgid "Vuoto = resta il colore di base del tema."
+msgstr "Empty = the theme's base color stays."
+
+#: functions.php:2095
+msgid "Colore principale"
+msgstr "Main color"
+
+#: functions.php:2095
+msgid "Colore secondario"
+msgstr "Secondary color"
+
+#: functions.php:2169
+msgid "Colore link"
+msgstr "Link color"
+
+#: functions.php:2170
+msgid "Tutti i link, tranne header, footer e pulsanti."
+msgstr "All links, except header, footer and buttons."
+
+#: functions.php:2181
+msgid "Vuoto = resta il colore principale del tema."
+msgstr "Empty = the theme's main color stays."
+
+#: functions.php:2187
+#: functions.php:2454
+#: functions.php:2533
+msgid "Colore hover"
+msgstr "Hover color"
+
+#: functions.php:2189
+msgid "Vuoto = nessun cambio colore al passaggio del mouse."
+msgstr "Empty = no color change on hover."
+
+#: functions.php:2206
+msgid "Sottolineatura"
+msgstr "Underline"
+
+#: functions.php:223
+msgid "+ Aggiungi icona personalizzata"
+msgstr "+ Add custom icon"
+
+#: functions.php:2252
+msgid "Arrotondamento dei pulsanti"
+msgstr "Button rounding"
+
+#: functions.php:2254
+msgid "Come il resto del sito (Generale → Bordi del sito)"
+msgstr "Like the rest of the site (General → Site corners)"
+
+#: functions.php:2255
+msgid "Squadrato"
+msgstr "Square"
+
+#: functions.php:2256
+msgid "Leggero"
+msgstr "Light"
+
+#: functions.php:2257
+msgid "Medio"
+msgstr "Medium"
+
+#: functions.php:2258
+msgid "Morbido"
+msgstr "Soft"
+
+#: functions.php:2259
+msgid "A pillola"
+msgstr "Pill"
+
+#: functions.php:2260
+#: inc/customizer-extra.php:309
+msgid "Valore mio (px)"
+msgstr "My value (px)"
+
+#: functions.php:2263
+msgid "Tutti i pulsanti del sito, Gutenberg compreso."
+msgstr "All the site's buttons, Gutenberg included."
+
+#: functions.php:2280
+#: inc/customizer-extra.php:329
+msgid "Il tuo valore (px)"
+msgstr "Your value (px)"
+
+#: functions.php:2281
+msgid "Da 0 a 999 (999 = pillola)."
+msgstr "From 0 to 999 (999 = pill)."
+
+#: functions.php:2290
+msgid "Testo dei pulsanti in maiuscolo"
+msgstr "Button text in capitals"
+
+#: functions.php:2297
+msgid "Dimensione dei pulsanti"
+msgstr "Button size"
+
+#: functions.php:2299
+#: functions.php:3350
+msgid "Normale"
+msgstr "Normal"
+
+#: functions.php:2300
+msgid "Piccola"
+msgstr "Small"
+
+#: functions.php:2301
+msgid "Molto piccola"
+msgstr "Very small"
+
+#: functions.php:2308
+msgid "Padding orizzontale (px)"
+msgstr "Horizontal padding (px)"
+
+#: functions.php:2308
+msgid "Padding verticale (px)"
+msgstr "Vertical padding (px)"
+
+#: functions.php:2328
+msgid "Automatico"
+msgstr "Automatic"
+
+#: functions.php:2341
+#: inc/block-helpers.php:54
+msgid "Pieno 1"
+msgstr "Solid 1"
+
+#: functions.php:2342
+msgid "Il principale: CTA dell'header e stile \"Pieno\"."
+msgstr "The main one: header CTA and \"Solid\" style."
+
+#: functions.php:2345
+#: functions.php:2357
+#: functions.php:2369
+msgid "Sfondo al passaggio del mouse"
+msgstr "Background on hover"
+
+#: functions.php:2347
+#: functions.php:2359
+#: functions.php:2371
+msgid "Testo al passaggio del mouse"
+msgstr "Text on hover"
+
+#: functions.php:2348
+#: functions.php:2372
+msgid "Bordo (vuoto = come lo sfondo)"
+msgstr "Border (empty = same as the background)"
+
+#: functions.php:2349
+#: functions.php:2373
+msgid "Bordo al passaggio (vuoto = come lo sfondo hover)"
+msgstr "Border on hover (empty = same as the hover background)"
+
+#: functions.php:2353
+#: inc/block-helpers.php:55
+msgid "Contorno 1"
+msgstr "Outline 1"
+
+#: functions.php:2354
+msgid "Bordo e sfondo trasparente. Stile \"Contorno\"."
+msgstr "Border and transparent background. \"Outline\" style."
+
+#: functions.php:2356
+#: functions.php:2380
+#: inc/portfolio.php:1354
+msgid "Bordo"
+msgstr "Border"
+
+#: functions.php:2360
+#: functions.php:2384
+msgid "Sfondo a riposo (vuoto = trasparente)"
+msgstr "Background at rest (empty = transparent)"
+
+#: functions.php:2361
+#: functions.php:2385
+msgid "Bordo al passaggio (vuoto = come il testo hover)"
+msgstr "Border on hover (empty = same as the hover text)"
+
+#: functions.php:2365
+#: functions.php:4848
+#: inc/block-helpers.php:56
+msgid "Pieno 2"
+msgstr "Solid 2"
+
+#: functions.php:2366
+msgid "Stile \"Pieno 2\" (.button--fill-2). Vuoto = scuro."
+msgstr "\"Solid 2\" style (.button--fill-2). Empty = dark."
+
+#: functions.php:2377
+#: functions.php:4856
+#: inc/block-helpers.php:57
+msgid "Contorno 2"
+msgstr "Outline 2"
+
+#: functions.php:2378
+msgid "Stile \"Contorno 2\" (.button--outline-2). Vuoto = bordo scuro."
+msgstr "\"Outline 2\" style (.button--outline-2). Empty = dark border."
+
+#: functions.php:2417
+msgid "Menu, footer e social"
+msgstr "Menu, footer and social"
+
+#: functions.php:2424
+msgid "Menu mobile"
+msgstr "Mobile menu"
+
+#: functions.php:2428
+msgid "Form newsletter (footer)"
+msgstr "Newsletter form (footer)"
+
+#: functions.php:2455
+msgid "Colore testo"
+msgstr "Text color"
+
+#: functions.php:2456
+#: functions.php:2534
+msgid "Colore testo hover"
+msgstr "Text hover color"
+
+#: functions.php:2482
+msgid "Sfondo footer"
+msgstr "Footer background"
+
+#: functions.php:2488
+msgid "Colore testo footer"
+msgstr "Footer text color"
+
+#: functions.php:2495
+msgid "Colore hover dei link"
+msgstr "Link hover color"
+
+#: functions.php:2497
+msgid "Stesso gruppo di link del campo precedente, in hover."
+msgstr "Same group of links as the previous field, on hover."
+
+#: functions.php:2502
+msgid "Colore pagina corrente"
+msgstr "Current page color"
+
+#: functions.php:2520
+msgid "Icone social"
+msgstr "Social icons"
+
+#: functions.php:2531
+msgid "Vuoto = bianco sulla hero, scuro altrove."
+msgstr "Empty = white over the hero, dark elsewhere."
+
+#: functions.php:2536
+#: functions.php:2552
+msgid "Tag e categorie"
+msgstr "Tags and categories"
+
+#: functions.php:2563
+msgid "Bordo e testo a riposo."
+msgstr "Border and text at rest."
+
+#: functions.php:2570
+msgid "Sfondo pieno al passaggio del mouse."
+msgstr "Solid background on hover."
+
+#: functions.php:2588
+msgid "Bordo invariato in hover"
+msgstr "Border unchanged on hover"
+
+#: functions.php:2971
+msgid "Colore %d"
+msgstr "Colour %d"
+
+#: functions.php:3089
+msgid "Colore migrato %d"
+msgstr "Migrated color %d"
+
+#: functions.php:310
+msgid "Desktop"
+msgstr "Desktop"
+
+#: functions.php:310
+msgid "Mobile"
+msgstr "Mobile"
+
+#: functions.php:310
+msgid "Tablet"
+msgstr "Tablet"
+
+#: functions.php:3112
+msgid "Standard"
+msgstr "Standard"
+
+#: functions.php:3114
+msgid "Ridotto"
+msgstr "Compact"
+
+#: functions.php:3115
+msgid "Pillole"
+msgstr "Pills"
+
+#: functions.php:3116
+msgid "Minimale"
+msgstr "Minimal"
+
+#: functions.php:316
+msgid "come Desktop"
+msgstr "same as Desktop"
+
+#: functions.php:3314
+msgid "Thin (100)"
+msgstr "Thin (100)"
+
+#: functions.php:3315
+msgid "Extra Light (200)"
+msgstr "Extra Light (200)"
+
+#: functions.php:3316
+msgid "Light (300)"
+msgstr "Light (300)"
+
+#: functions.php:3317
+msgid "Regular (400)"
+msgstr "Regular (400)"
+
+#: functions.php:3318
+msgid "Medium (500)"
+msgstr "Medium (500)"
+
+#: functions.php:3319
+msgid "SemiBold (600)"
+msgstr "SemiBold (600)"
+
+#: functions.php:3320
+msgid "Bold (700)"
+msgstr "Bold (700)"
+
+#: functions.php:3321
+msgid "Extra Bold (800)"
+msgstr "Extra Bold (800)"
+
+#: functions.php:3322
+msgid "Black (900)"
+msgstr "Black (900)"
+
+#: functions.php:3330
+msgid "Variabile: da 100 a 900"
+msgstr "Variable: 100 to 900"
+
+#: functions.php:3331
+msgid "Variabile: da 200 a 900"
+msgstr "Variable: 200 to 900"
+
+#: functions.php:3332
+msgid "Variabile: da 300 a 900"
+msgstr "Variable: 300 to 900"
+
+#: functions.php:3333
+msgid "Variabile: da 400 a 900"
+msgstr "Variable: 400 to 900"
+
+#: functions.php:3334
+msgid "Variabile: da 300 a 800"
+msgstr "Variable: 300 to 800"
+
+#: functions.php:3335
+msgid "Variabile: da 400 a 800"
+msgstr "Variable: 400 to 800"
+
+#: functions.php:3336
+msgid "Variabile: da 300 a 700"
+msgstr "Variable: 300 to 700"
+
+#: functions.php:3337
+msgid "Variabile: da 400 a 700"
+msgstr "Variable: 400 to 700"
+
+#: functions.php:3338
+msgid "Variabile: da 500 a 900"
+msgstr "Variable: 500 to 900"
+
+#: functions.php:3351
+msgid "Corsivo"
+msgstr "Italic"
+
+#: functions.php:379
+msgid "Usa un logo chiaro sulla hero"
+msgstr "Use a light logo over the hero"
+
+#: functions.php:397
+msgid "Logo per l'header trasparente"
+msgstr "Logo for the transparent header"
+
+#: functions.php:409
+msgid "Opzioni"
+msgstr "Options"
+
+#: functions.php:4162
+msgid "Stile 1"
+msgstr "Style 1"
+
+#: functions.php:4163
+msgid "Stile 2 (editoriale)"
+msgstr "Style 2 (editorial)"
+
+#: functions.php:4164
+msgid "Stile 3 (compatto)"
+msgstr "Style 3 (compact)"
+
+#: functions.php:4165
+msgid "Stile 4 (4 colonne)"
+msgstr "Style 4 (4 columns)"
+
+#: functions.php:4166
+msgid "Stile 5 (titolo grande)"
+msgstr "Style 5 (large title)"
+
+#: functions.php:4167
+msgid "Stile 6 (lineare)"
+msgstr "Style 6 (linear)"
+
+#: functions.php:417
+msgid "Generale"
+msgstr "General"
+
+#: functions.php:437
+msgid "Commenti"
+msgstr "Comments"
+
+#: functions.php:4499
+msgid "Social personalizzato %d"
+msgstr "Custom social %d"
+
+#: functions.php:456
+msgid "Disattiva i commenti"
+msgstr "Turn off comments"
+
+#: functions.php:457
+msgid "Anche i pingback."
+msgstr "Pingbacks too."
+
+#: functions.php:4686
+#: inc/blog.php:538
+#: inc/modules/immobili/immobili-map.php:235
+msgid "Chiudi"
+msgstr "Close"
+
+#: functions.php:476
+msgid "Layout"
+msgstr "Layout"
+
+#: functions.php:4786
+msgid "Orub"
+msgstr "Orub"
+
+#: functions.php:495
+msgid "Larghezza contenuto (px)"
+msgstr "Content width (px)"
+
+#: functions.php:496
+msgid "Default 1280. Le sezioni wide +200px."
+msgstr "Default 1280. Wide sections +200px."
+
+#: functions.php:520
+#: inc/portfolio.php:1506
+msgid "Animazioni"
+msgstr "Animations"
+
+#: functions.php:542
+msgid "Caricamento delle pagine"
+msgstr "Page loading"
+
+#: functions.php:544
+msgid "Nessun caricamento"
+msgstr "No loading screen"
+
+#: functions.php:545
+#: inc/portfolio.php:1164
+msgid "Caricamento con dissolvenza"
+msgstr "Fade loading"
+
+#: functions.php:546
+msgid "Tenda dal basso"
+msgstr "Curtain from below"
+
+#: functions.php:573
+msgid "Cosa mostrare"
+msgstr "What to show"
+
+#: functions.php:575
+msgid "Testo personalizzato"
+msgstr "Custom text"
+
+#: functions.php:576
+msgid "Percentuale da 0 a 100%"
+msgstr "Percentage from 0 to 100%"
+
+#: functions.php:577
+msgid "Nome del sito"
+msgstr "Site name"
+
+#: functions.php:578
+msgid "Logo del sito"
+msgstr "Site logo"
+
+#: functions.php:585
+#: functions.php:4729
+#: inc/texts.php:231
+msgid "Caricamento…"
+msgstr "Loading…"
+
+#: functions.php:591
+#: functions.php:621
+#: functions.php:1174
+msgid "Testo"
+msgstr "Text"
+
+#: functions.php:608
+msgid "Logo nel colore del testo"
+msgstr "Logo in the text color"
+
+#: functions.php:621
+#: functions.php:2344
+#: functions.php:2368
+msgid "Sfondo"
+msgstr "Background"
+
+#: functions.php:658
+msgid "Scroll fluido"
+msgstr "Smooth scrolling"
+
+#: functions.php:659
+msgid "Rispetta \"riduci animazioni\"."
+msgstr "Respects \"reduce motion\"."
+
+#: functions.php:680
+msgid "SVG"
+msgstr "SVG"
+
+#: functions.php:699
+msgid "SVG colorabili via CSS"
+msgstr "SVGs colorable via CSS"
+
+#: functions.php:720
+#: inc/footer-builder.php:139
+msgid "Social"
+msgstr "Social"
+
+#: functions.php:746
+#: blocks/progetti/render.php:292
+msgid "Paginazione"
+msgstr "Pagination"
+
+#: functions.php:757
+msgid "Allineamento"
+msgstr "Alignment"
+
+#: functions.php:759
+#: inc/portfolio.php:740
+#: inc/engine.php:76
+msgid "Predefinito"
+msgstr "Default"
+
+#: functions.php:760
+msgid "A sinistra"
+msgstr "Left"
+
+#: functions.php:761
+msgid "Al centro"
+msgstr "Center"
+
+#: functions.php:762
+msgid "A destra"
+msgstr "Right"
+
+#: functions.php:785
+#: functions.php:959
+msgid "Vuoto = nascosta."
+msgstr "Empty = hidden."
+
+#: functions.php:79
+#: functions.php:899
+msgid "Header"
+msgstr "Header"
+
+#: functions.php:80
+msgid "Privacy"
+msgstr "Privacy"
+
+#: functions.php:807
+msgid "Icona personalizzata %d — file SVG"
+msgstr "Custom icon %d — SVG file"
+
+#: functions.php:808
+msgid "Si colora via CSS."
+msgstr "Colored via CSS."
+
+#: functions.php:830
+msgid "Icona personalizzata %d — link"
+msgstr "Custom icon %d — link"
+
+#: functions.php:85
+msgid "Footer: colonna Link (Stile 4)"
+msgstr "Footer: Links column (Style 4)"
+
+#: functions.php:86
+msgid "Footer: colonna Riferimenti (Stile 4)"
+msgstr "Footer: Contacts column (Style 4)"
+
+#: functions.php:868
+msgid "Antispam"
+msgstr "Anti-spam"
+
+#: functions.php:889
+msgid "Turnstile sugli ordini"
+msgstr "Turnstile on orders"
+
+#: functions.php:890
+msgid "Prova un ordine con ogni metodo di pagamento."
+msgstr "Test an order with every payment method."
+
+#: functions.php:91
+msgid "Mobile (opzionale, sostituisce \"Header\" solo nel pannello mobile)"
+msgstr "Mobile (optional, replaces \"Header\" only in the mobile panel)"
+
+#: functions.php:919
+msgid "Versione header"
+msgstr "Header version"
+
+#: functions.php:920
+msgid "Minimale: senza social e icone shop."
+msgstr "Minimal: without social and shop icons."
+
+#: functions.php:939
+msgid "Header fixed"
+msgstr "Fixed header"
+
+#: functions.php:948
+#: header.php:145
+#: template-parts/header/header-transparent.php:27
+msgid "Contattami"
+msgstr "Contact me"
+
+#: functions.php:958
+msgid "Testo pulsante CTA"
+msgstr "CTA button text"
+
+#: functions.php:976
+msgid "Link pulsante CTA"
+msgstr "CTA button link"
+
+#: functions.php:993
+msgid "Apri la CTA in una nuova scheda"
+msgstr "Open the CTA in a new tab"
+
+#: header.php:121
+msgid "Menu principale (mobile)"
+msgstr "Main menu (mobile)"
+
+#: header.php:23
+msgid "Vai al contenuto"
+msgstr "Skip to content"
+
+#: header.php:234
+msgid "Accedi o registrati"
+msgstr "Log in or sign up"
+
+#: header.php:284
+#: template-parts/header/header-transparent.php:101
+msgid "Apri il menu"
+msgstr "Open menu"
+
+#: header.php:91
+#: template-parts/header/header-transparent.php:49
+msgid "Menu principale"
+msgstr "Main menu"
+
+#: inc/block-helpers.php:179
+msgid "Automatico (consigliato)"
+msgstr "Automatic (recommended)"
+
+#: inc/block-helpers.php:234
+msgid "Percorso"
+msgstr "Breadcrumb"
+
+#: inc/block-helpers.php:374
+#: inc/block-helpers.php:383
+#: inc/block-helpers.php:385
+msgid "Testo introduttivo"
+msgstr "Intro text"
+
+#: inc/block-helpers.php:391
+msgid "Aggiungi un testo introduttivo (facoltativo)"
+msgstr "Add an intro text (optional)"
+
+#: inc/block-helpers.php:406
+#: inc/block-helpers.php:413
+msgid "Occhiello"
+msgstr "Eyebrow"
+
+#: inc/block-helpers.php:409
+#: inc/block-helpers.php:416
+#: inc/footer-builder.php:44
+msgid "Titolo"
+msgstr "Heading"
+
+#: inc/block-helpers.php:53
+msgid "Predefinito del blocco"
+msgstr "Block default"
+
+#: inc/block-helpers.php:541
+msgid "Scorri le immagini"
+msgstr "Browse the images"
+
+#: inc/block-helpers.php:542
+msgid "Immagine precedente"
+msgstr "Previous image"
+
+#: inc/block-helpers.php:546
+msgid "Immagine %d"
+msgstr "Image %d"
+
+#: inc/block-helpers.php:549
+msgid "Immagine successiva"
+msgstr "Next image"
+
+#: inc/block-helpers.php:61
+msgid "Chiaro (sopra le foto)"
+msgstr "Light (over photos)"
+
+#: inc/block-options.php:15
+msgid "Chiaro (grigio leggero)"
+msgstr "Light (soft grey)"
+
+#: inc/blog.php:116
+msgid "di %s"
+msgstr "by %s"
+
+#: inc/blog.php:280
+msgid "Categorie del blog"
+msgstr "Blog categories"
+
+#: inc/blog.php:312
+msgid "Risultati di ricerca"
+msgstr "Search results"
+
+#: inc/blog.php:314
+msgid "“%s”"
+msgstr "“%s”"
+
+#: inc/blog.php:319
+#: sidebar-blog.php:90
+msgid "Tag"
+msgstr "Tags"
+
+#: inc/blog.php:323
+msgid "Autore"
+msgstr "Author"
+
+#: inc/blog.php:326
+msgid "Archivio"
+msgstr "Archive"
+
+#: inc/blog.php:337
+msgid "Blog: guide, consigli e novità"
+msgstr "Blog: guides, tips and news"
+
+#: inc/blog.php:384
+#: sidebar-blog.php:17
+msgid "Filtri e ricerca"
+msgstr "Filters and search"
+
+#: inc/blog.php:394
+#: blocks/elenco-immobili/render.php:79
+#: blocks/progetti/render.php:286
+msgid "← Precedenti"
+msgstr "← Previous"
+
+#: inc/blog.php:395
+#: blocks/elenco-immobili/render.php:80
+#: blocks/progetti/render.php:287
+msgid "Successivi →"
+msgstr "Next →"
+
+#: inc/blog.php:412
+msgid "A cura di"
+msgstr "Edited by"
+
+#: inc/blog.php:454
+msgid "Continua a leggere"
+msgstr "Continue reading"
+
+#: inc/blog.php:538
+msgid "Apri"
+msgstr "Open"
+
+#: inc/breadcrumbs.php:144
+#: inc/customizer-extra.php:350
+#: inc/woocommerce.php:360
+msgid "Briciole di pane"
+msgstr "Breadcrumb"
+
+#: inc/breadcrumbs.php:54
+#: inc/starter-pages.php:787
+#: inc/block-helpers.php:253
+msgid "Home"
+msgstr "Home"
+
+#: inc/breadcrumbs.php:76
+#: inc/customizer-extra.php:605
+#: inc/blog.php:340
+msgid "Blog"
+msgstr "Blog"
+
+#: inc/breadcrumbs.php:79
+msgid "Risultati per “%s”"
+msgstr "Results for “%s”"
+
+#: inc/cf7.php:152
+msgid "Pagina"
+msgstr "Page"
+
+#: inc/cf7.php:42
+msgid "Lascia questo campo vuoto"
+msgstr "Leave this field empty"
+
+#: inc/checkout-turnstile.php:31
+msgid "Controllo di sicurezza non superato. Ricarica la pagina e riprova; se il problema continua, contattaci."
+msgstr "Security check failed. Please reload the page and try again; if the problem persists, contact us."
+
+#: inc/compatibility.php:100
+msgid "Il tema è stato provato con le versioni installate"
+msgstr "The theme was tested with the installed versions"
+
+#: inc/compatibility.php:106
+msgid "WordPress e WooCommerce non superano le versioni con cui il tema è stato provato."
+msgstr "WordPress and WooCommerce do not exceed the versions the theme was tested with."
+
+#: inc/compatibility.php:112
+msgid "Il tema non è stato ancora provato con alcune versioni installate"
+msgstr "The theme has not yet been tested with some installed versions"
+
+#: inc/compatibility.php:114
+msgid "Non è un errore: serve controllare il sito dopo l'aggiornamento."
+msgstr "It is not an error: the site needs checking after the update."
+
+#: inc/compatibility.php:62
+msgid "%1$s %2$s (provata fino alla %3$s)"
+msgstr "%1$s %2$s (tested up to %3$s)"
+
+#: inc/compatibility.php:85
+msgid "Orub Starter Theme:"
+msgstr "Orub Starter Theme:"
+
+#: inc/compatibility.php:86
+msgid "questo sito usa versioni più recenti di quelle con cui il tema è stato provato: %s."
+msgstr "this site uses newer versions than the ones the theme was tested with: %s."
+
+#: inc/compatibility.php:87
+msgid "Controlla il sito (pagine, negozio, moduli) dopo l'aggiornamento."
+msgstr "Check the site (pages, shop, forms) after the update."
+
+#: inc/compatibility.php:96
+msgid "Compatibilità di Orub Starter Theme"
+msgstr "Orub Starter Theme compatibility"
+
+#: inc/cookieyes.php:185
+msgid "CookieYes impostato in italiano."
+msgstr "CookieYes set up."
+
+#: inc/cookieyes.php:185
+#: inc/cookieyes.php:466
+msgid "CookieYes non è installato o non è attivo."
+msgstr "CookieYes is not installed or not active."
+
+#: inc/cookieyes.php:341
+msgid "La tua privacy"
+msgstr "Your privacy"
+
+#: inc/cookieyes.php:342
+msgid "Usiamo cookie tecnici, necessari al funzionamento del sito. Con il tuo consenso usiamo anche strumenti di analisi (Google Analytics, Microsoft Clarity e Google Tag Manager) per capire come viene usato il sito e migliorarlo. Puoi accettare, rifiutare o scegliere cosa consentire. Maggiori informazioni nella <a href=\"%1$s\">cookie policy</a> e nella <a href=\"%2$s\">privacy policy</a>."
+msgstr "We use technical cookies that the site needs to work. With your consent we also use analytics tools (Google Analytics, Microsoft Clarity and Google Tag Manager) to understand how the site is used and improve it. You can accept, reject or choose what to allow. More information in the <a href=\"%1$s\">cookie policy</a> and the <a href=\"%2$s\">privacy policy</a>."
+
+#: inc/cookieyes.php:343
+msgid "Personalizza"
+msgstr "Customize"
+
+#: inc/cookieyes.php:344
+msgid "Preferenze sui cookie"
+msgstr "Cookie preferences"
+
+#: inc/cookieyes.php:345
+msgid "Usiamo i cookie per far funzionare il sito e, solo se lo consenti, per misurarne l’utilizzo. Qui scegli quali categorie attivare: i cookie necessari sono sempre attivi perché il sito non funzionerebbe senza. Trovi il dettaglio di ogni cookie nella <a href=\"%s\">cookie policy</a>. Puoi cambiare idea in qualsiasi momento con l’icona dei cookie in basso a sinistra."
+msgstr "We use cookies to make the site work and, only if you allow it, to measure how it is used. Here you choose which categories to turn on: necessary cookies are always on because the site would not work without them. You can find the details of each cookie in the <a href=\"%s\">cookie policy</a>. You can change your mind at any time with the cookie icon at the bottom left."
+
+#: inc/cookieyes.php:360
+msgid "I cookie necessari sono indispensabili per il funzionamento del sito e per ricordare le tue scelte sui cookie. Non possono essere disattivati."
+msgstr "Necessary cookies are essential for the site to work and to remember your cookie choices. They cannot be turned off."
+
+#: inc/cookieyes.php:360
+msgid "Necessari"
+msgstr "Necessary"
+
+#: inc/cookieyes.php:361
+msgid "Analitici"
+msgstr "Analytics"
+
+#: inc/cookieyes.php:361
+msgid "I cookie analitici ci aiutano a capire come viene usato il sito (pagine visitate, provenienza dei visitatori, mappe di calore e registrazioni anonime delle sessioni) per migliorarlo. Sono usati solo con il tuo consenso: Google Analytics, Microsoft Clarity e Google Tag Manager."
+msgstr "Analytics cookies help us understand how the site is used (pages visited, where visitors come from, heatmaps and anonymous session recordings) so we can improve it. They are used only with your consent: Google Analytics, Microsoft Clarity and Google Tag Manager."
+
+#: inc/cookieyes.php:362
+msgid "Funzionali"
+msgstr "Functional"
+
+#: inc/cookieyes.php:362
+msgid "I cookie funzionali ricordano le tue preferenze (per esempio la lingua). Questo sito non li utilizza."
+msgstr "Functional cookies remember your preferences (for example the language). This site does not use them."
+
+#: inc/cookieyes.php:363
+msgid "I cookie di prestazione servono a misurare la velocità del sito. Questo sito non li utilizza."
+msgstr "Performance cookies measure the site's speed. This site does not use them."
+
+#: inc/cookieyes.php:364
+msgid "I cookie pubblicitari servono a mostrare annunci mirati. Questo sito non li utilizza."
+msgstr "Advertising cookies are used to show targeted ads. This site does not use them."
+
+#: inc/cookieyes.php:364
+msgid "Pubblicitari"
+msgstr "Advertising"
+
+#: inc/cookieyes.php:391
+msgid "6 mesi"
+msgstr "6 months"
+
+#: inc/cookieyes.php:391
+msgid "Memorizza le tue preferenze sui cookie, così il banner non viene riproposto a ogni visita."
+msgstr "Stores your cookie preferences, so the banner is not shown again on every visit."
+
+#: inc/cookieyes.php:392
+#: inc/cookieyes.php:393
+msgid "2 anni"
+msgstr "2 years"
+
+#: inc/cookieyes.php:392
+msgid "Google Analytics: assegna un identificativo casuale al browser per raccogliere statistiche aggregate sull’uso del sito."
+msgstr "Google Analytics: assigns a random ID to the browser to collect aggregate statistics on site usage."
+
+#: inc/cookieyes.php:393
+msgid "Google Analytics 4: mantiene lo stato della sessione di navigazione."
+msgstr "Google Analytics 4: keeps the state of the browsing session."
+
+#: inc/cookieyes.php:394
+#: inc/cookieyes.php:396
+#: inc/cookieyes.php:399
+msgid "1 anno"
+msgstr "1 year"
+
+#: inc/cookieyes.php:394
+msgid "Microsoft Clarity: salva l’identificativo e le preferenze di Clarity per il browser."
+msgstr "Microsoft Clarity: stores the Clarity ID and preferences for the browser."
+
+#: inc/cookieyes.php:395
+msgid "1 giorno"
+msgstr "1 day"
+
+#: inc/cookieyes.php:395
+msgid "Microsoft Clarity: collega le pagine viste in una sessione in un’unica registrazione."
+msgstr "Microsoft Clarity: links the pages viewed in a session into a single recording."
+
+#: inc/cookieyes.php:396
+msgid "Microsoft Clarity: identifica la prima volta che Clarity ha visto il browser su un sito che lo usa."
+msgstr "Microsoft Clarity: identifies the first time Clarity saw the browser on a site that uses it."
+
+#: inc/cookieyes.php:397
+msgid "10 minuti"
+msgstr "10 minutes"
+
+#: inc/cookieyes.php:397
+msgid "Microsoft Clarity: indica se l’identificativo MUID è trasferito a ANID, usato per la pubblicità. Clarity non usa ANID, quindi il valore è sempre 0."
+msgstr "Microsoft Clarity: indicates whether the MUID is transferred to ANID, used for advertising. Clarity does not use ANID, so the value is always 0."
+
+#: inc/cookieyes.php:398
+msgid "7 giorni"
+msgstr "7 days"
+
+#: inc/cookieyes.php:398
+msgid "Microsoft Clarity: indica se il cookie MUID deve essere aggiornato."
+msgstr "Microsoft Clarity: indicates whether the MUID cookie must be refreshed."
+
+#: inc/cookieyes.php:399
+msgid "Microsoft: identifica in forma anonima i browser che visitano i siti Microsoft; usato per l’analisi e le registrazioni di Clarity."
+msgstr "Microsoft: anonymously identifies browsers visiting Microsoft sites; used for Clarity analytics and recordings."
+
+#: inc/cookieyes.php:400
+msgid "Microsoft Clarity: sincronizza il cookie MUID tra i domini Microsoft."
+msgstr "Microsoft Clarity: syncs the MUID cookie across Microsoft domains."
+
+#: inc/cookieyes.php:400
+msgid "sessione"
+msgstr "session"
+
+#: inc/cookieyes.php:466
+msgid "CookieYes adattato al sito: colori, categorie e cookie impostati."
+msgstr "CookieYes adapted to the site: colors, categories and cookies set."
+
+#: inc/custom-code.php:100
+msgid "Tag Manager, Analytics, pixel, con &lt;script&gt;."
+msgstr "Tag Manager, Analytics, pixels, with &lt;script&gt;."
+
+#: inc/custom-code.php:108
+msgid "Nell'head"
+msgstr "In the head"
+
+#: inc/custom-code.php:108
+msgid "Tag Manager (parte script), Analytics, pixel, Clarity."
+msgstr "Tag Manager (script part), Analytics, pixels, Clarity."
+
+#: inc/custom-code.php:109
+msgid "Inizio del body"
+msgstr "Start of the body"
+
+#: inc/custom-code.php:109
+msgid "Subito dopo &lt;body&gt;: la parte &lt;noscript&gt; di Tag Manager."
+msgstr "Right after &lt;body&gt;: the &lt;noscript&gt; part of Tag Manager."
+
+#: inc/custom-code.php:110
+msgid "Fine del body"
+msgstr "End of the body"
+
+#: inc/custom-code.php:110
+msgid "Prima di &lt;/body&gt;: chat, widget e script da caricare per ultimi."
+msgstr "Before &lt;/body&gt;: chats, widgets and scripts to load last."
+
+#: inc/custom-code.php:99
+msgid "Codici e script"
+msgstr "Codes and scripts"
+
+#: inc/customizer-extra.php:103
+msgid "Stile delle icone"
+msgstr "Icon style"
+
+#: inc/customizer-extra.php:105
+msgid "Con bordo"
+msgstr "With border"
+
+#: inc/customizer-extra.php:106
+msgid "Solo icona"
+msgstr "Icon only"
+
+#: inc/customizer-extra.php:107
+msgid "Semplice"
+msgstr "Plain"
+
+#: inc/customizer-extra.php:110
+msgid "Vale per social e icone dell'header."
+msgstr "Applies to the header's social links and icons."
+
+#: inc/customizer-extra.php:118
+msgid "Ordine: social e icone"
+msgstr "Order: social and icons"
+
+#: inc/customizer-extra.php:120
+msgid "Prima i social, poi le icone"
+msgstr "Social first, then icons"
+
+#: inc/customizer-extra.php:121
+msgid "Prima le icone, poi i social"
+msgstr "Icons first, then social"
+
+#: inc/customizer-extra.php:124
+msgid "Quale gruppo sta a sinistra."
+msgstr "Which group is on the left."
+
+#: inc/customizer-extra.php:132
+msgid "Divisore tra social e icone"
+msgstr "Divider between social and icons"
+
+#: inc/customizer-extra.php:139
+msgid "Icone nell'header"
+msgstr "Header icons"
+
+#: inc/customizer-extra.php:145
+msgid "Mostra la ricerca"
+msgstr "Show search"
+
+#: inc/customizer-extra.php:147
+msgid "Pagine, articoli e prodotti."
+msgstr "Pages, posts and products."
+
+#: inc/customizer-extra.php:156
+msgid "Mostra l'icona Account"
+msgstr "Show the Account icon"
+
+#: inc/customizer-extra.php:166
+msgid "Mostra l'icona Preferiti"
+msgstr "Show the Wishlist icon"
+
+#: inc/customizer-extra.php:168
+msgid "Pagina in Opzioni → Shop."
+msgstr "Page in Options → Shop."
+
+#: inc/customizer-extra.php:176
+msgid "Mostra l'icona Carrello"
+msgstr "Show the Cart icon"
+
+#: inc/customizer-extra.php:187
+msgid "Menu traduzioni"
+msgstr "Translations menu"
+
+#: inc/customizer-extra.php:193
+msgid "Mostra il selettore lingua"
+msgstr "Show the language switcher"
+
+#: inc/customizer-extra.php:203
+msgid "Aspetto del selettore lingua"
+msgstr "Language switcher style"
+
+#: inc/customizer-extra.php:205
+msgid "Pulsante con icona"
+msgstr "Button with icon"
+
+#: inc/customizer-extra.php:206
+#: inc/footer-builder.php:89
+#: inc/footer-builder.php:123
+msgid "Elenco"
+msgstr "List"
+
+#: inc/customizer-extra.php:207
+msgid "Menu a tendina"
+msgstr "Dropdown menu"
+
+#: inc/customizer-extra.php:218
+msgid "Posizione del selettore lingua"
+msgstr "Language switcher position"
+
+#: inc/customizer-extra.php:220
+msgid "Dopo il menu"
+msgstr "After the menu"
+
+#: inc/customizer-extra.php:221
+msgid "Dopo i social"
+msgstr "After social links"
+
+#: inc/customizer-extra.php:222
+msgid "Per ultimo"
+msgstr "Last"
+
+#: inc/customizer-extra.php:229
+msgid "Mostra le bandierine"
+msgstr "Show flags"
+
+#: inc/customizer-extra.php:230
+msgid "Mostra anche la lingua corrente"
+msgstr "Also show the current language"
+
+#: inc/customizer-extra.php:236
+msgid "Testo della lingua"
+msgstr "Language text"
+
+#: inc/customizer-extra.php:238
+msgid "Nome (es. English)"
+msgstr "Name (e.g. English)"
+
+#: inc/customizer-extra.php:239
+msgid "Sigla (es. EN)"
+msgstr "Code (e.g. EN)"
+
+#: inc/customizer-extra.php:256
+msgid "Logo allo scorrimento"
+msgstr "Logo on scroll"
+
+#: inc/customizer-extra.php:262
+msgid "Effetto"
+msgstr "Effect"
+
+#: inc/customizer-extra.php:264
+msgid "Resta uguale"
+msgstr "Stays the same"
+
+#: inc/customizer-extra.php:265
+msgid "Diventa più piccolo"
+msgstr "Gets smaller"
+
+#: inc/customizer-extra.php:266
+msgid "Diventa un'icona che carico io"
+msgstr "Becomes an icon I upload"
+
+#: inc/customizer-extra.php:286
+msgid "Icona del logo (scroll)"
+msgstr "Logo icon (scroll)"
+
+#: inc/customizer-extra.php:287
+msgid "Immagine quadrata, massimo 256×256."
+msgstr "Square image, maximum 256×256."
+
+#: inc/customizer-extra.php:295
+msgid "Bordi del sito"
+msgstr "Site corners"
+
+#: inc/customizer-extra.php:302
+msgid "Angoli"
+msgstr "Corners"
+
+#: inc/customizer-extra.php:304
+msgid "Nessuno (angoli vivi)"
+msgstr "None (sharp corners)"
+
+#: inc/customizer-extra.php:305
+msgid "Piccoli (sm)"
+msgstr "Small (sm)"
+
+#: inc/customizer-extra.php:306
+msgid "Medi (md)"
+msgstr "Medium (md)"
+
+#: inc/customizer-extra.php:307
+msgid "Grandi (lg)"
+msgstr "Large (lg)"
+
+#: inc/customizer-extra.php:308
+msgid "Molto grandi (xl)"
+msgstr "Very large (xl)"
+
+#: inc/customizer-extra.php:312
+msgid "Card, tab, immagini, riquadri. Anche i pulsanti senza un loro valore."
+msgstr "Cards, tabs, images, boxes. Also buttons without their own value."
+
+#: inc/customizer-extra.php:330
+msgid "Da 0 a 80."
+msgstr "From 0 to 80."
+
+#: inc/customizer-extra.php:344
+msgid "Mostra"
+msgstr "Show"
+
+#: inc/customizer-extra.php:346
+msgid "Tranne in home."
+msgstr "Except on the home page."
+
+#: inc/customizer-extra.php:356
+msgid "Stile"
+msgstr "Style"
+
+#: inc/customizer-extra.php:358
+msgid "Nel titolo della pagina (come Chi siamo, Servizi)"
+msgstr "In the page title (like About us, Services)"
+
+#: inc/customizer-extra.php:359
+msgid "Fascia con bordo sotto l'header"
+msgstr "Strip with border below the header"
+
+#: inc/customizer-extra.php:366
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: inc/customizer-extra.php:381
+#: inc/footer-builder.php:373
+msgid "Link"
+msgstr "Link"
+
+#: inc/customizer-extra.php:382
+msgid "Es. https://wa.me/393331234567. Vuoto = nessun pulsante."
+msgstr "E.g. https://wa.me/393331234567. Empty = no button."
+
+#: inc/customizer-extra.php:400
+msgid "Testo del pulsante"
+msgstr "Button text"
+
+#: inc/customizer-extra.php:401
+msgid "Vuoto = \"Scrivici su WhatsApp\"."
+msgstr "Empty = \"Message us on WhatsApp\"."
+
+#: inc/customizer-extra.php:411
+#: inc/footer-builder.php:379
+#: inc/footer-builder.php:746
+msgid "Shop"
+msgstr "Shop"
+
+#: inc/customizer-extra.php:418
+#: inc/shop-filters.php:447
+#: inc/modules/immobili/immobili-filters.php:544
+msgid "Filtri"
+msgstr "Filters"
+
+#: inc/customizer-extra.php:424
+msgid "Attiva i filtri nella pagina Shop"
+msgstr "Turn on filters on the Shop page"
+
+#: inc/customizer-extra.php:434
+msgid "Colonne dei prodotti"
+msgstr "Product columns"
+
+#: inc/customizer-extra.php:436
+#: inc/customizer-extra.php:684
+msgid "2 colonne"
+msgstr "2 columns"
+
+#: inc/customizer-extra.php:437
+#: inc/customizer-extra.php:685
+msgid "3 colonne"
+msgstr "3 columns"
+
+#: inc/customizer-extra.php:438
+#: inc/customizer-extra.php:686
+msgid "4 colonne"
+msgstr "4 columns"
+
+#: inc/customizer-extra.php:441
+msgid "Su desktop; su tablet e telefono si riducono da sole."
+msgstr "On desktop; on tablet and phone they reduce by themselves."
+
+#: inc/customizer-extra.php:445
+msgid "Avviso giallo sotto il footer. Da spegnere online."
+msgstr "Yellow notice below the footer. Turn it off when live."
+
+#: inc/customizer-extra.php:445
+msgid "Negozio in test"
+msgstr "Shop in test mode"
+
+#: inc/customizer-extra.php:460
+msgid "Testo dell'avviso"
+msgstr "Notice text"
+
+#: inc/customizer-extra.php:461
+msgid "Vuoto = testo standard."
+msgstr "Empty = standard text."
+
+#: inc/customizer-extra.php:466
+msgid "Es. \"12 prodotti\" sopra la griglia."
+msgstr "E.g. \"12 products\" above the grid."
+
+#: inc/customizer-extra.php:466
+msgid "Mostra il numero di prodotti"
+msgstr "Show the number of products"
+
+#: inc/customizer-extra.php:467
+msgid "Filtri anche nelle pagine delle categorie"
+msgstr "Filters on category pages too"
+
+#: inc/customizer-extra.php:468
+msgid "Filtro: ricerca con suggerimenti"
+msgstr "Filter: search with suggestions"
+
+#: inc/customizer-extra.php:469
+msgid "Filtro: categoria"
+msgstr "Filter: category"
+
+#: inc/customizer-extra.php:470
+msgid "Filtro: prezzo (da / a)"
+msgstr "Filter: price (from / to)"
+
+#: inc/customizer-extra.php:475
+msgid "Filtri: attributi (Colore, Materiale…)"
+msgstr "Filters: attributes (Color, Material…)"
+
+#: inc/customizer-extra.php:481
+msgid "Card prodotto"
+msgstr "Product card"
+
+#: inc/customizer-extra.php:483
+msgid "Cuore \"preferiti\" sulla card"
+msgstr "\"Wishlist\" heart on the card"
+
+#: inc/customizer-extra.php:484
+msgid "Pulsante \"Aggiungi al carrello\" all'hover"
+msgstr "\"Add to cart\" button on hover"
+
+#: inc/customizer-extra.php:485
+msgid "Seconda foto all'hover"
+msgstr "Second photo on hover"
+
+#: inc/customizer-extra.php:486
+#: inc/customizer-extra.php:759
+#: inc/customizer-extra.php:766
+msgid "Mostra le categorie"
+msgstr "Show categories"
+
+#: inc/customizer-extra.php:487
+msgid "Mostra la descrizione breve"
+msgstr "Show the short description"
+
+#: inc/customizer-extra.php:489
+msgid "Pagine e cassa"
+msgstr "Pages and checkout"
+
+#: inc/customizer-extra.php:504
+msgid "Pagina dei preferiti"
+msgstr "Wishlist page"
+
+#: inc/customizer-extra.php:505
+msgid "Pagina con [starter_preferiti]. Vuoto = /preferiti/."
+msgstr "Page with [starter_preferiti]. Empty = /preferiti/."
+
+#: inc/customizer-extra.php:514
+msgid "Cassa: campi per la fattura"
+msgstr "Checkout: invoice fields"
+
+#: inc/customizer-extra.php:516
+msgid "P. IVA, Codice fiscale, SDI e PEC (facoltativi)."
+msgstr "VAT number, Tax code, SDI and PEC (optional)."
+
+#: inc/customizer-extra.php:525
+#: inc/cookieyes.php:363
+msgid "Prestazioni"
+msgstr "Performance"
+
+#: inc/customizer-extra.php:528
+msgid "WebP e script non bloccanti sono automatici. Immagini già caricate: %s."
+msgstr "WebP and non-blocking scripts are automatic. Images already uploaded: %s."
+
+#: inc/customizer-extra.php:529
+msgid "Media → Ottimizza immagini"
+msgstr "Media → Optimize images"
+
+#: inc/customizer-extra.php:536
+msgid "Server"
+msgstr "Server"
+
+#: inc/customizer-extra.php:537
+msgid "Immagini e video"
+msgstr "Images and videos"
+
+#: inc/customizer-extra.php:538
+msgid "Icone del sito"
+msgstr "Site icons"
+
+#: inc/customizer-extra.php:539
+msgid "Font, CSS e script"
+msgstr "Fonts, CSS and scripts"
+
+#: inc/customizer-extra.php:541
+msgid "Compressione e cache (.htaccess)"
+msgstr "Compression and cache (.htaccess)"
+
+#: inc/customizer-extra.php:541
+msgid "Solo Apache o LiteSpeed."
+msgstr "Apache or LiteSpeed only."
+
+#: inc/customizer-extra.php:542
+msgid "Google Fonts serviti dal tuo sito"
+msgstr "Google Fonts served from your site"
+
+#: inc/customizer-extra.php:542
+msgid "Niente richieste a Google."
+msgstr "No requests to Google."
+
+#: inc/customizer-extra.php:543
+msgid "Precarica la foto di apertura (hero)"
+msgstr "Preload the opening photo (hero)"
+
+#: inc/customizer-extra.php:544
+msgid "Carica Contact Form 7 solo dove c'è un modulo"
+msgstr "Load Contact Form 7 only where there is a form"
+
+#: inc/customizer-extra.php:545
+msgid "Immagini AVIF (con ripiego WebP)"
+msgstr "AVIF images (with WebP fallback)"
+
+#: inc/customizer-extra.php:545
+msgid "Serve PHP con AVIF."
+msgstr "Requires PHP with AVIF."
+
+#: inc/customizer-extra.php:562
+msgid "Qualità AVIF (40–90)"
+msgstr "AVIF quality (40–90)"
+
+#: inc/customizer-extra.php:563
+msgid "Consigliato 60. Vale per le nuove immagini."
+msgstr "Recommended 60. Applies to new images."
+
+#: inc/customizer-extra.php:588
+msgid "Qualità WebP (40–95)"
+msgstr "WebP quality (40–95)"
+
+#: inc/customizer-extra.php:589
+msgid "Consigliato 80. Vale per le nuove immagini."
+msgstr "Recommended 80. Applies to new images."
+
+#: inc/customizer-extra.php:595
+msgid "Stesso nome dell'mp4 (film.webm)."
+msgstr "Same name as the mp4 (film.webm)."
+
+#: inc/customizer-extra.php:595
+msgid "Video WebM (con ripiego mp4)"
+msgstr "WebM videos (with mp4 fallback)"
+
+#: inc/customizer-extra.php:596
+msgid "Dall'icona del sito (512×512)."
+msgstr "From the site icon (512×512)."
+
+#: inc/customizer-extra.php:596
+msgid "Favicon .ico e icone per Google, Android e Apple"
+msgstr ".ico favicon and icons for Google, Android and Apple"
+
+#: inc/customizer-extra.php:597
+msgid "Se qualcosa si rompe, spegni."
+msgstr "If something breaks, turn it off."
+
+#: inc/customizer-extra.php:597
+msgid "Unisci CSS e JS in un solo file"
+msgstr "Combine CSS and JS into one file"
+
+#: inc/customizer-extra.php:598
+msgid "Comprimi il codice HTML"
+msgstr "Minify the HTML code"
+
+#: inc/customizer-extra.php:599
+msgid "Spegni se un vecchio plugin smette di funzionare."
+msgstr "Turn off if an old plugin stops working."
+
+#: inc/customizer-extra.php:599
+msgid "Togli jQuery Migrate"
+msgstr "Remove jQuery Migrate"
+
+#: inc/customizer-extra.php:615
+msgid "Struttura"
+msgstr "Structure"
+
+#: inc/customizer-extra.php:617
+msgid "Aside nell'elenco articoli"
+msgstr "Aside in the post list"
+
+#: inc/customizer-extra.php:617
+msgid "Ricerca, categorie, ultimi articoli, tag."
+msgstr "Search, categories, latest posts, tags."
+
+#: inc/customizer-extra.php:618
+msgid "Aside negli articoli"
+msgstr "Aside in posts"
+
+#: inc/customizer-extra.php:620
+msgid "Con il numero di articoli."
+msgstr "With the number of posts."
+
+#: inc/customizer-extra.php:620
+msgid "Filtri per categoria sopra l'elenco"
+msgstr "Category filters above the list"
+
+#: inc/customizer-extra.php:639
+msgid "Larghezza massima dell'articolo (px)"
+msgstr "Maximum post width (px)"
+
+#: inc/customizer-extra.php:640
+msgid "Vuoto o 0 = tutta la larghezza."
+msgstr "Empty or 0 = full width."
+
+#: inc/customizer-extra.php:651
+msgid "Aside fissa"
+msgstr "Sticky aside"
+
+#: inc/customizer-extra.php:681
+msgid "Colonne dell'elenco articoli"
+msgstr "Post list columns"
+
+#: inc/customizer-extra.php:683
+msgid "1 colonna"
+msgstr "1 column"
+
+#: inc/customizer-extra.php:710
+msgid "Articoli per pagina"
+msgstr "Posts per page"
+
+#: inc/customizer-extra.php:721
+msgid "Ultimo articolo in evidenza"
+msgstr "Latest post featured"
+
+#: inc/customizer-extra.php:728
+msgid "Automatico (tag/categoria \"In evidenza\", altrimenti l'ultimo)"
+msgstr "Automatic (tag/category \"In evidenza\", otherwise the latest)"
+
+#: inc/customizer-extra.php:747
+msgid "Articolo in evidenza scelto a mano"
+msgstr "Featured post picked by hand"
+
+#: inc/customizer-extra.php:748
+msgid "Tra gli ultimi 100."
+msgstr "Among the latest 100."
+
+#: inc/customizer-extra.php:754
+msgid "Card dell'elenco"
+msgstr "List cards"
+
+#: inc/customizer-extra.php:756
+#: inc/customizer-extra.php:764
+msgid "Mostra la data"
+msgstr "Show the date"
+
+#: inc/customizer-extra.php:757
+#: inc/customizer-extra.php:765
+msgid "Mostra l'autore"
+msgstr "Show the author"
+
+#: inc/customizer-extra.php:758
+msgid "Nome dell'autore cliccabile"
+msgstr "Clickable author name"
+
+#: inc/customizer-extra.php:760
+msgid "Mostra i tag"
+msgstr "Show tags"
+
+#: inc/customizer-extra.php:762
+msgid "Articolo"
+msgstr "Post"
+
+#: inc/customizer-extra.php:767
+#: inc/blog.php:537
+#: inc/blog.php:538
+msgid "Sommario"
+msgstr "Contents"
+
+#: inc/customizer-extra.php:768
+msgid "Mostra i tag (a fine articolo)"
+msgstr "Show tags (at the end of the post)"
+
+#: inc/customizer-extra.php:769
+msgid "Da Utenti → Profilo."
+msgstr "From Users → Profile."
+
+#: inc/customizer-extra.php:769
+msgid "Riquadro autore a fine articolo"
+msgstr "Author box at the end of the post"
+
+#: inc/customizer-extra.php:770
+msgid "Articoli correlati"
+msgstr "Related posts"
+
+#: inc/customizer-extra.php:771
+msgid "Pulsanti \"Condividi\""
+msgstr "\"Share\" buttons"
+
+#: inc/customizer-extra.php:90
+msgid "Header a tutta larghezza"
+msgstr "Full-width header"
+
+#: inc/customizer-extra.php:92
+msgid "Fino a 1920px."
+msgstr "Up to 1920px."
+
+#: inc/customizer-extra.php:97
+msgid "Social e icone"
+msgstr "Social and icons"
+
+#: inc/demo-content.php:200
+msgid "Privacy Policy"
+msgstr "Privacy Policy"
+
+#: inc/demo-content.php:201
+msgid "Cookie Policy"
+msgstr "Cookie Policy"
+
+#: inc/demo-content.php:214
+msgid "pagine di base"
+msgstr "basic pages"
+
+#: inc/demo-content.php:219
+msgid "pagine standard e modulo newsletter"
+msgstr "standard pages and newsletter form"
+
+#: inc/demo-content.php:224
+msgid "%d articoli"
+msgstr "%d items"
+
+#: inc/demo-content.php:230
+msgid "%1$s: %2$d elementi"
+msgstr "%1$s: %2$d items"
+
+#: inc/demo-content.php:243
+msgid "%d prodotti"
+msgstr "%d products"
+
+#: inc/demo-content.php:248
+msgid "menu Header con sottomenu"
+msgstr "Header menu with submenus"
+
+#: inc/demo-content.php:251
+msgid "Creati: %s."
+msgstr "Created: %s."
+
+#: inc/demo-content.php:264
+msgid "da completare: %s"
+msgstr "to complete: %s"
+
+#: inc/demo-content.php:27
+#: inc/demo-content.php:28
+#: inc/demo-content.php:42
+msgid "Contenuti di prova"
+msgstr "Sample content"
+
+#: inc/demo-content.php:275
+msgid "ragione sociale"
+msgstr "company name"
+
+#: inc/demo-content.php:277
+msgid "sede legale"
+msgstr "registered office"
+
+#: inc/demo-content.php:278
+msgid "partita IVA"
+msgstr "VAT number"
+
+#: inc/demo-content.php:280
+msgid "o telefonare al %s"
+msgstr "or call %s"
+
+#: inc/demo-content.php:285
+msgid "Hyperknot Software Kft. (Ungheria), che fornisce le mappe degli immobili con il servizio OpenFreeMap: quando una mappa compare sullo schermo, il browser scarica le immagini dai suoi server e trasmette l’indirizzo IP. Il servizio non usa cookie (%s);"
+msgstr "Hyperknot Software Kft. (Hungary), which provides the property maps through the OpenFreeMap service: when a map appears on screen, the browser downloads the images from its servers and sends the IP address. The service does not use cookies (%s);"
+
+#: inc/demo-content.php:285
+msgid "informativa"
+msgstr "privacy notice"
+
+#: inc/demo-content.php:369
+msgid "Come scegliere il prodotto giusto: una guida in 5 passi"
+msgstr "How to choose the right product: a 5-step guide"
+
+#: inc/demo-content.php:369
+#: inc/demo-content.php:372
+msgid "consigli"
+msgstr "tips"
+
+#: inc/demo-content.php:369
+#: inc/demo-content.php:374
+msgid "guida"
+msgstr "guide"
+
+#: inc/demo-content.php:370
+msgid "Le novità della stagione: cosa è arrivato in negozio"
+msgstr "This season's new arrivals: what's in the shop"
+
+#: inc/demo-content.php:370
+msgid "novità"
+msgstr "news"
+
+#: inc/demo-content.php:370
+#: inc/demo-content.php:375
+msgid "stagione"
+msgstr "season"
+
+#: inc/demo-content.php:371
+msgid "Dietro le quinte: come lavoriamo ogni giorno"
+msgstr "Behind the scenes: how we work every day"
+
+#: inc/demo-content.php:371
+msgid "azienda"
+msgstr "company"
+
+#: inc/demo-content.php:372
+msgid "Cura e manutenzione: i consigli per far durare di più i tuoi acquisti"
+msgstr "Care and maintenance: tips to make your purchases last longer"
+
+#: inc/demo-content.php:372
+msgid "cura"
+msgstr "care"
+
+#: inc/demo-content.php:373
+msgid "Evento in negozio: ti aspettiamo sabato"
+msgstr "In-store event: see you on Saturday"
+
+#: inc/demo-content.php:373
+msgid "evento"
+msgstr "event"
+
+#: inc/demo-content.php:374
+msgid "Domande frequenti su spedizioni e resi"
+msgstr "Frequently asked questions on shipping and returns"
+
+#: inc/demo-content.php:374
+msgid "spedizioni"
+msgstr "shipping"
+
+#: inc/demo-content.php:375
+msgid "Idee regalo per ogni occasione"
+msgstr "Gift ideas for every occasion"
+
+#: inc/demo-content.php:375
+msgid "regali"
+msgstr "gifts"
+
+#: inc/demo-content.php:379
+msgid "Guide"
+msgstr "Guides"
+
+#: inc/demo-content.php:380
+msgid "Novità"
+msgstr "News"
+
+#: inc/demo-content.php:381
+msgid "Eventi"
+msgstr "Events"
+
+#: inc/demo-content.php:384
+msgid "Questo è un articolo di prova: serve a verificare la griglia del blog, le categorie, i tag, la ricerca e l'impaginazione dell'articolo. Sostituiscilo con contenuti veri."
+msgstr "This is a sample post: it is used to check the blog grid, categories, tags, search and the post layout. Replace it with real content."
+
+#: inc/demo-content.php:385
+msgid "Un sottotitolo di esempio"
+msgstr "A sample subheading"
+
+#: inc/demo-content.php:387
+msgid "Primo punto dell'elenco"
+msgstr "First item of the list"
+
+#: inc/demo-content.php:387
+msgid "Secondo punto dell'elenco"
+msgstr "Second item of the list"
+
+#: inc/demo-content.php:387
+msgid "Terzo punto dell'elenco"
+msgstr "Third item of the list"
+
+#: inc/demo-content.php:388
+msgid "Un altro paragrafo"
+msgstr "Another paragraph"
+
+#: inc/demo-content.php:397
+msgid "Biografia di prova dell'autore: due righe che raccontano chi scrive e di cosa si occupa. Si modifica da Utenti → Profilo."
+msgstr "Sample author bio: two lines about who writes and what they do. Edit it from Users → Profile."
+
+#: inc/demo-content.php:418
+msgid "Un breve riassunto di prova dell'articolo, utile per vedere come si comporta la card nell'elenco."
+msgstr "A short sample excerpt of the post, useful to see how the card looks in the list."
+
+#: inc/demo-content.php:429
+msgid "Articolo %d"
+msgstr "Post %d"
+
+#: inc/demo-content.php:46
+msgid "Crea le pagine standard (Home, Chi siamo, Servizi, Contatti), Privacy e Cookie, un menu, il modulo newsletter del footer, 7 articoli e — con WooCommerce — 12 prodotti finti. Si può rilanciare senza duplicare."
+msgstr "Creates the standard pages (Home, About us, Services, Contacts), Privacy and Cookies, a menu, the footer newsletter form, 7 posts and — with WooCommerce — 12 sample products. It can be run again without duplicating."
+
+#: inc/demo-content.php:483
+msgid "Casa"
+msgstr "Home"
+
+#: inc/demo-content.php:484
+msgid "Illuminazione"
+msgstr "Lighting"
+
+#: inc/demo-content.php:485
+msgid "Tessili"
+msgstr "Textiles"
+
+#: inc/demo-content.php:486
+msgid "Accessori"
+msgstr "Accessories"
+
+#: inc/demo-content.php:487
+#: inc/modules/immobili/immobili-taxonomies.php
+msgid "Ufficio"
+msgstr "Office"
+
+#: inc/demo-content.php:491
+msgid "Bianco"
+msgstr "White"
+
+#: inc/demo-content.php:491
+msgid "Blu"
+msgstr "Blue"
+
+#: inc/demo-content.php:491
+msgid "Nero"
+msgstr "Black"
+
+#: inc/demo-content.php:491
+msgid "Terracotta"
+msgstr "Terracotta"
+
+#: inc/demo-content.php:491
+msgid "Verde"
+msgstr "Green"
+
+#: inc/demo-content.php:492
+msgid "Ceramica"
+msgstr "Ceramic"
+
+#: inc/demo-content.php:492
+msgid "Cotone"
+msgstr "Cotton"
+
+#: inc/demo-content.php:492
+msgid "Cuoio"
+msgstr "Leather"
+
+#: inc/demo-content.php:492
+msgid "Lana"
+msgstr "Wool"
+
+#: inc/demo-content.php:492
+msgid "Materiale"
+msgstr "Material"
+
+#: inc/demo-content.php:492
+msgid "Vetro"
+msgstr "Glass"
+
+#: inc/demo-content.php:50
+msgid "Crea i contenuti di prova"
+msgstr "Create the sample content"
+
+#: inc/demo-content.php:523
+msgid "Lampada da tavolo"
+msgstr "Table lamp"
+
+#: inc/demo-content.php:524
+msgid "Tazza in ceramica"
+msgstr "Ceramic mug"
+
+#: inc/demo-content.php:525
+msgid "Borsa in tela"
+msgstr "Canvas bag"
+
+#: inc/demo-content.php:526
+msgid "Cuscino in lino"
+msgstr "Linen cushion"
+
+#: inc/demo-content.php:527
+msgid "Candela profumata"
+msgstr "Scented candle"
+
+#: inc/demo-content.php:528
+msgid "Quaderno rilegato"
+msgstr "Bound notebook"
+
+#: inc/demo-content.php:529
+msgid "Plaid in lana"
+msgstr "Wool throw"
+
+#: inc/demo-content.php:530
+msgid "Vaso in vetro"
+msgstr "Glass vase"
+
+#: inc/demo-content.php:531
+msgid "Portachiavi in cuoio"
+msgstr "Leather keyring"
+
+#: inc/demo-content.php:532
+msgid "Orologio da parete"
+msgstr "Wall clock"
+
+#: inc/demo-content.php:533
+msgid "Set di piatti"
+msgstr "Plate set"
+
+#: inc/demo-content.php:534
+msgid "Tappeto in cotone"
+msgstr "Cotton rug"
+
+#: inc/demo-content.php:55
+msgid "Imposta CookieYes in italiano"
+msgstr "Set up CookieYes"
+
+#: inc/demo-content.php:550
+msgid "Breve descrizione di prova del prodotto: due righe per vedere come si comporta la card."
+msgstr "Short sample product description: two lines to see how the card looks."
+
+#: inc/demo-content.php:551
+msgid "Descrizione estesa di prova."
+msgstr "Sample long description."
+
+#: inc/demo-content.php:60
+msgid "Adatta CookieYes al sito"
+msgstr "Adapt CookieYes to the site"
+
+#: inc/demo-content.php:606
+msgid "Header di prova"
+msgstr "Sample header"
+
+#: inc/demo-content.php:62
+msgid "Eliminare prodotti, articoli, menu e immagini di prova?"
+msgstr "Delete the sample products, posts, menus and images?"
+
+#: inc/demo-content.php:649
+msgid "Tutti i prodotti"
+msgstr "All products"
+
+#: inc/demo-content.php:65
+msgid "Elimina i contenuti di prova"
+msgstr "Delete the sample content"
+
+#: inc/demo-content.php:97
+msgid "Eliminati %d elementi di prova."
+msgstr "Deleted %d sample items."
+
+#: inc/duplicate.php:122
+msgid "Non puoi clonare questo contenuto."
+msgstr "You cannot duplicate this content."
+
+#: inc/duplicate.php:127
+msgid "Non sono riuscito a clonare il contenuto."
+msgstr "The content could not be duplicated."
+
+#: inc/duplicate.php:156
+msgid "Contenuto clonato come bozza. <a href=\"%s\">Modifica la copia</a>"
+msgstr "Content duplicated as a draft. <a href=\"%s\">Edit the copy</a>"
+
+#: inc/folder-fix.php:110
+msgid "Cartella corretta: ora puoi installare il tema figlio."
+msgstr "Folder fixed: you can now install the child theme."
+
+#: inc/folder-fix.php:32
+msgid "La cartella del tema ha già il nome giusto."
+msgstr "The theme folder already has the right name."
+
+#: inc/folder-fix.php:42
+msgid "Esiste già una cartella \"%s\": toglila (o rinominala) e riprova."
+msgstr "A \"%s\" folder already exists: remove (or rename) it and try again."
+
+#: inc/folder-fix.php:46
+msgid "WordPress non può rinominare la cartella dei temi: rinominala a mano in \"starter-theme\" (File Manager o FTP)."
+msgstr "WordPress cannot rename the themes folder: rename it by hand to \"starter-theme\" (File Manager or FTP)."
+
+#: inc/folder-fix.php:57
+msgid "Non sono riuscito a rinominare la cartella: rinominala a mano in \"starter-theme\" (File Manager o FTP)."
+msgstr "The folder could not be renamed: rename it by hand to \"starter-theme\" (File Manager or FTP)."
+
+#: inc/folder-fix.php:77
+msgid "Orub Starter Theme: la cartella del tema ha un nome sbagliato."
+msgstr "Orub Starter Theme: the theme folder has the wrong name."
+
+#: inc/folder-fix.php:79
+msgid "Si chiama \"%1$s\" ma deve chiamarsi \"%2$s\": senza, il tema figlio non trova il padre. Il tema resta attivo e le opzioni salvate si mantengono."
+msgstr "It is called \"%1$s\" but must be called \"%2$s\": otherwise the child theme cannot find its parent. The theme stays active and the saved options are kept."
+
+#: inc/folder-fix.php:80
+msgid "Correggi il nome"
+msgstr "Fix the name"
+
+#: inc/folder-fix.php:89
+#: inc/cookieyes.php:177
+#: inc/cookieyes.php:458
+msgid "Non hai i permessi per farlo."
+msgstr "You are not allowed to do this."
+
+#: inc/footer-builder.php:102
+msgid "Elenco di link"
+msgstr "Link list"
+
+#: inc/footer-builder.php:110
+msgid "Link, uno per riga: Testo | indirizzo"
+msgstr "Links, one per line: Text | address"
+
+#: inc/footer-builder.php:133
+msgid "Voci (vuoto = quelle di Opzioni → Footer → Contatti)"
+msgstr "Items (empty = those in Options → Footer → Contacts)"
+
+#: inc/footer-builder.php:134
+msgid "Una voce per riga"
+msgstr "One item per line"
+
+#: inc/footer-builder.php:146
+msgid "Icone nel cerchio"
+msgstr "Icons in a circle"
+
+#: inc/footer-builder.php:147
+msgid "Icone come nell'header"
+msgstr "Icons like in the header"
+
+#: inc/footer-builder.php:148
+msgid "Icone con \"Seguici su…\""
+msgstr "Icons with \"Follow us on…\""
+
+#: inc/footer-builder.php:149
+msgid "Solo nomi"
+msgstr "Names only"
+
+#: inc/footer-builder.php:159
+msgid "Form o shortcode"
+msgstr "Form or shortcode"
+
+#: inc/footer-builder.php:167
+msgid "Sottotitolo"
+msgstr "Subtitle"
+
+#: inc/footer-builder.php:171
+msgid "Contenuto"
+msgstr "Content"
+
+#: inc/footer-builder.php:177
+#: inc/footer-builder.php:181
+#: inc/modules/immobili/immobili-cpt.php:47
+msgid "Immagine"
+msgstr "Image"
+
+#: inc/footer-builder.php:189
+msgid "Larghezza massima (px)"
+msgstr "Maximum width (px)"
+
+#: inc/footer-builder.php:194
+msgid "Sedi"
+msgstr "Locations"
+
+#: inc/footer-builder.php:198
+msgid "Sedi separate da una riga vuota (prima riga = titolo)"
+msgstr "Locations separated by an empty line (first line = title)"
+
+#: inc/footer-builder.php:204
+msgid "Copyright"
+msgstr "Copyright"
+
+#: inc/footer-builder.php:208
+#: inc/footer-builder.php:720
+msgid "Link legali"
+msgstr "Legal links"
+
+#: inc/footer-builder.php:221
+msgid "Colonna 1 (alto)"
+msgstr "Column 1 (top)"
+
+#: inc/footer-builder.php:222
+msgid "Colonna 2 (alto)"
+msgstr "Column 2 (top)"
+
+#: inc/footer-builder.php:223
+msgid "Colonna 3 (alto)"
+msgstr "Column 3 (top)"
+
+#: inc/footer-builder.php:224
+#: inc/footer-builder.php:265
+msgid "Sotto a sinistra"
+msgstr "Bottom left"
+
+#: inc/footer-builder.php:225
+msgid "Sotto a destra (larga)"
+msgstr "Bottom right (wide)"
+
+#: inc/footer-builder.php:226
+msgid "Logo a tutta larghezza"
+msgstr "Full-width logo"
+
+#: inc/footer-builder.php:227
+#: inc/footer-builder.php:236
+#: inc/footer-builder.php:243
+msgid "Riga finale: sinistra"
+msgstr "Bottom line: left"
+
+#: inc/footer-builder.php:228
+#: inc/footer-builder.php:237
+#: inc/footer-builder.php:244
+msgid "Riga finale: destra"
+msgstr "Bottom line: right"
+
+#: inc/footer-builder.php:231
+#: inc/footer-builder.php:247
+#: inc/footer-builder.php:257
+msgid "In alto: sinistra"
+msgstr "Top: left"
+
+#: inc/footer-builder.php:232
+#: inc/footer-builder.php:248
+#: inc/footer-builder.php:258
+msgid "In alto: destra"
+msgstr "Top: right"
+
+#: inc/footer-builder.php:233
+#: inc/footer-builder.php:249
+msgid "Colonna 1"
+msgstr "Column 1"
+
+#: inc/footer-builder.php:234
+#: inc/footer-builder.php:250
+msgid "Colonna 2"
+msgstr "Column 2"
+
+#: inc/footer-builder.php:235
+msgid "Colonna 3 (larga)"
+msgstr "Column 3 (wide)"
+
+#: inc/footer-builder.php:241
+msgid "Centro"
+msgstr "Center"
+
+#: inc/footer-builder.php:242
+msgid "Destra"
+msgstr "Right"
+
+#: inc/footer-builder.php:251
+msgid "Colonna 3"
+msgstr "Column 3"
+
+#: inc/footer-builder.php:252
+msgid "Colonna 4 (larga)"
+msgstr "Column 4 (wide)"
+
+#: inc/footer-builder.php:259
+msgid "Sotto la linea: sinistra"
+msgstr "Below the line: left"
+
+#: inc/footer-builder.php:260
+msgid "Sotto la linea: destra"
+msgstr "Below the line: right"
+
+#: inc/footer-builder.php:263
+msgid "In alto: riga e nome grande"
+msgstr "Top: line and large name"
+
+#: inc/footer-builder.php:264
+msgid "Frase grande"
+msgstr "Large sentence"
+
+#: inc/footer-builder.php:266
+msgid "Sotto a destra"
+msgstr "Bottom right"
+
+#: inc/footer-builder.php:300
+msgid "Un tema WordPress classico e leggero, pensato come base pronta da personalizzare: header e footer configurabili dal Customizer, Gutenberg-first fin dall'inizio."
+msgstr "A light, classic WordPress theme, designed as a ready base to customize: header and footer configurable from the Customizer, Gutenberg-first from the start."
+
+#: inc/footer-builder.php:32
+#: inc/footer-builder.php:67
+#: inc/footer-builder.php:86
+msgid "Aspetto"
+msgstr "Appearance"
+
+#: inc/footer-builder.php:324
+msgid "Tema base di lavoro"
+msgstr "Base working theme"
+
+#: inc/footer-builder.php:35
+msgid "Colonna: titolo piccolo e testo"
+msgstr "Column: small title and text"
+
+#: inc/footer-builder.php:36
+msgid "Presentazione: titolo e testo tenue"
+msgstr "Introduction: title and muted text"
+
+#: inc/footer-builder.php:37
+#: inc/footer-builder.php:124
+msgid "Testo grande"
+msgstr "Large text"
+
+#: inc/footer-builder.php:377
+msgid "Riferimenti"
+msgstr "References"
+
+#: inc/footer-builder.php:38
+msgid "Frase enorme in maiuscolo"
+msgstr "Huge sentence in capitals"
+
+#: inc/footer-builder.php:39
+msgid "Riga piccola in maiuscolo"
+msgstr "Small line in capitals"
+
+#: inc/footer-builder.php:58
+msgid "Altezza (px)"
+msgstr "Height (px)"
+
+#: inc/footer-builder.php:614
+msgid "Seguici su %s"
+msgstr "Follow us on %s"
+
+#: inc/footer-builder.php:63
+msgid "Logo o nome gigante"
+msgstr "Giant logo or name"
+
+#: inc/footer-builder.php:70
+msgid "Logo chiaro a tutta larghezza (o nome)"
+msgstr "Full-width light logo (or name)"
+
+#: inc/footer-builder.php:71
+msgid "Nome con linea sotto"
+msgstr "Name with a line below"
+
+#: inc/footer-builder.php:768
+#: inc/footer-builder.php:775
+#: inc/footer-builder.php:780
+msgid "Menu del footer"
+msgstr "Footer menu"
+
+#: inc/footer-builder.php:77
+#: inc/footer-builder.php:81
+#: header.php:288
+msgid "Menu"
+msgstr "Menu"
+
+#: inc/footer-builder.php:90
+msgid "Voci grandi in grassetto"
+msgstr "Large bold items"
+
+#: inc/footer-builder.php:900
+msgid "Menu principale (header)"
+msgstr "Main menu (header)"
+
+#: inc/footer-builder.php:901
+msgid "Posizione \"Footer: colonna Link\""
+msgstr "\"Footer: Links column\" location"
+
+#: inc/footer-builder.php:902
+msgid "Posizione \"Footer: colonna Riferimenti\""
+msgstr "\"Footer: Contacts column\" location"
+
+#: inc/footer-builder.php:91
+msgid "Su una riga"
+msgstr "On one line"
+
+#: inc/footer-builder.php:910
+msgid "Pagine dello shop"
+msgstr "Shop pages"
+
+#: inc/footer-builder.php:946
+msgid "Contenuto del footer"
+msgstr "Footer content"
+
+#: inc/footer-builder.php:980
+msgid "+ Aggiungi un componente…"
+msgstr "+ Add a component…"
+
+#: inc/footer-builder.php:981
+msgid "Zona vuota"
+msgstr "Empty area"
+
+#: inc/footer-builder.php:982
+#: inc/meta.php:424
+msgid "Togli"
+msgstr "Remove"
+
+#: inc/footer-builder.php:983
+msgid "Su"
+msgstr "Up"
+
+#: inc/footer-builder.php:984
+msgid "Giù"
+msgstr "Down"
+
+#: inc/footer-builder.php:985
+msgid "Componente"
+msgstr "Component"
+
+#: inc/footer-builder.php:986
+msgid "Ripristina il footer predefinito di questo stile"
+msgstr "Restore this style's default footer"
+
+#: inc/footer-builder.php:987
+msgid "Scegli immagine"
+msgstr "Choose image"
+
+#: inc/footer-builder.php:988
+msgid "Cambia"
+msgstr "Change"
+
+#: inc/footer-builder.php:989
+msgid "Nessun contenuto da impostare"
+msgstr "No content to set"
+
+#: inc/footer-builder.php:990
+msgid "Questo stile ha un footer proprio, senza zone da comporre."
+msgstr "This style has its own footer, with no areas to compose."
+
+#: inc/footer-builder.php:991
+msgid "Tornare al contenuto predefinito di questo stile? Le zone che hai modificato vengono azzerate."
+msgstr "Go back to this style's default content? The areas you changed will be reset."
+
+#: inc/header.php:237
+#: inc/header.php:303
+msgid "Cambia lingua"
+msgstr "Change language"
+
+#: inc/header.php:240
+msgid "Lingua"
+msgstr "Language"
+
+#: inc/icons.php:317
+msgid "SVG non valido."
+msgstr "Invalid SVG."
+
+#: inc/media-optimizer.php:339
+msgid "Permessi insufficienti."
+msgstr "Insufficient permissions."
+
+#: inc/media-optimizer.php:363
+#: inc/media-optimizer.php:364
+#: inc/media-optimizer.php:378
+msgid "Ottimizza immagini"
+msgstr "Optimize images"
+
+#: inc/media-optimizer.php:382
+msgid "No (restano i WebP)"
+msgstr "No (WebP files stay)"
+
+#: inc/media-optimizer.php:382
+msgid "Server in grado di creare AVIF"
+msgstr "Server able to create AVIF"
+
+#: inc/media-optimizer.php:383
+msgid "Immagini ottimizzabili (esclusi SVG, favicon, logo email)"
+msgstr "Optimizable images (excluding SVG, favicon, email logo)"
+
+#: inc/media-optimizer.php:384
+msgid "Con versione AVIF già elaborata"
+msgstr "With an AVIF version already processed"
+
+#: inc/media-optimizer.php:385
+msgid "JPG/PNG ancora da convertire in WebP"
+msgstr "JPG/PNG still to convert to WebP"
+
+#: inc/media-optimizer.php:386
+msgid "Video mp4/webm con il file gemello"
+msgstr "mp4/webm videos with the twin file"
+
+#: inc/media-optimizer.php:390
+msgid "1. Crea gli AVIF"
+msgstr "1. Create the AVIF files"
+
+#: inc/media-optimizer.php:392
+msgid "Crea gli AVIF mancanti"
+msgstr "Create the missing AVIF files"
+
+#: inc/media-optimizer.php:393
+msgid "Rifai anche quelli già creati (dopo aver cambiato la qualità)"
+msgstr "Also redo the ones already created (after changing the quality)"
+
+#: inc/media-optimizer.php:396
+msgid "2. Converti i JPG e PNG rimasti in WebP"
+msgstr "2. Convert the remaining JPG and PNG files to WebP"
+
+#: inc/media-optimizer.php:398
+msgid "Ho fatto un backup di database e cartella uploads"
+msgstr "I have backed up the database and the uploads folder"
+
+#: inc/media-optimizer.php:400
+msgid "Converti in WebP"
+msgstr "Convert to WebP"
+
+#: inc/media-optimizer.php:421
+msgid "Lavoro in corso… non chiudere la pagina."
+msgstr "Working… do not close the page."
+
+#: inc/media-optimizer.php:439
+msgid ". Ricarica la pagina per i nuovi conteggi."
+msgstr ". Reload the page for the new counts."
+
+#: inc/media-optimizer.php:439
+msgid "Fatto: "
+msgstr "Done: "
+
+#: inc/media-optimizer.php:443
+msgid ". Puoi rilanciare: riparte da dove era arrivato."
+msgstr ". You can run it again: it resumes from where it stopped."
+
+#: inc/media-optimizer.php:443
+msgid "Interrotto: "
+msgstr "Stopped: "
+
+#: inc/menu.php:91
+#: inc/modules/immobili/immobili-taxonomies.php
+msgid "Negozio"
+msgstr "Shop"
+
+#: inc/menu.php:97
+msgid "Carrello"
+msgstr "Cart"
+
+#: inc/menu.php:98
+#: header.php:137
+#: header.php:229
+msgid "Il mio account"
+msgstr "My account"
+
+#: inc/meta.php:423
+msgid "Scegli la foto"
+msgstr "Choose the photo"
+
+#: inc/modules.php
+msgid "Annunci con filtri, scheda e mappa. Crea la pagina Immobili."
+msgstr "Listings with filters, detail page and map. Creates the Real estate page."
+
+#: inc/modules.php
+msgid "Progetti con categorie e scheda. Crea la pagina Portfolio."
+msgstr "Projects with categories and a detail page. Creates the Portfolio page."
+
+#: inc/modules.php:265
+msgid "Moduli (CPT)"
+msgstr "Modules (CPT)"
+
+#: inc/modules.php:266
+msgid "Pubblica e ricarica. Spento non si carica, i contenuti restano."
+msgstr "Publish and reload. When off it is not loaded; the content stays."
+
+#: inc/modules/immobili/immobili-cpt.php:14
+#: inc/modules/immobili/immobili.php:186
+#: inc/modules/immobili/immobili.php:286
+msgid "Immobili"
+msgstr "Real estate"
+
+#: inc/modules/immobili/immobili-cpt.php:16
+msgid "Aggiungi immobile"
+msgstr "Add property"
+
+#: inc/modules/immobili/immobili-cpt.php:17
+msgid "Aggiungi nuovo immobile"
+msgstr "Add new property"
+
+#: inc/modules/immobili/immobili-cpt.php:18
+msgid "Modifica immobile"
+msgstr "Edit property"
+
+#: inc/modules/immobili/immobili-cpt.php:19
+msgid "Nuovo immobile"
+msgstr "New property"
+
+#: inc/modules/immobili/immobili-cpt.php:20
+msgid "Vedi immobile"
+msgstr "View property"
+
+#: inc/modules/immobili/immobili-cpt.php:21
+msgid "Tutti gli immobili"
+msgstr "All properties"
+
+#: inc/modules/immobili/immobili-cpt.php:23
+msgid "Nessun immobile trovato"
+msgstr "No properties found"
+
+#: inc/modules/immobili/immobili-cpt.php:24
+msgid "Nessun immobile nel cestino"
+msgstr "No properties in the trash"
+
+#: inc/modules/immobili/immobili-cpt.php:25
+msgid "Immagine per card e hero"
+msgstr "Image for card and hero"
+
+#: inc/modules/immobili/immobili-cpt.php:26
+msgid "Imposta immagine"
+msgstr "Set image"
+
+#: inc/modules/immobili/immobili-cpt.php:52
+msgid "Ordine"
+msgstr "Order"
+
+#: inc/modules/immobili/immobili-cpt.php:53
+#: inc/modules/immobili/immobili-taxonomies.php:37
+msgid "Evidenza"
+msgstr "Highlight"
+
+#: inc/modules/immobili/immobili-cpt.php:98
+msgid "Tutte le evidenze"
+msgstr "All highlights"
+
+#: inc/modules/immobili/immobili-filters.php:18
+msgid "Zona, via, caratteristica…"
+msgstr "Area, street, feature…"
+
+#: inc/modules/immobili/immobili-filters.php:22
+#: inc/modules/immobili/immobili-helpers.php:393
+#: inc/modules/immobili/immobili-taxonomies.php:12
+msgid "Tipologia"
+msgstr "Type"
+
+#: inc/modules/immobili/immobili-filters.php:28
+#: inc/modules/immobili/immobili-helpers.php:394
+#: inc/modules/immobili/immobili-cpt.php:50
+msgid "Contratto"
+msgstr "Contract"
+
+#: inc/modules/immobili/immobili-filters.php:34
+#: inc/modules/immobili/immobili-helpers.php:395
+#: inc/modules/immobili/immobili-taxonomies.php:27
+msgid "Stato dei lavori"
+msgstr "Construction status"
+
+#: inc/modules/immobili/immobili-filters.php:41
+#: inc/modules/immobili/immobili-cpt.php:51
+#: inc/modules/immobili/immobili-taxonomies.php:22
+msgid "Zona"
+msgstr "Area"
+
+#: inc/modules/immobili/immobili-filters.php:411
+#: inc/modules/immobili/immobili-filters.php:413
+msgid "Filtra gli immobili"
+msgstr "Filter properties"
+
+#: inc/modules/immobili/immobili-filters.php:457
+msgid "%s: minimo"
+msgstr "%s: minimum"
+
+#: inc/modules/immobili/immobili-filters.php:459
+msgid "%s: massimo"
+msgstr "%s: maximum"
+
+#: inc/modules/immobili/immobili-filters.php:47
+msgid "Prezzo (€)"
+msgstr "Price (€)"
+
+#: inc/modules/immobili/immobili-filters.php:488
+msgid "%s o migliore"
+msgstr "%s or better"
+
+#: inc/modules/immobili/immobili-filters.php:511
+#: inc/modules/immobili/immobili-filters.php:515
+msgid "%d selezionate"
+msgstr "%d selected"
+
+#: inc/modules/immobili/immobili-filters.php:53
+msgid "Superficie (mq)"
+msgstr "Area (sq m)"
+
+#: inc/modules/immobili/immobili-filters.php:536
+#: inc/modules/immobili/immobili-cpt.php:22
+msgid "Cerca immobili"
+msgstr "Search properties"
+
+#: inc/modules/immobili/immobili-filters.php:555
+msgid "%d immobile trovato"
+msgid_plural "%d immobili trovati"
+msgstr[0] "%d property found"
+msgstr[1] "%d properties found"
+
+#: inc/modules/immobili/immobili-filters.php:59
+#: inc/modules/immobili/immobili-helpers.php:402
+msgid "Locali"
+msgstr "Rooms"
+
+#: inc/modules/immobili/immobili-filters.php:66
+#: inc/modules/immobili/immobili-helpers.php:403
+msgid "Camere da letto"
+msgstr "Bedrooms"
+
+#: inc/modules/immobili/immobili-filters.php:73
+#: inc/modules/immobili/immobili-helpers.php:404
+msgid "Bagni"
+msgstr "Bathrooms"
+
+#: inc/modules/immobili/immobili-filters.php:80
+#: inc/modules/immobili/immobili-helpers.php:406
+msgid "Classe energetica"
+msgstr "Energy class"
+
+#: inc/modules/immobili/immobili-filters.php:87
+#: inc/modules/immobili/immobili-pdf.php:385
+#: inc/modules/immobili/templates/single-immobile.php:250
+msgid "Caratteristiche"
+msgstr "Features"
+
+#: inc/modules/immobili/immobili-helpers.php:118
+msgid "In %s"
+msgstr "For %s"
+
+#: inc/modules/immobili/immobili-helpers.php:142
+#: inc/modules/immobili/immobili-helpers.php:435
+msgid "locale"
+msgstr "room"
+
+#: inc/modules/immobili/immobili-helpers.php:142
+#: inc/modules/immobili/immobili-helpers.php:435
+msgid "locali"
+msgstr "rooms"
+
+#: inc/modules/immobili/immobili-helpers.php:145
+#: inc/modules/immobili/immobili-helpers.php:441
+msgid "bagni"
+msgstr "bathrooms"
+
+#: inc/modules/immobili/immobili-helpers.php:145
+#: inc/modules/immobili/immobili-helpers.php:441
+msgid "bagno"
+msgstr "bathroom"
+
+#: inc/modules/immobili/immobili-helpers.php:19
+msgid "Trattativa riservata"
+msgstr "Price on request"
+
+#: inc/modules/immobili/immobili-helpers.php:230
+#: inc/modules/immobili/immobili-cpt.php:15
+msgid "Immobile"
+msgstr "Property"
+
+#: inc/modules/immobili/immobili-helpers.php:231
+msgid "in %s"
+msgstr "for %s"
+
+#: inc/modules/immobili/immobili-helpers.php:232
+msgid "a %s"
+msgstr "in %s"
+
+#: inc/modules/immobili/immobili-helpers.php:240
+#: meta/immobile.json
+msgid "Metropolitana"
+msgstr "Underground"
+
+#: inc/modules/immobili/immobili-helpers.php:241
+#: meta/immobile.json
+msgid "Stazione ferroviaria"
+msgstr "Railway station"
+
+#: inc/modules/immobili/immobili-helpers.php:242
+#: meta/immobile.json
+msgid "Bus e tram"
+msgstr "Bus and tram"
+
+#: inc/modules/immobili/immobili-helpers.php:243
+#: meta/immobile.json
+msgid "Parco"
+msgstr "Park"
+
+#: inc/modules/immobili/immobili-helpers.php:244
+#: meta/immobile.json
+msgid "Scuola"
+msgstr "School"
+
+#: inc/modules/immobili/immobili-helpers.php:245
+#: meta/immobile.json
+msgid "Shopping"
+msgstr "Shopping"
+
+#: inc/modules/immobili/immobili-helpers.php:246
+#: meta/immobile.json
+msgid "Supermercati"
+msgstr "Supermarkets"
+
+#: inc/modules/immobili/immobili-helpers.php:247
+#: meta/immobile.json
+msgid "Ristoranti"
+msgstr "Restaurants"
+
+#: inc/modules/immobili/immobili-helpers.php:248
+#: meta/immobile.json
+msgid "Ospedale"
+msgstr "Hospital"
+
+#: inc/modules/immobili/immobili-helpers.php:249
+#: meta/immobile.json
+msgid "Farmacia"
+msgstr "Pharmacy"
+
+#: inc/modules/immobili/immobili-helpers.php:250
+#: meta/immobile.json
+msgid "Salute e servizi"
+msgstr "Health and services"
+
+#: inc/modules/immobili/immobili-helpers.php:26
+msgid "/mese"
+msgstr "/month"
+
+#: inc/modules/immobili/immobili-helpers.php:271
+msgid "Video e tour virtuale"
+msgstr "Video and virtual tour"
+
+#: inc/modules/immobili/immobili-helpers.php:296
+#: inc/modules/immobili/templates/single-immobile.php:313
+msgid "Tour virtuale 3D"
+msgstr "3D virtual tour"
+
+#: inc/modules/immobili/immobili-helpers.php:399
+msgid "Prezzo al m²"
+msgstr "Price per m²"
+
+#: inc/modules/immobili/immobili-helpers.php:401
+#: inc/modules/immobili/immobili-helpers.php:432
+msgid "Superficie"
+msgstr "Area"
+
+#: inc/modules/immobili/immobili-helpers.php:405
+msgid "Piano"
+msgstr "Floor"
+
+#: inc/modules/immobili/immobili-helpers.php:438
+msgid "Da letto"
+msgstr "Bedrooms"
+
+#: inc/modules/immobili/immobili-helpers.php:438
+msgid "camera"
+msgstr "bedroom"
+
+#: inc/modules/immobili/immobili-helpers.php:438
+msgid "camere"
+msgstr "bedrooms"
+
+#: inc/modules/immobili/immobili-helpers.php:448
+msgid "Classe %s"
+msgstr "Class %s"
+
+#: inc/modules/immobili/immobili-helpers.php:500
+#: meta/immobile.json
+#: meta/immobile.json
+msgid "No"
+msgstr "No"
+
+#: inc/modules/immobili/immobili-helpers.php:504
+#: inc/media-optimizer.php:382
+#: meta/immobile.json
+msgid "Sì"
+msgstr "Yes"
+
+#: inc/modules/immobili/immobili-map.php:123
+msgid "Tutti i contratti"
+msgstr "All contracts"
+
+#: inc/modules/immobili/immobili-map.php:124
+msgid "Tutte le tipologie"
+msgstr "All property types"
+
+#: inc/modules/immobili/immobili-map.php:125
+msgid "Stato dei lavori: tutti"
+msgstr "Construction status: all"
+
+#: inc/modules/immobili/immobili-map.php:126
+msgid "Tutte le zone"
+msgstr "All areas"
+
+#: inc/modules/immobili/immobili-map.php:229
+#: blocks/immobili-mappa/render.php:136
+msgid "1 immobile"
+msgstr "1 property"
+
+#: inc/modules/immobili/immobili-map.php:231
+#: blocks/immobili-mappa/render.php:136
+msgid "%d immobili"
+msgstr "%d properties"
+
+#: inc/modules/immobili/immobili-map.php:232
+#: inc/modules/immobili/immobili-map.php:272
+msgid "Nessun immobile con questi filtri"
+msgstr "No properties match these filters"
+
+#: inc/modules/immobili/immobili-map.php:233
+msgid "Vedi l'immobile"
+msgstr "View property"
+
+#: inc/modules/immobili/immobili-map.php:234
+msgid "Posizione approssimativa"
+msgstr "Approximate location"
+
+#: inc/modules/immobili/immobili-map.php:236
+msgid "Ingrandisci"
+msgstr "Zoom in"
+
+#: inc/modules/immobili/immobili-map.php:237
+msgid "Riduci"
+msgstr "Zoom out"
+
+#: inc/modules/immobili/immobili-map.php:238
+msgid "Schermo intero"
+msgstr "Full screen"
+
+#: inc/modules/immobili/immobili-map.php:239
+msgid "Esci dallo schermo intero"
+msgstr "Exit full screen"
+
+#: inc/modules/immobili/immobili-map.php:240
+msgid "Mostra o nascondi i crediti della mappa"
+msgstr "Show or hide the map credits"
+
+#: inc/modules/immobili/immobili-map.php:241
+msgid "Usa Ctrl + rotellina per ingrandire la mappa"
+msgstr "Use Ctrl + scroll to zoom the map"
+
+#: inc/modules/immobili/immobili-map.php:242
+msgid "Usa ⌘ + rotellina per ingrandire la mappa"
+msgstr "Use ⌘ + scroll to zoom the map"
+
+#: inc/modules/immobili/immobili-map.php:243
+msgid "Usa due dita per spostare la mappa"
+msgstr "Use two fingers to move the map"
+
+#: inc/modules/immobili/immobili-map.php:339
+msgid "Il servizio di ricerca non risponde: clicca sulla mappa per mettere il segnaposto."
+msgstr "The search service is not responding: click on the map to place the marker."
+
+#: inc/modules/immobili/immobili-map.php:412
+msgid "Mappa: stile di un altro fornitore"
+msgstr "Map: style from another provider"
+
+#: inc/modules/immobili/immobili-map.php:413
+msgid "Vuoto = OpenFreeMap. Oppure l'URL di uno stile MapLibre."
+msgstr "Empty = OpenFreeMap. Or the URL of a MapLibre style."
+
+#: inc/modules/immobili/immobili-map.php:74
+msgid "Chiara"
+msgstr "Light"
+
+#: inc/modules/immobili/immobili-map.php:75
+msgid "Colorata"
+msgstr "Colored"
+
+#: inc/modules/immobili/immobili-map.php:76
+msgid "Scura"
+msgstr "Dark"
+
+#: inc/modules/immobili/immobili-pdf.php:283
+msgid "Scheda immobile"
+msgstr "Property sheet"
+
+#: inc/modules/immobili/immobili-pdf.php:297
+#: inc/modules/immobili/immobili-helpers.php:396
+#: inc/modules/immobili/immobili-cpt.php:49
+msgid "Prezzo"
+msgstr "Price"
+
+#: inc/modules/immobili/immobili-pdf.php:312
+#: inc/modules/immobili/templates/single-immobile.php:202
+msgid "In sintesi"
+msgstr "At a glance"
+
+#: inc/modules/immobili/immobili-pdf.php:329
+#: inc/modules/immobili/templates/single-immobile.php:190
+msgid "Descrizione"
+msgstr "Description"
+
+#: inc/modules/immobili/immobili-pdf.php:339
+#: inc/modules/immobili/templates/single-immobile.php:219
+msgid "Punti di forza"
+msgstr "Strengths"
+
+#: inc/modules/immobili/immobili-pdf.php:412
+#: inc/modules/immobili/templates/single-immobile.php:332
+#: sample/immobile.json
+msgid "La zona"
+msgstr "The area"
+
+#: inc/modules/immobili/immobili-pdf.php:441
+#: inc/modules/immobili/templates/single-immobile.php:408
+msgid "Il tuo consulente"
+msgstr "Your consultant"
+
+#: inc/modules/immobili/immobili-pdf.php:463
+#: inc/modules/immobili/templates/single-immobile.php:164
+#: inc/modules/immobili/templates/single-immobile.php:275
+msgid "Planimetria"
+msgstr "Floor plan"
+
+#: inc/modules/immobili/immobili-pdf.php:574
+msgid "Non è stato possibile creare la scheda in PDF. Riprova tra qualche istante."
+msgstr "The PDF sheet could not be created. Please try again in a moment."
+
+#: inc/modules/immobili/immobili-pdf.php:579
 msgid "Scheda"
 msgstr "Details"
 
-msgid "Lingua"
-msgstr "Language"
+#: inc/modules/immobili/immobili-taxonomies.php
+msgid "Affitto"
+msgstr "Rent"
+
+#: inc/modules/immobili/immobili-taxonomies.php
+msgid "Appartamento"
+msgstr "Apartment"
+
+#: inc/modules/immobili/immobili-taxonomies.php
+msgid "Asta"
+msgstr "Auction"
+
+#: inc/modules/immobili/immobili-taxonomies.php
+msgid "Attico"
+msgstr "Penthouse"
+
+#: inc/modules/immobili/immobili-taxonomies.php
+msgid "Casa indipendente"
+msgstr "Detached house"
+
+#: inc/modules/immobili/immobili-taxonomies.php
+msgid "Costruita"
+msgstr "Built"
+
+#: inc/modules/immobili/immobili-taxonomies.php
+msgid "Hero home"
+msgstr "Home hero"
+
+#: inc/modules/immobili/immobili-taxonomies.php
+msgid "In costruzione"
+msgstr "Under construction"
+
+#: inc/modules/immobili/immobili-taxonomies.php
+msgid "In evidenza home"
+msgstr "Featured on home"
+
+#: inc/modules/immobili/immobili-taxonomies.php
+msgid "In progetto"
+msgstr "Planned"
+
+#: inc/modules/immobili/immobili-taxonomies.php
+msgid "Loft"
+msgstr "Loft"
+
+#: inc/modules/immobili/immobili-taxonomies.php
+msgid "Team"
+msgstr "Team"
+
+#: inc/modules/immobili/immobili-taxonomies.php
+msgid "Villa"
+msgstr "Villa"
+
+#: inc/modules/immobili/immobili-taxonomies.php:13
+msgid "Tipologie"
+msgstr "Types"
+
+#: inc/modules/immobili/immobili-taxonomies.php:18
+msgid "Contratti"
+msgstr "Contracts"
+
+#: inc/modules/immobili/immobili-taxonomies.php:23
+msgid "Zone"
+msgstr "Areas"
+
+#: inc/modules/immobili/immobili-taxonomies.php:32
+msgid "Consulente"
+msgstr "Consultant"
+
+#: inc/modules/immobili/immobili-taxonomies.php:33
+msgid "Consulenti"
+msgstr "Consultants"
+
+#: inc/modules/immobili/immobili-taxonomies.php:38
+msgid "Evidenze"
+msgstr "Highlights"
+
+#: inc/modules/immobili/immobili-taxonomies.php:64
+msgid "Cerca in %s"
+msgstr "Search %s"
+
+#: inc/modules/immobili/immobili-taxonomies.php:66
+msgid "Tutti: %s"
+msgstr "All: %s"
+
+#: inc/modules/immobili/immobili-taxonomies.php:68
+msgid "Modifica: %s"
+msgstr "Edit: %s"
+
+#: inc/modules/immobili/immobili-taxonomies.php:70
+msgid "Aggiungi: %s"
+msgstr "Add: %s"
+
+#: inc/modules/immobili/immobili-taxonomies.php:71
+msgid "Nessun termine trovato"
+msgstr "No terms found"
+
+#: inc/modules/immobili/immobili.php:187
+msgid "L'elenco si fa con il blocco \"Elenco immobili\"."
+msgstr "The list is made with the \"Real estate list\" block."
+
+#: inc/modules/immobili/immobili.php:206
+msgid "Shortcode del modulo \"Richiedi informazioni\""
+msgstr "\"Request information\" form shortcode"
+
+#: inc/modules/immobili/immobili.php:207
+msgid "Accanto al consulente. Es. [contact-form-7 id=\"12\"]."
+msgstr "Next to the consultant. E.g. [contact-form-7 id=\"12\"]."
+
+#: inc/modules/immobili/immobili.php:234
+#: inc/modules/immobili/immobili.php:235
+msgid "Nome e cognome"
+msgstr "Full name"
+
+#: inc/modules/immobili/immobili.php:241
+msgid "Il tuo messaggio"
+msgstr "Your message"
+
+#: inc/modules/immobili/immobili.php:243
+msgid "Invia richiesta"
+msgstr "Send request"
+
+#: inc/modules/immobili/immobili.php:252
+msgid "Richiesta informazioni: [_post_title]"
+msgstr "Information request: [_post_title]"
+
+#: inc/modules/immobili/immobili.php:255
+msgid ""
+"Nuova richiesta di informazioni per l'immobile:\n"
+"[_post_title]\n"
+"[_post_url]\n"
+"\n"
+"Nome: [your-name]\n"
+"Email: [your-email]\n"
+"Telefono: [your-phone]\n"
+"\n"
+"Messaggio:\n"
+"[your-message]\n"
+"\n"
+"-- \n"
+"Richiesta inviata dal sito [_site_title] ([_site_url])"
+msgstr ""
+"New information request for the property:\n"
+"[_post_title]\n"
+"[_post_url]\n"
+"\n"
+"Name: [your-name]\n"
+"Email: [your-email]\n"
+"Phone: [your-phone]\n"
+"\n"
+"Message:\n"
+"[your-message]\n"
+"\n"
+"-- \n"
+"Request sent from [_site_title] ([_site_url])"
+
+#: inc/modules/immobili/immobili.php:285
+msgid "Immobili in vendita e in affitto"
+msgstr "Properties for sale and for rent"
+
+#: inc/modules/immobili/immobili.php:287
+msgid "Una selezione di immobili con tutti i dettagli. Usa i filtri per trovare quello che cerchi."
+msgstr "A selection of properties with all the details. Use the filters to find what you are looking for."
+
+#: inc/modules/immobili/immobili.php:372
+#: sample/immobile.json
+msgid "Immobile di esempio"
+msgstr "Sample property"
+
+#: inc/modules/immobili/immobili.php:430
+msgid "Bilocale luminoso in affitto"
+msgstr "Bright one-bedroom flat for rent"
+
+#: inc/modules/immobili/immobili.php:433
+msgid "Bilocale luminoso vicino alla metropolitana"
+msgstr "Bright one-bedroom flat near the underground"
+
+#: inc/modules/immobili/immobili.php:434
+msgid "Un bilocale arredato con gusto, ideale per chi cerca comodità e collegamenti. Testo di esempio da sostituire."
+msgstr "A tastefully furnished one-bedroom flat, ideal for those looking for comfort and good connections. Sample text to replace."
+
+#: inc/modules/immobili/immobili.php:441
+msgid "con angolo cottura"
+msgstr "with kitchenette"
+
+#: inc/modules/immobili/immobili.php:442
+msgid "finestrato"
+msgstr "with window"
+
+#: inc/modules/immobili/immobili.php:443
+msgid "2° piano"
+msgstr "2nd floor"
+
+#: inc/modules/immobili/immobili.php:444
+#: sample/immobile.json
+msgid "Con ascensore"
+msgstr "With lift"
+
+#: inc/modules/immobili/immobili.php:446
+msgid "95,00 kWh/m² anno"
+msgstr "95.00 kWh/m² per year"
+
+#: inc/modules/immobili/immobili.php:450
+msgid "Un quartiere vivace"
+msgstr "A lively neighbourhood"
+
+#: inc/modules/immobili/immobili.php:461
+msgid "Villa all'asta con giardino"
+msgstr "Villa at auction with garden"
+
+#: inc/modules/immobili/immobili.php:464
+msgid "Villa indipendente con ampio giardino"
+msgstr "Detached villa with large garden"
+
+#: inc/modules/immobili/immobili.php:465
+msgid "Villa su due livelli con giardino e box, in vendita all'asta. Testo di esempio da sostituire."
+msgstr "Two-storey villa with garden and garage, for sale at auction. Sample text to replace."
+
+#: inc/modules/immobili/immobili.php:472
+msgid "più taverna"
+msgstr "plus basement room"
+
+#: inc/modules/immobili/immobili.php:473
+msgid "due con vasca"
+msgstr "two with bathtub"
+
+#: inc/modules/immobili/immobili.php:474
+msgid "Su due livelli"
+msgstr "On two levels"
+
+#: inc/modules/immobili/immobili.php:475
+msgid "Con giardino privato"
+msgstr "With private garden"
+
+#: inc/modules/immobili/immobili.php:477
+msgid "210,00 kWh/m² anno"
+msgstr "210.00 kWh/m² per year"
+
+#: inc/modules/immobili/immobili.php:481
+msgid "Tra verde e servizi"
+msgstr "Between greenery and amenities"
+
+#: inc/modules/immobili/immobili.php:608
+#: sample/immobile.json
+msgid "€ 300/mese"
+msgstr "€ 300/month"
+
+#: inc/modules/immobili/immobili.php:611
+#: sample/immobile.json
+#: sample/immobile.json
+msgid "Ottimo / Ristrutturato"
+msgstr "Excellent / Renovated"
+
+#: inc/modules/immobili/immobili.php:612
+#: sample/immobile.json
+#: sample/immobile.json
+msgid "Doppia"
+msgstr "Dual"
+
+#: inc/modules/immobili/immobili.php:613
+#: sample/immobile.json
+#: sample/immobile.json
+msgid "Doppio vetro / PVC"
+msgstr "Double glazing / PVC"
+
+#: inc/modules/immobili/immobili.php:624
+#: inc/modules/immobili/immobili.php:663
+#: sample/immobile.json
+msgid "Intera proprietà"
+msgstr "Full ownership"
+
+#: inc/modules/immobili/immobili.php:625
+#: inc/modules/immobili/immobili-taxonomies.php
+#: sample/immobile.json
+msgid "Vendita"
+msgstr "Sale"
+
+#: inc/modules/immobili/immobili.php:626
+#: sample/immobile.json
+msgid "Libero"
+msgstr "Vacant"
+
+#: inc/modules/immobili/immobili.php:632
+msgid "€ 120/mese"
+msgstr "€ 120/month"
+
+#: inc/modules/immobili/immobili.php:634
+msgid "Buono"
+msgstr "Good"
+
+#: inc/modules/immobili/immobili.php:635
+msgid "Est"
+msgstr "East"
+
+#: inc/modules/immobili/immobili.php:644
+msgid "3 mensilità"
+msgstr "3 months' rent"
+
+#: inc/modules/immobili/immobili.php:645
+msgid "Da subito"
+msgstr "Immediately"
+
+#: inc/modules/immobili/immobili.php:652
+msgid "Da ristrutturare"
+msgstr "To renovate"
+
+#: inc/modules/immobili/immobili.php:653
+msgid "Quadrupla"
+msgstr "Four sides"
+
+#: inc/modules/immobili/immobili.php:664
+msgid "Asta giudiziaria"
+msgstr "Court auction"
+
+#: inc/modules/immobili/immobili.php:665
+msgid "Libero al rogito"
+msgstr "Vacant on completion"
+
+#: inc/modules/immobili/templates/single-immobile.php:129
+msgid "Foto dell'immobile"
+msgstr "Property photos"
+
+#: inc/modules/immobili/templates/single-immobile.php:132
+msgid "Ingrandisci: %s"
+msgstr "Enlarge: %s"
+
+#: inc/modules/immobili/templates/single-immobile.php:154
+msgid "Scarica scheda immobile"
+msgstr "Download property sheet"
+
+#: inc/modules/immobili/templates/single-immobile.php:159
+msgid "Vedi la foto"
+msgid_plural "Vedi tutte le %d foto"
+msgstr[0] "See the photo"
+msgstr[1] "See all %d photos"
+
+#: inc/modules/immobili/templates/single-immobile.php:170
+msgid "Virtual tour"
+msgstr "Virtual tour"
+
+#: inc/modules/immobili/templates/single-immobile.php:177
+msgid "Foto precedenti"
+msgstr "Previous photos"
+
+#: inc/modules/immobili/templates/single-immobile.php:178
+msgid "Foto successive"
+msgstr "Next photos"
+
+#: inc/modules/immobili/templates/single-immobile.php:298
+msgid "Scarica la planimetria"
+msgstr "Download the floor plan"
+
+#: inc/modules/immobili/templates/single-immobile.php:298
+msgid "Scarica le planimetrie"
+msgstr "Download the floor plans"
+
+#: inc/modules/immobili/templates/single-immobile.php:302
+msgid "Planimetria precedente"
+msgstr "Previous floor plan"
+
+#: inc/modules/immobili/templates/single-immobile.php:303
+msgid "Planimetria successiva"
+msgstr "Next floor plan"
+
+#: inc/modules/immobili/templates/single-immobile.php:320
+msgid "Video: %s"
+msgstr "Video: %s"
+
+#: inc/modules/immobili/templates/single-immobile.php:323
+msgid "Video"
+msgstr "Video"
+
+#: inc/modules/immobili/templates/single-immobile.php:340
+msgid "Nelle vicinanze"
+msgstr "Nearby"
+
+#: inc/modules/immobili/templates/single-immobile.php:359
+#: blocks/mappa/render.php:27
+msgid "Mappa: %s"
+msgstr "Map: %s"
+
+#: inc/modules/immobili/templates/single-immobile.php:368
+msgid "Mappa: posizione approssimativa"
+msgstr "Map: approximate location"
+
+#: inc/modules/immobili/templates/single-immobile.php:382
+msgid "Ti interessa questo immobile?"
+msgstr "Interested in this property?"
+
+#: inc/modules/immobili/templates/single-immobile.php:383
+msgid "Richiedi informazioni"
+msgstr "Request information"
+
+#: inc/modules/immobili/templates/single-immobile.php:460
+msgid "Potrebbero interessarti"
+msgstr "You may also like"
+
+#: inc/modules/immobili/templates/single-immobile.php:461
+msgid "Altri immobili in evidenza"
+msgstr "More featured properties"
+
+#: inc/modules/immobili/templates/single-immobile.php:464
+#: blocks/immobili-mappa/render.php:97
+#: blocks/immobili-in-evidenza/render.php:23
+msgid "Scopri gli immobili"
+msgstr "Discover the properties"
+
+#: inc/modules/immobili/templates/single-immobile.php:76
+msgid "Tour virtuale 3D: %s"
+msgstr "3D virtual tour: %s"
+
+#: inc/password-gate.php:122
+#: inc/password-gate.php:241
+msgid "Sito protetto da password."
+msgstr "This site is password protected."
+
+#: inc/password-gate.php:273
+#: inc/password-gate.php:297
+msgid "Accesso riservato"
+msgstr "Restricted access"
+
+#: inc/password-gate.php:298
+msgid "Questo sito è protetto da password. Inserisci la password per entrare."
+msgstr "This site is password protected. Enter the password to continue."
+
+#: inc/password-gate.php:300
+#: inc/password-gate.php:301
+msgid "Password"
+msgstr "Password"
+
+#: inc/password-gate.php:302
+msgid "Entra"
+msgstr "Enter"
+
+#: inc/password-gate.php:305
+msgid "Password errata. Riprova."
+msgstr "Wrong password. Please try again."
+
+#: inc/password-gate.php:307
+msgid "Troppi tentativi. Riprova tra qualche minuto."
+msgstr "Too many attempts. Please try again in a few minutes."
+
+#: inc/password-gate.php:60
+msgid "Protezione con password"
+msgstr "Password protection"
+
+#: inc/password-gate.php:66
+msgid "Attiva la protezione con password"
+msgstr "Turn on password protection"
+
+#: inc/password-gate.php:68
+msgid "Chi è collegato a WordPress entra senza."
+msgstr "Users logged into WordPress get in without it."
+
+#: inc/password-gate.php:87
+msgid "Password del sito"
+msgstr "Site password"
+
+#: inc/password-gate.php:88
+msgid "Cambiandola, va reinserita. Attiva = niente cache né indicizzazione."
+msgstr "If you change it, it must be entered again. On = no cache and no indexing."
+
+#: inc/plugins-required.php:101
+msgid "Installa i plugin del tema"
+msgstr "Install the theme plugins"
+
+#: inc/plugins-required.php:102
+msgid "Installa plugin"
+msgstr "Install plugins"
+
+#: inc/plugins-required.php:118
+msgid "Il plugin Orub Blocks non è attivo: senza di lui mancano i blocchi del tema e i campi di Portfolio e Immobili."
+msgstr "The Orub Blocks plugin is not active: without it the theme blocks and the Portfolio and Real estate fields are missing."
+
+#: inc/plugins-required.php:39
+msgid "Flamingo (archivio dei messaggi dei moduli)"
+msgstr "Flamingo (archive of form messages)"
+
+#: inc/plugins-required.php:49
+msgid "WooCommerce (solo per i siti con negozio)"
+msgstr "WooCommerce (only for sites with a shop)"
+
+#: inc/plugins-required.php:54
+msgid "CookieYes (avviso cookie)"
+msgstr "CookieYes (cookie notice)"
+
+#: inc/plugins-required.php:59
+msgid "LiteSpeed Cache (per hosting LiteSpeed, es. Hostinger)"
+msgstr "LiteSpeed Cache (for LiteSpeed hosting, e.g. Hostinger)"
+
+#: inc/plugins-required.php:64
+msgid "Orub Blocks (blocchi e campi del tema)"
+msgstr "Orub Blocks (theme blocks and fields)"
+
+#: inc/plugins-required.php:70
+msgid "Orub Live (modifica dal frontend)"
+msgstr "Orub Live (front-end editing)"
+
+#: inc/plugins-required.php:76
+msgid "Orub Security (sicurezza)"
+msgstr "Orub Security (security)"
+
+#: inc/plugins-required.php:82
+msgid "Orub Lingue (solo per i siti in più lingue)"
+msgstr "Orub Lingue (only for multilingual sites)"
+
+#: inc/portfolio.php:1003
+#: inc/blog.php:274
+#: inc/modules/immobili/immobili-filters.php:30
+msgid "Tutti"
+msgstr "All"
+
+#: inc/portfolio.php:1022
+msgid "Categorie del portfolio"
+msgstr "Portfolio categories"
+
+#: inc/portfolio.php:1090
+msgid "Altri progetti"
+msgstr "More projects"
+
+#: inc/portfolio.php:1139
+msgid "L'elenco si fa con il blocco \"Elenco progetti\"."
+msgstr "The list is made with the \"Projects list\" block."
+
+#: inc/portfolio.php:1145
+msgid "Scheda del progetto"
+msgstr "Project page"
+
+#: inc/portfolio.php:1147
+msgid "Dati del progetto nella testata"
+msgstr "Project data in the header"
+
+#: inc/portfolio.php:1147
+msgid "Servizi, agenzie, partner e link."
+msgstr "Services, agencies, partners and links."
+
+#: inc/portfolio.php:1148
+msgid "\"Altri progetti\" a fine scheda"
+msgstr "\"Other projects\" at the end of the page"
+
+#: inc/portfolio.php:1151
+msgid "Animazione tra i progetti"
+msgstr "Animation between projects"
+
+#: inc/portfolio.php:1159
+msgid "Animazione"
+msgstr "Animation"
+
+#: inc/portfolio.php:1161
+msgid "Nessuna animazione"
+msgstr "No animation"
+
+#: inc/portfolio.php:1162
+msgid "La copertina si ingrandisce a tutto schermo"
+msgstr "The cover grows to full screen"
+
+#: inc/portfolio.php:1163
+msgid "Tendina dal basso"
+msgstr "Curtain from below"
+
+#: inc/portfolio.php:1177
+msgid "Scritta del caricamento"
+msgstr "Loading text"
+
+#: inc/portfolio.php:1182
+msgid "Percentuale da 0 a 100% al posto della scritta"
+msgstr "Percentage from 0 to 100% instead of the text"
+
+#: inc/portfolio.php:1183
+msgid "Sfondo (dissolvenza e tendina)"
+msgstr "Background (fade and curtain)"
+
+#: inc/portfolio.php:1184
+msgid "Testo (dissolvenza e tendina)"
+msgstr "Text (fade and curtain)"
+
+#: inc/portfolio.php:1294
+msgid "Altri progetti: immagine"
+msgstr "Other projects: image"
+
+#: inc/portfolio.php:1295
+msgid "4:5 (verticale)"
+msgstr "4:5 (vertical)"
+
+#: inc/portfolio.php:1295
+msgid "Proporzione delle immagini"
+msgstr "Image ratio"
+
+#: inc/portfolio.php:1296
+msgid "Logo colore sfondo"
+msgstr "Logo background color"
+
+#: inc/portfolio.php:1297
+msgid "Video al passaggio del mouse"
+msgstr "Video on hover"
+
+#: inc/portfolio.php:1302
+msgid "Altri progetti: riassunto e cliente"
+msgstr "Other projects: excerpt and client"
+
+#: inc/portfolio.php:1305
+msgid "Stile delle card"
+msgstr "Card style"
+
+#: inc/portfolio.php:1307
+#: inc/footer-builder.php:54
+msgid "Logo"
+msgstr "Logo"
+
+#: inc/portfolio.php:1308
+msgid "Classica"
+msgstr "Classic"
+
+#: inc/portfolio.php:1312
+msgid "Mostra il riassunto"
+msgstr "Show the excerpt"
+
+#: inc/portfolio.php:1313
+msgid "Riassunto: tag HTML"
+msgstr "Excerpt: HTML tag"
+
+#: inc/portfolio.php:1314
+msgid "Riassunto: dimensione"
+msgstr "Excerpt: size"
+
+#: inc/portfolio.php:1315
+msgid "Riassunto: spazio sotto"
+msgstr "Excerpt: space below"
+
+#: inc/portfolio.php:1316
+msgid "Riassunto: colore"
+msgstr "Excerpt: color"
+
+#: inc/portfolio.php:1317
+msgid "Riassunto: colore hover"
+msgstr "Excerpt: hover color"
+
+#: inc/portfolio.php:1318
+msgid "Mostra il nome del cliente"
+msgstr "Show the client name"
+
+#: inc/portfolio.php:1319
+msgid "Cliente: tag HTML"
+msgstr "Client: HTML tag"
+
+#: inc/portfolio.php:1320
+msgid "Cliente: dimensione"
+msgstr "Client: size"
+
+#: inc/portfolio.php:1321
+msgid "Cliente: posizione"
+msgstr "Client: position"
+
+#: inc/portfolio.php:1321
+msgid "Sopra l'immagine"
+msgstr "Above the image"
+
+#: inc/portfolio.php:1321
+msgid "Sotto l'immagine"
+msgstr "Below the image"
+
+#: inc/portfolio.php:1322
+msgid "Cliente: spazio sotto"
+msgstr "Client: space below"
+
+#: inc/portfolio.php:1323
+msgid "Cliente: colore"
+msgstr "Client: color"
+
+#: inc/portfolio.php:1324
+msgid "Cliente: colore hover"
+msgstr "Client: hover color"
+
+#: inc/portfolio.php:1342
+msgid "Altri progetti: categorie"
+msgstr "Other projects: categories"
+
+#: inc/portfolio.php:1345
+msgid "Categorie sulle card"
+msgstr "Categories on the cards"
+
+#: inc/portfolio.php:1347
+msgid "Nessuna"
+msgstr "None"
+
+#: inc/portfolio.php:1348
+msgid "Tab sotto l'immagine"
+msgstr "Tabs below the image"
+
+#: inc/portfolio.php:1349
+msgid "Tab sopra l'immagine"
+msgstr "Tabs above the image"
+
+#: inc/portfolio.php:1353
+msgid "Forma delle tab"
+msgstr "Tab shape"
+
+#: inc/portfolio.php:1353
+msgid "Una tab per categoria"
+msgstr "One tab per category"
+
+#: inc/portfolio.php:1353
+msgid "Una tab unica"
+msgstr "A single tab"
+
+#: inc/portfolio.php:1354
+msgid "Pieno"
+msgstr "Solid"
+
+#: inc/portfolio.php:1354
+msgid "Stile delle tab"
+msgstr "Tab style"
+
+#: inc/portfolio.php:1354
+msgid "Vuoto"
+msgstr "Empty"
+
+#: inc/portfolio.php:1355
+msgid "Simbolo tra le categorie"
+msgstr "Symbol between categories"
+
+#: inc/portfolio.php:1356
+msgid "Colore del simbolo"
+msgstr "Symbol color"
+
+#: inc/portfolio.php:1357
+msgid "Dopo il titolo"
+msgstr "After the title"
+
+#: inc/portfolio.php:1357
+msgid "Posizione rispetto al titolo"
+msgstr "Position relative to the title"
+
+#: inc/portfolio.php:1357
+msgid "Prima del titolo"
+msgstr "Before the title"
+
+#: inc/portfolio.php:1358
+msgid "Categorie in maiuscolo"
+msgstr "Categories in capitals"
+
+#: inc/portfolio.php:1359
+msgid "Colore delle categorie"
+msgstr "Category color"
+
+#: inc/portfolio.php:1360
+msgid "Spazio sotto le categorie"
+msgstr "Space below the categories"
+
+#: inc/portfolio.php:1389
+msgid "Portfolio: progetti e casi studio"
+msgstr "Portfolio: projects and case studies"
+
+#: inc/portfolio.php:1391
+msgid "Una selezione dei nostri lavori: identità, siti web e progetti grafici. Scegli una categoria per filtrarli."
+msgstr "A selection of our work: identities, websites and graphic projects. Choose a category to filter them."
+
+#: inc/portfolio.php:1432
+msgid "Video orizzontale di esempio"
+msgstr "Sample horizontal video"
+
+#: inc/portfolio.php:1462
+msgid "Collaboratori"
+msgstr "Collaborators"
+
+#: inc/portfolio.php:1465
+msgid "Il cliente cercava un'immagine più chiara e coerente su ogni canale. Abbiamo ascoltato il team, studiato il mercato e definito insieme una direzione semplice da usare ogni giorno."
+msgstr "The client wanted a clearer, more consistent image across every channel. We listened to the team, studied the market and together defined a direction that is easy to use every day."
+
+#: inc/portfolio.php:1465
+msgid "Questo testo è un segnaposto: sostituiscilo con la storia del progetto, il problema di partenza e come l'avete affrontato."
+msgstr "This text is a placeholder: replace it with the story of the project, the starting problem and how you tackled it."
+
+#: inc/portfolio.php:1466
+msgid "Ogni scelta nasce da un principio: meno elementi, più cura. Forme essenziali, una palette ristretta e un sistema di regole che permette di crescere senza perdere riconoscibilità."
+msgstr "Every choice comes from one principle: fewer elements, more care. Essential shapes, a limited palette and a set of rules that allows growth without losing recognisability."
+
+#: inc/portfolio.php:1467
+msgid "Il risultato è un sistema flessibile, applicato su stampa, digitale e spazi. I numeri confermano il cambio di passo: più riconoscibilità, più contatti, un team che lavora con strumenti chiari."
+msgstr "The result is a flexible system, applied to print, digital and spaces. The numbers confirm the change of pace: more recognition, more contacts, a team working with clear tools."
+
+#: inc/portfolio.php:1475
+msgid "Identità visiva per uno studio di illuminazione"
+msgstr "Visual identity for a lighting studio"
+
+#: inc/portfolio.php:1478
+#: inc/portfolio.php:1500
+msgid "Contesto"
+msgstr "Context"
+
+#: inc/portfolio.php:1478
+msgid "Una luce nuova per un marchio storico"
+msgstr "A new light for a historic brand"
+
+#: inc/portfolio.php:1481
+msgid "Equilibrio e precisione"
+msgstr "Balance and precision"
+
+#: inc/portfolio.php:1481
+msgid "Idea"
+msgstr "Idea"
+
+#: inc/portfolio.php:1482
+msgid "Marchio e variante compatta"
+msgstr "Logo and compact variant"
+
+#: inc/portfolio.php:1482
+msgid "Palette e tipografia"
+msgstr "Palette and typography"
+
+#: inc/portfolio.php:1483
+#: inc/portfolio.php:1520
+msgid "Risultato"
+msgstr "Result"
+
+#: inc/portfolio.php:1483
+msgid "Un'identità che cambia insieme all'azienda"
+msgstr "An identity that changes together with the company"
+
+#: inc/portfolio.php:1488
+msgid "Direzione creativa"
+msgstr "Creative direction"
+
+#: inc/portfolio.php:1488
+msgid "Fotografia"
+msgstr "Photography"
+
+#: inc/portfolio.php:1488
+#: inc/portfolio.php:1522
+msgid "Illustrazioni"
+msgstr "Illustrations"
+
+#: inc/portfolio.php:1488
+msgid "Strategia e testi"
+msgstr "Strategy and copy"
+
+#: inc/portfolio.php:1496
+msgid "Sito web per un'azienda di software"
+msgstr "Website for a software company"
+
+#: inc/portfolio.php:1500
+msgid "Un sito che racconta un prodotto complesso"
+msgstr "A website that explains a complex product"
+
+#: inc/portfolio.php:1501
+msgid "Home page: animazioni in scroll"
+msgstr "Home page: scroll animations"
+
+#: inc/portfolio.php:1502
+msgid "Approccio"
+msgstr "Approach"
+
+#: inc/portfolio.php:1502
+msgid "Chiarezza prima di tutto"
+msgstr "Clarity first"
+
+#: inc/portfolio.php:1503
+msgid "Pagina prodotto"
+msgstr "Product page"
+
+#: inc/portfolio.php:1503
+msgid "Versione mobile"
+msgstr "Mobile version"
+
+#: inc/portfolio.php:1506
+msgid "Sviluppo"
+msgstr "Development"
+
+#: inc/portfolio.php:1514
+msgid "Logo e grafica per una caffetteria"
+msgstr "Logo and graphics for a café"
+
+#: inc/portfolio.php:1517
+msgid "Obiettivo"
+msgstr "Goal"
+
+#: inc/portfolio.php:1517
+msgid "Un marchio che si legge anche da lontano"
+msgstr "A logo you can read from afar"
+
+#: inc/portfolio.php:1520
+msgid "Dal bancone all'insegna"
+msgstr "From the counter to the sign"
+
+#: inc/portfolio.php:1522
+msgid "Insegna"
+msgstr "Sign"
+
+#: inc/portfolio.php:1522
+msgid "Logo e grafica"
+msgstr "Logo and graphics"
+
+#: inc/portfolio.php:1528
+msgid "Naming, Logo"
+msgstr "Naming, Logo"
+
+#: inc/portfolio.php:1529
+msgid "Negozio online, UX"
+msgstr "Online shop, UX"
+
+#: inc/portfolio.php:1530
+msgid "Campagna, Social kit"
+msgstr "Campaign, Social kit"
+
+#: inc/portfolio.php:1531
+msgid "Identità, Menu"
+msgstr "Identity, Menu"
+
+#: inc/portfolio.php:1532
+msgid "Landing page, Animazioni"
+msgstr "Landing page, Animations"
+
+#: inc/portfolio.php:1533
+msgid "Marchio, Linee guida"
+msgstr "Logo, Guidelines"
+
+#: inc/portfolio.php:1544
+msgid "%1$s per %2$s"
+msgstr "%1$s for %2$s"
+
+#: inc/portfolio.php:1547
+msgid "Una soluzione su misura"
+msgstr "A tailor-made solution"
+
+#: inc/portfolio.php:1548
+#: inc/portfolio.php:1548
+msgid "Dettaglio %d"
+msgstr "Detail %d"
+
+#: inc/portfolio.php:1603
+msgid ""
+"%s ci ha chiesto un progetto chiaro e coerente su ogni canale.\n"
+"Abbiamo lavorato insieme per definire una direzione semplice da usare ogni giorno: ecco come è andata."
+msgstr ""
+"%s asked us for a clear, consistent project across every channel.\n"
+"We worked together to define a direction that is easy to use every day: here is how it went."
+
+#: inc/portfolio.php:172
+#: inc/portfolio.php:1138
+#: inc/portfolio.php:1390
+msgid "Portfolio"
+msgstr "Portfolio"
+
+#: inc/portfolio.php:174
+msgid "Aggiungi nuovo progetto"
+msgstr "Add new project"
+
+#: inc/portfolio.php:175
+msgid "Modifica progetto"
+msgstr "Edit project"
+
+#: inc/portfolio.php:176
+#: inc/portfolio.php:1093
+#: inc/portfolio.php:1120
+msgid "Tutti i progetti"
+msgstr "All projects"
+
+#: inc/portfolio.php:177
+msgid "Cerca progetti"
+msgstr "Search projects"
+
+#: inc/portfolio.php:178
+msgid "Nessun progetto trovato"
+msgstr "No projects found"
+
+#: inc/portfolio.php:196
+msgid "Categorie portfolio"
+msgstr "Portfolio categories"
+
+#: inc/portfolio.php:197
+msgid "Categoria portfolio"
+msgstr "Portfolio category"
+
+#: inc/portfolio.php:214
+#: inc/portfolio.php:215
+msgid "Tipo di cliente"
+msgstr "Client type"
+
+#: inc/portfolio.php:253
+msgid "0 (nessuno)"
+msgstr "0 (none)"
+
+#: inc/portfolio.php:526
+#: inc/portfolio.php:581
+msgid "Scorri per sfogliare"
+msgstr "Scroll to browse"
+
+#: inc/portfolio.php:539
+msgid "Progetto precedente"
+msgstr "Previous project"
+
+#: inc/portfolio.php:540
+msgid "Progetto successivo"
+msgstr "Next project"
+
+#: inc/portfolio.php:594
+msgid "Scegli la posizione"
+msgstr "Choose the position"
+
+#: inc/portfolio.php:664
+#: inc/portfolio.php:699
+#: inc/portfolio.php:1171
+msgid "Caricamento"
+msgstr "Loading"
+
+#: inc/portfolio.php:766
+#: inc/block-options.php:14
+msgid "Nessuno"
+msgstr "None"
+
+#: inc/portfolio.php:780
+msgid "Paragrafo"
+msgstr "Paragraph"
+
+#: inc/portfolio.php:814
+msgid "Titoli del tema"
+msgstr "Theme headings"
+
+#: inc/portfolio.php:815
+msgid "Titolo grande (hero)"
+msgstr "Large title (hero)"
+
+#: inc/portfolio.php:816
+msgid "Titolo 1 (H1)"
+msgstr "Heading 1 (H1)"
+
+#: inc/portfolio.php:817
+msgid "Titolo 2 (H2)"
+msgstr "Heading 2 (H2)"
+
+#: inc/portfolio.php:818
+msgid "Titolo 3 (H3)"
+msgstr "Heading 3 (H3)"
+
+#: inc/portfolio.php:819
+msgid "Titolo 4 (H4)"
+msgstr "Heading 4 (H4)"
+
+#: inc/portfolio.php:820
+msgid "Titolo 5 (H5)"
+msgstr "Heading 5 (H5)"
+
+#: inc/portfolio.php:821
+msgid "Titolo 6 / etichetta (H6)"
+msgstr "Heading 6 / label (H6)"
+
+#: inc/portfolio.php:823
+msgid "Misure di Gutenberg"
+msgstr "Gutenberg sizes"
+
+#: inc/search.php:156
+msgid "Pagine"
+msgstr "Pages"
+
+#: inc/search.php:160
+msgid "Articoli"
+msgstr "Posts"
+
+#: inc/search.php:233
+msgid "Nessun risultato per"
+msgstr "No results for"
+
+#: inc/search.php:234
+msgid "Vedi tutti i risultati"
+msgstr "See all results"
+
+#: inc/search.php:235
+msgid "La ricerca non è disponibile in questo momento. Premi Invio per cercare nella pagina dei risultati."
+msgstr "Search is not available right now. Press Enter to search on the results page."
+
+#: inc/search.php:247
+msgid "Cerca un prodotto, una pagina o un articolo"
+msgstr "Search for a product, a page or a post"
+
+#: inc/search.php:248
+msgid "Cerca una pagina o un articolo"
+msgstr "Search for a page or a post"
+
+#: inc/search.php:257
+#: inc/search.php:263
+#: header.php:215
+msgid "Cerca nel sito"
+msgstr "Search the site"
+
+#: inc/search.php:265
+msgid "Inizia a digitare…"
+msgstr "Start typing…"
+
+#: inc/search.php:266
+msgid "Cancella"
+msgstr "Clear"
+
+#: inc/search.php:268
+msgid "Chiudi la ricerca"
+msgstr "Close search"
+
+#: inc/shop-filters.php:107
+#: inc/modules/immobili/immobili-filters.php:62
+#: inc/modules/immobili/immobili-filters.php:69
+msgid "Qualsiasi"
+msgstr "Any"
+
+#: inc/shop-filters.php:332
+#: inc/shop-filters.php:334
+msgid "Filtra i prodotti"
+msgstr "Filter products"
+
+#: inc/shop-filters.php:335
+#: inc/modules/immobili/immobili-filters.php:414
+msgid "Chiudi i filtri"
+msgstr "Close filters"
+
+#: inc/shop-filters.php:350
+msgid "Nessun prodotto trovato per “%s”"
+msgstr "No products found for “%s”"
+
+#: inc/shop-filters.php:350
+msgid "Vedi tutti i risultati per “%s”"
+msgstr "See all results for “%s”"
+
+#: inc/shop-filters.php:351
+msgid "Nome del prodotto…"
+msgstr "Product name…"
+
+#: inc/shop-filters.php:377
+msgid "Prezzo minimo"
+msgstr "Minimum price"
+
+#: inc/shop-filters.php:378
+#: inc/modules/immobili/immobili-filters.php:458
+msgid "Da"
+msgstr "From"
+
+#: inc/shop-filters.php:379
+msgid "Prezzo massimo"
+msgstr "Maximum price"
+
+#: inc/shop-filters.php:380
+#: inc/modules/immobili/immobili-filters.php:460
+msgid "A"
+msgstr "To"
+
+#: inc/shop-filters.php:389
+msgid "%d selezionati"
+msgstr "%d selected"
+
+#: inc/shop-filters.php:416
+msgid "Ordina per"
+msgstr "Sort by"
+
+#: inc/shop-filters.php:428
+msgid "Filtra prodotti"
+msgstr "Filter products"
+
+#: inc/shop-filters.php:458
+msgid "Ordine predefinito"
+msgstr "Default sorting"
+
+#: inc/shop-filters.php:459
+msgid "Più venduti"
+msgstr "Best selling"
+
+#: inc/shop-filters.php:460
+msgid "Più votati"
+msgstr "Top rated"
+
+#: inc/shop-filters.php:461
+msgid "Più recenti"
+msgstr "Latest"
+
+#: inc/shop-filters.php:462
+msgid "Prezzo: dal più basso"
+msgstr "Price: low to high"
+
+#: inc/shop-filters.php:463
+msgid "Prezzo: dal più alto"
+msgstr "Price: high to low"
+
+#: inc/shop-filters.php:488
+msgid "%d prodotto"
+msgid_plural "%d prodotti"
+msgstr[0] "%d product"
+msgstr[1] "%d products"
+
+#: inc/shop-filters.php:60
+#: inc/modules/immobili/immobili-filters.php:17
+#: sidebar-blog.php:32
+msgid "Cerca"
+msgstr "Search"
+
+#: inc/shop-filters.php:71
+msgid "Sottocategoria"
+msgstr "Subcategory"
+
+#: inc/shop-filters.php:74
+#: inc/modules/immobili/immobili-filters.php:24
+#: inc/modules/immobili/immobili-filters.php:43
+msgid "Tutte"
+msgstr "All"
+
+#: inc/shop-filters.php:82
+msgid "Prezzo (%s)"
+msgstr "Price (%s)"
+
+#: inc/shop-setup.php:104
+msgid "Negozio in modalità test."
+msgstr "Shop in test mode."
+
+#: inc/shop-setup.php:124
+msgid "Una selezione dei nostri prodotti: scegli quello che fa per te, aggiungilo al carrello e ricevilo a casa."
+msgstr "A selection of our products: choose the one that suits you, add it to the cart and get it delivered."
+
+#: inc/shop-setup.php:41
+msgid "Spedizione in Italia"
+msgstr "Shipping in Italy"
+
+#: inc/shop-setup.php:49
+msgid "Spedizione gratuita"
+msgstr "Free shipping"
+
+#: inc/shop-setup.php:88
+msgid "Negozio in modalità test: gli ordini non vengono evasi e nessun pagamento è reale."
+msgstr "Shop in test mode: orders are not fulfilled and no payment is real."
+
+#: inc/starter-pages.php:275
+msgid "Ho letto la %s e accetto il trattamento dei dati"
+msgstr "I have read the %s and agree to the processing of my data"
+
+#: inc/starter-pages.php:303
+msgid "Mario"
+msgstr "John"
+
+#: inc/starter-pages.php:303
+#: inc/starter-pages.php:870
+msgid "Nome"
+msgstr "First name"
+
+#: inc/starter-pages.php:304
+msgid "Cognome"
+msgstr "Last name"
+
+#: inc/starter-pages.php:304
+msgid "Rossi"
+msgstr "Smith"
+
+#: inc/starter-pages.php:305
+#: inc/modules/immobili/immobili.php:238
+#: inc/modules/immobili/immobili.php:239
+msgid "Telefono"
+msgstr "Phone"
+
+#: inc/starter-pages.php:306
+msgid "nome@email.it"
+msgstr "name@email.com"
+
+#: inc/starter-pages.php:307
+msgid "Altro"
+msgstr "Other"
+
+#: inc/starter-pages.php:307
+#: inc/starter-pages.php:461
+#: inc/starter-pages.php:597
+msgid "Assistenza"
+msgstr "Support"
+
+#: inc/starter-pages.php:307
+msgid "Come posso aiutarti?"
+msgstr "How can I help you?"
+
+#: inc/starter-pages.php:307
+#: inc/starter-pages.php:459
+#: inc/starter-pages.php:613
+msgid "Consulenza"
+msgstr "Consulting"
+
+#: inc/starter-pages.php:307
+msgid "Preventivo"
+msgstr "Quote"
+
+#: inc/starter-pages.php:308
+#: inc/modules/immobili/immobili.php:240
+msgid "Note"
+msgstr "Notes"
+
+#: inc/starter-pages.php:308
+msgid "Raccontaci qualcosa sul tuo progetto"
+msgstr "Tell us something about your project"
+
+#: inc/starter-pages.php:311
+msgid "Richiesta dal modulo contatti"
+msgstr "Request from the contact form"
+
+#: inc/starter-pages.php:312
+msgid "Invia la richiesta"
+msgstr "Send the request"
+
+#: inc/starter-pages.php:321
+msgid "Nuovo messaggio dal modulo contatti"
+msgstr "New message from the contact form"
+
+#: inc/starter-pages.php:324
+msgid ""
+"Da: [your-name] [your-surname]\n"
+"Email: [your-email]\n"
+"Telefono: [your-phone]\n"
+"Come posso aiutarti: [your-topic]\n"
+"\n"
+"Note:\n"
+"[your-message]\n"
+"\n"
+"-- \n"
+"Messaggio inviato dal modulo contatti del sito [_site_url]"
+msgstr ""
+"From: [your-name] [your-surname]\n"
+"Email: [your-email]\n"
+"Phone: [your-phone]\n"
+"How can I help you: [your-topic]\n"
+"\n"
+"Notes:\n"
+"[your-message]\n"
+"\n"
+"-- \n"
+"Message sent from the contact form of [_site_url]"
+
+#: inc/starter-pages.php:375
+#: inc/portfolio.php:1433
+msgid "Video verticale di esempio"
+msgstr "Sample vertical video"
+
+#: inc/starter-pages.php:397
+msgid "Foto %d"
+msgstr "Photo %d"
+
+#: inc/starter-pages.php:418
+msgid "Servizi professionali per la tua attività"
+msgstr "Professional services for your business"
+
+#: inc/starter-pages.php:419
+msgid "Il tuo progetto, <em>fatto bene</em>"
+msgstr "Your project, <em>done right</em>"
+
+#: inc/starter-pages.php:420
+msgid "Una frase che spiega in due righe cosa fai e per chi: chiara, concreta, senza giri di parole."
+msgstr "A sentence that explains in two lines what you do and for whom: clear, concrete, straight to the point."
+
+#: inc/starter-pages.php:421
+#: inc/starter-pages.php:479
+#: inc/starter-pages.php:555
+msgid "Scopri i servizi"
+msgstr "Discover the services"
+
+#: inc/starter-pages.php:430
+msgid "Qualità garantita"
+msgstr "Guaranteed quality"
+
+#: inc/starter-pages.php:431
+msgid "Consegne puntuali"
+msgstr "On-time delivery"
+
+#: inc/starter-pages.php:432
+msgid "Assistenza dedicata"
+msgstr "Dedicated support"
+
+#: inc/starter-pages.php:433
+msgid "Clienti soddisfatti"
+msgstr "Happy clients"
+
+#: inc/starter-pages.php:441
+#: inc/starter-pages.php:788
+#: inc/demo-content.php:633
+msgid "Chi siamo"
+msgstr "About us"
+
+#: inc/starter-pages.php:443
+msgid "Persone prima di tutto"
+msgstr "People first"
+
+#: inc/starter-pages.php:445
+msgid "%s nasce per aiutare le persone a ottenere risultati concreti. Lavoriamo con metodo, ascoltiamo prima di proporre e restiamo accanto ai clienti anche dopo la consegna."
+msgstr "%s was founded to help people achieve concrete results. We work with method, listen before proposing and stay by our clients' side even after delivery."
+
+#: inc/starter-pages.php:446
+msgid "Questo è un testo di esempio: sostituiscilo con la storia, i valori e le competenze della tua attività."
+msgstr "This is sample text: replace it with the story, values and skills of your business."
+
+#: inc/starter-pages.php:447
+msgid "Scopri chi siamo"
+msgstr "Find out who we are"
+
+#: inc/starter-pages.php:455
+#: inc/starter-pages.php:789
+#: inc/demo-content.php:633
+msgid "Servizi"
+msgstr "Services"
+
+#: inc/starter-pages.php:456
+msgid "Cosa possiamo fare per te"
+msgstr "What we can do for you"
+
+#: inc/starter-pages.php:457
+msgid "Tutti i servizi"
+msgstr "All services"
+
+#: inc/starter-pages.php:459
+msgid "Analizziamo la tua situazione e ti indichiamo la strada più semplice per arrivare all'obiettivo."
+msgstr "We analyse your situation and show you the simplest way to reach your goal."
+
+#: inc/starter-pages.php:459
+#: inc/starter-pages.php:460
+#: inc/starter-pages.php:461
+msgid "Scopri di più"
+msgstr "Learn more"
+
+#: inc/starter-pages.php:460
+#: inc/starter-pages.php:614
+#: inc/portfolio.php:173
+msgid "Progetto"
+msgstr "Project"
+
+#: inc/starter-pages.php:460
+msgid "Trasformiamo l'idea in un progetto chiaro, con tempi e costi definiti fin dall'inizio."
+msgstr "We turn the idea into a clear project, with timing and costs defined from the start."
+
+#: inc/starter-pages.php:461
+msgid "Dopo la consegna restiamo a disposizione per manutenzione, aggiornamenti e dubbi."
+msgstr "After delivery we remain available for maintenance, updates and questions."
+
+#: inc/starter-pages.php:467
+msgid "Video hero di esempio"
+msgstr "Sample hero video"
+
+#: inc/starter-pages.php:473
+msgid "Il nostro metodo di lavoro"
+msgstr "Our way of working"
+
+#: inc/starter-pages.php:476
+msgid "Lavoriamo insieme, <em>passo dopo passo</em>"
+msgstr "Let's work together, <em>step by step</em>"
+
+#: inc/starter-pages.php:477
+msgid "Un secondo spazio per raccontare il tuo metodo o una promozione, con un video al posto delle foto."
+msgstr "A second space to describe your method or a promotion, with a video instead of photos."
+
+#: inc/starter-pages.php:478
+#: inc/starter-pages.php:535
+#: inc/starter-pages.php:602
+msgid "Contattaci"
+msgstr "Contact us"
+
+#: inc/starter-pages.php:488
+msgid "Il negozio"
+msgstr "The shop"
+
+#: inc/starter-pages.php:489
+msgid "Prodotti in evidenza"
+msgstr "Featured products"
+
+#: inc/starter-pages.php:490
+msgid "Una selezione dal nostro negozio."
+msgstr "A selection from our shop."
+
+#: inc/starter-pages.php:491
+#: inc/starter-pages.php:948
+msgid "Vai al negozio"
+msgstr "Go to the shop"
+
+#: inc/starter-pages.php:503
+#: inc/starter-pages.php:635
+msgid "Perché sceglierci"
+msgstr "Why choose us"
+
+#: inc/starter-pages.php:504
+msgid "Un metodo semplice, risultati che si vedono"
+msgstr "A simple method, visible results"
+
+#: inc/starter-pages.php:505
+msgid "Ci occupiamo di tutto, dall'idea alla consegna, con un unico referente e un prezzo chiaro."
+msgstr "We take care of everything, from idea to delivery, with a single contact person and a clear price."
+
+#: inc/starter-pages.php:507
+msgid "Preventivo chiaro e senza sorprese"
+msgstr "A clear quote with no surprises"
+
+#: inc/starter-pages.php:508
+msgid "Un unico referente per tutto il progetto"
+msgstr "A single contact person for the whole project"
+
+#: inc/starter-pages.php:509
+msgid "Assistenza anche dopo la consegna"
+msgstr "Support even after delivery"
+
+#: inc/starter-pages.php:511
+#: inc/starter-pages.php:554
+msgid "Parlaci del tuo progetto"
+msgstr "Tell us about your project"
+
+#: inc/starter-pages.php:519
+msgid "Dal blog"
+msgstr "From the blog"
+
+#: inc/starter-pages.php:519
+msgid "Il blog"
+msgstr "The blog"
+
+#: inc/starter-pages.php:519
+msgid "Novità, consigli e approfondimenti."
+msgstr "News, tips and insights."
+
+#: inc/starter-pages.php:525
+msgid "Dicono di noi"
+msgstr "What people say"
+
+#: inc/starter-pages.php:526
+msgid "Le parole di chi ha lavorato con noi"
+msgstr "In the words of those who worked with us"
+
+#: inc/starter-pages.php:528
+msgid "2 mesi fa"
+msgstr "2 months ago"
+
+#: inc/starter-pages.php:528
+msgid "Professionali e disponibili: ci hanno seguito in ogni fase e il risultato è andato oltre le aspettative."
+msgstr "Professional and helpful: they followed us at every stage and the result went beyond our expectations."
+
+#: inc/starter-pages.php:529
+msgid "4 mesi fa"
+msgstr "4 months ago"
+
+#: inc/starter-pages.php:529
+msgid "Tempi rispettati, comunicazione sempre chiara. Li consiglio senza esitazioni."
+msgstr "Deadlines met, communication always clear. I recommend them without hesitation."
+
+#: inc/starter-pages.php:530
+msgid "6 mesi fa"
+msgstr "6 months ago"
+
+#: inc/starter-pages.php:530
+msgid "Ci siamo sentiti ascoltati fin dal primo incontro. Un team che fa davvero la differenza."
+msgstr "We felt listened to from the very first meeting. A team that really makes a difference."
+
+#: inc/starter-pages.php:535
+msgid "Hai un progetto in mente?"
+msgstr "Have a project in mind?"
+
+#: inc/starter-pages.php:535
+msgid "Raccontacelo: ti rispondiamo entro un giorno lavorativo."
+msgstr "Tell us about it: we reply within one working day."
+
+#: inc/starter-pages.php:551
+msgid "Chi siamo: il nostro team e il nostro metodo"
+msgstr "About us: our team and our method"
+
+#: inc/starter-pages.php:552
+msgid "Persone, metodo e <em>passione</em>"
+msgstr "People, method and <em>passion</em>"
+
+#: inc/starter-pages.php:553
+msgid "Una breve introduzione alla tua attività: chi sei, da quanto tempo lavori e che cosa ti distingue."
+msgstr "A short introduction to your business: who you are, how long you have been working and what sets you apart."
+
+#: inc/starter-pages.php:557
+msgid "Scelti da oltre 100 clienti"
+msgstr "Chosen by over 100 clients"
+
+#: inc/starter-pages.php:559
+msgid "Strategia e identità"
+msgstr "Strategy and identity"
+
+#: inc/starter-pages.php:564
+msgid "Produzione e contenuti"
+msgstr "Production and content"
+
+#: inc/starter-pages.php:570
+msgid "Come siamo nati"
+msgstr "How we started"
+
+#: inc/starter-pages.php:572
+msgid "La nostra storia"
+msgstr "Our story"
+
+#: inc/starter-pages.php:573
+msgid "Racconta come è nata l'attività, quali problemi risolve e che cosa la rende diversa dalle altre. Poche righe, scritte come parleresti a un cliente."
+msgstr "Tell how the business started, what problems it solves and what makes it different. A few lines, written as you would talk to a client."
+
+#: inc/starter-pages.php:574
+msgid "Puoi aggiungere altri paragrafi, un elenco o un pulsante: questo blocco è scritto con i blocchi di Gutenberg, quindi si modifica come una pagina normale."
+msgstr "You can add more paragraphs, a list or a button: this block is written with Gutenberg blocks, so you edit it like a normal page."
+
+#: inc/starter-pages.php:581
+msgid "Che cosa facciamo ogni giorno"
+msgstr "What we do every day"
+
+#: inc/starter-pages.php:581
+msgid "Descrivi in due o tre righe lo scopo dell'attività e il valore che porta ai clienti."
+msgstr "Describe in two or three lines the purpose of the business and the value it brings to clients."
+
+#: inc/starter-pages.php:581
+msgid "Missione"
+msgstr "Mission"
+
+#: inc/starter-pages.php:582
+msgid "Descrivi in due o tre righe il futuro che vuoi costruire e i principi che ti guidano."
+msgstr "Describe in two or three lines the future you want to build and the principles that guide you."
+
+#: inc/starter-pages.php:582
+msgid "Dove vogliamo arrivare"
+msgstr "Where we want to go"
+
+#: inc/starter-pages.php:582
+msgid "Visione"
+msgstr "Vision"
+
+#: inc/starter-pages.php:591
+msgid "Il team"
+msgstr "The team"
+
+#: inc/starter-pages.php:592
+msgid "Le persone dietro al progetto"
+msgstr "The people behind the project"
+
+#: inc/starter-pages.php:593
+msgid "Un piccolo gruppo di persone che si occupa di tutto con cura."
+msgstr "A small group of people who take care of everything."
+
+#: inc/starter-pages.php:595
+#: inc/starter-pages.php:596
+#: inc/starter-pages.php:597
+msgid "Breve presentazione: da quanto lavora nel settore e di che cosa si occupa."
+msgstr "Short introduction: how long they have worked in the field and what they do."
+
+#: inc/starter-pages.php:595
+msgid "Fondatore"
+msgstr "Founder"
+
+#: inc/starter-pages.php:596
+#: inc/portfolio.php:532
+#: inc/portfolio.php:588
+msgid "Progetti"
+msgstr "Projects"
+
+#: inc/starter-pages.php:602
+msgid "Lavoriamo insieme?"
+msgstr "Shall we work together?"
+
+#: inc/starter-pages.php:602
+msgid "Scrivici: ci piace conoscere i progetti prima ancora di fare un preventivo."
+msgstr "Write to us: we like to get to know projects even before giving a quote."
+
+#: inc/starter-pages.php:611
+msgid ""
+"Primo punto che descrive cosa è incluso\n"
+"Secondo punto, scritto in modo semplice\n"
+"Terzo punto con il risultato per il cliente"
+msgstr ""
+"First point describing what is included\n"
+"Second point, written simply\n"
+"Third point with the result for the client"
+
+#: inc/starter-pages.php:613
+msgid "Consulenza iniziale"
+msgstr "Initial consultation"
+
+#: inc/starter-pages.php:613
+msgid "Due o tre righe che spiegano a chi serve il servizio e che problema risolve."
+msgstr "Two or three lines explaining who the service is for and what problem it solves."
+
+#: inc/starter-pages.php:613
+msgid "Per iniziare"
+msgstr "To start"
+
+#: inc/starter-pages.php:614
+msgid "Due o tre righe che spiegano come lavorate e cosa riceve il cliente."
+msgstr "Two or three lines explaining how you work and what the client receives."
+
+#: inc/starter-pages.php:614
+msgid "Il piano"
+msgstr "The plan"
+
+#: inc/starter-pages.php:614
+msgid "Progetto su misura"
+msgstr "Tailor-made project"
+
+#: inc/starter-pages.php:615
+msgid "Due o tre righe su tempi, aggiornamenti e modo di lavorare."
+msgstr "Two or three lines on timing, updates and way of working."
+
+#: inc/starter-pages.php:615
+msgid "Il lavoro"
+msgstr "The work"
+
+#: inc/starter-pages.php:615
+#: inc/starter-pages.php:615
+#: inc/starter-pages.php:692
+msgid "Realizzazione"
+msgstr "Delivery"
+
+#: inc/starter-pages.php:616
+msgid "Assistenza continua"
+msgstr "Ongoing support"
+
+#: inc/starter-pages.php:616
+msgid "Dopo la consegna"
+msgstr "After delivery"
+
+#: inc/starter-pages.php:616
+msgid "Due o tre righe su come restate accanto al cliente anche dopo."
+msgstr "Two or three lines on how you stay by the client's side afterwards too."
+
+#: inc/starter-pages.php:617
+msgid "Due o tre righe su ciò che si può aggiungere al percorso."
+msgstr "Two or three lines on what can be added along the way."
+
+#: inc/starter-pages.php:617
+msgid "Extra"
+msgstr "Extra"
+
+#: inc/starter-pages.php:617
+msgid "In più"
+msgstr "On top"
+
+#: inc/starter-pages.php:617
+msgid "Servizi aggiuntivi"
+msgstr "Additional services"
+
+#: inc/starter-pages.php:636
+msgid "Cinque ragioni per affidarci il tuo progetto"
+msgstr "Five reasons to trust us with your project"
+
+#: inc/starter-pages.php:637
+msgid "Una frase che riassume il metodo: professionalità, trasparenza, risultati."
+msgstr "A sentence that sums up the method: professionalism, transparency, results."
+
+#: inc/starter-pages.php:638
+msgid "Parla con noi"
+msgstr "Talk to us"
+
+#: inc/starter-pages.php:640
+#: inc/starter-pages.php:641
+#: inc/starter-pages.php:642
+msgid "Due righe che spiegano perché è un vantaggio per chi ti sceglie."
+msgstr "Two lines explaining why it is an advantage for those who choose you."
+
+#: inc/starter-pages.php:640
+msgid "Prima ragione"
+msgstr "First reason"
+
+#: inc/starter-pages.php:641
+msgid "Seconda ragione"
+msgstr "Second reason"
+
+#: inc/starter-pages.php:642
+msgid "Terza ragione"
+msgstr "Third reason"
+
+#: inc/starter-pages.php:643
+msgid "Quarta ragione"
+msgstr "Fourth reason"
+
+#: inc/starter-pages.php:644
+msgid "Quinta ragione"
+msgstr "Fifth reason"
+
+#: inc/starter-pages.php:657
+msgid "Servizi di consulenza, progetto e assistenza"
+msgstr "Consulting, design and support services"
+
+#: inc/starter-pages.php:658
+msgid "Come possiamo aiutarti"
+msgstr "How we can help you"
+
+#: inc/starter-pages.php:659
+msgid "Un elenco chiaro di ciò che offri, scritto pensando a chi lo legge per la prima volta."
+msgstr "A clear list of what you offer, written for someone reading it for the first time."
+
+#: inc/starter-pages.php:670
+msgid "I nostri servizi"
+msgstr "Our services"
+
+#: inc/starter-pages.php:672
+#: inc/starter-pages.php:673
+#: inc/starter-pages.php:674
+msgid "Due righe che spiegano di che cosa si tratta e a chi serve."
+msgstr "Two lines explaining what it is and who it is for."
+
+#: inc/starter-pages.php:672
+msgid "Servizio uno"
+msgstr "Service one"
+
+#: inc/starter-pages.php:673
+msgid "Servizio due"
+msgstr "Service two"
+
+#: inc/starter-pages.php:674
+msgid "Servizio tre"
+msgstr "Service three"
+
+#: inc/starter-pages.php:675
+msgid "Servizio quattro"
+msgstr "Service four"
+
+#: inc/starter-pages.php:676
+msgid "Servizio cinque"
+msgstr "Service five"
+
+#: inc/starter-pages.php:677
+msgid "Servizio sei"
+msgstr "Service six"
+
+#: inc/starter-pages.php:687
+msgid "Come lavoriamo"
+msgstr "How we work"
+
+#: inc/starter-pages.php:688
+msgid "Quattro passi, dall'idea alla consegna"
+msgstr "Four steps, from idea to delivery"
+
+#: inc/starter-pages.php:690
+msgid "Ascolto"
+msgstr "Listening"
+
+#: inc/starter-pages.php:690
+msgid "Ci raccontiamo: obiettivi, tempi e budget."
+msgstr "We talk: goals, timing and budget."
+
+#: inc/starter-pages.php:691
+msgid "Proposta"
+msgstr "Proposal"
+
+#: inc/starter-pages.php:691
+msgid "Ti mostriamo un piano chiaro con costi definiti."
+msgstr "We show you a clear plan with defined costs."
+
+#: inc/starter-pages.php:692
+msgid "Lavoriamo con aggiornamenti regolari lungo il percorso."
+msgstr "We work with regular updates along the way."
+
+#: inc/starter-pages.php:693
+msgid "Consegna"
+msgstr "Delivery"
+
+#: inc/starter-pages.php:693
+msgid "Ti affianchiamo anche dopo, per qualsiasi dubbio."
+msgstr "We stay with you afterwards too, for any question."
+
+#: inc/starter-pages.php:705
+msgid "Perché noi"
+msgstr "Why us"
+
+#: inc/starter-pages.php:706
+msgid "Quello che ci distingue"
+msgstr "What sets us apart"
+
+#: inc/starter-pages.php:707
+msgid "Un paragrafo che spiega il tuo punto di forza: esperienza, rapidità, attenzione al dettaglio."
+msgstr "A paragraph explaining your strength: experience, speed, attention to detail."
+
+#: inc/starter-pages.php:709
+msgid "Esperienza maturata su progetti simili"
+msgstr "Experience gained on similar projects"
+
+#: inc/starter-pages.php:710
+msgid "Comunicazione semplice e trasparente"
+msgstr "Simple and transparent communication"
+
+#: inc/starter-pages.php:711
+msgid "Risultati misurabili"
+msgstr "Measurable results"
+
+#: inc/starter-pages.php:717
+msgid "Richiedi un preventivo"
+msgstr "Request a quote"
+
+#: inc/starter-pages.php:717
+msgid "Scrivici due righe sul tuo progetto: ti rispondiamo con una proposta chiara."
+msgstr "Write us a couple of lines about your project: we reply with a clear proposal."
+
+#: inc/starter-pages.php:717
+msgid "Ti serve un preventivo?"
+msgstr "Need a quote?"
+
+#: inc/starter-pages.php:726
+msgid "Art Direction, Web Design e Sviluppo WordPress:"
+msgstr "Art Direction, Web Design and WordPress Development:"
+
+#: inc/starter-pages.php:731
+#: inc/starter-pages.php:791
+msgid "Credits"
+msgstr "Credits"
+
+#: inc/starter-pages.php:731
+msgid "Il sito di %s è stato realizzato da:"
+msgstr "The %s website was made by:"
+
+#: inc/starter-pages.php:742
+msgid "Contatti: richiedi un preventivo gratuito"
+msgstr "Contacts: request a free quote"
+
+#: inc/starter-pages.php:743
+msgid "Parliamone"
+msgstr "Let's talk"
+
+#: inc/starter-pages.php:744
+msgid "Compila il modulo o scrivici direttamente: ti rispondiamo il prima possibile."
+msgstr "Fill in the form or write to us directly: we reply as soon as possible."
+
+#: inc/starter-pages.php:761
+msgid "Scrivici"
+msgstr "Write to us"
+
+#: inc/starter-pages.php:762
+msgid "Dove e come trovarci"
+msgstr "Where and how to find us"
+
+#: inc/starter-pages.php:772
+#: blocks/mappa/render.php:19
+msgid "Indicazioni stradali"
+msgstr "Get directions"
+
+#: inc/starter-pages.php:869
+msgid "Iscrizione alla newsletter"
+msgstr "Newsletter subscription"
+
+#: inc/starter-pages.php:870
+msgid "Il tuo nome"
+msgstr "Your name"
+
+#: inc/starter-pages.php:871
+msgid "La tua email"
+msgstr "Your email"
+
+#: inc/starter-pages.php:873
+msgid "Iscriviti"
+msgstr "Subscribe"
+
+#: inc/starter-pages.php:882
+msgid "Nuova iscrizione alla newsletter"
+msgstr "New newsletter subscription"
+
+#: inc/starter-pages.php:885
+msgid ""
+"Nome: [your-name]\n"
+"Email: [your-email]\n"
+"\n"
+"-- \n"
+"Iscrizione dal modulo newsletter del sito [_site_url]"
+msgstr ""
+"Name: [your-name]\n"
+"Email: [your-email]\n"
+"\n"
+"-- \n"
+"Subscription from the newsletter form of [_site_url]"
+
+#: inc/starter-pages.php:900
+msgid "Novità e consigli, senza spam."
+msgstr "News and tips, no spam."
+
+#: inc/starter-pages.php:942
+msgid "Prodotti preferiti salvati"
+msgstr "Saved favourite products"
+
+#: inc/starter-pages.php:943
+#: inc/starter-pages.php:963
+#: inc/menu.php:94
+msgid "Preferiti"
+msgstr "Favorites"
+
+#: inc/starter-pages.php:944
+msgid "I prodotti che hai salvato con il cuore, per ritrovarli quando vuoi."
+msgstr "The products you saved with the heart, to find them whenever you want."
+
+#: inc/starter-pages.php:948
+msgid "Cerchi qualcos'altro?"
+msgstr "Looking for something else?"
+
+#: inc/starter-pages.php:948
+msgid "Dai un'occhiata a tutti i prodotti del negozio."
+msgstr "Have a look at all the products in the shop."
+
+#: inc/topbar.php:100
+msgid "Uno per riga."
+msgstr "One per line."
+
+#: inc/topbar.php:118
+#: inc/footer-builder.php:185
+msgid "Link (facoltativo)"
+msgstr "Link (optional)"
+
+#: inc/topbar.php:119
+msgid "Rende cliccabile tutta la fascia."
+msgstr "Makes the whole strip clickable."
+
+#: inc/topbar.php:128
+msgid "Separatore tra gli annunci"
+msgstr "Separator between announcements"
+
+#: inc/topbar.php:139
+msgid "Velocità"
+msgstr "Speed"
+
+#: inc/topbar.php:141
+msgid "Lenta"
+msgstr "Slow"
+
+#: inc/topbar.php:142
+msgid "Media"
+msgstr "Medium"
+
+#: inc/topbar.php:143
+msgid "Veloce"
+msgstr "Fast"
+
+#: inc/topbar.php:150
+msgid "Ferma lo scorrimento al passaggio del mouse"
+msgstr "Pause scrolling on hover"
+
+#: inc/topbar.php:156
+msgid "Colore di sfondo"
+msgstr "Background color"
+
+#: inc/topbar.php:156
+msgid "Vuoto = colore del testo del sito."
+msgstr "Empty = the site's text color."
+
+#: inc/topbar.php:157
+msgid "Colore del testo"
+msgstr "Text color"
+
+#: inc/topbar.php:157
+msgid "Vuoto = colore di sfondo del sito."
+msgstr "Empty = the site's background color."
+
+#: inc/topbar.php:58
+msgid "Barra annunci"
+msgstr "Announcement bar"
+
+#: inc/topbar.php:59
+msgid "Fascia di testi scorrevoli sopra l'header."
+msgstr "Strip of scrolling texts above the header."
+
+#: inc/topbar.php:65
+msgid "Mostra la barra annunci"
+msgstr "Show the announcement bar"
+
+#: inc/topbar.php:80
+msgid "Etichetta in grassetto"
+msgstr "Bold label"
+
+#: inc/topbar.php:81
+msgid "Prima di ogni annuncio (es. OPEN DAY)."
+msgstr "Before each announcement (e.g. OPEN DAY)."
+
+#: inc/topbar.php:99
+#: inc/topbar.php:206
+msgid "Annunci"
+msgstr "Listings"
+
+#: inc/turnstile.php:115
+msgid "Al salvataggio si copia anche in Contact Form 7."
+msgstr "On save it is also copied into Contact Form 7."
+
+#: inc/turnstile.php:116
+msgid "Attivato Contact Form 7, salva di nuovo per copiarla lì."
+msgstr "Once Contact Form 7 is active, save again to copy it there."
+
+#: inc/turnstile.php:124
+msgid "Turnstile: chiave del sito"
+msgstr "Turnstile: site key"
+
+#: inc/turnstile.php:125
+msgid "Si crea su dash.cloudflare.com → Turnstile."
+msgstr "Create it at dash.cloudflare.com → Turnstile."
+
+#: inc/turnstile.php:136
+msgid "Turnstile: chiave segreta"
+msgstr "Turnstile: secret key"
+
+#: inc/turnstile.php:148
+msgid "Turnstile sulla pagina di accesso"
+msgstr "Turnstile on the login page"
+
+#: inc/turnstile.php:149
+msgid "Protegge wp-login.php. Prova l'accesso da una finestra privata."
+msgstr "Protects wp-login.php. Test logging in from a private window."
+
+#: inc/turnstile.php:191
+#: inc/turnstile.php:236
+#: inc/turnstile.php:247
+msgid "Errore"
+msgstr "Error"
+
+#: inc/updater.php:199
+msgid "Impossibile preparare la cartella del tema aggiornato."
+msgstr "Unable to prepare the updated theme folder."
+
+#: inc/updater.php:259
+msgid "Aggiornamenti del tema da GitHub"
+msgstr "Theme updates from GitHub"
+
+#: inc/updater.php:269
+msgid "Gli aggiornamenti del tema da GitHub funzionano"
+msgstr "Theme updates from GitHub are working"
+
+#: inc/updater.php:272
+#: inc/compatibility.php:103
+msgid "Tema"
+msgstr "Theme"
+
+#: inc/updater.php:276
+msgid "Controlla di nuovo gli aggiornamenti"
+msgstr "Check for updates again"
+
+#: inc/updater.php:285
+msgid "Gli aggiornamenti del tema da GitHub sono spenti"
+msgstr "Theme updates from GitHub are off"
+
+#: inc/updater.php:286
+msgid "Nessun repository GitHub è impostato: il tema funziona normalmente, senza notifiche di aggiornamento."
+msgstr "No GitHub repository is set: the theme works normally, without update notifications."
+
+#: inc/updater.php:292
+msgid "Repository: %1$s. Versione installata: %2$s."
+msgstr "Repository: %1$s. Installed version: %2$s."
+
+#: inc/updater.php:295
+msgid "Copia di lavoro: le notifiche di aggiornamento sono nascoste di proposito"
+msgstr "Working copy: update notifications are hidden on purpose"
+
+#: inc/updater.php:296
+msgid "La cartella del tema contiene un repository git e il sito è in locale: un aggiornamento di WordPress sostituirebbe la cartella e cancellerebbe il repository. Su un sito online la notifica compare normalmente."
+msgstr "The theme folder contains a git repository and the site is local: a WordPress update would replace the folder and delete the repository. On a live site the notification appears normally."
+
+#: inc/updater.php:309
+msgid "Il sito non riesce a leggere le release su GitHub"
+msgstr "The site cannot read the releases on GitHub"
+
+#: inc/updater.php:312
+msgid "GitHub ha risposto con troppe richieste dallo stesso indirizzo (succede su alcuni hosting condivisi). Riprova tra un po': il controllo si ripete da solo."
+msgstr "GitHub replied with too many requests from the same address (this happens on some shared hosting). Try again in a while: the check repeats by itself."
+
+#: inc/updater.php:314
+msgid "Il repository non esiste o non ha ancora nessuna release."
+msgstr "The repository does not exist or has no releases yet."
+
+#: inc/updater.php:317
+msgid "Connessione a GitHub non riuscita: %s"
+msgstr "Connection to GitHub failed: %s"
+
+#: inc/updater.php:319
+msgid "Nessuna risposta valida da GitHub."
+msgstr "No valid response from GitHub."
+
+#: inc/updater.php:326
+msgid "Ultimo tentativo: %s."
+msgstr "Last attempt: %s."
+
+#: inc/updater.php:335
+msgid "Ultima versione su GitHub: %s."
+msgstr "Latest version on GitHub: %s."
+
+#: inc/updater.php:339
+msgid "Controllo fatto il %s (si ripete da solo ogni poche ore)."
+msgstr "Checked on %s (it repeats by itself every few hours)."
+
+#: inc/updater.php:344
+msgid "C'è una versione nuova del tema"
+msgstr "A new version of the theme is available"
+
+#: inc/updater.php:345
+msgid "Aggiornala da Bacheca → Aggiornamenti. Se non vedi il pulsante, premi \"Controlla di nuovo\"."
+msgstr "Update it from Dashboard → Updates. If you do not see the button, press \"Check again\"."
+
+#: inc/updater.php:347
+msgid "Il tema è aggiornato."
+msgstr "The theme is up to date."
+
+#: inc/wishlist.php:134
+#: inc/woocommerce.php:198
+msgid "e altro %d prodotto"
+msgid_plural "e altri %d prodotti"
+msgstr[0] "and %d more product"
+msgstr[1] "and %d more products"
+
+#: inc/wishlist.php:159
+#: template-parts/content/card-product.php:62
+msgid "Aggiungi %s ai preferiti"
+msgstr "Add %s to favorites"
+
+#: inc/wishlist.php:53
+#: inc/wishlist.php:127
+msgid "Non hai ancora prodotti tra i preferiti."
+msgstr "You have no favourite products yet."
+
+#: inc/wishlist.php:54
+msgid "Tocca il cuore su un prodotto per salvarlo qui e ritrovarlo quando vuoi."
+msgstr "Tap the heart on a product to save it here and find it again whenever you want."
+
+#: inc/wishlist.php:55
+msgid "Scopri i prodotti"
+msgstr "Discover the products"
+
+#: inc/woocommerce.php:163
+msgid "Carrello, %d articolo"
+msgid_plural "Carrello, %d articoli"
+msgstr[0] "Cart, %d item"
+msgstr[1] "Cart, %d items"
+
+#: inc/woocommerce.php:173
+msgid "Il carrello è vuoto."
+msgstr "Your cart is empty."
+
+#: inc/woocommerce.php:201
+msgid "Subtotale"
+msgstr "Subtotal"
+
+#: inc/woocommerce.php:347
+msgid "Recensioni (%d)"
+msgstr "Reviews (%d)"
+
+#: inc/woocommerce.php:382
+msgid "Partita IVA"
+msgstr "VAT number"
+
+#: inc/woocommerce.php:384
+msgid "La partita IVA deve avere 11 cifre."
+msgstr "The VAT number must have 11 digits."
+
+#: inc/woocommerce.php:388
+msgid "Codice fiscale"
+msgstr "Tax code"
+
+#: inc/woocommerce.php:390
+msgid "Il codice fiscale deve avere 16 caratteri (11 cifre per le società)."
+msgstr "The tax code must have 16 characters (11 digits for companies)."
+
+#: inc/woocommerce.php:394
+msgid "Codice SDI"
+msgstr "SDI code"
+
+#: inc/woocommerce.php:396
+msgid "Il codice SDI deve avere 7 caratteri."
+msgstr "The SDI code must have 7 characters."
+
+#: inc/woocommerce.php:400
+msgid "PEC"
+msgstr "PEC"
+
+#: inc/woocommerce.php:402
+msgid "Inserisci un indirizzo PEC valido."
+msgstr "Enter a valid PEC address."
+
+#: inc/woocommerce.php:461
+msgid "Diminuisci la quantità"
+msgstr "Decrease quantity"
+
+#: inc/woocommerce.php:468
+msgid "Aumenta la quantità"
+msgstr "Increase quantity"
+
+#: index.php:51
+msgid "Precedenti"
+msgstr "Previous"
+
+#: index.php:52
+msgid "Successivi"
+msgstr "Next"
+
+#: index.php:59
+#: template-parts/blog/list.php:58
+msgid "Nessun contenuto trovato."
+msgstr "No content found."
+
+#: meta/immobile.json
+msgid "A gas"
+msgstr "Gas"
+
+#: meta/immobile.json
+msgid "A gasolio"
+msgstr "Oil"
+
+#: meta/immobile.json
+msgid "A metano"
+msgstr "Natural gas"
+
+#: meta/immobile.json
+msgid "A pavimento"
+msgstr "Underfloor"
+
+#: meta/immobile.json
+msgid "A radiatori"
+msgstr "Radiators"
+
+#: meta/immobile.json
+msgid "A vista"
+msgstr "Open-plan"
+
+#: meta/immobile.json
+msgid "A1"
+msgstr "A1"
+
+#: meta/immobile.json
+msgid "A2"
+msgstr "A2"
+
+#: meta/immobile.json
+msgid "A3"
+msgstr "A3"
+
+#: meta/immobile.json
+msgid "A4"
+msgstr "A4"
+
+#: meta/immobile.json
+msgid "Abitabile"
+msgstr "Eat-in"
+
+#: meta/immobile.json
+msgid "Angolo cottura"
+msgstr "Kitchenette"
+
+#: meta/immobile.json
+msgid "Anno di costruzione"
+msgstr "Year built"
+
+#: meta/immobile.json
+msgid "Aperta"
+msgstr "Open"
+
+#: meta/immobile.json
+msgid "Arredamento"
+msgstr "Furnishings"
+
+#: meta/immobile.json
+msgid "Arredato"
+msgstr "Furnished"
+
+#: meta/immobile.json
+msgid "Ascensore"
+msgstr "Lift"
+
+#: meta/immobile.json
+msgid "Autonoma"
+msgstr "Independent"
+
+#: meta/immobile.json
+msgid "Autonomo"
+msgstr "Independent"
+
+#: meta/immobile.json
+msgid "B"
+msgstr "B"
+
+#: meta/immobile.json
+msgid "Balcone"
+msgstr "Balcony"
+
+#: meta/immobile.json
+msgid "Box auto"
+msgstr "Lock-up garage"
+
+#: meta/immobile.json
+msgid "Box incluso"
+msgstr "Garage included"
+
+#: meta/immobile.json
+msgid "C"
+msgstr "C"
+
+#: meta/immobile.json
+msgid "Caldo"
+msgstr "Heating"
+
+#: meta/immobile.json
+msgid "Cantina"
+msgstr "Cellar"
+
+#: meta/immobile.json
+msgid "Cauzione"
+msgstr "Deposit"
+
+#: meta/immobile.json
+msgid "Centralizzata"
+msgstr "Central"
+
+#: meta/immobile.json
+msgid "Centralizzato"
+msgstr "Central"
+
+#: meta/immobile.json
+msgid "Classe signorile"
+msgstr "Upscale building"
+
+#: meta/immobile.json
+msgid "Climatizzazione"
+msgstr "Air conditioning"
+
+#: meta/immobile.json
+msgid "Con balcone"
+msgstr "With balcony"
+
+#: meta/immobile.json
+msgid "Cucina"
+msgstr "Kitchen"
+
+#: meta/immobile.json
+msgid "Cucinotto"
+msgstr "Small kitchen"
+
+#: meta/immobile.json
+msgid "D"
+msgstr "D"
+
+#: meta/immobile.json
+msgid "Disponibile da subito"
+msgstr "Available immediately"
+
+#: meta/immobile.json
+msgid "Disponibilità"
+msgstr "Availability"
+
+#: meta/immobile.json
+msgid "Domotica"
+msgstr "Home automation"
+
+#: meta/immobile.json
+msgid "Doppio"
+msgstr "Double"
+
+#: meta/immobile.json
+msgid "Doppio ascensore"
+msgstr "Two lifts"
+
+#: meta/immobile.json
+msgid "E"
+msgstr "E"
+
+#: meta/immobile.json
+msgid "Esclusiva"
+msgstr "Exclusive"
+
+#: meta/immobile.json
+msgid "Esposizione"
+msgstr "Exposure"
+
+#: meta/immobile.json
+msgid "F"
+msgstr "F"
+
+#: meta/immobile.json
+msgid "Fibra ottica"
+msgstr "Fibre optic"
+
+#: meta/immobile.json
+msgid "Freddo"
+msgstr "Cooling"
+
+#: meta/immobile.json
+msgid "G"
+msgstr "G"
+
+#: meta/immobile.json
+msgid "Garage"
+msgstr "Garage"
+
+#: meta/immobile.json
+msgid "Giardino"
+msgstr "Garden"
+
+#: meta/immobile.json
+#: sample/immobile.json
+msgid "Incluso nel prezzo"
+msgstr "Included in the price"
+
+#: meta/immobile.json
+msgid "Indipendente"
+msgstr "Separate"
+
+#: meta/immobile.json
+msgid "Indirizzo e punto esatto"
+msgstr "Address and exact point"
+
+#: meta/immobile.json
+msgid "Infissi"
+msgstr "Windows"
+
+#: meta/immobile.json
+msgid "Mezza giornata"
+msgstr "Half day"
+
+#: meta/immobile.json
+msgid "Nessuna spesa condominiale"
+msgstr "No condominium fees"
+
+#: meta/immobile.json
+msgid "Parziale"
+msgstr "Partial"
+
+#: meta/immobile.json
+msgid "Parzialmente arredato"
+msgstr "Partially furnished"
+
+#: meta/immobile.json
+msgid "Piani edificio"
+msgstr "Building floors"
+
+#: meta/immobile.json
+msgid "Piscina"
+msgstr "Swimming pool"
+
+#: meta/immobile.json
+msgid "Pompa di calore"
+msgstr "Heat pump"
+
+#: meta/immobile.json
+msgid "Porta blindata"
+msgstr "Security door"
+
+#: meta/immobile.json
+msgid "Portineria"
+msgstr "Concierge"
+
+#: meta/immobile.json
+#: meta/immobile.json
+msgid "Predisposizione"
+msgstr "Pre-installed"
+
+#: meta/immobile.json
+msgid "Riscaldamento"
+msgstr "Heating"
+
+#: meta/immobile.json
+msgid "Ristrutturato"
+msgstr "Renovated"
+
+#: meta/immobile.json
+msgid "Ristrutturato a nuovo"
+msgstr "Newly renovated"
+
+#: meta/immobile.json
+msgid "Semi abitabile"
+msgstr "Semi eat-in"
+
+#: meta/immobile.json
+msgid "Sicurezza 24 ore"
+msgstr "24-hour security"
+
+#: meta/immobile.json
+msgid "Singolo"
+msgstr "Single"
+
+#: meta/immobile.json
+msgid "Solo la zona (posizione approssimativa)"
+msgstr "Only the area (approximate position)"
+
+#: meta/immobile.json
+msgid "Spese condominio"
+msgstr "Condominium fees"
+
+#: meta/immobile.json
+msgid "Stato"
+msgstr "Condition"
+
+#: meta/immobile.json
+msgid "Teleriscaldamento"
+msgstr "District heating"
+
+#: meta/immobile.json
+msgid "Terrazza panoramica"
+msgstr "Panoramic terrace"
+
+#: meta/immobile.json
+msgid "Terrazzo"
+msgstr "Terrace"
+
+#: meta/immobile.json
+msgid "Tipo di contratto"
+msgstr "Contract type"
+
+#: meta/immobile.json
+msgid "Tipo proprietà"
+msgstr "Property type"
+
+#: meta/immobile.json
+msgid "Triplo"
+msgstr "Triple"
+
+#: meta/immobile.json
+msgid "Tutto il giorno"
+msgstr "All day"
+
+#: sample/immobile.json
+msgid "10 min in auto"
+msgstr "10 min by car"
+
+#: sample/immobile.json
+#: sample/immobile.json
+msgid "2 min a piedi"
+msgstr "2 min on foot"
+
+#: sample/immobile.json
+#: sample/immobile.json
+msgid "3 min a piedi"
+msgstr "3 min on foot"
+
+#: sample/immobile.json
+msgid "3° piano"
+msgstr "3rd floor"
+
+#: sample/immobile.json
+msgid "4 min a piedi"
+msgstr "4 min on foot"
+
+#: sample/immobile.json
+msgid "45,50 kWh/m² anno"
+msgstr "45.50 kWh/m² per year"
+
+#: sample/immobile.json
+#: sample/immobile.json
+msgid "5 min a piedi"
+msgstr "5 min on foot"
+
+#: sample/immobile.json
+msgid "Breve testo di esempio che spiega il primo punto di forza."
+msgstr "Short sample text explaining the first strength."
+
+#: sample/immobile.json
+msgid "Breve testo di esempio che spiega il secondo punto di forza."
+msgstr "Short sample text explaining the second strength."
+
+#: sample/immobile.json
+msgid "Breve testo di esempio che spiega il terzo punto di forza."
+msgstr "Short sample text explaining the third strength."
+
+#: sample/immobile.json
+msgid "Dato libero di esempio"
+msgstr "Sample free data"
+
+#: sample/immobile.json
+msgid "Etichetta libera di esempio"
+msgstr "Sample free label"
+
+#: sample/immobile.json
+msgid "Farmacia di esempio"
+msgstr "Sample pharmacy"
+
+#: sample/immobile.json
+msgid "Fermata di esempio"
+msgstr "Sample stop"
+
+#: sample/immobile.json
+msgid "Linea di esempio"
+msgstr "Sample line"
+
+#: sample/immobile.json
+msgid "Negozi di esempio"
+msgstr "Sample shops"
+
+#: sample/immobile.json
+msgid "Parco di esempio"
+msgstr "Sample park"
+
+#: sample/immobile.json
+#: sample/immobile.json
+msgid "Presente"
+msgstr "Yes"
+
+#: sample/immobile.json
+msgid ""
+"Primo paragrafo della descrizione: testo di esempio che mostra come appare il testo lungo dell'immobile nella pagina.\n"
+"Secondo paragrafo: la descrizione può contenere più paragrafi. Sostituire con il testo reale dell'immobile."
+msgstr ""
+"First paragraph of the description: sample text showing how the property's long text appears on the page.\n"
+"Second paragraph: the description can contain several paragraphs. Replace it with the real text of the property."
+
+#: sample/immobile.json
+msgid "Primo punto di forza"
+msgstr "First strength"
+
+#: sample/immobile.json
+msgid "Questo è il paragrafo editoriale di apertura: una breve presentazione dell'immobile che introduce la pagina. Testo di esempio da sostituire."
+msgstr "This is the opening editorial paragraph: a short presentation of the property that introduces the page. Sample text to replace."
+
+#: sample/immobile.json
+msgid "Ristorante di esempio"
+msgstr "Sample restaurant"
+
+#: sample/immobile.json
+msgid "Scuola di esempio"
+msgstr "Sample school"
+
+#: sample/immobile.json
+msgid "Secondo punto di forza"
+msgstr "Second strength"
+
+#: sample/immobile.json
+msgid "Stazione di esempio"
+msgstr "Sample station"
+
+#: sample/immobile.json
+msgid "Terzo punto di forza"
+msgstr "Third strength"
+
+#: sample/immobile.json
+msgid "Testo di esempio che descrive la zona giorno."
+msgstr "Sample text describing the living area."
+
+#: sample/immobile.json
+msgid "Testo di esempio che descrive la zona notte."
+msgstr "Sample text describing the sleeping area."
+
+#: sample/immobile.json
+msgid "Testo di esempio sul quartiere: servizi, atmosfera e collegamenti. Sostituire con la descrizione reale della zona."
+msgstr "Sample text about the neighbourhood: amenities, atmosphere and transport links. Replace it with the real description of the area."
+
+#: sample/immobile.json
+msgid "Titolo del primo blocco"
+msgstr "First block title"
+
+#: sample/immobile.json
+msgid "Titolo del secondo blocco"
+msgstr "Second block title"
+
+#: sample/immobile.json
+msgid "Titolo della descrizione di esempio"
+msgstr "Sample description title"
+
+#: sample/immobile.json
+msgid "Titolo della pagina di esempio"
+msgstr "Sample page title"
+
+#: sample/immobile.json
+msgid "Valore di esempio"
+msgstr "Sample value"
+
+#: sample/immobile.json
+msgid "Zona giorno"
+msgstr "Living area"
+
+#: sample/immobile.json
+msgid "Zona notte"
+msgstr "Sleeping area"
+
+#: sample/immobile.json
+msgid "di cui uno finestrato"
+msgstr "one with a window"
+
+#: sample/immobile.json
+msgid "più cucina abitabile"
+msgstr "plus eat-in kitchen"
+
+#: sidebar-blog.php:47
+msgid "Categorie"
+msgstr "Categories"
+
+#: sidebar-blog.php:73
+msgid "Ultimi articoli"
+msgstr "Latest posts"
+
+#: single.php:56
+#: page.php:55
+msgid "Pagine:"
+msgstr "Pages:"
+
+#: style.css
+msgid "Orub Starter Theme"
+msgstr "Orub Starter Theme"
+
+#: style.css
+msgid "Tema base leggero per la creazione di nuovi progetti WordPress con Gutenberg (editor a blocchi) e blocchi custom in React (plugin Orub Blocks). Pensato come punto di partenza minimale, facile da estendere."
+msgstr "Light base theme for building new WordPress projects with Gutenberg (block editor) and custom React blocks (Orub Blocks plugin). Designed as a minimal starting point, easy to extend."
+
+#: template-parts/blog/list.php:58
+msgid "Nessun risultato per questa ricerca. Prova con altre parole."
+msgstr "No results for this search. Try different words."
+
+#: template-parts/blog/share.php:23
+msgid "Condividi"
+msgstr "Share"
+
+#: template-parts/content/card.php:43
+msgid "Leggi tutto"
+msgstr "Read more"
+
+#: template-parts/footer/whatsapp-button.php:16
+msgid "Scrivici su WhatsApp"
+msgstr "Write to us on WhatsApp"
+
+#: template-parts/portfolio/project-head.php:113
+#: template-parts/portfolio/project-head.php:116
+msgid "Visita il progetto"
+msgstr "Visit the project"
+
+#: template-parts/portfolio/project-head.php:69
+msgid "Riassunto"
+msgstr "Summary"
+
+#: template-parts/portfolio/project-head.php:95
+msgid "Agenzia"
+msgid_plural "Agenzie"
+msgstr[0] "Agency"
+msgstr[1] "Agencies"
+
+#: template-parts/portfolio/project-head.php:95
+msgid "Partner"
+msgstr "Partner"
+
+#: templates/elenco-servizi.php:12
+msgid "Elenco servizi: aggiungi almeno un servizio."
+msgstr "Services list: add at least one service."
+
+#: woocommerce/archive-product.php:34
+msgid "Negozio online: prodotti selezionati"
+msgstr "Online shop: selected products"
+
+#: woocommerce/archive-product.php:42
+#: inc/blog.php:316
+#: inc/shop-filters.php:71
+msgid "Categoria"
+msgstr "Category"
+
+#: woocommerce/archive-product.php:58
+#: inc/search.php:142
+msgid "Prodotti"
+msgstr "Products"
+
+#: woocommerce/archive-product.php:93
+msgid "Nessun prodotto corrisponde ai filtri scelti."
+msgstr "No product matches the selected filters."
+
+#: woocommerce/archive-product.php:95
+#: inc/shop-filters.php:430
+#: inc/modules/immobili/immobili-filters.php:537
+msgid "Azzera i filtri"
+msgstr "Reset filters"

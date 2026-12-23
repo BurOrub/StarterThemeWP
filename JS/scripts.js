@@ -1704,9 +1704,9 @@
 			} );
 
 			if ( products.length ) {
-				html += '<li class="live-search__all"><a href="#" data-submit>' + escapeHtml( 'Vedi tutti i risultati per “' + term + '”' ) + '</a></li>';
+				html += '<li class="live-search__all"><a href="#" data-submit>' + escapeHtml( ( box.getAttribute( 'data-text-all' ) || '%s' ).replace( '%s', term ) ) + '</a></li>';
 			} else {
-				html += '<li class="live-search__empty">' + escapeHtml( 'Nessun prodotto trovato per “' + term + '”' ) + '</li>';
+				html += '<li class="live-search__empty">' + escapeHtml( ( box.getAttribute( 'data-text-empty' ) || '%s' ).replace( '%s', term ) ) + '</li>';
 			}
 
 			list.innerHTML = html;
@@ -1899,7 +1899,7 @@
 			dialog = document.createElement( 'dialog' );
 			dialog.className = 'starter-popup';
 			dialog.setAttribute( 'aria-labelledby', 'starter-popup-title' );
-			dialog.innerHTML = '<div class="starter-popup__bar"><span class="starter-popup__title" id="starter-popup-title"></span><button type="button" class="starter-popup__close" aria-label="Chiudi">×</button></div><div class="starter-popup__body" data-lenis-prevent tabindex="0"></div>';
+			dialog.innerHTML = '<div class="starter-popup__bar"><span class="starter-popup__title" id="starter-popup-title"></span><button type="button" class="starter-popup__close" aria-label="' + ( ( window.starterI18n || {} ).close || 'Chiudi' ) + '">×</button></div><div class="starter-popup__body" data-lenis-prevent tabindex="0"></div>';
 			document.body.appendChild( dialog );
 
 			dialog.querySelector( '.starter-popup__close' ).addEventListener( 'click', function () {

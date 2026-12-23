@@ -238,7 +238,7 @@ function starter_pg_block( $name, $data ) {
  * scorre), velo scuro, titolo, testo e pulsante, con molto spazio sopra e sotto.
  */
 function starter_pg_cta( $title, $text, $label, $path ) {
-	$image = starter_demo_image( 'Sfondo', 1, 2000, 1200, '_starter_page' );
+	$image = starter_demo_image( __( 'Sfondo', 'slug-theme' ), 1, 2000, 1200, '_starter_page' );
 	$url   = $image ? wp_get_attachment_url( $image ) : '';
 	$inner = starter_pg_h( $title, 2, '', true ) . starter_pg_p( $text, '', true ) . starter_pg_buttons( array( array( $label, home_url( $path ) ) ), true );
 
@@ -271,7 +271,8 @@ function starter_cf7_privacy_line() {
 	$privacy = get_privacy_policy_url();
 	$link    = $privacy ? '<a href="' . esc_url( $privacy ) . '" target="_blank" rel="noopener" data-starter-popup>Privacy Policy</a>' : 'Privacy Policy';
 
-	return '[acceptance privacy] Ho letto la ' . $link . ' e accetto il trattamento dei dati [/acceptance]';
+	/* translators: %s: link alla Privacy Policy. */
+	return '[acceptance privacy] ' . sprintf( __( 'Ho letto la %s e accetto il trattamento dei dati', 'slug-theme' ), $link ) . ' [/acceptance]';
 }
 
 /**
@@ -299,16 +300,16 @@ function starter_contact_form_create() {
 	}
 
 	$form = '<div class="form-grid">' . "\n" .
-		'<label>Nome [text* your-name autocomplete:given-name placeholder "Mario"]</label>' . "\n" .
-		'<label>Cognome [text* your-surname autocomplete:family-name placeholder "Rossi"]</label>' . "\n" .
-		'<label>Telefono [tel your-phone autocomplete:tel placeholder "+39"]</label>' . "\n" .
-		'<label>Email [email* your-email autocomplete:email placeholder "nome@email.it"]</label>' . "\n" .
-		'<div class="form-grid__full form-grid__choices"><span class="form-grid__legend">Come posso aiutarti?</span>[checkbox your-topic use_label_element "Consulenza" "Preventivo" "Assistenza" "Altro"]</div>' . "\n" .
-		'<label class="form-grid__full">Note [textarea your-message placeholder "Raccontaci qualcosa sul tuo progetto"]</label>' . "\n" .
+		'<label>' . __( 'Nome', 'slug-theme' ) . ' [text* your-name autocomplete:given-name placeholder "' . __( 'Mario', 'slug-theme' ) . '"]</label>' . "\n" .
+		'<label>' . __( 'Cognome', 'slug-theme' ) . ' [text* your-surname autocomplete:family-name placeholder "' . __( 'Rossi', 'slug-theme' ) . '"]</label>' . "\n" .
+		'<label>' . __( 'Telefono', 'slug-theme' ) . ' [tel your-phone autocomplete:tel placeholder "+39"]</label>' . "\n" .
+		'<label>Email [email* your-email autocomplete:email placeholder "' . __( 'nome@email.it', 'slug-theme' ) . '"]</label>' . "\n" .
+		'<div class="form-grid__full form-grid__choices"><span class="form-grid__legend">' . __( 'Come posso aiutarti?', 'slug-theme' ) . '</span>[checkbox your-topic use_label_element "' . __( 'Consulenza', 'slug-theme' ) . '" "' . __( 'Preventivo', 'slug-theme' ) . '" "' . __( 'Assistenza', 'slug-theme' ) . '" "' . __( 'Altro', 'slug-theme' ) . '"]</div>' . "\n" .
+		'<label class="form-grid__full">' . __( 'Note', 'slug-theme' ) . ' [textarea your-message placeholder "' . __( 'Raccontaci qualcosa sul tuo progetto', 'slug-theme' ) . '"]</label>' . "\n" .
 		'<div class="form-grid__full">' . starter_cf7_privacy_line() . '</div>' . "\n" .
 		'</div>' . "\n\n" .
-		'[hidden your-subject "Richiesta dal modulo contatti"]' . "\n\n" .
-		'[submit "Invia la richiesta"]';
+		'[hidden your-subject "' . __( 'Richiesta dal modulo contatti', 'slug-theme' ) . '"]' . "\n\n" .
+		'[submit "' . __( 'Invia la richiesta', 'slug-theme' ) . '"]';
 
 	$cf = WPCF7_ContactForm::get_template();
 	$cf->set_title( 'Contatti' );
@@ -317,10 +318,10 @@ function starter_contact_form_create() {
 			'form' => $form,
 			'mail' => array(
 				'active'             => true,
-				'subject'            => '[_site_title] Nuovo messaggio dal modulo contatti',
+				'subject'            => '[_site_title] ' . __( 'Nuovo messaggio dal modulo contatti', 'slug-theme' ),
 				'sender'             => '[_site_title] <wordpress@' . wp_parse_url( home_url(), PHP_URL_HOST ) . '>',
 				'recipient'          => '[_site_admin_email]',
-				'body'               => "Da: [your-name] [your-surname]\nEmail: [your-email]\nTelefono: [your-phone]\nCome posso aiutarti: [your-topic]\n\nNote:\n[your-message]\n\n-- \nMessaggio inviato dal modulo contatti del sito [_site_url]",
+				'body'               => __( "Da: [your-name] [your-surname]\nEmail: [your-email]\nTelefono: [your-phone]\nCome posso aiutarti: [your-topic]\n\nNote:\n[your-message]\n\n-- \nMessaggio inviato dal modulo contatti del sito [_site_url]", 'slug-theme' ),
 				'additional_headers' => 'Reply-To: [your-email]',
 				'attachments'        => '',
 				'use_html'           => false,
@@ -340,7 +341,7 @@ function starter_pg_form_shortcode() {
 }
 
 /* Video di esempio (Mixkit, licenza gratuita anche commerciale) dalla cartella images del tema (verticale per Chi siamo, orizzontale per la hero con video): lo importa nella libreria media una volta sola. */
-function starter_pg_video( $file = 'demo-video-verticale.mp4', $title = 'Video verticale di esempio' ) {
+function starter_pg_video( $file = 'demo-video-verticale.mp4', $title = '' ) {
 	$existing = get_posts(
 		array(
 			'post_type'      => 'attachment',
@@ -371,7 +372,7 @@ function starter_pg_video( $file = 'demo-video-verticale.mp4', $title = 'Video v
 	$id = wp_insert_attachment(
 		array(
 			'post_mime_type' => 'video/mp4',
-			'post_title'     => $title,
+			'post_title'     => $title ? $title : __( 'Video verticale di esempio', 'slug-theme' ),
 			'post_status'    => 'inherit',
 		),
 		$upload['file']
@@ -392,7 +393,8 @@ function starter_pg_images( $count, $width = 1600, $height = 1000, $offset = 0 )
 	$ids = array();
 
 	for ( $i = 0; $i < $count; $i++ ) {
-		$id = starter_demo_image( 'Foto ' . ( $offset + $i + 1 ), $offset + $i, $width, $height, '_starter_page' );
+		/* translators: %d: numero della foto. */
+		$id = starter_demo_image( sprintf( __( 'Foto %d', 'slug-theme' ), $offset + $i + 1 ), $offset + $i, $width, $height, '_starter_page' );
 
 		if ( $id ) {
 			$ids[] = $id;
@@ -413,10 +415,10 @@ function starter_pg_home() {
 		'hero-slider',
 		array(
 			'immagini'  => $hero,
-			'occhiello' => 'Servizi professionali per la tua attività',
-			'titolo'   => 'Il tuo progetto, <em>fatto bene</em>',
-			'testo'    => 'Una frase che spiega in due righe cosa fai e per chi: chiara, concreta, senza giri di parole.',
-			'link'     => starter_pg_link( 'Scopri i servizi', '/servizi/' ),
+			'occhiello' => __( 'Servizi professionali per la tua attività', 'slug-theme' ),
+			'titolo'   => __( 'Il tuo progetto, <em>fatto bene</em>', 'slug-theme' ),
+			'testo'    => __( 'Una frase che spiega in due righe cosa fai e per chi: chiara, concreta, senza giri di parole.', 'slug-theme' ),
+			'link'     => starter_pg_link( __( 'Scopri i servizi', 'slug-theme' ), '/servizi/' ),
 			'durata'   => 6,
 		)
 	);
@@ -425,10 +427,10 @@ function starter_pg_home() {
 		'striscia-valori',
 		array(
 			'voci' => array(
-				array( 'icona' => 'shield-check', 'titolo' => 'Qualità garantita' ),
-				array( 'icona' => 'truck', 'titolo' => 'Consegne puntuali' ),
-				array( 'icona' => 'users', 'titolo' => 'Assistenza dedicata' ),
-				array( 'icona' => 'star', 'titolo' => 'Clienti soddisfatti' ),
+				array( 'icona' => 'shield-check', 'titolo' => __( 'Qualità garantita', 'slug-theme' ) ),
+				array( 'icona' => 'truck', 'titolo' => __( 'Consegne puntuali', 'slug-theme' ) ),
+				array( 'icona' => 'users', 'titolo' => __( 'Assistenza dedicata', 'slug-theme' ) ),
+				array( 'icona' => 'star', 'titolo' => __( 'Clienti soddisfatti', 'slug-theme' ) ),
 			),
 		)
 	);
@@ -436,12 +438,13 @@ function starter_pg_home() {
 	// Sezione affiancata: foto + testo scritto con i blocchi di Gutenberg.
 	$content .= starter_pg_block_inner(
 		'sezione-affiancata',
-		array( 'occhiello' => 'Chi siamo', 'foto' => $photo[0] ?? 0, 'formato' => 'verticale', 'lato' => 'sinistra', 'sfondo' => 'nessuno' ),
+		array( 'occhiello' => __( 'Chi siamo', 'slug-theme' ), 'foto' => $photo[0] ?? 0, 'formato' => 'verticale', 'lato' => 'sinistra', 'sfondo' => 'nessuno' ),
 		starter_pg_keys( 'sezione-affiancata' ),
-		starter_pg_h( 'Persone prima di tutto' ) .
-		starter_pg_p( "{$name} nasce per aiutare le persone a ottenere risultati concreti. Lavoriamo con metodo, ascoltiamo prima di proporre e restiamo accanto ai clienti anche dopo la consegna.", 'has-large-font-size' ) .
-		starter_pg_p( 'Questo è un testo di esempio: sostituiscilo con la storia, i valori e le competenze della tua attività.' ) .
-		starter_pg_buttons( array( array( 'Scopri chi siamo', home_url( '/chi-siamo/' ), true ) ) )
+		starter_pg_h( __( 'Persone prima di tutto', 'slug-theme' ) ) .
+		/* translators: %s: nome del sito. */
+			starter_pg_p( sprintf( __( '%s nasce per aiutare le persone a ottenere risultati concreti. Lavoriamo con metodo, ascoltiamo prima di proporre e restiamo accanto ai clienti anche dopo la consegna.', 'slug-theme' ), $name ), 'has-large-font-size' ) .
+		starter_pg_p( __( 'Questo è un testo di esempio: sostituiscilo con la storia, i valori e le competenze della tua attività.', 'slug-theme' ) ) .
+		starter_pg_buttons( array( array( __( 'Scopri chi siamo', 'slug-theme' ), home_url( '/chi-siamo/' ), true ) ) )
 	);
 
 	$content .= starter_pg_block(
@@ -449,31 +452,31 @@ function starter_pg_home() {
 		array(
 			'layout'    => 'card',
 			'sfondo'    => 'muted',
-			'occhiello' => 'Servizi',
-			'titolo'    => 'Cosa possiamo fare per te',
-			'link'      => starter_pg_link( 'Tutti i servizi', '/servizi/' ),
+			'occhiello' => __( 'Servizi', 'slug-theme' ),
+			'titolo'    => __( 'Cosa possiamo fare per te', 'slug-theme' ),
+			'link'      => starter_pg_link( __( 'Tutti i servizi', 'slug-theme' ), '/servizi/' ),
 			'voci'      => array(
-				array( 'titolo' => 'Consulenza', 'testo' => 'Analizziamo la tua situazione e ti indichiamo la strada più semplice per arrivare all\'obiettivo.', 'link' => starter_pg_link( 'Scopri di più', '/servizi/' ) ),
-				array( 'titolo' => 'Progetto', 'testo' => 'Trasformiamo l\'idea in un progetto chiaro, con tempi e costi definiti fin dall\'inizio.', 'link' => starter_pg_link( 'Scopri di più', '/servizi/' ) ),
-				array( 'titolo' => 'Assistenza', 'testo' => 'Dopo la consegna restiamo a disposizione per manutenzione, aggiornamenti e dubbi.', 'link' => starter_pg_link( 'Scopri di più', '/servizi/' ) ),
+				array( 'titolo' => __( 'Consulenza', 'slug-theme' ), 'testo' => __( 'Analizziamo la tua situazione e ti indichiamo la strada più semplice per arrivare all\'obiettivo.', 'slug-theme' ), 'link' => starter_pg_link( __( 'Scopri di più', 'slug-theme' ), '/servizi/' ) ),
+				array( 'titolo' => __( 'Progetto', 'slug-theme' ), 'testo' => __( 'Trasformiamo l\'idea in un progetto chiaro, con tempi e costi definiti fin dall\'inizio.', 'slug-theme' ), 'link' => starter_pg_link( __( 'Scopri di più', 'slug-theme' ), '/servizi/' ) ),
+				array( 'titolo' => __( 'Assistenza', 'slug-theme' ), 'testo' => __( 'Dopo la consegna restiamo a disposizione per manutenzione, aggiornamenti e dubbi.', 'slug-theme' ), 'link' => starter_pg_link( __( 'Scopri di più', 'slug-theme' ), '/servizi/' ) ),
 			),
 		)
 	);
 
 	// Seconda hero, con video: alternativa a quella iniziale, tra i servizi e i prodotti.
-	$hero_video = starter_pg_video( 'demo-video-hero.mp4', 'Video hero di esempio' );
+	$hero_video = starter_pg_video( 'demo-video-hero.mp4', __( 'Video hero di esempio', 'slug-theme' ) );
 
 	if ( $hero_video ) {
 		$content .= starter_pg_block(
 			'hero-video',
 			array(
-				'occhiello' => 'Il nostro metodo di lavoro',
+				'occhiello' => __( 'Il nostro metodo di lavoro', 'slug-theme' ),
 				'video'     => $hero_video,
 				'copertina' => $hero[0] ?? 0,
-				'titolo'    => 'Lavoriamo insieme, <em>passo dopo passo</em>',
-				'testo'     => 'Un secondo spazio per raccontare il tuo metodo o una promozione, con un video al posto delle foto.',
-				'link'      => starter_pg_link( 'Contattaci', '/contatti/' ),
-				'link_2'    => starter_pg_link( 'Scopri i servizi', '/servizi/' ),
+				'titolo'    => __( 'Lavoriamo insieme, <em>passo dopo passo</em>', 'slug-theme' ),
+				'testo'     => __( 'Un secondo spazio per raccontare il tuo metodo o una promozione, con un video al posto delle foto.', 'slug-theme' ),
+				'link'      => starter_pg_link( __( 'Contattaci', 'slug-theme' ), '/contatti/' ),
+				'link_2'    => starter_pg_link( __( 'Scopri i servizi', 'slug-theme' ), '/servizi/' ),
 			)
 		);
 	}
@@ -482,10 +485,10 @@ function starter_pg_home() {
 		$content .= starter_pg_block(
 			'prodotti-in-evidenza',
 			array(
-				'occhiello' => 'Il negozio',
-				'titolo'   => 'Prodotti in evidenza',
-				'testo'    => 'Una selezione dal nostro negozio.',
-				'link'     => array( 'title' => 'Vai al negozio', 'url' => wc_get_page_permalink( 'shop' ), 'target' => '' ),
+				'occhiello' => __( 'Il negozio', 'slug-theme' ),
+				'titolo'   => __( 'Prodotti in evidenza', 'slug-theme' ),
+				'testo'    => __( 'Una selezione dal nostro negozio.', 'slug-theme' ),
+				'link'     => array( 'title' => __( 'Vai al negozio', 'slug-theme' ), 'url' => wc_get_page_permalink( 'shop' ), 'target' => '' ),
 				'sorgente' => 'recenti',
 				'numero'   => 4,
 			)
@@ -497,15 +500,15 @@ function starter_pg_home() {
 		array(
 			'lato_media' => 'destra',
 			'sfondo'     => 'muted',
-			'occhiello'  => 'Perché sceglierci',
-			'titolo'     => 'Un metodo semplice, risultati che si vedono',
-			'testo'      => 'Ci occupiamo di tutto, dall\'idea alla consegna, con un unico referente e un prezzo chiaro.',
+			'occhiello'  => __( 'Perché sceglierci', 'slug-theme' ),
+			'titolo'     => __( 'Un metodo semplice, risultati che si vedono', 'slug-theme' ),
+			'testo'      => __( 'Ci occupiamo di tutto, dall\'idea alla consegna, con un unico referente e un prezzo chiaro.', 'slug-theme' ),
 			'checklist'  => array(
-				array( 'voce' => 'Preventivo chiaro e senza sorprese' ),
-				array( 'voce' => 'Un unico referente per tutto il progetto' ),
-				array( 'voce' => 'Assistenza anche dopo la consegna' ),
+				array( 'voce' => __( 'Preventivo chiaro e senza sorprese', 'slug-theme' ) ),
+				array( 'voce' => __( 'Un unico referente per tutto il progetto', 'slug-theme' ) ),
+				array( 'voce' => __( 'Assistenza anche dopo la consegna', 'slug-theme' ) ),
 			),
-			'link'       => starter_pg_link( 'Parlaci del tuo progetto', '/contatti/' ),
+			'link'       => starter_pg_link( __( 'Parlaci del tuo progetto', 'slug-theme' ), '/contatti/' ),
 			'immagine'   => ( $starter_ta_imgs = starter_pg_images( 2, 1200, 1200, 4 ) )[0] ?? 0,
 			'immagine_2' => $starter_ta_imgs[1] ?? 0,
 		)
@@ -513,23 +516,23 @@ function starter_pg_home() {
 
 	$content .= starter_pg_block(
 		'ultimi-articoli',
-		array( 'occhiello' => 'Il blog', 'titolo' => 'Dal blog', 'testo' => 'Novità, consigli e approfondimenti.', 'numero' => 3 )
+		array( 'occhiello' => __( 'Il blog', 'slug-theme' ), 'titolo' => __( 'Dal blog', 'slug-theme' ), 'testo' => __( 'Novità, consigli e approfondimenti.', 'slug-theme' ), 'numero' => 3 )
 	);
 
 	$content .= starter_pg_block(
 		'recensioni',
 		array(
-			'occhiello' => 'Dicono di noi',
-			'titolo'    => 'Le parole di chi ha lavorato con noi',
+			'occhiello' => __( 'Dicono di noi', 'slug-theme' ),
+			'titolo'    => __( 'Le parole di chi ha lavorato con noi', 'slug-theme' ),
 			'voci'      => array(
-				array( 'nome' => 'Anna R.', 'testo' => 'Professionali e disponibili: ci hanno seguito in ogni fase e il risultato è andato oltre le aspettative.', 'data' => '2 mesi fa' ),
-				array( 'nome' => 'Marco B.', 'testo' => 'Tempi rispettati, comunicazione sempre chiara. Li consiglio senza esitazioni.', 'data' => '4 mesi fa' ),
-				array( 'nome' => 'Giulia T.', 'testo' => 'Ci siamo sentiti ascoltati fin dal primo incontro. Un team che fa davvero la differenza.', 'data' => '6 mesi fa' ),
+				array( 'nome' => 'Anna R.', 'testo' => __( 'Professionali e disponibili: ci hanno seguito in ogni fase e il risultato è andato oltre le aspettative.', 'slug-theme' ), 'data' => __( '2 mesi fa', 'slug-theme' ) ),
+				array( 'nome' => 'Marco B.', 'testo' => __( 'Tempi rispettati, comunicazione sempre chiara. Li consiglio senza esitazioni.', 'slug-theme' ), 'data' => __( '4 mesi fa', 'slug-theme' ) ),
+				array( 'nome' => 'Giulia T.', 'testo' => __( 'Ci siamo sentiti ascoltati fin dal primo incontro. Un team che fa davvero la differenza.', 'slug-theme' ), 'data' => __( '6 mesi fa', 'slug-theme' ) ),
 			),
 		)
 	);
 
-	$content .= starter_pg_cta( 'Hai un progetto in mente?', 'Raccontacelo: ti rispondiamo entro un giorno lavorativo.', 'Contattaci', '/contatti/' );
+	$content .= starter_pg_cta( __( 'Hai un progetto in mente?', 'slug-theme' ), __( 'Raccontacelo: ti rispondiamo entro un giorno lavorativo.', 'slug-theme' ), __( 'Contattaci', 'slug-theme' ), '/contatti/' );
 
 	return $content;
 }
@@ -545,38 +548,38 @@ function starter_pg_about() {
 	$content .= starter_pg_block(
 		'hero-media',
 		array(
-			'occhiello'       => 'Chi siamo: il nostro team e il nostro metodo',
-			'titolo'          => 'Persone, metodo e <em>passione</em>',
-			'testo'           => 'Una breve introduzione alla tua attività: chi sei, da quanto tempo lavori e che cosa ti distingue.',
-			'cta_primaria'    => starter_pg_link( 'Parlaci del tuo progetto', '/contatti/' ),
-			'cta_secondaria'  => starter_pg_link( 'Scopri i servizi', '/servizi/' ),
+			'occhiello'       => __( 'Chi siamo: il nostro team e il nostro metodo', 'slug-theme' ),
+			'titolo'          => __( 'Persone, metodo e <em>passione</em>', 'slug-theme' ),
+			'testo'           => __( 'Una breve introduzione alla tua attività: chi sei, da quanto tempo lavori e che cosa ti distingue.', 'slug-theme' ),
+			'cta_primaria'    => starter_pg_link( __( 'Parlaci del tuo progetto', 'slug-theme' ), '/contatti/' ),
+			'cta_secondaria'  => starter_pg_link( __( 'Scopri i servizi', 'slug-theme' ), '/servizi/' ),
 			'clienti'         => $clients,
-			'clienti_testo'   => 'Scelti da oltre 100 clienti',
+			'clienti_testo'   => __( 'Scelti da oltre 100 clienti', 'slug-theme' ),
 			'foto'            => $side[0] ?? 0,
-			'etichetta_foto'  => 'Strategia e identità',
+			'etichetta_foto'  => __( 'Strategia e identità', 'slug-theme' ),
 			'colore_etichetta_foto'  => 'cta',
 			'colore_etichetta_video' => 'social',
 			'video'           => starter_pg_video(),
 			'copertina_video' => $side[1] ?? 0,
-			'etichetta_video' => 'Produzione e contenuti',
+			'etichetta_video' => __( 'Produzione e contenuti', 'slug-theme' ),
 		)
 	);
 
 	$content .= starter_pg_block_inner(
 		'sezione-affiancata',
-		array( 'occhiello' => 'Come siamo nati', 'foto' => $photos[0] ?? 0, 'foto_2' => $photos[1] ?? 0, 'formato' => 'verticale', 'lato' => 'destra', 'sfondo' => 'nessuno' ),
+		array( 'occhiello' => __( 'Come siamo nati', 'slug-theme' ), 'foto' => $photos[0] ?? 0, 'foto_2' => $photos[1] ?? 0, 'formato' => 'verticale', 'lato' => 'destra', 'sfondo' => 'nessuno' ),
 		starter_pg_keys( 'sezione-affiancata' ),
-		starter_pg_h( 'La nostra storia' ) .
-		starter_pg_p( 'Racconta come è nata l\'attività, quali problemi risolve e che cosa la rende diversa dalle altre. Poche righe, scritte come parleresti a un cliente.', 'has-large-font-size' ) .
-		starter_pg_p( 'Puoi aggiungere altri paragrafi, un elenco o un pulsante: questo blocco è scritto con i blocchi di Gutenberg, quindi si modifica come una pagina normale.' )
+		starter_pg_h( __( 'La nostra storia', 'slug-theme' ) ) .
+		starter_pg_p( __( 'Racconta come è nata l\'attività, quali problemi risolve e che cosa la rende diversa dalle altre. Poche righe, scritte come parleresti a un cliente.', 'slug-theme' ), 'has-large-font-size' ) .
+		starter_pg_p( __( 'Puoi aggiungere altri paragrafi, un elenco o un pulsante: questo blocco è scritto con i blocchi di Gutenberg, quindi si modifica come una pagina normale.', 'slug-theme' ) )
 	);
 
 	$content .= starter_pg_block(
 		'missione-visione',
 		array(
 			'voci' => array(
-				array( 'occhiello' => 'Missione', 'titolo' => 'Che cosa facciamo ogni giorno', 'testo' => 'Descrivi in due o tre righe lo scopo dell\'attività e il valore che porta ai clienti.' ),
-				array( 'occhiello' => 'Visione', 'titolo' => 'Dove vogliamo arrivare', 'testo' => 'Descrivi in due o tre righe il futuro che vuoi costruire e i principi che ti guidano.' ),
+				array( 'occhiello' => __( 'Missione', 'slug-theme' ), 'titolo' => __( 'Che cosa facciamo ogni giorno', 'slug-theme' ), 'testo' => __( 'Descrivi in due o tre righe lo scopo dell\'attività e il valore che porta ai clienti.', 'slug-theme' ) ),
+				array( 'occhiello' => __( 'Visione', 'slug-theme' ), 'titolo' => __( 'Dove vogliamo arrivare', 'slug-theme' ), 'testo' => __( 'Descrivi in due o tre righe il futuro che vuoi costruire e i principi che ti guidano.', 'slug-theme' ) ),
 			),
 		)
 	);
@@ -585,18 +588,18 @@ function starter_pg_about() {
 	$content .= starter_pg_block(
 		'team',
 		array(
-			'occhiello' => 'Il team',
-			'titolo'    => 'Le persone dietro al progetto',
-			'testo'     => 'Un piccolo gruppo di persone che si occupa di tutto con cura.',
+			'occhiello' => __( 'Il team', 'slug-theme' ),
+			'titolo'    => __( 'Le persone dietro al progetto', 'slug-theme' ),
+			'testo'     => __( 'Un piccolo gruppo di persone che si occupa di tutto con cura.', 'slug-theme' ),
 			'voci'      => array(
-				array( 'voci_foto' => $members[0] ?? 0, 'voci_nome' => 'Mario Rossi', 'voci_ruolo' => 'Fondatore', 'voci_bio' => 'Breve presentazione: da quanto lavora nel settore e di che cosa si occupa.' ),
-				array( 'voci_foto' => $members[1] ?? 0, 'voci_nome' => 'Laura Bianchi', 'voci_ruolo' => 'Progetti', 'voci_bio' => 'Breve presentazione: da quanto lavora nel settore e di che cosa si occupa.' ),
-				array( 'voci_foto' => $members[2] ?? 0, 'voci_nome' => 'Paolo Verdi', 'voci_ruolo' => 'Assistenza', 'voci_bio' => 'Breve presentazione: da quanto lavora nel settore e di che cosa si occupa.' ),
+				array( 'voci_foto' => $members[0] ?? 0, 'voci_nome' => 'Mario Rossi', 'voci_ruolo' => __( 'Fondatore', 'slug-theme' ), 'voci_bio' => __( 'Breve presentazione: da quanto lavora nel settore e di che cosa si occupa.', 'slug-theme' ) ),
+				array( 'voci_foto' => $members[1] ?? 0, 'voci_nome' => 'Laura Bianchi', 'voci_ruolo' => __( 'Progetti', 'slug-theme' ), 'voci_bio' => __( 'Breve presentazione: da quanto lavora nel settore e di che cosa si occupa.', 'slug-theme' ) ),
+				array( 'voci_foto' => $members[2] ?? 0, 'voci_nome' => 'Paolo Verdi', 'voci_ruolo' => __( 'Assistenza', 'slug-theme' ), 'voci_bio' => __( 'Breve presentazione: da quanto lavora nel settore e di che cosa si occupa.', 'slug-theme' ) ),
 			),
 		)
 	);
 
-	$content .= starter_pg_cta( 'Lavoriamo insieme?', 'Scrivici: ci piace conoscere i progetti prima ancora di fare un preventivo.', 'Contattaci', '/contatti/' );
+	$content .= starter_pg_cta( __( 'Lavoriamo insieme?', 'slug-theme' ), __( 'Scrivici: ci piace conoscere i progetti prima ancora di fare un preventivo.', 'slug-theme' ), __( 'Contattaci', 'slug-theme' ), '/contatti/' );
 
 	return $content;
 }
@@ -604,14 +607,14 @@ function starter_pg_about() {
 /* Blocco "Elenco servizi" di esempio (5 servizi con menu laterale, foto, elenco con spunte e pulsante). */
 function starter_pg_services_list() {
 	$photos = starter_pg_images( 5, 1000, 1200, 10 );
-	$link   = starter_pg_link( 'Scopri di più', '/contatti/' );
-	$lines  = "Primo punto che descrive cosa è incluso\nSecondo punto, scritto in modo semplice\nTerzo punto con il risultato per il cliente";
+	$link   = starter_pg_link( __( 'Scopri di più', 'slug-theme' ), '/contatti/' );
+	$lines  = __( "Primo punto che descrive cosa è incluso\nSecondo punto, scritto in modo semplice\nTerzo punto con il risultato per il cliente", 'slug-theme' );
 	$items  = array(
-		array( 'voci_id' => 'consulenza', 'voci_icona' => 'sparkles', 'voci_occhiello' => 'Per iniziare', 'voci_titolo' => 'Consulenza iniziale', 'voci_etichetta' => 'Consulenza', 'voci_testo' => 'Due o tre righe che spiegano a chi serve il servizio e che problema risolve.' ),
-		array( 'voci_id' => 'progetto', 'voci_icona' => 'chart', 'voci_occhiello' => 'Il piano', 'voci_titolo' => 'Progetto su misura', 'voci_etichetta' => 'Progetto', 'voci_testo' => 'Due o tre righe che spiegano come lavorate e cosa riceve il cliente.' ),
-		array( 'voci_id' => 'realizzazione', 'voci_icona' => 'building', 'voci_occhiello' => 'Il lavoro', 'voci_titolo' => 'Realizzazione', 'voci_etichetta' => 'Realizzazione', 'voci_testo' => 'Due o tre righe su tempi, aggiornamenti e modo di lavorare.' ),
-		array( 'voci_id' => 'assistenza', 'voci_icona' => 'handshake', 'voci_occhiello' => 'Dopo la consegna', 'voci_titolo' => 'Assistenza continua', 'voci_etichetta' => 'Assistenza', 'voci_testo' => 'Due o tre righe su come restate accanto al cliente anche dopo.' ),
-		array( 'voci_id' => 'extra', 'voci_icona' => 'camera', 'voci_occhiello' => 'In più', 'voci_titolo' => 'Servizi aggiuntivi', 'voci_etichetta' => 'Extra', 'voci_testo' => 'Due o tre righe su ciò che si può aggiungere al percorso.' ),
+		array( 'voci_id' => 'consulenza', 'voci_icona' => 'sparkles', 'voci_occhiello' => __( 'Per iniziare', 'slug-theme' ), 'voci_titolo' => __( 'Consulenza iniziale', 'slug-theme' ), 'voci_etichetta' => __( 'Consulenza', 'slug-theme' ), 'voci_testo' => __( 'Due o tre righe che spiegano a chi serve il servizio e che problema risolve.', 'slug-theme' ) ),
+		array( 'voci_id' => 'progetto', 'voci_icona' => 'chart', 'voci_occhiello' => __( 'Il piano', 'slug-theme' ), 'voci_titolo' => __( 'Progetto su misura', 'slug-theme' ), 'voci_etichetta' => __( 'Progetto', 'slug-theme' ), 'voci_testo' => __( 'Due o tre righe che spiegano come lavorate e cosa riceve il cliente.', 'slug-theme' ) ),
+		array( 'voci_id' => 'realizzazione', 'voci_icona' => 'building', 'voci_occhiello' => __( 'Il lavoro', 'slug-theme' ), 'voci_titolo' => __( 'Realizzazione', 'slug-theme' ), 'voci_etichetta' => __( 'Realizzazione', 'slug-theme' ), 'voci_testo' => __( 'Due o tre righe su tempi, aggiornamenti e modo di lavorare.', 'slug-theme' ) ),
+		array( 'voci_id' => 'assistenza', 'voci_icona' => 'handshake', 'voci_occhiello' => __( 'Dopo la consegna', 'slug-theme' ), 'voci_titolo' => __( 'Assistenza continua', 'slug-theme' ), 'voci_etichetta' => __( 'Assistenza', 'slug-theme' ), 'voci_testo' => __( 'Due o tre righe su come restate accanto al cliente anche dopo.', 'slug-theme' ) ),
+		array( 'voci_id' => 'extra', 'voci_icona' => 'camera', 'voci_occhiello' => __( 'In più', 'slug-theme' ), 'voci_titolo' => __( 'Servizi aggiuntivi', 'slug-theme' ), 'voci_etichetta' => __( 'Extra', 'slug-theme' ), 'voci_testo' => __( 'Due o tre righe su ciò che si può aggiungere al percorso.', 'slug-theme' ) ),
 	);
 
 	foreach ( $items as $i => $item ) {
@@ -629,16 +632,16 @@ function starter_pg_numbered_reasons() {
 		'sezione-voci',
 		array(
 			'layout'    => 'numerato',
-			'occhiello' => 'Perché sceglierci',
-			'titolo'    => 'Cinque ragioni per affidarci il tuo progetto',
-			'testo'     => 'Una frase che riassume il metodo: professionalità, trasparenza, risultati.',
-			'link'      => starter_pg_link( 'Parla con noi', '/contatti/' ),
+			'occhiello' => __( 'Perché sceglierci', 'slug-theme' ),
+			'titolo'    => __( 'Cinque ragioni per affidarci il tuo progetto', 'slug-theme' ),
+			'testo'     => __( 'Una frase che riassume il metodo: professionalità, trasparenza, risultati.', 'slug-theme' ),
+			'link'      => starter_pg_link( __( 'Parla con noi', 'slug-theme' ), '/contatti/' ),
 			'voci'      => array(
-				array( 'titolo' => 'Prima ragione', 'testo' => 'Due righe che spiegano perché è un vantaggio per chi ti sceglie.' ),
-				array( 'titolo' => 'Seconda ragione', 'testo' => 'Due righe che spiegano perché è un vantaggio per chi ti sceglie.' ),
-				array( 'titolo' => 'Terza ragione', 'testo' => 'Due righe che spiegano perché è un vantaggio per chi ti sceglie.' ),
-				array( 'titolo' => 'Quarta ragione', 'testo' => 'Due righe che spiegano perché è un vantaggio per chi ti sceglie.' ),
-				array( 'titolo' => 'Quinta ragione', 'testo' => 'Due righe che spiegano perché è un vantaggio per chi ti sceglie.' ),
+				array( 'titolo' => __( 'Prima ragione', 'slug-theme' ), 'testo' => __( 'Due righe che spiegano perché è un vantaggio per chi ti sceglie.', 'slug-theme' ) ),
+				array( 'titolo' => __( 'Seconda ragione', 'slug-theme' ), 'testo' => __( 'Due righe che spiegano perché è un vantaggio per chi ti sceglie.', 'slug-theme' ) ),
+				array( 'titolo' => __( 'Terza ragione', 'slug-theme' ), 'testo' => __( 'Due righe che spiegano perché è un vantaggio per chi ti sceglie.', 'slug-theme' ) ),
+				array( 'titolo' => __( 'Quarta ragione', 'slug-theme' ), 'testo' => __( 'Due righe che spiegano perché è un vantaggio per chi ti sceglie.', 'slug-theme' ) ),
+				array( 'titolo' => __( 'Quinta ragione', 'slug-theme' ), 'testo' => __( 'Due righe che spiegano perché è un vantaggio per chi ti sceglie.', 'slug-theme' ) ),
 			),
 		)
 	);
@@ -651,9 +654,9 @@ function starter_pg_services() {
 	$content .= starter_pg_block(
 		'intestazione-pagina',
 		array(
-			'occhiello' => 'Servizi di consulenza, progetto e assistenza',
-			'titolo'    => 'Come possiamo aiutarti',
-			'testo'     => 'Un elenco chiaro di ciò che offri, scritto pensando a chi lo legge per la prima volta.',
+			'occhiello' => __( 'Servizi di consulenza, progetto e assistenza', 'slug-theme' ),
+			'titolo'    => __( 'Come possiamo aiutarti', 'slug-theme' ),
+			'testo'     => __( 'Un elenco chiaro di ciò che offri, scritto pensando a chi lo legge per la prima volta.', 'slug-theme' ),
 		)
 	);
 
@@ -664,14 +667,14 @@ function starter_pg_services() {
 		array(
 			'layout' => 'icone',
 			'sfondo' => 'muted',
-			'titolo' => 'I nostri servizi',
+			'titolo' => __( 'I nostri servizi', 'slug-theme' ),
 			'voci'   => array(
-				array( 'icona' => 'sparkles', 'titolo' => 'Servizio uno', 'testo' => 'Due righe che spiegano di che cosa si tratta e a chi serve.' ),
-				array( 'icona' => 'chart', 'titolo' => 'Servizio due', 'testo' => 'Due righe che spiegano di che cosa si tratta e a chi serve.' ),
-				array( 'icona' => 'handshake', 'titolo' => 'Servizio tre', 'testo' => 'Due righe che spiegano di che cosa si tratta e a chi serve.' ),
-				array( 'icona' => 'shield-check', 'titolo' => 'Servizio quattro', 'testo' => 'Due righe che spiegano di che cosa si tratta e a chi serve.' ),
-				array( 'icona' => 'building', 'titolo' => 'Servizio cinque', 'testo' => 'Due righe che spiegano di che cosa si tratta e a chi serve.' ),
-				array( 'icona' => 'users', 'titolo' => 'Servizio sei', 'testo' => 'Due righe che spiegano di che cosa si tratta e a chi serve.' ),
+				array( 'icona' => 'sparkles', 'titolo' => __( 'Servizio uno', 'slug-theme' ), 'testo' => __( 'Due righe che spiegano di che cosa si tratta e a chi serve.', 'slug-theme' ) ),
+				array( 'icona' => 'chart', 'titolo' => __( 'Servizio due', 'slug-theme' ), 'testo' => __( 'Due righe che spiegano di che cosa si tratta e a chi serve.', 'slug-theme' ) ),
+				array( 'icona' => 'handshake', 'titolo' => __( 'Servizio tre', 'slug-theme' ), 'testo' => __( 'Due righe che spiegano di che cosa si tratta e a chi serve.', 'slug-theme' ) ),
+				array( 'icona' => 'shield-check', 'titolo' => __( 'Servizio quattro', 'slug-theme' ), 'testo' => __( 'Due righe che spiegano di che cosa si tratta e a chi serve.', 'slug-theme' ) ),
+				array( 'icona' => 'building', 'titolo' => __( 'Servizio cinque', 'slug-theme' ), 'testo' => __( 'Due righe che spiegano di che cosa si tratta e a chi serve.', 'slug-theme' ) ),
+				array( 'icona' => 'users', 'titolo' => __( 'Servizio sei', 'slug-theme' ), 'testo' => __( 'Due righe che spiegano di che cosa si tratta e a chi serve.', 'slug-theme' ) ),
 			),
 		)
 	);
@@ -681,13 +684,13 @@ function starter_pg_services() {
 		array(
 			'layout'    => 'passi',
 			'sfondo'    => 'accent',
-			'occhiello' => 'Come lavoriamo',
-			'titolo'    => 'Quattro passi, dall\'idea alla consegna',
+			'occhiello' => __( 'Come lavoriamo', 'slug-theme' ),
+			'titolo'    => __( 'Quattro passi, dall\'idea alla consegna', 'slug-theme' ),
 			'voci'      => array(
-				array( 'titolo' => 'Ascolto', 'testo' => 'Ci raccontiamo: obiettivi, tempi e budget.' ),
-				array( 'titolo' => 'Proposta', 'testo' => 'Ti mostriamo un piano chiaro con costi definiti.' ),
-				array( 'titolo' => 'Realizzazione', 'testo' => 'Lavoriamo con aggiornamenti regolari lungo il percorso.' ),
-				array( 'titolo' => 'Consegna', 'testo' => 'Ti affianchiamo anche dopo, per qualsiasi dubbio.' ),
+				array( 'titolo' => __( 'Ascolto', 'slug-theme' ), 'testo' => __( 'Ci raccontiamo: obiettivi, tempi e budget.', 'slug-theme' ) ),
+				array( 'titolo' => __( 'Proposta', 'slug-theme' ), 'testo' => __( 'Ti mostriamo un piano chiaro con costi definiti.', 'slug-theme' ) ),
+				array( 'titolo' => __( 'Realizzazione', 'slug-theme' ), 'testo' => __( 'Lavoriamo con aggiornamenti regolari lungo il percorso.', 'slug-theme' ) ),
+				array( 'titolo' => __( 'Consegna', 'slug-theme' ), 'testo' => __( 'Ti affianchiamo anche dopo, per qualsiasi dubbio.', 'slug-theme' ) ),
 			),
 		)
 	);
@@ -699,19 +702,19 @@ function starter_pg_services() {
 		array(
 			'lato_media' => 'sinistra',
 			'sfondo'     => 'nessuno',
-			'occhiello'  => 'Perché noi',
-			'titolo'     => 'Quello che ci distingue',
-			'testo'      => 'Un paragrafo che spiega il tuo punto di forza: esperienza, rapidità, attenzione al dettaglio.',
+			'occhiello'  => __( 'Perché noi', 'slug-theme' ),
+			'titolo'     => __( 'Quello che ci distingue', 'slug-theme' ),
+			'testo'      => __( 'Un paragrafo che spiega il tuo punto di forza: esperienza, rapidità, attenzione al dettaglio.', 'slug-theme' ),
 			'checklist'  => array(
-				array( 'voce' => 'Esperienza maturata su progetti simili' ),
-				array( 'voce' => 'Comunicazione semplice e trasparente' ),
-				array( 'voce' => 'Risultati misurabili' ),
+				array( 'voce' => __( 'Esperienza maturata su progetti simili', 'slug-theme' ) ),
+				array( 'voce' => __( 'Comunicazione semplice e trasparente', 'slug-theme' ) ),
+				array( 'voce' => __( 'Risultati misurabili', 'slug-theme' ) ),
 			),
 			'immagine'   => starter_pg_images( 1, 1200, 1200, 5 )[0] ?? 0,
 		)
 	);
 
-	$content .= starter_pg_cta( 'Ti serve un preventivo?', 'Scrivici due righe sul tuo progetto: ti rispondiamo con una proposta chiara.', 'Richiedi un preventivo', '/contatti/' );
+	$content .= starter_pg_cta( __( 'Ti serve un preventivo?', 'slug-theme' ), __( 'Scrivici due righe sul tuo progetto: ti rispondiamo con una proposta chiara.', 'slug-theme' ), __( 'Richiedi un preventivo', 'slug-theme' ), '/contatti/' );
 
 	return $content;
 }
@@ -720,11 +723,12 @@ function starter_pg_services() {
 function starter_pg_credits() {
 	$name = get_bloginfo( 'name' );
 	$list = '<!-- wp:list -->' . "\n" . '<ul class="wp-block-list"><!-- wp:list-item -->' . "\n" .
-		'<li><strong>Art Direction, Web Design e Sviluppo WordPress:</strong> <a href="https://buranidenis.com" target="_blank" rel="noopener">Denis Burani</a></li>' . "\n" .
+		'<li><strong>' . __( 'Art Direction, Web Design e Sviluppo WordPress:', 'slug-theme' ) . '</strong> <a href="https://buranidenis.com" target="_blank" rel="noopener">Denis Burani</a></li>' . "\n" .
 		'<!-- /wp:list-item --></ul>' . "\n" . '<!-- /wp:list -->' . "\n\n";
 
 	return starter_pg_group(
-		starter_pg_h( 'Credits', 1, 'mb2' ) . starter_pg_p( 'Il sito di ' . esc_html( $name ) . ' è stato realizzato da:', 'mb1' ) . $list,
+		/* translators: %s: nome del sito. */
+		starter_pg_h( __( 'Credits', 'slug-theme' ), 1, 'mb2' ) . starter_pg_p( sprintf( __( 'Il sito di %s è stato realizzato da:', 'slug-theme' ), esc_html( $name ) ), 'mb1' ) . $list,
 		'pt3 pb5'
 	);
 }
@@ -735,9 +739,9 @@ function starter_pg_contacts() {
 	$content .= starter_pg_block(
 		'intestazione-pagina',
 		array(
-			'occhiello' => 'Contatti: richiedi un preventivo gratuito',
-			'titolo'    => 'Parliamone',
-			'testo'     => 'Compila il modulo o scrivici direttamente: ti rispondiamo il prima possibile.',
+			'occhiello' => __( 'Contatti: richiedi un preventivo gratuito', 'slug-theme' ),
+			'titolo'    => __( 'Parliamone', 'slug-theme' ),
+			'testo'     => __( 'Compila il modulo o scrivici direttamente: ti rispondiamo il prima possibile.', 'slug-theme' ),
 		)
 	);
 
@@ -754,8 +758,8 @@ function starter_pg_contacts() {
 	$content .= starter_pg_block(
 		'contatti',
 		array(
-			'occhiello'      => 'Scrivici',
-			'titolo'         => 'Dove e come trovarci',
+			'occhiello'      => __( 'Scrivici', 'slug-theme' ),
+			'titolo'         => __( 'Dove e come trovarci', 'slug-theme' ),
 			'recapiti'       => $recapiti,
 			'shortcode_form' => starter_pg_form_shortcode(),
 		)
@@ -765,7 +769,7 @@ function starter_pg_contacts() {
 		'mappa',
 		array(
 			'indirizzo' => 'Piazza del Duomo, Milano',
-			'pulsante'  => 'Indicazioni stradali',
+			'pulsante'  => __( 'Indicazioni stradali', 'slug-theme' ),
 		)
 	);
 
@@ -862,11 +866,11 @@ function starter_newsletter_form_create() {
 	$id       = $existing ? (int) $existing[0] : 0;
 
 	if ( ! $id ) {
-		$form    = '[hidden your-subject "Iscrizione alla newsletter"]' . "\n\n" .
-			'<label>Nome [text* your-name autocomplete:name placeholder "Il tuo nome"]</label>' . "\n\n" .
-			'<label>Email [email* your-email autocomplete:email placeholder "La tua email"]</label>' . "\n\n" .
+		$form    = '[hidden your-subject "' . __( 'Iscrizione alla newsletter', 'slug-theme' ) . '"]' . "\n\n" .
+			'<label>' . __( 'Nome', 'slug-theme' ) . ' [text* your-name autocomplete:name placeholder "' . __( 'Il tuo nome', 'slug-theme' ) . '"]</label>' . "\n\n" .
+			'<label>Email [email* your-email autocomplete:email placeholder "' . __( 'La tua email', 'slug-theme' ) . '"]</label>' . "\n\n" .
 			starter_cf7_privacy_line() . "\n\n" .
-			'[submit "Iscriviti"]';
+			'[submit "' . __( 'Iscriviti', 'slug-theme' ) . '"]';
 
 		$cf = WPCF7_ContactForm::get_template();
 		$cf->set_title( 'Newsletter' );
@@ -875,10 +879,10 @@ function starter_newsletter_form_create() {
 				'form' => $form,
 				'mail' => array(
 					'active'             => true,
-					'subject'            => '[_site_title] Nuova iscrizione alla newsletter',
+					'subject'            => '[_site_title] ' . __( 'Nuova iscrizione alla newsletter', 'slug-theme' ),
 					'sender'             => '[_site_title] <wordpress@' . wp_parse_url( home_url(), PHP_URL_HOST ) . '>',
 					'recipient'          => '[_site_admin_email]',
-					'body'               => "Nome: [your-name]\nEmail: [your-email]\n\n-- \nIscrizione dal modulo newsletter del sito [_site_url]",
+					'body'               => __( "Nome: [your-name]\nEmail: [your-email]\n\n-- \nIscrizione dal modulo newsletter del sito [_site_url]", 'slug-theme' ),
 					'additional_headers' => 'Reply-To: [your-email]',
 					'attachments'        => '',
 					'use_html'           => false,
@@ -893,7 +897,7 @@ function starter_newsletter_form_create() {
 	if ( $id && '' === trim( (string) get_theme_mod( 'starter_footer_newsletter_shortcode', '' ) ) ) {
 		set_theme_mod( 'starter_footer_newsletter_shortcode', '[contact-form-7 id="' . $id . '" title="Newsletter"]' );
 		set_theme_mod( 'starter_footer_newsletter_title', 'Newsletter' );
-		set_theme_mod( 'starter_footer_newsletter_subtitle', 'Novità e consigli, senza spam.' );
+		set_theme_mod( 'starter_footer_newsletter_subtitle', __( 'Novità e consigli, senza spam.', 'slug-theme' ) );
 	}
 
 	return $id;
@@ -935,13 +939,13 @@ function starter_wishlist_page_content() {
 	$content  = starter_pg_block(
 		'intestazione-pagina',
 		array(
-			'occhiello' => 'Prodotti preferiti salvati',
-			'titolo'    => 'Preferiti',
-			'testo'     => 'I prodotti che hai salvato con il cuore, per ritrovarli quando vuoi.',
+			'occhiello' => __( 'Prodotti preferiti salvati', 'slug-theme' ),
+			'titolo'    => __( 'Preferiti', 'slug-theme' ),
+			'testo'     => __( 'I prodotti che hai salvato con il cuore, per ritrovarli quando vuoi.', 'slug-theme' ),
 		)
 	);
 	$content .= "<!-- wp:shortcode -->\n[starter_preferiti]\n<!-- /wp:shortcode -->\n\n";
-	$content .= starter_pg_cta( 'Cerchi qualcos\'altro?', 'Dai un\'occhiata a tutti i prodotti del negozio.', 'Vai al negozio', '/negozio/' );
+	$content .= starter_pg_cta( __( 'Cerchi qualcos\'altro?', 'slug-theme' ), __( 'Dai un\'occhiata a tutti i prodotti del negozio.', 'slug-theme' ), __( 'Vai al negozio', 'slug-theme' ), '/negozio/' );
 
 	return $content;
 }

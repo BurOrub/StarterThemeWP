@@ -149,7 +149,7 @@ add_filter(
 			$properties['form'] .= "\n[hidden pagina][hidden pagina-url]";
 
 			if ( ! empty( $properties['mail']['body'] ) ) {
-				$properties['mail']['body'] .= "\n\n--\nPagina: [pagina]\nURL: [pagina-url]";
+				$properties['mail']['body'] .= "\n\n--\n" . __( 'Pagina', 'slug-theme' ) . ": [pagina]\nURL: [pagina-url]";
 			}
 		}
 

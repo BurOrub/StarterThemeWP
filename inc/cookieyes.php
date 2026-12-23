@@ -276,7 +276,8 @@ function starter_cookieyes_apply_brand() {
 	$solid   = array( 'color' => $ink, 'background-color' => $main, 'border-color' => $main );
 	$outline = array( 'color' => $main, 'background-color' => 'transparent', 'border-color' => $main );
 
-	// 1. Banner: colori, scadenza, posizione, testi.
+	// 1. Banner: colori, scadenza, posizione, testi (nella lingua del banner: italiano, altrimenti quella che CookieYes usa).
+	$lang = 'it';
 	$rows = $wpdb->get_results( "SELECT banner_id, settings, contents FROM {$wpdb->prefix}cky_banners" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared
 
 	foreach ( (array) $rows as $row ) {
@@ -337,13 +338,11 @@ function starter_cookieyes_apply_brand() {
 
 		$lang = isset( $c['it'] ) ? 'it' : (string) key( $c );
 
-		if ( 'it' === $lang ) {
-			$c['it']['notice']['elements']['title']                          = 'La tua privacy';
-			$c['it']['notice']['elements']['description']                    = '<p>Usiamo cookie tecnici, necessari al funzionamento del sito. Con il tuo consenso usiamo anche strumenti di analisi (Google Analytics, Microsoft Clarity e Google Tag Manager) per capire come viene usato il sito e migliorarlo. Puoi accettare, rifiutare o scegliere cosa consentire. Maggiori informazioni nella <a href="' . $cookie . '">cookie policy</a> e nella <a href="' . $privacy . '">privacy policy</a>.</p>';
-			$c['it']['notice']['elements']['buttons']['elements']['settings'] = 'Personalizza';
-			$c['it']['preferenceCenter']['elements']['title']                = 'Preferenze sui cookie';
-			$c['it']['preferenceCenter']['elements']['description']          = '<p>Usiamo i cookie per far funzionare il sito e, solo se lo consenti, per misurarne l’utilizzo. Qui scegli quali categorie attivare: i cookie necessari sono sempre attivi perché il sito non funzionerebbe senza. Trovi il dettaglio di ogni cookie nella <a href="' . $cookie . '">cookie policy</a>. Puoi cambiare idea in qualsiasi momento con l’icona dei cookie in basso a sinistra.</p>';
-		}
+		$c[ $lang ]['notice']['elements']['title']                          = __( 'La tua privacy', 'slug-theme' );
+		$c[ $lang ]['notice']['elements']['description'] = '<p>' . sprintf( /* translators: 1: indirizzo della cookie policy, 2: indirizzo della privacy policy. */ __( 'Usiamo cookie tecnici, necessari al funzionamento del sito. Con il tuo consenso usiamo anche strumenti di analisi (Google Analytics, Microsoft Clarity e Google Tag Manager) per capire come viene usato il sito e migliorarlo. Puoi accettare, rifiutare o scegliere cosa consentire. Maggiori informazioni nella <a href="%1$s">cookie policy</a> e nella <a href="%2$s">privacy policy</a>.', 'slug-theme' ), $cookie, $privacy ) . '</p>';
+		$c[ $lang ]['notice']['elements']['buttons']['elements']['settings'] = __( 'Personalizza', 'slug-theme' );
+		$c[ $lang ]['preferenceCenter']['elements']['title']                = __( 'Preferenze sui cookie', 'slug-theme' );
+		$c[ $lang ]['preferenceCenter']['elements']['description'] = '<p>' . sprintf( /* translators: %s: indirizzo della cookie policy. */ __( 'Usiamo i cookie per far funzionare il sito e, solo se lo consenti, per misurarne l’utilizzo. Qui scegli quali categorie attivare: i cookie necessari sono sempre attivi perché il sito non funzionerebbe senza. Trovi il dettaglio di ogni cookie nella <a href="%s">cookie policy</a>. Puoi cambiare idea in qualsiasi momento con l’icona dei cookie in basso a sinistra.', 'slug-theme' ), $cookie ) . '</p>';
 
 		$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prefix . 'cky_banners',
@@ -358,11 +357,11 @@ function starter_cookieyes_apply_brand() {
 
 	// 2. Categorie: nomi, descrizioni, e visibili solo quelle usate.
 	$categories = array(
-		'necessary'     => array( 'Necessari', 'I cookie necessari sono indispensabili per il funzionamento del sito e per ricordare le tue scelte sui cookie. Non possono essere disattivati.', 1 ),
-		'analytics'     => array( 'Analitici', 'I cookie analitici ci aiutano a capire come viene usato il sito (pagine visitate, provenienza dei visitatori, mappe di calore e registrazioni anonime delle sessioni) per migliorarlo. Sono usati solo con il tuo consenso: Google Analytics, Microsoft Clarity e Google Tag Manager.', 1 ),
-		'functional'    => array( 'Funzionali', 'I cookie funzionali ricordano le tue preferenze (per esempio la lingua). Questo sito non li utilizza.', 0 ),
-		'performance'   => array( 'Prestazioni', 'I cookie di prestazione servono a misurare la velocità del sito. Questo sito non li utilizza.', 0 ),
-		'advertisement' => array( 'Pubblicitari', 'I cookie pubblicitari servono a mostrare annunci mirati. Questo sito non li utilizza.', 0 ),
+		'necessary'     => array( __( 'Necessari', 'slug-theme' ), __( 'I cookie necessari sono indispensabili per il funzionamento del sito e per ricordare le tue scelte sui cookie. Non possono essere disattivati.', 'slug-theme' ), 1 ),
+		'analytics'     => array( __( 'Analitici', 'slug-theme' ), __( 'I cookie analitici ci aiutano a capire come viene usato il sito (pagine visitate, provenienza dei visitatori, mappe di calore e registrazioni anonime delle sessioni) per migliorarlo. Sono usati solo con il tuo consenso: Google Analytics, Microsoft Clarity e Google Tag Manager.', 'slug-theme' ), 1 ),
+		'functional'    => array( __( 'Funzionali', 'slug-theme' ), __( 'I cookie funzionali ricordano le tue preferenze (per esempio la lingua). Questo sito non li utilizza.', 'slug-theme' ), 0 ),
+		'performance'   => array( __( 'Prestazioni', 'slug-theme' ), __( 'I cookie di prestazione servono a misurare la velocità del sito. Questo sito non li utilizza.', 'slug-theme' ), 0 ),
+		'advertisement' => array( __( 'Pubblicitari', 'slug-theme' ), __( 'I cookie pubblicitari servono a mostrare annunci mirati. Questo sito non li utilizza.', 'slug-theme' ), 0 ),
 	);
 	$cat_id     = array();
 
@@ -377,8 +376,8 @@ function starter_cookieyes_apply_brand() {
 		$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prefix . 'cky_cookie_categories',
 			array(
-				'name'        => wp_json_encode( array( 'it' => $data[0] ) ),
-				'description' => wp_json_encode( array( 'it' => $data[1] ) ),
+				'name'        => wp_json_encode( array( $lang => $data[0] ) ),
+				'description' => wp_json_encode( array( $lang => $data[1] ) ),
 				'visibility'  => $data[2],
 			),
 			array( 'category_id' => $id )
@@ -389,16 +388,16 @@ function starter_cookieyes_apply_brand() {
 	$host    = (string) wp_parse_url( home_url(), PHP_URL_HOST );
 	$cookies = array(
 		// slug, nome, categoria, descrizione, durata, dominio, 0 proprio / 1 terza parte, script da bloccare.
-		array( 'cookieyes-consent', 'cookieyes-consent', 'necessary', 'Memorizza le tue preferenze sui cookie, così il banner non viene riproposto a ogni visita.', '6 mesi', $host, 0, '' ),
-		array( 'ga', '_ga', 'analytics', 'Google Analytics: assegna un identificativo casuale al browser per raccogliere statistiche aggregate sull’uso del sito.', '2 anni', $host, 0, 'googletagmanager.com' ),
-		array( 'ga-misurazione', '_ga_*', 'analytics', 'Google Analytics 4: mantiene lo stato della sessione di navigazione.', '2 anni', $host, 0, 'google-analytics.com' ),
-		array( 'clck', '_clck', 'analytics', 'Microsoft Clarity: salva l’identificativo e le preferenze di Clarity per il browser.', '1 anno', $host, 0, 'clarity.ms' ),
-		array( 'clsk', '_clsk', 'analytics', 'Microsoft Clarity: collega le pagine viste in una sessione in un’unica registrazione.', '1 giorno', $host, 0, 'clarity.ms' ),
-		array( 'clid', 'CLID', 'analytics', 'Microsoft Clarity: identifica la prima volta che Clarity ha visto il browser su un sito che lo usa.', '1 anno', 'clarity.ms', 1, 'clarity.ms' ),
-		array( 'anonchk', 'ANONCHK', 'analytics', 'Microsoft Clarity: indica se l’identificativo MUID è trasferito a ANID, usato per la pubblicità. Clarity non usa ANID, quindi il valore è sempre 0.', '10 minuti', 'c.clarity.ms', 1, 'clarity.ms' ),
-		array( 'mr', 'MR', 'analytics', 'Microsoft Clarity: indica se il cookie MUID deve essere aggiornato.', '7 giorni', 'c.clarity.ms', 1, 'clarity.ms' ),
-		array( 'muid', 'MUID', 'analytics', 'Microsoft: identifica in forma anonima i browser che visitano i siti Microsoft; usato per l’analisi e le registrazioni di Clarity.', '1 anno', 'clarity.ms', 1, 'clarity.ms' ),
-		array( 'sm', 'SM', 'analytics', 'Microsoft Clarity: sincronizza il cookie MUID tra i domini Microsoft.', 'sessione', 'c.clarity.ms', 1, 'clarity.ms' ),
+		array( 'cookieyes-consent', 'cookieyes-consent', 'necessary', __( 'Memorizza le tue preferenze sui cookie, così il banner non viene riproposto a ogni visita.', 'slug-theme' ), __( '6 mesi', 'slug-theme' ), $host, 0, '' ),
+		array( 'ga', '_ga', 'analytics', __( 'Google Analytics: assegna un identificativo casuale al browser per raccogliere statistiche aggregate sull’uso del sito.', 'slug-theme' ), __( '2 anni', 'slug-theme' ), $host, 0, 'googletagmanager.com' ),
+		array( 'ga-misurazione', '_ga_*', 'analytics', __( 'Google Analytics 4: mantiene lo stato della sessione di navigazione.', 'slug-theme' ), __( '2 anni', 'slug-theme' ), $host, 0, 'google-analytics.com' ),
+		array( 'clck', '_clck', 'analytics', __( 'Microsoft Clarity: salva l’identificativo e le preferenze di Clarity per il browser.', 'slug-theme' ), __( '1 anno', 'slug-theme' ), $host, 0, 'clarity.ms' ),
+		array( 'clsk', '_clsk', 'analytics', __( 'Microsoft Clarity: collega le pagine viste in una sessione in un’unica registrazione.', 'slug-theme' ), __( '1 giorno', 'slug-theme' ), $host, 0, 'clarity.ms' ),
+		array( 'clid', 'CLID', 'analytics', __( 'Microsoft Clarity: identifica la prima volta che Clarity ha visto il browser su un sito che lo usa.', 'slug-theme' ), __( '1 anno', 'slug-theme' ), 'clarity.ms', 1, 'clarity.ms' ),
+		array( 'anonchk', 'ANONCHK', 'analytics', __( 'Microsoft Clarity: indica se l’identificativo MUID è trasferito a ANID, usato per la pubblicità. Clarity non usa ANID, quindi il valore è sempre 0.', 'slug-theme' ), __( '10 minuti', 'slug-theme' ), 'c.clarity.ms', 1, 'clarity.ms' ),
+		array( 'mr', 'MR', 'analytics', __( 'Microsoft Clarity: indica se il cookie MUID deve essere aggiornato.', 'slug-theme' ), __( '7 giorni', 'slug-theme' ), 'c.clarity.ms', 1, 'clarity.ms' ),
+		array( 'muid', 'MUID', 'analytics', __( 'Microsoft: identifica in forma anonima i browser che visitano i siti Microsoft; usato per l’analisi e le registrazioni di Clarity.', 'slug-theme' ), __( '1 anno', 'slug-theme' ), 'clarity.ms', 1, 'clarity.ms' ),
+		array( 'sm', 'SM', 'analytics', __( 'Microsoft Clarity: sincronizza il cookie MUID tra i domini Microsoft.', 'slug-theme' ), __( 'sessione', 'slug-theme' ), 'c.clarity.ms', 1, 'clarity.ms' ),
 	);
 	$table   = $wpdb->prefix . 'cky_cookies';
 	$now     = current_time( 'mysql' );
@@ -411,8 +410,8 @@ function starter_cookieyes_apply_brand() {
 		$values = array(
 			'name'          => $cookie_row[1],
 			'slug'          => $cookie_row[0],
-			'description'   => wp_json_encode( array( 'it' => $cookie_row[3] ) ),
-			'duration'      => wp_json_encode( array( 'it' => $cookie_row[4] ) ),
+			'description'   => wp_json_encode( array( $lang => $cookie_row[3] ) ),
+			'duration'      => wp_json_encode( array( $lang => $cookie_row[4] ) ),
 			'domain'        => $cookie_row[5],
 			'category'      => $cat_id[ $cookie_row[2] ],
 			'type'          => $cookie_row[6],

@@ -1,6 +1,6 @@
 # Orub Starter Theme · Documentazione
 
-*Versione del tema 1.0.26 · aggiornata al 23 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
+*Versione del tema 1.0.27 · aggiornata al 23 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
 
 
 # Benvenuto
@@ -739,7 +739,7 @@ Shop, Immobili e ogni futuro tipo di contenuto con filtri usano **lo stesso bloc
 
 | | Come si comporta |
 |---|---|
-| **Desktop** | Griglia a 12 colonne, 3 campi per riga; i due pulsanti (*Cerca* e *Azzera i filtri*) nell'ultima colonna della loro riga. |
+| **Desktop** | Griglia a 12 colonne, 3 campi per riga (negli Immobili si sceglie 2, 3 o 4 nella scheda *Filtri* del blocco); i due pulsanti (*Cerca* e *Azzera i filtri*) nell'ultima colonna della loro riga (con 2 o 4 campi per riga, nella metà destra). |
 | **Tablet e mobile** (fino a 1024 px) | Un pulsante *Filtri* affiancato all'ordinamento apre un pannello da sinistra, con i pulsanti fissi in fondo e un'ombra sopra che indica che i filtri continuano. |
 | **Scelta multipla** | Le tendine con più scelte (tipologia, zona…) funzionano allo stesso modo ovunque. |
 
@@ -948,3 +948,11 @@ Non c'è niente da impostare. In ogni pagina il plugin scrive da solo:
 
 - **Negozio:** prodotti, carrello, pagamento, account ed email al cliente escono nella lingua dell'ordine.
 - **Scheda PDF degli immobili:** funziona nelle lingue con lettere latine e cirilliche. In cinese, giapponese e arabo il pulsante non compare, perché quei caratteri non si stamperebbero.
+
+## 5.7 La lingua del pannello
+
+Tema e plugin Orub parlano italiano. Con WordPress in qualsiasi altra lingua (Impostazioni → Generali → Lingua del sito), opzioni, blocchi, campi, messaggi e testi del sito passano in **inglese**. Una lingua in più (per esempio lo spagnolo) si aggiunge mettendo il suo file nella cartella `languages` del tema o del plugin: dove manca una frase, resta l'inglese.
+
+Anche i **contenuti di prova** (pagine standard, articoli, prodotti, progetti, immobili, moduli di contatto, Privacy e Cookie Policy, termini come Tipologie e Contratti) si creano nella lingua del sito: in inglese con WordPress in una lingua diversa dall'italiano. Gli indirizzi (slug) restano italiani. Quello che scrivi tu resta come l'hai scritto. Anche la schermata **Installa plugin** segue la lingua di WordPress.
+
+**Per chi sviluppa:** dopo aver aggiunto o cambiato testi, dalla cartella del tema si lancia `python3 tools/i18n/build.py --missing`. Lo script rigenera i file `.pot`, `.po` e `.mo` del tema e dei 4 plugin e scrive in `tools/i18n/missing/` le frasi ancora senza inglese. Le traduzioni si aggiungono in `tools/i18n/en/<dominio>.json` e si rilancia lo script.

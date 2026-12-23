@@ -812,13 +812,13 @@ function starter_portfolio_font_size_choices() {
 
 	$groups = array(
 		__( 'Titoli del tema', 'slug-theme' )   => array(
-			'display' => 'Titolo grande (hero)',
-			'title-1' => 'Titolo 1 (H1)',
-			'title-2' => 'Titolo 2 (H2)',
-			'title-3' => 'Titolo 3 (H3)',
-			'title-4' => 'Titolo 4 (H4)',
-			'title-5' => 'Titolo 5 (H5)',
-			'eyebrow' => 'Titolo 6 / etichetta (H6)',
+			'display' => __( 'Titolo grande (hero)', 'slug-theme' ),
+			'title-1' => __( 'Titolo 1 (H1)', 'slug-theme' ),
+			'title-2' => __( 'Titolo 2 (H2)', 'slug-theme' ),
+			'title-3' => __( 'Titolo 3 (H3)', 'slug-theme' ),
+			'title-4' => __( 'Titolo 4 (H4)', 'slug-theme' ),
+			'title-5' => __( 'Titolo 5 (H5)', 'slug-theme' ),
+			'eyebrow' => __( 'Titolo 6 / etichetta (H6)', 'slug-theme' ),
 		),
 		__( 'Misure di Gutenberg', 'slug-theme' ) => array(
 			'xx-large' => 'XXL',
@@ -1386,9 +1386,9 @@ function starter_portfolio_page_content() {
 	return starter_pg_block(
 		'intestazione-pagina',
 		array(
-			'occhiello' => 'Portfolio: progetti e casi studio',
-			'titolo'    => 'Portfolio',
-			'testo'     => 'Una selezione dei nostri lavori: identità, siti web e progetti grafici. Scegli una categoria per filtrarli.',
+			'occhiello' => __( 'Portfolio: progetti e casi studio', 'slug-theme' ),
+			'titolo'    => __( 'Portfolio', 'slug-theme' ),
+			'testo'     => __( 'Una selezione dei nostri lavori: identità, siti web e progetti grafici. Scegli una categoria per filtrarli.', 'slug-theme' ),
 		)
 	) . starter_pg_block(
 		'progetti',
@@ -1429,8 +1429,8 @@ function starter_portfolio_demo() {
 
 	starter_module_ensure_page( 'portfolio' );
 
-	$video_wide = starter_pg_video( 'demo-video-hero.mp4', 'Video orizzontale di esempio' );
-	$video_tall = starter_pg_video( 'demo-video-verticale.mp4', 'Video verticale di esempio' );
+	$video_wide = starter_pg_video( 'demo-video-hero.mp4', __( 'Video orizzontale di esempio', 'slug-theme' ) );
+	$video_tall = starter_pg_video( 'demo-video-verticale.mp4', __( 'Video verticale di esempio', 'slug-theme' ) );
 	$n          = 0;
 
 	/* Immagine segnaposto: $w/$h scelgono formato orizzontale, verticale o quadrato. */
@@ -1462,9 +1462,9 @@ function starter_portfolio_demo() {
 		return starter_demo_block( 'progetto-crediti', array( 'titolo' => __( 'Collaboratori', 'slug-theme' ), 'voci' => $voci ), starter_pg_keys( 'progetto-crediti' ) );
 	};
 
-	$lorem_a = 'Il cliente cercava un\'immagine più chiara e coerente su ogni canale. Abbiamo ascoltato il team, studiato il mercato e definito insieme una direzione semplice da usare ogni giorno.' . "\n\n" . 'Questo testo è un segnaposto: sostituiscilo con la storia del progetto, il problema di partenza e come l\'avete affrontato.';
-	$lorem_b = 'Ogni scelta nasce da un principio: meno elementi, più cura. Forme essenziali, una palette ristretta e un sistema di regole che permette di crescere senza perdere riconoscibilità.';
-	$lorem_c = 'Il risultato è un sistema flessibile, applicato su stampa, digitale e spazi. I numeri confermano il cambio di passo: più riconoscibilità, più contatti, un team che lavora con strumenti chiari.';
+	$lorem_a = __( 'Il cliente cercava un\'immagine più chiara e coerente su ogni canale. Abbiamo ascoltato il team, studiato il mercato e definito insieme una direzione semplice da usare ogni giorno.', 'slug-theme' ) . "\n\n" . __( 'Questo testo è un segnaposto: sostituiscilo con la storia del progetto, il problema di partenza e come l\'avete affrontato.', 'slug-theme' );
+	$lorem_b = __( 'Ogni scelta nasce da un principio: meno elementi, più cura. Forme essenziali, una palette ristretta e un sistema di regole che permette di crescere senza perdere riconoscibilità.', 'slug-theme' );
+	$lorem_c = __( 'Il risultato è un sistema flessibile, applicato su stampa, digitale e spazi. I numeri confermano il cambio di passo: più riconoscibilità, più contatti, un team che lavora con strumenti chiari.', 'slug-theme' );
 
 	$projects = array();
 
@@ -1472,20 +1472,20 @@ function starter_portfolio_demo() {
 	$projects['lumen-identita-visiva'] = array(
 		'title'   => 'Lumen Studio',
 		'cats'    => array( 'Branding', 'Logo design' ),
-		'excerpt' => 'Identità visiva per uno studio di illuminazione',
+		'excerpt' => __( 'Identità visiva per uno studio di illuminazione', 'slug-theme' ),
 		'cover'   => array( 'Lumen', 0, 1600, 1000 ), // Le copertine hanno proporzioni diverse, così si vedono bene masonry, blocchi e sfalsata.
 		'content' => function () use ( $img, $text, $media, $credit, $lorem_a, $lorem_b, $lorem_c ) {
-			return $text( 'Contesto', 'Una luce nuova per un marchio storico', $lorem_a )
+			return $text( __( 'Contesto', 'slug-theme' ), __( 'Una luce nuova per un marchio storico', 'slug-theme' ), $lorem_a )
 				. $media( 1, 'originale', array( array( 'i' => $img( 'Lumen 1', 1 ) ) ) )
 				. $media( 3, '4-5', array( array( 'i' => $img( 'Lumen 2', 2, 1000, 1250 ) ), array( 'i' => $img( 'Lumen 3', 3, 1000, 1250 ) ), array( 'i' => $img( 'Lumen 4', 4, 1000, 1250 ) ) ) )
-				. $text( 'Idea', 'Equilibrio e precisione', $lorem_b )
-				. $media( 2, '1-1', array( array( 'i' => $img( 'Lumen 5', 5, 1200, 1200 ), 'c' => 'Marchio e variante compatta' ), array( 'i' => $img( 'Lumen 6', 0, 1200, 1200 ), 'c' => 'Palette e tipografia' ) ) )
-				. $text( 'Risultato', 'Un\'identità che cambia insieme all\'azienda', $lorem_c )
+				. $text( __( 'Idea', 'slug-theme' ), __( 'Equilibrio e precisione', 'slug-theme' ), $lorem_b )
+				. $media( 2, '1-1', array( array( 'i' => $img( 'Lumen 5', 5, 1200, 1200 ), 'c' => __( 'Marchio e variante compatta', 'slug-theme' ) ), array( 'i' => $img( 'Lumen 6', 0, 1200, 1200 ), 'c' => __( 'Palette e tipografia', 'slug-theme' ) ) ) )
+				. $text( __( 'Risultato', 'slug-theme' ), __( 'Un\'identità che cambia insieme all\'azienda', 'slug-theme' ), $lorem_c )
 				. $media( 1, 'originale', array( array( 'i' => $img( 'Lumen 7', 1 ) ) ) )
 				. $media( 2, 'originale', array( array( 'i' => $img( 'Lumen 8', 2, 1200, 900 ) ), array( 'i' => $img( 'Lumen 9', 3, 1200, 900 ) ) ) )
 				. $media( 1, 'originale', array( array( 'i' => $img( 'Lumen 10', 4 ) ) ) )
 				. $media( 2, 'originale', array( array( 'i' => $img( 'Lumen 11', 5, 1200, 900 ) ), array( 'i' => $img( 'Lumen 12', 0, 1200, 900 ) ) ) )
-				. $credit( array( 'Direzione creativa' => 'Anna Rossi', 'Art direction' => 'Marco Bianchi', 'Strategia e testi' => 'Giulia Verdi', 'Illustrazioni' => 'Luca Neri', 'Fotografia' => 'Sara Gialli' ) );
+				. $credit( array( __( 'Direzione creativa', 'slug-theme' ) => 'Anna Rossi', 'Art direction' => 'Marco Bianchi', __( 'Strategia e testi', 'slug-theme' ) => 'Giulia Verdi', __( 'Illustrazioni', 'slug-theme' ) => 'Luca Neri', __( 'Fotografia', 'slug-theme' ) => 'Sara Gialli' ) );
 		},
 	);
 
@@ -1493,17 +1493,17 @@ function starter_portfolio_demo() {
 	$projects['orbita-sito-web'] = array(
 		'title'   => 'Orbita Software',
 		'cats'    => array( 'Web design' ),
-		'excerpt' => 'Sito web per un\'azienda di software',
+		'excerpt' => __( 'Sito web per un\'azienda di software', 'slug-theme' ),
 		'cover'   => array( 'Orbita', 2, 1000, 1400 ),
 		'video'   => $video_wide,
 		'content' => function () use ( $img, $text, $media, $credit, $video_wide, $video_tall, $lorem_a, $lorem_b ) {
-			return $text( 'Contesto', 'Un sito che racconta un prodotto complesso', $lorem_a, 'centrato' )
-				. $media( 1, '16-9', array( array( 'v' => $video_wide, 'p' => $img( 'Orbita video', 1 ), 'c' => 'Home page: animazioni in scroll' ) ) )
-				. $text( 'Approccio', 'Chiarezza prima di tutto', $lorem_b )
-				. $media( 2, '4-5', array( array( 'v' => $video_tall, 'p' => $img( 'Orbita mobile', 3, 1000, 1250 ), 'c' => 'Versione mobile' ), array( 'i' => $img( 'Orbita 2', 4, 1000, 1250 ), 'c' => 'Pagina prodotto' ) ) )
+			return $text( __( 'Contesto', 'slug-theme' ), __( 'Un sito che racconta un prodotto complesso', 'slug-theme' ), $lorem_a, 'centrato' )
+				. $media( 1, '16-9', array( array( 'v' => $video_wide, 'p' => $img( 'Orbita video', 1 ), 'c' => __( 'Home page: animazioni in scroll', 'slug-theme' ) ) ) )
+				. $text( __( 'Approccio', 'slug-theme' ), __( 'Chiarezza prima di tutto', 'slug-theme' ), $lorem_b )
+				. $media( 2, '4-5', array( array( 'v' => $video_tall, 'p' => $img( 'Orbita mobile', 3, 1000, 1250 ), 'c' => __( 'Versione mobile', 'slug-theme' ) ), array( 'i' => $img( 'Orbita 2', 4, 1000, 1250 ), 'c' => __( 'Pagina prodotto', 'slug-theme' ) ) ) )
 				. $media( 3, '16-9', array( array( 'i' => $img( 'Orbita 3', 5 ) ), array( 'i' => $img( 'Orbita 4', 0 ) ), array( 'i' => $img( 'Orbita 5', 1 ) ) ) )
 				. $media( 1, 'originale', array( array( 'i' => $img( 'Orbita 6', 2 ) ) ) )
-				. $credit( array( 'Web design' => 'Anna Rossi', 'Sviluppo' => 'Davide Blu', 'Copy' => 'Giulia Verdi', 'Animazioni' => 'Luca Neri' ) );
+				. $credit( array( 'Web design' => 'Anna Rossi', __( 'Sviluppo', 'slug-theme' ) => 'Davide Blu', 'Copy' => 'Giulia Verdi', __( 'Animazioni', 'slug-theme' ) => 'Luca Neri' ) );
 		},
 	);
 
@@ -1511,26 +1511,26 @@ function starter_portfolio_demo() {
 	$projects['nord-logo-e-grafica'] = array(
 		'title'   => 'Nord Caffè',
 		'cats'    => array( 'Logo design', 'Graphic design' ),
-		'excerpt' => 'Logo e grafica per una caffetteria',
+		'excerpt' => __( 'Logo e grafica per una caffetteria', 'slug-theme' ),
 		'cover'   => array( 'Nord', 3, 1200, 1200 ),
 		'content' => function () use ( $img, $text, $media, $credit, $video_tall, $lorem_a, $lorem_c ) {
-			return $text( 'Obiettivo', 'Un marchio che si legge anche da lontano', $lorem_a )
+			return $text( __( 'Obiettivo', 'slug-theme' ), __( 'Un marchio che si legge anche da lontano', 'slug-theme' ), $lorem_a )
 				. $media( 2, '1-1', array( array( 'i' => $img( 'Nord 1', 0, 1200, 1200 ) ), array( 'i' => $img( 'Nord 2', 1, 1200, 1200 ) ), array( 'i' => $img( 'Nord 3', 2, 1200, 1200 ) ), array( 'i' => $img( 'Nord 4', 3, 1200, 1200 ) ) ) )
 				. $media( 3, '1-1', array( array( 'i' => $img( 'Nord 5', 4, 1200, 1200 ) ), array( 'i' => $img( 'Nord 6', 5, 1200, 1200 ) ), array( 'i' => $img( 'Nord 7', 0, 1200, 1200 ) ) ) )
-				. $text( 'Risultato', 'Dal bancone all\'insegna', $lorem_c, 'centrato' )
+				. $text( __( 'Risultato', 'slug-theme' ), __( 'Dal bancone all\'insegna', 'slug-theme' ), $lorem_c, 'centrato' )
 				. $media( 2, '4-5', array( array( 'v' => $video_tall, 'p' => $img( 'Nord video', 1, 1000, 1250 ) ), array( 'i' => $img( 'Nord 8', 2, 1000, 1250 ) ) ) )
-				. $credit( array( 'Logo e grafica' => 'Anna Rossi', 'Illustrazioni' => 'Luca Neri', 'Insegna' => 'Officina Verde' ) );
+				. $credit( array( __( 'Logo e grafica', 'slug-theme' ) => 'Anna Rossi', __( 'Illustrazioni', 'slug-theme' ) => 'Luca Neri', __( 'Insegna', 'slug-theme' ) => 'Officina Verde' ) );
 		},
 	);
 
 	// Altri 6, più brevi, per riempire archivio e filtri.
 	$short = array(
-		'aurora-naming-e-logo'    => array( 'Aurora — Naming e logo', array( 'Logo design', 'Branding' ), 'Naming, Logo' ),
-		'casa-verde-e-commerce'   => array( 'Casa Verde — E-commerce', array( 'Web design' ), 'Negozio online, UX' ),
-		'rete-campagna-social'    => array( 'Rete — Campagna social', array( 'Graphic design' ), 'Campagna, Social kit' ),
-		'mare-identita-ristorante' => array( 'Mare — Identità ristorante', array( 'Branding', 'Graphic design' ), 'Identità, Menu' ),
-		'pixel-landing-page'      => array( 'Pixel — Landing page', array( 'Web design' ), 'Landing page, Animazioni' ),
-		'sigma-marchio'           => array( 'Sigma — Marchio', array( 'Logo design' ), 'Marchio, Linee guida' ),
+		'aurora-naming-e-logo'    => array( 'Aurora — Naming e logo', array( 'Logo design', 'Branding' ), __( 'Naming, Logo', 'slug-theme' ) ),
+		'casa-verde-e-commerce'   => array( 'Casa Verde — E-commerce', array( 'Web design' ), __( 'Negozio online, UX', 'slug-theme' ) ),
+		'rete-campagna-social'    => array( 'Rete — Campagna social', array( 'Graphic design' ), __( 'Campagna, Social kit', 'slug-theme' ) ),
+		'mare-identita-ristorante' => array( 'Mare — Identità ristorante', array( 'Branding', 'Graphic design' ), __( 'Identità, Menu', 'slug-theme' ) ),
+		'pixel-landing-page'      => array( 'Pixel — Landing page', array( 'Web design' ), __( 'Landing page, Animazioni', 'slug-theme' ) ),
+		'sigma-marchio'           => array( 'Sigma — Marchio', array( 'Logo design' ), __( 'Marchio, Linee guida', 'slug-theme' ) ),
 	);
 	$short_sizes = array( array( 1500, 1000 ), array( 1100, 1500 ), array( 1600, 900 ), array( 1000, 1250 ), array( 1600, 1100 ), array( 1000, 1500 ) );
 	$i           = 0;
@@ -1540,11 +1540,12 @@ function starter_portfolio_demo() {
 		$projects[ $slug ] = array(
 			'title'   => explode( ' — ', $data[0] )[0],
 			'cats'    => $data[1],
-			'excerpt' => $data[2] . ' per ' . explode( ' — ', $data[0] )[0],
+			/* translators: 1: tipo di lavoro, 2: nome del cliente. */
+			'excerpt' => sprintf( __( '%1$s per %2$s', 'slug-theme' ), $data[2], explode( ' — ', $data[0] )[0] ),
 			'cover'   => array_merge( array( explode( ' — ', $data[0] )[0], $ci ), $short_sizes[ $i % count( $short_sizes ) ] ),
 			'content' => function () use ( $img, $text, $media, $lorem_b, $ci ) {
-				return $text( 'Progetto', 'Una soluzione su misura', $lorem_b, 'centrato' )
-					. $media( 2, '4-3', array( array( 'i' => $img( 'Dettaglio 1', $ci, 1200, 900 ) ), array( 'i' => $img( 'Dettaglio 2', $ci + 1, 1200, 900 ) ) ) );
+				return $text( __( 'Progetto', 'slug-theme' ), __( 'Una soluzione su misura', 'slug-theme' ), $lorem_b, 'centrato' )
+					. $media( 2, '4-3', array( array( 'i' => $img( sprintf( /* translators: %d: numero. */ __( 'Dettaglio %d', 'slug-theme' ), 1 ), $ci, 1200, 900 ) ), array( 'i' => $img( sprintf( /* translators: %d: numero. */ __( 'Dettaglio %d', 'slug-theme' ), 2 ), $ci + 1, 1200, 900 ) ) ) );
 			},
 		);
 		++$i;
@@ -1599,7 +1600,7 @@ function starter_portfolio_demo() {
 		}
 
 		// Testo sotto il titolo (contesto editoriale): un breve esempio con il nome del cliente.
-		update_post_meta( $id, 'progetto_testo', sprintf( "%s ci ha chiesto un progetto chiaro e coerente su ogni canale.\nAbbiamo lavorato insieme per definire una direzione semplice da usare ogni giorno: ecco come è andata.", $project['title'] ) );
+		update_post_meta( $id, 'progetto_testo', sprintf( /* translators: %s: nome del cliente. */ __( "%s ci ha chiesto un progetto chiaro e coerente su ogni canale.\nAbbiamo lavorato insieme per definire una direzione semplice da usare ogni giorno: ecco come è andata.", 'slug-theme' ), $project['title'] ) );
 		update_post_meta( $id, '_progetto_testo', 'field_stpd_testo' );
 
 		++$n;

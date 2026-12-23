@@ -260,7 +260,8 @@ function starter_demo_create() {
  */
 function starter_legal_vars() {
 	$todo = static function ( $what ) {
-		return '<mark>[da completare: ' . esc_html( $what ) . ']</mark>';
+		/* translators: %s: dato mancante (es. partita IVA). */
+		return '<mark>[' . esc_html( sprintf( __( 'da completare: %s', 'slug-theme' ), $what ) ) . ']</mark>';
 	};
 
 	$name    = trim( (string) get_bloginfo( 'name' ) );
@@ -271,23 +272,29 @@ function starter_legal_vars() {
 	$cookie  = starter_demo_page_by_slug( 'cookie-policy' );
 
 	return array(
-		'{{TITOLARE}}'        => '' !== $name ? esc_html( $name ) : $todo( 'ragione sociale' ),
+		'{{TITOLARE}}'        => '' !== $name ? esc_html( $name ) : $todo( __( 'ragione sociale', 'slug-theme' ) ),
 		'{{SITO}}'            => esc_html( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ),
-		'{{SEDE}}'            => '' !== $address ? esc_html( preg_replace( '/\s*[\r\n]+\s*/', ', ', $address ) ) : $todo( 'sede legale' ),
-		'{{PIVA}}'            => $todo( 'partita IVA' ),
+		'{{SEDE}}'            => '' !== $address ? esc_html( preg_replace( '/\s*[\r\n]+\s*/', ', ', $address ) ) : $todo( __( 'sede legale', 'slug-theme' ) ),
+		'{{PIVA}}'            => $todo( __( 'partita IVA', 'slug-theme' ) ),
 		'{{EMAIL}}'           => esc_html( '' !== $email ? $email : (string) get_option( 'admin_email' ) ),
-		'{{TELEFONO_FRASE}}'  => '' !== $phone ? ' o telefonare al <a href="tel:' . esc_attr( preg_replace( '/[^+\d]/', '', $phone ) ) . '">' . esc_html( $phone ) . '</a>' : '',
+		'{{TELEFONO_FRASE}}'  => '' !== $phone ? ' ' . sprintf( /* translators: %s: numero di telefono con link. */ __( 'o telefonare al %s', 'slug-theme' ), '<a href="tel:' . esc_attr( preg_replace( '/[^+\d]/', '', $phone ) ) . '">' . esc_html( $phone ) . '</a>' ) : '',
 		'{{DATA}}'            => esc_html( wp_date( 'j F Y' ) ),
 		'{{PRIVACY_URL}}'     => esc_url( $privacy ? get_permalink( $privacy ) : home_url( '/privacy-policy/' ) ),
 		'{{COOKIE_URL}}'      => esc_url( $cookie ? get_permalink( $cookie ) : home_url( '/cookie-policy/' ) ),
 		// Solo con il modulo Immobili acceso: la mappa scarica le immagini da un servizio esterno.
-		'{{MAPPA}}'           => function_exists( 'starter_imm_map_canvas' ) ? "<!-- wp:list-item -->\n<li>Hyperknot Software Kft. (Ungheria), che fornisce le mappe degli immobili con il servizio OpenFreeMap: quando una mappa compare sullo schermo, il browser scarica le immagini dai suoi server e trasmette l’indirizzo IP. Il servizio non usa cookie (<a href=\"https://openfreemap.org/privacy/\" target=\"_blank\" rel=\"noopener\">informativa</a>);</li>\n<!-- /wp:list-item -->\n" : '',
+		'{{MAPPA}}'           => function_exists( 'starter_imm_map_canvas' ) ? "<!-- wp:list-item -->\n<li>" . sprintf( /* translators: %s: link all'informativa di OpenFreeMap. */ __( 'Hyperknot Software Kft. (Ungheria), che fornisce le mappe degli immobili con il servizio OpenFreeMap: quando una mappa compare sullo schermo, il browser scarica le immagini dai suoi server e trasmette l’indirizzo IP. Il servizio non usa cookie (%s);', 'slug-theme' ), '<a href=\"https://openfreemap.org/privacy/\" target=\"_blank\" rel=\"noopener\">' . __( 'informativa', 'slug-theme' ) . '</a>' ) . "</li>\n<!-- /wp:list-item -->\n" : '',
 	);
 }
 
 /* Legge un modello (inc/legal/{nome}.html) e sostituisce i segnaposto; '' se il file manca. */
 function starter_legal_content( $name ) {
 	$file = get_template_directory() . '/inc/legal/' . sanitize_file_name( $name ) . '.html';
+	$en   = substr( $file, 0, -5 ) . '-en.html';
+
+	// Italiano: il modello originale; ogni altra lingua: la versione inglese.
+	if ( 0 !== strpos( determine_locale(), 'it' ) && is_readable( $en ) ) {
+		$file = $en;
+	}
 
 	if ( ! is_readable( $file ) ) {
 		return '';
@@ -359,20 +366,26 @@ function starter_demo_posts() {
 	}
 
 	$items = array(
-		array( 'Come scegliere il prodotto giusto: una guida in 5 passi', 'Guide', array( 'guida', 'consigli' ) ),
-		array( 'Le novità della stagione: cosa è arrivato in negozio', 'Novità', array( 'novità', 'stagione' ) ),
-		array( 'Dietro le quinte: come lavoriamo ogni giorno', 'Novità', array( 'azienda' ) ),
-		array( 'Cura e manutenzione: i consigli per far durare di più i tuoi acquisti', 'Guide', array( 'consigli', 'cura' ) ),
-		array( 'Evento in negozio: ti aspettiamo sabato', 'Eventi', array( 'evento' ) ),
-		array( 'Domande frequenti su spedizioni e resi', 'Guide', array( 'spedizioni', 'guida' ) ),
-		array( 'Idee regalo per ogni occasione', 'Novità', array( 'regali', 'stagione' ) ),
+		array( __( 'Come scegliere il prodotto giusto: una guida in 5 passi', 'slug-theme' ), 'Guide', array( __( 'guida', 'slug-theme' ), __( 'consigli', 'slug-theme' ) ) ),
+		array( __( 'Le novità della stagione: cosa è arrivato in negozio', 'slug-theme' ), 'Novità', array( __( 'novità', 'slug-theme' ), __( 'stagione', 'slug-theme' ) ) ),
+		array( __( 'Dietro le quinte: come lavoriamo ogni giorno', 'slug-theme' ), 'Novità', array( __( 'azienda', 'slug-theme' ) ) ),
+		array( __( 'Cura e manutenzione: i consigli per far durare di più i tuoi acquisti', 'slug-theme' ), 'Guide', array( __( 'consigli', 'slug-theme' ), __( 'cura', 'slug-theme' ) ) ),
+		array( __( 'Evento in negozio: ti aspettiamo sabato', 'slug-theme' ), 'Eventi', array( __( 'evento', 'slug-theme' ) ) ),
+		array( __( 'Domande frequenti su spedizioni e resi', 'slug-theme' ), 'Guide', array( __( 'spedizioni', 'slug-theme' ), __( 'guida', 'slug-theme' ) ) ),
+		array( __( 'Idee regalo per ogni occasione', 'slug-theme' ), 'Novità', array( __( 'regali', 'slug-theme' ), __( 'stagione', 'slug-theme' ) ) ),
+	);
+	// Nomi delle categorie nella lingua del sito (lo slug resta italiano).
+	$cat_names = array(
+		'Guide'  => __( 'Guide', 'slug-theme' ),
+		'Novità' => __( 'Novità', 'slug-theme' ),
+		'Eventi' => __( 'Eventi', 'slug-theme' ),
 	);
 
-	$body  = '<!-- wp:paragraph --><p>Questo è un articolo di prova: serve a verificare la griglia del blog, le categorie, i tag, la ricerca e l\'impaginazione dell\'articolo. Sostituiscilo con contenuti veri.</p><!-- /wp:paragraph -->';
-	$body .= '<!-- wp:heading --><h2>Un sottotitolo di esempio</h2><!-- /wp:heading -->';
+	$body  = '<!-- wp:paragraph --><p>' . __( 'Questo è un articolo di prova: serve a verificare la griglia del blog, le categorie, i tag, la ricerca e l\'impaginazione dell\'articolo. Sostituiscilo con contenuti veri.', 'slug-theme' ) . '</p><!-- /wp:paragraph -->';
+	$body .= '<!-- wp:heading --><h2>' . __( 'Un sottotitolo di esempio', 'slug-theme' ) . '</h2><!-- /wp:heading -->';
 	$body .= '<!-- wp:paragraph --><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero, sed cursus ante dapibus diam. Sed nisi nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum, praesent mauris fusce nec tellus sed augue semper porta.</p><!-- /wp:paragraph -->';
-	$body .= '<!-- wp:list --><ul><li>Primo punto dell\'elenco</li><li>Secondo punto dell\'elenco</li><li>Terzo punto dell\'elenco</li></ul><!-- /wp:list -->';
-	$body .= '<!-- wp:heading {"level":3} --><h3>Un altro paragrafo</h3><!-- /wp:heading -->';
+	$body .= '<!-- wp:list --><ul><li>' . __( 'Primo punto dell\'elenco', 'slug-theme' ) . '</li><li>' . __( 'Secondo punto dell\'elenco', 'slug-theme' ) . '</li><li>' . __( 'Terzo punto dell\'elenco', 'slug-theme' ) . '</li></ul><!-- /wp:list -->';
+	$body .= '<!-- wp:heading {"level":3} --><h3>' . __( 'Un altro paragrafo', 'slug-theme' ) . '</h3><!-- /wp:heading -->';
 	$body .= '<!-- wp:paragraph --><p>Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur sodales ligula in libero.</p><!-- /wp:paragraph -->';
 
 	$author = get_current_user_id() ?: 1;
@@ -381,7 +394,7 @@ function starter_demo_posts() {
 		wp_update_user(
 			array(
 				'ID'          => $author,
-				'description' => 'Biografia di prova dell\'autore: due righe che raccontano chi scrive e di cosa si occupa. Si modifica da Utenti → Profilo.',
+				'description' => __( 'Biografia di prova dell\'autore: due righe che raccontano chi scrive e di cosa si occupa. Si modifica da Utenti → Profilo.', 'slug-theme' ),
 			)
 		);
 	}
@@ -389,11 +402,11 @@ function starter_demo_posts() {
 	$count = 0;
 
 	foreach ( $items as $i => $item ) {
-		$cat = term_exists( $item[1], 'category' );
+		$cat = term_exists( sanitize_title( $item[1] ), 'category' );
 		if ( $cat ) {
 			$cat = (int) $cat['term_id'];
 		} else {
-			$cat = (int) wp_insert_term( $item[1], 'category' )['term_id'];
+			$cat = (int) wp_insert_term( $cat_names[ $item[1] ], 'category', array( 'slug' => sanitize_title( $item[1] ) ) )['term_id'];
 			add_term_meta( $cat, '_starter_demo', 1, true );
 		}
 		$id  = wp_insert_post(
@@ -402,7 +415,7 @@ function starter_demo_posts() {
 				'post_status'   => 'publish',
 				'post_title'    => $item[0],
 				'post_content'  => $body,
-				'post_excerpt'  => 'Un breve riassunto di prova dell\'articolo, utile per vedere come si comporta la card nell\'elenco.',
+				'post_excerpt'  => __( 'Un breve riassunto di prova dell\'articolo, utile per vedere come si comporta la card nell\'elenco.', 'slug-theme' ),
 				'post_author'   => $author,
 				'post_category' => array( $cat ),
 				'tags_input'    => $item[2],
@@ -412,7 +425,8 @@ function starter_demo_posts() {
 
 		if ( $id && ! is_wp_error( $id ) ) {
 			update_post_meta( $id, '_starter_demo', 1 );
-			$image = starter_demo_image( 'Articolo ' . ( $i + 1 ), $i, 1600, 1000 );
+			/* translators: %d: numero dell'articolo. */
+			$image = starter_demo_image( sprintf( __( 'Articolo %d', 'slug-theme' ), $i + 1 ), $i, 1600, 1000 );
 
 			if ( $image ) {
 				set_post_thumbnail( $id, $image );
@@ -447,14 +461,15 @@ function starter_demo_products() {
 	}
 
 	// Categorie (con una sottocategoria) e attributi globali.
-	$term = function ( $name, $parent = 0 ) {
-		$found = term_exists( $name, 'product_cat', $parent );
+	// Il nome si scrive nella lingua del sito, lo slug resta italiano (lo usa anche il menu di prova).
+	$term = function ( $slug, $name, $parent = 0 ) {
+		$found = term_exists( $slug, 'product_cat', $parent );
 
 		if ( $found ) {
 			return (int) $found['term_id'];
 		}
 
-		$new = wp_insert_term( $name, 'product_cat', array( 'parent' => $parent ) );
+		$new = wp_insert_term( $name, 'product_cat', array( 'slug' => $slug, 'parent' => $parent ) );
 
 		if ( ! is_wp_error( $new ) ) {
 			add_term_meta( $new['term_id'], '_starter_demo', 1, true );
@@ -465,15 +480,16 @@ function starter_demo_products() {
 		return 0;
 	};
 
-	$casa      = $term( 'Casa' );
-	$luci      = $term( 'Illuminazione', $casa );
-	$tessili   = $term( 'Tessili', $casa );
-	$accessori = $term( 'Accessori' );
-	$ufficio   = $term( 'Ufficio' );
+	$casa      = $term( 'casa', __( 'Casa', 'slug-theme' ) );
+	$luci      = $term( 'illuminazione', __( 'Illuminazione', 'slug-theme' ), $casa );
+	$tessili   = $term( 'tessili', __( 'Tessili', 'slug-theme' ), $casa );
+	$accessori = $term( 'accessori', __( 'Accessori', 'slug-theme' ) );
+	$ufficio   = $term( 'ufficio', __( 'Ufficio', 'slug-theme' ) );
 
+	// Valori: slug italiano => nome nella lingua del sito.
 	$attributes = array(
-		'colore'    => array( 'Colore', array( 'Bianco', 'Nero', 'Verde', 'Blu', 'Terracotta' ) ),
-		'materiale' => array( 'Materiale', array( 'Cotone', 'Ceramica', 'Vetro', 'Lana', 'Cuoio' ) ),
+		'colore'    => array( __( 'Colore', 'slug-theme' ), array( 'bianco' => __( 'Bianco', 'slug-theme' ), 'nero' => __( 'Nero', 'slug-theme' ), 'verde' => __( 'Verde', 'slug-theme' ), 'blu' => __( 'Blu', 'slug-theme' ), 'terracotta' => __( 'Terracotta', 'slug-theme' ) ) ),
+		'materiale' => array( __( 'Materiale', 'slug-theme' ), array( 'cotone' => __( 'Cotone', 'slug-theme' ), 'ceramica' => __( 'Ceramica', 'slug-theme' ), 'vetro' => __( 'Vetro', 'slug-theme' ), 'lana' => __( 'Lana', 'slug-theme' ), 'cuoio' => __( 'Cuoio', 'slug-theme' ) ) ),
 	);
 
 	foreach ( $attributes as $slug => $attr ) {
@@ -495,27 +511,27 @@ function starter_demo_products() {
 			register_taxonomy( $taxonomy, 'product', array( 'hierarchical' => false ) );
 		}
 
-		foreach ( $attr[1] as $value ) {
-			if ( ! term_exists( $value, $taxonomy ) ) {
-				wp_insert_term( $value, $taxonomy );
+		foreach ( $attr[1] as $value_slug => $value ) {
+			if ( ! term_exists( $value_slug, $taxonomy ) ) {
+				wp_insert_term( $value, $taxonomy, array( 'slug' => $value_slug ) );
 			}
 		}
 	}
 
 	// Nome, prezzo, offerta, categorie, colore, materiale, foto nella galleria, esaurito.
 	$items = array(
-		array( 'Lampada da tavolo', 89, 69, array( $luci ), 'Nero', 'Vetro', 2, false ),
-		array( 'Tazza in ceramica', 14, 0, array( $casa ), 'Bianco', 'Ceramica', 0, false ),
-		array( 'Borsa in tela', 39, 0, array( $accessori ), 'Verde', 'Cotone', 2, false ),
-		array( 'Cuscino in lino', 29, 0, array( $tessili ), 'Terracotta', 'Cotone', 0, false ),
-		array( 'Candela profumata', 18, 0, array( $casa ), 'Bianco', 'Vetro', 0, false ),
-		array( 'Quaderno rilegato', 12, 0, array( $ufficio ), 'Blu', 'Cuoio', 0, false ),
-		array( 'Plaid in lana', 79, 0, array( $tessili ), 'Verde', 'Lana', 0, true ),
-		array( 'Vaso in vetro', 34, 0, array( $casa ), 'Blu', 'Vetro', 0, false ),
-		array( 'Portachiavi in cuoio', 9, 0, array( $accessori ), 'Nero', 'Cuoio', 0, false ),
-		array( 'Orologio da parete', 54, 0, array( $casa ), 'Nero', 'Vetro', 0, false ),
-		array( 'Set di piatti', 59, 0, array( $casa ), 'Bianco', 'Ceramica', 0, false ),
-		array( 'Tappeto in cotone', 119, 0, array( $tessili ), 'Terracotta', 'Cotone', 0, false ),
+		array( __( 'Lampada da tavolo', 'slug-theme' ), 89, 69, array( $luci ), 'Nero', 'Vetro', 2, false ),
+		array( __( 'Tazza in ceramica', 'slug-theme' ), 14, 0, array( $casa ), 'Bianco', 'Ceramica', 0, false ),
+		array( __( 'Borsa in tela', 'slug-theme' ), 39, 0, array( $accessori ), 'Verde', 'Cotone', 2, false ),
+		array( __( 'Cuscino in lino', 'slug-theme' ), 29, 0, array( $tessili ), 'Terracotta', 'Cotone', 0, false ),
+		array( __( 'Candela profumata', 'slug-theme' ), 18, 0, array( $casa ), 'Bianco', 'Vetro', 0, false ),
+		array( __( 'Quaderno rilegato', 'slug-theme' ), 12, 0, array( $ufficio ), 'Blu', 'Cuoio', 0, false ),
+		array( __( 'Plaid in lana', 'slug-theme' ), 79, 0, array( $tessili ), 'Verde', 'Lana', 0, true ),
+		array( __( 'Vaso in vetro', 'slug-theme' ), 34, 0, array( $casa ), 'Blu', 'Vetro', 0, false ),
+		array( __( 'Portachiavi in cuoio', 'slug-theme' ), 9, 0, array( $accessori ), 'Nero', 'Cuoio', 0, false ),
+		array( __( 'Orologio da parete', 'slug-theme' ), 54, 0, array( $casa ), 'Nero', 'Vetro', 0, false ),
+		array( __( 'Set di piatti', 'slug-theme' ), 59, 0, array( $casa ), 'Bianco', 'Ceramica', 0, false ),
+		array( __( 'Tappeto in cotone', 'slug-theme' ), 119, 0, array( $tessili ), 'Terracotta', 'Cotone', 0, false ),
 	);
 
 	$count = 0;
@@ -531,8 +547,8 @@ function starter_demo_products() {
 			$product->set_sale_price( (string) $item[2] );
 		}
 
-		$product->set_short_description( 'Breve descrizione di prova del prodotto: due righe per vedere come si comporta la card.' );
-		$product->set_description( 'Descrizione estesa di prova. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero, sed cursus ante dapibus diam. Sed nisi nulla quis sem at nibh elementum imperdiet.' );
+		$product->set_short_description( __( 'Breve descrizione di prova del prodotto: due righe per vedere come si comporta la card.', 'slug-theme' ) );
+		$product->set_description( __( 'Descrizione estesa di prova.', 'slug-theme' ) . ' Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero, sed cursus ante dapibus diam. Sed nisi nulla quis sem at nibh elementum imperdiet.' );
 		$product->set_category_ids( array_filter( $item[3] ) );
 		$product->set_manage_stock( false );
 		$product->set_stock_status( $item[7] ? 'outofstock' : 'instock' );
@@ -541,7 +557,7 @@ function starter_demo_products() {
 
 		foreach ( array( 'colore' => $item[4], 'materiale' => $item[5] ) as $slug => $value ) {
 			$taxonomy = wc_attribute_taxonomy_name( $slug );
-			$term_obj = get_term_by( 'name', $value, $taxonomy );
+			$term_obj = get_term_by( 'slug', sanitize_title( $value ), $taxonomy );
 			$attr     = new WC_Product_Attribute();
 			$attr->set_id( wc_attribute_taxonomy_id_by_name( $slug ) );
 			$attr->set_name( $taxonomy );
@@ -583,13 +599,11 @@ function starter_demo_products() {
 
 /* Menu "Header di prova": Home, Chi siamo, Servizi, Shop (con sottomenu), Blog (voce singola), Contatti; assegnato a Header e Footer. */
 function starter_demo_menu( $blog_id ) {
-	$existing = wp_get_nav_menu_object( 'Header di prova' );
-
-	if ( $existing ) {
+	if ( starter_demo_menu_id() ) {
 		return;
 	}
 
-	$menu_id = wp_create_nav_menu( 'Header di prova' );
+	$menu_id = wp_create_nav_menu( __( 'Header di prova', 'slug-theme' ) );
 
 	if ( is_wp_error( $menu_id ) ) {
 		return;
@@ -616,7 +630,7 @@ function starter_demo_menu( $blog_id ) {
 		return (int) wp_update_nav_menu_item( $menu_id, 0, $args );
 	};
 
-	foreach ( array( 'home' => 'Home', 'chi-siamo' => 'Chi siamo', 'servizi' => 'Servizi' ) as $slug => $title ) {
+	foreach ( array( 'home' => __( 'Home', 'slug-theme' ), 'chi-siamo' => __( 'Chi siamo', 'slug-theme' ), 'servizi' => __( 'Servizi', 'slug-theme' ) ) as $slug => $title ) {
 		$page = starter_demo_page_by_slug( $slug );
 		$add( $title, home_url( '/' . ( 'home' === $slug ? '' : $slug . '/' ) ), 0, $page );
 	}
@@ -624,11 +638,11 @@ function starter_demo_menu( $blog_id ) {
 	if ( starter_has_woocommerce() ) {
 		$shop = $add( __( 'Shop', 'slug-theme' ), wc_get_page_permalink( 'shop' ) );
 
-		foreach ( array( 'Casa', 'Accessori', 'Ufficio' ) as $name ) {
-			$term = get_term_by( 'name', $name, 'product_cat' );
+		foreach ( array( 'casa', 'accessori', 'ufficio' ) as $slug ) {
+			$term = get_term_by( 'slug', $slug, 'product_cat' );
 
 			if ( $term ) {
-				$add( $name, get_term_link( $term ), $shop );
+				$add( $term->name, get_term_link( $term ), $shop );
 			}
 		}
 
@@ -651,6 +665,19 @@ function starter_demo_menu( $blog_id ) {
 	set_theme_mod( 'nav_menu_locations', $locations );
 }
 
+/* ID del menu di prova (marcato con _starter_demo; il nome cambia con la lingua del sito), 0 se non c'è. */
+function starter_demo_menu_id() {
+	$menus = get_terms( array( 'taxonomy' => 'nav_menu', 'hide_empty' => false, 'meta_key' => '_starter_demo', 'fields' => 'ids', 'number' => 1 ) ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+
+	if ( ! is_wp_error( $menus ) && $menus ) {
+		return (int) $menus[0];
+	}
+
+	$menu = wp_get_nav_menu_object( 'Header di prova' ); // Siti creati prima che il menu fosse marcato.
+
+	return $menu ? (int) $menu->term_id : 0;
+}
+
 /* ----------------------------------------------------------------- Elimina */
 function starter_demo_delete() {
 	$count = 0;
@@ -671,10 +698,10 @@ function starter_demo_delete() {
 		}
 	}
 
-	$menu = wp_get_nav_menu_object( 'Header di prova' );
+	$menu = starter_demo_menu_id();
 
 	if ( $menu ) {
-		wp_delete_nav_menu( $menu->term_id );
+		wp_delete_nav_menu( $menu );
 		++$count;
 	}
 

@@ -119,12 +119,12 @@ function starter_clone_handle() {
 	$post = get_post( $post_id );
 	$type = $post ? get_post_type_object( $post->post_type ) : null;
 	if ( ! $post || ! $type || ! current_user_can( 'edit_post', $post_id ) || ! current_user_can( $type->cap->create_posts ) ) {
-		wp_die( 'Non puoi clonare questo contenuto.', '', array( 'response' => 403 ) );
+		wp_die( esc_html__( 'Non puoi clonare questo contenuto.', 'slug-theme' ), '', array( 'response' => 403 ) );
 	}
 
 	$new_id = starter_clone_post( $post_id );
 	if ( ! $new_id ) {
-		wp_die( 'Non sono riuscito a clonare il contenuto.' );
+		wp_die( esc_html__( 'Non sono riuscito a clonare il contenuto.', 'slug-theme' ) );
 	}
 
 	wp_safe_redirect(
@@ -152,7 +152,8 @@ function starter_clone_notice() {
 		return;
 	}
 	printf(
-		'<div class="notice notice-success is-dismissible"><p>Contenuto clonato come bozza. <a href="%s">Modifica la copia</a></p></div>',
+		/* translators: %s: link per modificare la copia. */
+		'<div class="notice notice-success is-dismissible"><p>' . wp_kses( __( 'Contenuto clonato come bozza. <a href="%s">Modifica la copia</a>', 'slug-theme' ), array( 'a' => array( 'href' => true ) ) ) . '</p></div>',
 		esc_url( get_edit_post_link( $new_id, 'raw' ) )
 	);
 }

@@ -121,7 +121,7 @@ function starter_shop_page_intro() {
 		wp_update_post(
 			array(
 				'ID'           => $id,
-				'post_content' => "<!-- wp:paragraph -->\n<p>Una selezione dei nostri prodotti: scegli quello che fa per te, aggiungilo al carrello e ricevilo a casa.</p>\n<!-- /wp:paragraph -->",
+				'post_content' => "<!-- wp:paragraph -->\n<p>" . __( 'Una selezione dei nostri prodotti: scegli quello che fa per te, aggiungilo al carrello e ricevilo a casa.', 'slug-theme' ) . "</p>\n<!-- /wp:paragraph -->",
 			)
 		);
 	}

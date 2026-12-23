@@ -106,12 +106,26 @@ function starter_imm_seed_initial_terms() {
 		}
 
 		foreach ( $names as $name ) {
-			if ( ! term_exists( $name, $taxonomy ) ) {
-				wp_insert_term( $name, $taxonomy );
-			}
+			starter_imm_term( $name, $taxonomy );
 		}
 	}
 
 	update_option( 'starter_imm_terms_seeded', 2 );
 }
 add_action( 'init', 'starter_imm_seed_initial_terms', 20 );
+
+/**
+ * Termine dal nome italiano: se c'è già (cercato per slug) ne dà l'ID, altrimenti lo crea con il nome nella lingua del sito.
+ *
+ * @return int ID del termine, 0 se non si è potuto creare.
+ */
+function starter_imm_term( $name, $taxonomy, $parent = 0 ) {
+	$slug  = sanitize_title( $name );
+	$found = term_exists( $slug, $taxonomy, $parent );
+
+	if ( ! $found ) {
+		$found = wp_insert_term( translate( $name, 'slug-theme' ), $taxonomy, array( 'slug' => $slug, 'parent' => $parent ) ); // phpcs:ignore WordPress.WP.I18n
+	}
+
+	return is_wp_error( $found ) || ! $found ? 0 : (int) ( is_array( $found ) ? $found['term_id'] : $found );
+}

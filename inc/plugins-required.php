@@ -12,6 +12,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( is_admin() ) {
 	require_once get_template_directory() . '/inc/tgmpa/class-tgm-plugin-activation.php';
+
+	// La libreria chiama load_theme_textdomain(), che da WP 6.7 cerca "it_IT.mo" e non il suo "tgmpa-it_IT.mo": il file si carica qui, prima di lei (priorità 5).
+	add_action(
+		'init',
+		static function () {
+			load_textdomain( 'tgmpa', get_template_directory() . '/inc/tgmpa/languages/tgmpa-' . determine_locale() . '.mo' );
+		},
+		4
+	);
 }
 
 /* Elenco dei plugin. "required" => true: il tema avvisa finché mancano; false: solo consigliato. */
@@ -27,7 +36,7 @@ function starter_register_required_plugins() {
 				'required' => true,
 			),
 			array(
-				'name'     => 'Flamingo (archivio dei messaggi dei moduli)',
+				'name'     => __( 'Flamingo (archivio dei messaggi dei moduli)', 'slug-theme' ),
 				'slug'     => 'flamingo',
 				'required' => false,
 			),
@@ -37,40 +46,40 @@ function starter_register_required_plugins() {
 				'required' => false,
 			),
 			array(
-				'name'     => 'WooCommerce (solo per i siti con negozio)',
+				'name'     => __( 'WooCommerce (solo per i siti con negozio)', 'slug-theme' ),
 				'slug'     => 'woocommerce',
 				'required' => false,
 			),
 			array(
-				'name'     => 'CookieYes (avviso cookie)',
+				'name'     => __( 'CookieYes (avviso cookie)', 'slug-theme' ),
 				'slug'     => 'cookie-law-info',
 				'required' => false,
 			),
 			array(
-				'name'     => 'LiteSpeed Cache (per hosting LiteSpeed, es. Hostinger)',
+				'name'     => __( 'LiteSpeed Cache (per hosting LiteSpeed, es. Hostinger)', 'slug-theme' ),
 				'slug'     => 'litespeed-cache',
 				'required' => false,
 			),
 			array(
-				'name'     => 'Orub Blocks (blocchi e campi del tema)',
+				'name'     => __( 'Orub Blocks (blocchi e campi del tema)', 'slug-theme' ),
 				'slug'     => 'starter-blocks',
 				'source'   => 'https://github.com/BurOrub/StarterBlocksWP/releases/latest/download/starter-blocks.zip',
 				'required' => true,
 			),
 			array(
-				'name'     => 'Orub Live (modifica dal frontend)',
+				'name'     => __( 'Orub Live (modifica dal frontend)', 'slug-theme' ),
 				'slug'     => 'starter-live',
 				'source'   => 'https://github.com/BurOrub/StarterLiveWP/releases/latest/download/starter-live.zip',
 				'required' => false,
 			),
 			array(
-				'name'     => 'Orub Security (sicurezza)',
+				'name'     => __( 'Orub Security (sicurezza)', 'slug-theme' ),
 				'slug'     => 'starter-security',
 				'source'   => 'https://github.com/BurOrub/StarterSecurityWP/releases/latest/download/starter-security.zip',
 				'required' => false,
 			),
 			array(
-				'name'     => 'Orub Lingue (solo per i siti in più lingue)',
+				'name'     => __( 'Orub Lingue (solo per i siti in più lingue)', 'slug-theme' ),
 				'slug'     => 'starter-lingue',
 				'source'   => 'https://github.com/BurOrub/StarterLingueWP/releases/latest/download/starter-lingue.zip',
 				'required' => false,

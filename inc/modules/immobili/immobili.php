@@ -231,16 +231,16 @@ function starter_imm_request_form_create() {
 	if ( $existing ) {
 		$id = (int) $existing[0];
 	} else {
-		$form = '<label class="screen-reader-text" for="imm-nome">Nome e cognome</label>' . "\n" .
-			'[text* your-name id:imm-nome autocomplete:name placeholder "Nome e cognome"]' . "\n\n" .
+		$form = '<label class="screen-reader-text" for="imm-nome">' . __( 'Nome e cognome', 'slug-theme' ) . '</label>' . "\n" .
+			'[text* your-name id:imm-nome autocomplete:name placeholder "' . __( 'Nome e cognome', 'slug-theme' ) . '"]' . "\n\n" .
 			'<label class="screen-reader-text" for="imm-email">Email</label>' . "\n" .
 			'[email* your-email id:imm-email autocomplete:email placeholder "Email"]' . "\n\n" .
-			'<label class="screen-reader-text" for="imm-tel">Telefono</label>' . "\n" .
-			'[tel your-phone id:imm-tel autocomplete:tel placeholder "Telefono"]' . "\n\n" .
-			'<label class="screen-reader-text" for="imm-note">Note</label>' . "\n" .
-			'[textarea your-message id:imm-note x3 placeholder "Il tuo messaggio"]' . "\n\n" .
+			'<label class="screen-reader-text" for="imm-tel">' . __( 'Telefono', 'slug-theme' ) . '</label>' . "\n" .
+			'[tel your-phone id:imm-tel autocomplete:tel placeholder "' . __( 'Telefono', 'slug-theme' ) . '"]' . "\n\n" .
+			'<label class="screen-reader-text" for="imm-note">' . __( 'Note', 'slug-theme' ) . '</label>' . "\n" .
+			'[textarea your-message id:imm-note x3 placeholder "' . __( 'Il tuo messaggio', 'slug-theme' ) . '"]' . "\n\n" .
 			starter_cf7_privacy_line() . "\n\n" .
-			'[submit "Invia richiesta"]';
+			'[submit "' . __( 'Invia richiesta', 'slug-theme' ) . '"]';
 
 		$cf = WPCF7_ContactForm::get_template();
 		$cf->set_title( 'Richiedi informazioni immobile' );
@@ -249,10 +249,10 @@ function starter_imm_request_form_create() {
 				'form' => $form,
 				'mail' => array(
 					'active'             => true,
-					'subject'            => 'Richiesta informazioni: [_post_title]',
+					'subject'            => __( 'Richiesta informazioni: [_post_title]', 'slug-theme' ),
 					'sender'             => '[_site_title] <wordpress@' . wp_parse_url( home_url(), PHP_URL_HOST ) . '>',
 					'recipient'          => '[_site_admin_email]',
-					'body'               => "Nuova richiesta di informazioni per l'immobile:\n[_post_title]\n[_post_url]\n\nNome: [your-name]\nEmail: [your-email]\nTelefono: [your-phone]\n\nMessaggio:\n[your-message]\n\n-- \nRichiesta inviata dal sito [_site_title] ([_site_url])",
+					'body'               => __( "Nuova richiesta di informazioni per l'immobile:\n[_post_title]\n[_post_url]\n\nNome: [your-name]\nEmail: [your-email]\nTelefono: [your-phone]\n\nMessaggio:\n[your-message]\n\n-- \nRichiesta inviata dal sito [_site_title] ([_site_url])", 'slug-theme' ),
 					'additional_headers' => 'Reply-To: [your-name] <[your-email]>',
 					'use_html'           => false,
 					'exclude_blank'      => false,
@@ -282,9 +282,9 @@ function starter_immobili_page_content() {
 	return starter_pg_block(
 		'elenco-immobili',
 		array(
-			'occhiello' => 'Immobili in vendita e in affitto',
-			'titolo'    => 'Immobili',
-			'testo'     => 'Una selezione di immobili con tutti i dettagli. Usa i filtri per trovare quello che cerchi.',
+			'occhiello' => __( 'Immobili in vendita e in affitto', 'slug-theme' ),
+			'titolo'    => __( 'Immobili', 'slug-theme' ),
+			'testo'     => __( 'Una selezione di immobili con tutti i dettagli. Usa i filtri per trovare quello che cerchi.', 'slug-theme' ),
 		)
 	);
 }
@@ -328,7 +328,8 @@ function starter_immobili_demo() {
 		array(
 			'post_type'   => 'immobile',
 			'post_status' => 'publish',
-			'post_title'  => $data['title'],
+			'post_name'   => sanitize_title( $data['title'] ),
+			'post_title'  => translate( $data['title'], 'slug-theme' ), // phpcs:ignore WordPress.WP.I18n
 			'menu_order'  => (int) $data['menu_order'],
 		)
 	);
@@ -368,14 +369,14 @@ function starter_immobili_demo() {
 		}
 
 		update_post_meta( $id, '_starter_demo', 1 );
-		update_post_meta( $id, '_wp_attachment_image_alt', 'Immobile di esempio' );
+		update_post_meta( $id, '_wp_attachment_image_alt', __( 'Immobile di esempio', 'slug-theme' ) );
 		$cache[ $file ] = (int) $id;
 
 		return (int) $id;
 	};
 
 	foreach ( $data['meta'] as $key => $value ) {
-		update_post_meta( $post_id, $key, wp_slash( maybe_unserialize( $value ) ) );
+		update_post_meta( $post_id, $key, wp_slash( starter_imm_demo_text( $key, maybe_unserialize( $value ) ) ) );
 	}
 
 	starter_imm_demo_features( $post_id, starter_imm_demo_feature_sets()['base'] );
@@ -403,11 +404,10 @@ function starter_immobili_demo() {
 		$term_ids = array();
 
 		foreach ( $names as $name ) {
-			$term = term_exists( $name, $taxonomy );
-			$term = $term ? $term : wp_insert_term( $name, $taxonomy );
+			$term = starter_imm_term( $name, $taxonomy );
 
-			if ( ! is_wp_error( $term ) ) {
-				$term_ids[] = (int) ( is_array( $term ) ? $term['term_id'] : $term );
+			if ( $term ) {
+				$term_ids[] = $term;
 			}
 		}
 
@@ -427,27 +427,27 @@ function starter_immobili_demo() {
 function starter_imm_demo_variants( $base_id ) {
 	$variants = array(
 		'bilocale-luminoso-in-affitto' => array(
-			'title'  => 'Bilocale luminoso in affitto',
+			'title'  => __( 'Bilocale luminoso in affitto', 'slug-theme' ),
 			'order'  => 1,
 			'meta'   => array(
-				'titolo_pagina'     => 'Bilocale luminoso vicino alla metropolitana',
-				'apertura'          => 'Un bilocale arredato con gusto, ideale per chi cerca comodità e collegamenti. Testo di esempio da sostituire.',
+				'titolo_pagina'     => __( 'Bilocale luminoso vicino alla metropolitana', 'slug-theme' ),
+				'apertura'          => __( 'Un bilocale arredato con gusto, ideale per chi cerca comodità e collegamenti. Testo di esempio da sostituire.', 'slug-theme' ),
 				'prezzo'            => '1450',
 				'superficie'        => '62',
 				'locali'            => '2',
 				'locali_plus'       => '0',
 				'camere'            => '1',
 				'bagni'             => '1',
-				'nota_locali'       => 'con angolo cottura',
-				'nota_bagni'        => 'finestrato',
-				'piano'             => '2° piano',
-				'nota_piano'        => 'Con ascensore',
+				'nota_locali'       => __( 'con angolo cottura', 'slug-theme' ),
+				'nota_bagni'        => __( 'finestrato', 'slug-theme' ),
+				'piano'             => __( '2° piano', 'slug-theme' ),
+				'nota_piano'        => __( 'Con ascensore', 'slug-theme' ),
 				'classe_energetica' => 'C',
-				'epi'               => '95,00 kWh/m² anno',
+				'epi'               => __( '95,00 kWh/m² anno', 'slug-theme' ),
 				'indirizzo'         => 'Via dell\'Esempio 12',
 				'posizione'         => '45.489695,9.186766',
 				'posizione_tipo'    => 'zona',
-				'titolo_zona'       => 'Un quartiere vivace',
+				'titolo_zona'       => __( 'Un quartiere vivace', 'slug-theme' ),
 			),
 			'terms'  => array(
 				'tipologia' => array( 'Appartamento' ),
@@ -458,27 +458,27 @@ function starter_imm_demo_variants( $base_id ) {
 			),
 		),
 		'villa-all-asta-bergamo'       => array(
-			'title'  => 'Villa all\'asta con giardino',
+			'title'  => __( 'Villa all\'asta con giardino', 'slug-theme' ),
 			'order'  => 2,
 			'meta'   => array(
-				'titolo_pagina'     => 'Villa indipendente con ampio giardino',
-				'apertura'          => 'Villa su due livelli con giardino e box, in vendita all\'asta. Testo di esempio da sostituire.',
+				'titolo_pagina'     => __( 'Villa indipendente con ampio giardino', 'slug-theme' ),
+				'apertura'          => __( 'Villa su due livelli con giardino e box, in vendita all\'asta. Testo di esempio da sostituire.', 'slug-theme' ),
 				'prezzo'            => '480000',
 				'superficie'        => '320',
 				'locali'            => '7',
 				'locali_plus'       => '0',
 				'camere'            => '4',
 				'bagni'             => '3',
-				'nota_locali'       => 'più taverna',
-				'nota_bagni'        => 'due con vasca',
-				'piano'             => 'Su due livelli',
-				'nota_piano'        => 'Con giardino privato',
+				'nota_locali'       => __( 'più taverna', 'slug-theme' ),
+				'nota_bagni'        => __( 'due con vasca', 'slug-theme' ),
+				'piano'             => __( 'Su due livelli', 'slug-theme' ),
+				'nota_piano'        => __( 'Con giardino privato', 'slug-theme' ),
 				'classe_energetica' => 'G',
-				'epi'               => '210,00 kWh/m² anno',
+				'epi'               => __( '210,00 kWh/m² anno', 'slug-theme' ),
 				'indirizzo'         => 'Via del Campo 3',
 				'posizione'         => '45.696612,9.668663',
 				'posizione_tipo'    => 'punto',
-				'titolo_zona'       => 'Tra verde e servizi',
+				'titolo_zona'       => __( 'Tra verde e servizi', 'slug-theme' ),
 			),
 			'terms'  => array(
 				'tipologia' => array( 'Villa' ),
@@ -550,15 +550,14 @@ function starter_imm_demo_variants( $base_id ) {
 			$parent   = 0;
 
 			foreach ( $names as $name ) {
-				$term = term_exists( $name, $taxonomy, $parent );
-				$term = $term ? $term : wp_insert_term( $name, $taxonomy, array( 'parent' => $parent ) );
+				$term = starter_imm_term( $name, $taxonomy, $parent );
 
-				if ( is_wp_error( $term ) ) {
+				if ( ! $term ) {
 					continue;
 				}
 
-				$parent     = 'zona' === $taxonomy ? (int) ( is_array( $term ) ? $term['term_id'] : $term ) : 0;
-				$term_ids[] = (int) ( is_array( $term ) ? $term['term_id'] : $term );
+				$parent     = 'zona' === $taxonomy ? $term : 0;
+				$term_ids[] = $term;
 			}
 
 			// Per la zona basta il termine più profondo (quartiere).
@@ -592,6 +591,13 @@ add_filter(
 	3
 );
 
+/* Testi liberi dell'immobile di esempio (sample/immobile.json) nella lingua del sito; le scelte delle tendine restano in italiano (sono chiavi). Lo stesso elenco è in tools/i18n/build.py. */
+function starter_imm_demo_text( $key, $value ) {
+	$text = '/^(titolo_pagina|apertura|nota_\w+|piano|epi|titolo_descrizione|descrizione|titolo_zona|testo_zona|etichette_\d+_etichette_testo|punti_di_forza_\d+_punti_di_forza_(titolo|testo)|blocchi_piano_\d+_blocchi_piano_(occhiello|titolo|testo)|punti_interesse_\d+_punti_interesse_(nome|distanza)|altri_dati_\d+_altri_dati_(etichetta|valore))$/';
+
+	return is_string( $value ) && '' !== $value && preg_match( $text, $key ) ? translate( $value, 'slug-theme' ) : $value; // phpcs:ignore WordPress.WP.I18n
+}
+
 /* Caratteristiche dei tre immobili di prova, diverse tra loro così i filtri mostrano qualcosa: voce => valore (elenco per le tendine a più scelte). */
 function starter_imm_demo_feature_sets() {
 	return array(
@@ -599,12 +605,12 @@ function starter_imm_demo_feature_sets() {
 			'Cucina'              => array( 'Abitabile' ),
 			'Riscaldamento'       => array( 'Autonomo', 'A pavimento' ),
 			'Climatizzazione'     => array( 'Autonoma' ),
-			'Spese condominio'    => '€ 300/mese',
+			'Spese condominio'    => __( '€ 300/mese', 'slug-theme' ),
 			'Anno di costruzione' => '1990',
 			'Piani edificio'      => '6',
-			'Stato'               => 'Ottimo / Ristrutturato',
-			'Esposizione'         => 'Doppia',
-			'Infissi'             => 'Doppio vetro / PVC',
+			'Stato'               => __( 'Ottimo / Ristrutturato', 'slug-theme' ),
+			'Esposizione'         => __( 'Doppia', 'slug-theme' ),
+			'Infissi'             => __( 'Doppio vetro / PVC', 'slug-theme' ),
 			'Ascensore'           => 'Sì',
 			'Arredamento'         => 'No',
 			'Balcone'             => 'Sì',
@@ -615,18 +621,18 @@ function starter_imm_demo_feature_sets() {
 			'Domotica'            => 'Sì',
 			'Fibra ottica'        => 'Sì',
 			'Porta blindata'      => 'Sì',
-			'Tipo proprietà'      => 'Intera proprietà',
-			'Tipo di contratto'   => 'Vendita',
-			'Disponibilità'       => 'Libero',
+			'Tipo proprietà'      => __( 'Intera proprietà', 'slug-theme' ),
+			'Tipo di contratto'   => __( 'Vendita', 'slug-theme' ),
+			'Disponibilità'       => __( 'Libero', 'slug-theme' ),
 		),
 		'bilocale-luminoso-in-affitto' => array(
 			'Cucina'            => array( 'Angolo cottura' ),
 			'Riscaldamento'     => array( 'Centralizzato' ),
 			'Climatizzazione'   => array( 'Autonoma' ),
-			'Spese condominio'  => '€ 120/mese',
+			'Spese condominio'  => __( '€ 120/mese', 'slug-theme' ),
 			'Piani edificio'    => '5',
-			'Stato'             => 'Buono',
-			'Esposizione'       => 'Est',
+			'Stato'             => __( 'Buono', 'slug-theme' ),
+			'Esposizione'       => __( 'Est', 'slug-theme' ),
 			'Ascensore'         => 'Sì',
 			'Arredamento'       => 'Sì',
 			'Balcone'           => 'Sì',
@@ -635,16 +641,16 @@ function starter_imm_demo_feature_sets() {
 			'Fibra ottica'      => 'Sì',
 			'Porta blindata'    => 'Sì',
 			'Tipo di contratto' => '4 + 4',
-			'Cauzione'          => '3 mensilità',
-			'Disponibilità'     => 'Da subito',
+			'Cauzione'          => __( '3 mensilità', 'slug-theme' ),
+			'Disponibilità'     => __( 'Da subito', 'slug-theme' ),
 		),
 		'villa-all-asta-bergamo'       => array(
 			'Cucina'              => array( 'Abitabile' ),
 			'Riscaldamento'       => array( 'Autonomo', 'A metano' ),
 			'Climatizzazione'     => array( 'Predisposizione' ),
 			'Anno di costruzione' => '1975',
-			'Stato'               => 'Da ristrutturare',
-			'Esposizione'         => 'Quadrupla',
+			'Stato'               => __( 'Da ristrutturare', 'slug-theme' ),
+			'Esposizione'         => __( 'Quadrupla', 'slug-theme' ),
 			'Ascensore'           => 'No',
 			'Arredamento'         => 'No',
 			'Terrazzo'            => 'Sì',
@@ -654,9 +660,9 @@ function starter_imm_demo_feature_sets() {
 			'Garage'              => 'Sì',
 			'Box auto'            => 'Doppio',
 			'Domotica'            => 'Predisposizione',
-			'Tipo proprietà'      => 'Intera proprietà',
-			'Tipo di contratto'   => 'Asta giudiziaria',
-			'Disponibilità'       => 'Libero al rogito',
+			'Tipo proprietà'      => __( 'Intera proprietà', 'slug-theme' ),
+			'Tipo di contratto'   => __( 'Asta giudiziaria', 'slug-theme' ),
+			'Disponibilità'       => __( 'Libero al rogito', 'slug-theme' ),
 		),
 	);
 }

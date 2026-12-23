@@ -5,7 +5,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Evita accesso diretto al file.
 }
 
-define( 'STARTER_THEME_VERSION', '1.0.26' );
+define( 'STARTER_THEME_VERSION', '1.0.27' );
+
+/* Traduzioni: italiano originale, inglese per tutte le altre lingue senza un file proprio. */
+require_once get_template_directory() . '/inc/i18n.php';
 
 /* Modulo prestazioni (WebP, preload, pulizia head): un file dedicato in inc/. */
 require_once get_template_directory() . '/inc/performance.php';
@@ -61,8 +64,6 @@ require_once get_template_directory() . '/inc/plugins-required.php';
 
 /* Setup tema: supporti, menu, textdomain. */
 function starter_setup() {
-	load_theme_textdomain( 'slug-theme', get_template_directory() . '/languages' );
-
 	add_theme_support( 'custom-logo' );
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
@@ -4680,6 +4681,9 @@ function starter_theme_enqueue_assets() {
 		starter_asset_version( $starter_script ),
 		true
 	);
+
+	// Testi scritti dal JS (popup e simili): passano da qui per la traduzione.
+	wp_add_inline_script( 'starter-theme-scripts', 'window.starterI18n = ' . wp_json_encode( array( 'close' => __( 'Chiudi', 'slug-theme' ) ) ) . ';', 'before' );
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );

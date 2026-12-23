@@ -347,7 +347,7 @@ function starter_shop_filters_render() {
 						?>
 						<div class="filters__field filters__field--search">
 							<label class="filters__label" for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $filter['label'] ); ?></label>
-							<div class="live-search" data-live-search="<?php echo esc_url( rest_url( 'wc/store/v1/products' ) ); ?>">
+							<div class="live-search" data-live-search="<?php echo esc_url( rest_url( 'wc/store/v1/products' ) ); ?>" data-text-all="<?php /* translators: %s: testo cercato. */ esc_attr_e( 'Vedi tutti i risultati per “%s”', 'slug-theme' ); ?>" data-text-empty="<?php /* translators: %s: testo cercato. */ esc_attr_e( 'Nessun prodotto trovato per “%s”', 'slug-theme' ); ?>">
 								<input type="search" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>" placeholder="<?php esc_attr_e( 'Nome del prodotto…', 'slug-theme' ); ?>" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="<?php echo esc_attr( $id . '-risultati' ); ?>">
 								<ul class="live-search__results" id="<?php echo esc_attr( $id . '-risultati' ); ?>" role="listbox" hidden></ul>
 							</div>
