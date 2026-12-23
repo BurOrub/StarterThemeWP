@@ -184,7 +184,7 @@ add_action(
 			'starter_options_immobili',
 			array(
 				'title'       => __( 'Immobili', 'slug-theme' ),
-				'description' => __( 'Scheda dell\'immobile. L\'elenco si crea nella pagina Immobili con il blocco "Elenco immobili".', 'slug-theme' ),
+				'description' => __( 'L\'elenco si fa con il blocco "Elenco immobili".', 'slug-theme' ),
 				'panel'       => 'starter_options',
 				'priority'    => 13,
 			)
@@ -204,7 +204,7 @@ add_action(
 				'type'        => 'text',
 				'section'     => 'starter_options_immobili',
 				'label'       => __( 'Shortcode del modulo "Richiedi informazioni"', 'slug-theme' ),
-				'description' => __( 'Compare nella scheda dell\'immobile, accanto al consulente. Es. [contact-form-7 id="12"]. Il modulo di esempio è creato da solo quando accendi il modulo.', 'slug-theme' ),
+				'description' => __( 'Accanto al consulente. Es. [contact-form-7 id="12"].', 'slug-theme' ),
 			)
 		);
 	},
@@ -378,6 +378,8 @@ function starter_immobili_demo() {
 		update_post_meta( $post_id, $key, wp_slash( maybe_unserialize( $value ) ) );
 	}
 
+	starter_imm_demo_features( $post_id, starter_imm_demo_feature_sets()['base'] );
+
 	$images = $data['images'];
 	$thumb  = $import( $images['featured'] );
 
@@ -538,6 +540,8 @@ function starter_imm_demo_variants( $base_id ) {
 			update_post_meta( $new_id, $key, $value );
 		}
 
+		starter_imm_demo_features( $new_id, starter_imm_demo_feature_sets()[ $slug ] );
+
 		update_post_meta( $new_id, '_starter_demo', 1 );
 
 		// Zona: il comune è il genitore del quartiere (Milano › Isola).
@@ -587,3 +591,103 @@ add_filter(
 	10,
 	3
 );
+
+/* Caratteristiche dei tre immobili di prova, diverse tra loro così i filtri mostrano qualcosa: voce => valore (elenco per le tendine a più scelte). */
+function starter_imm_demo_feature_sets() {
+	return array(
+		'base'                         => array(
+			'Cucina'              => array( 'Abitabile' ),
+			'Riscaldamento'       => array( 'Autonomo', 'A pavimento' ),
+			'Climatizzazione'     => array( 'Autonoma' ),
+			'Spese condominio'    => '€ 300/mese',
+			'Anno di costruzione' => '1990',
+			'Piani edificio'      => '6',
+			'Stato'               => 'Ottimo / Ristrutturato',
+			'Esposizione'         => 'Doppia',
+			'Infissi'             => 'Doppio vetro / PVC',
+			'Ascensore'           => 'Sì',
+			'Arredamento'         => 'No',
+			'Balcone'             => 'Sì',
+			'Terrazzo'            => 'Sì',
+			'Cantina'             => 'Sì',
+			'Portineria'          => 'Tutto il giorno',
+			'Box auto'            => 'Incluso nel prezzo',
+			'Domotica'            => 'Sì',
+			'Fibra ottica'        => 'Sì',
+			'Porta blindata'      => 'Sì',
+			'Tipo proprietà'      => 'Intera proprietà',
+			'Tipo di contratto'   => 'Vendita',
+			'Disponibilità'       => 'Libero',
+		),
+		'bilocale-luminoso-in-affitto' => array(
+			'Cucina'            => array( 'Angolo cottura' ),
+			'Riscaldamento'     => array( 'Centralizzato' ),
+			'Climatizzazione'   => array( 'Autonoma' ),
+			'Spese condominio'  => '€ 120/mese',
+			'Piani edificio'    => '5',
+			'Stato'             => 'Buono',
+			'Esposizione'       => 'Est',
+			'Ascensore'         => 'Sì',
+			'Arredamento'       => 'Sì',
+			'Balcone'           => 'Sì',
+			'Cantina'           => 'No',
+			'Portineria'        => 'Mezza giornata',
+			'Fibra ottica'      => 'Sì',
+			'Porta blindata'    => 'Sì',
+			'Tipo di contratto' => '4 + 4',
+			'Cauzione'          => '3 mensilità',
+			'Disponibilità'     => 'Da subito',
+		),
+		'villa-all-asta-bergamo'       => array(
+			'Cucina'              => array( 'Abitabile' ),
+			'Riscaldamento'       => array( 'Autonomo', 'A metano' ),
+			'Climatizzazione'     => array( 'Predisposizione' ),
+			'Anno di costruzione' => '1975',
+			'Stato'               => 'Da ristrutturare',
+			'Esposizione'         => 'Quadrupla',
+			'Ascensore'           => 'No',
+			'Arredamento'         => 'No',
+			'Terrazzo'            => 'Sì',
+			'Cantina'             => 'Sì',
+			'Giardino'            => 'Sì',
+			'Piscina'             => 'Sì',
+			'Garage'              => 'Sì',
+			'Box auto'            => 'Doppio',
+			'Domotica'            => 'Predisposizione',
+			'Tipo proprietà'      => 'Intera proprietà',
+			'Tipo di contratto'   => 'Asta giudiziaria',
+			'Disponibilità'       => 'Libero al rogito',
+		),
+	);
+}
+
+/* Riscrive da capo le righe di "Caratteristiche" di un immobile: ogni valore va nella sua tendina, o nel campo di testo per le voci libere. */
+function starter_imm_demo_features( $post_id, array $rows ) {
+	foreach ( array_keys( get_post_meta( $post_id ) ) as $key ) {
+		if ( preg_match( '/^_?altri_dati_\d+_/', $key ) ) {
+			delete_post_meta( $post_id, $key );
+		}
+	}
+
+	$map = starter_imm_features_map( false );
+	$i   = 0;
+
+	foreach ( $rows as $label => $value ) {
+		$field = $map[ $label ] ?? 'altri_dati_valore';
+		$cells = array(
+			'altri_dati_elenco' => 1,
+			'altri_dati_scelta' => $label,
+			$field              => $value,
+		);
+
+		foreach ( $cells as $name => $cell ) {
+			update_post_meta( $post_id, "altri_dati_{$i}_{$name}", $cell );
+			update_post_meta( $post_id, "_altri_dati_{$i}_{$name}", 'field_imm_' . $name );
+		}
+
+		++$i;
+	}
+
+	update_post_meta( $post_id, 'altri_dati', $i );
+	update_post_meta( $post_id, '_altri_dati', 'field_imm_altri_dati' );
+}

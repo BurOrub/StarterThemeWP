@@ -195,7 +195,7 @@ function starter_footer_components() {
 				'fields' => array(
 					'places' => array(
 						'type'        => 'textarea',
-						'label'       => __( 'Una sede per blocco, separate da una riga vuota (la prima riga è il titolo)', 'slug-theme' ),
+						'label'       => __( 'Sedi separate da una riga vuota (prima riga = titolo)', 'slug-theme' ),
 						'placeholder' => "Milano\nVia Roma 1\n20100 Milano\n\nRoma\nVia Appia 2\n00100 Roma",
 					),
 				),

@@ -65,7 +65,7 @@ add_action(
 			'starter_options_general',
 			__( 'Attiva la protezione con password', 'slug-theme' ),
 			false,
-			__( 'Chi visita il sito deve prima inserire la password. Chi è già collegato a WordPress entra senza. Serve scrivere anche la password qui sotto: con il campo vuoto la protezione non si attiva.', 'slug-theme' ),
+			__( 'Chi è collegato a WordPress entra senza.', 'slug-theme' ),
 			901
 		);
 
@@ -85,7 +85,7 @@ add_action(
 				'type'        => 'text',
 				'section'     => 'starter_options_general',
 				'label'       => __( 'Password del sito', 'slug-theme' ),
-				'description' => __( 'La vedi e la cambi da qui. Cambiandola, chi era già entrato deve reinserirla. Finché la protezione è attiva il sito non viene salvato nella cache di pagina e non viene indicizzato.', 'slug-theme' ),
+				'description' => __( 'Cambiandola, va reinserita. Attiva = niente cache né indicizzazione.', 'slug-theme' ),
 				'priority'    => 902,
 			)
 		);
@@ -124,6 +124,28 @@ function starter_pw_block_ajax() {
 add_action( 'admin_init', 'starter_pw_block_ajax', 1 );
 add_action( 'template_redirect', 'starter_pw_block_ajax', -1 ); // WooCommerce risponde a ?wc-ajax= a priorità 0.
 
+/*
+ * Un tentativo alla volta per indirizzo: INSERT IGNORE riesce solo se il blocco non c'è (operazione atomica del database), così il
+ * conteggio degli errori non si aggira con tanti invii nello stesso istante. Un blocco rimasto da una richiesta interrotta scade dopo 30 s.
+ * Restituisce il nome del blocco, o '' se un altro tentativo dallo stesso indirizzo è in corso.
+ */
+function starter_pw_lock( $ip ) {
+	global $wpdb;
+
+	$name = 'starter_pw_lock_' . md5( $ip );
+
+	$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s AND option_value < %d", $name, time() - 30 ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	$got = $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'off')", $name, (string) time() ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+	return $got ? $name : '';
+}
+
+function starter_pw_unlock( $name ) {
+	global $wpdb;
+
+	$wpdb->delete( $wpdb->options, array( 'option_name' => $name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+}
+
 /* Dopo il reindirizzamento canonico (www / non www, priorità 10): così la password si inserisce sempre sullo stesso indirizzo. */
 add_action( 'template_redirect', 'starter_pw_gate', 11 );
 
@@ -160,14 +182,19 @@ function starter_pw_gate() {
 		$ip    = method_exists( 'Starter_Security', 'client' ) ? Starter_Security::client() : $ip; // Orub Security sa se il sito è dietro un proxy.
 		$key   = 'starter_pw_fail_' . md5( $ip );
 		$fails = (int) get_transient( $key );
+		$lock  = starter_pw_lock( $ip );
 
-		if ( $fails >= STARTER_PW_MAX_FAIL ) {
+		if ( $fails >= STARTER_PW_MAX_FAIL || ! $lock ) {
 			$error = 'locked';
 		} else {
+			// Il tentativo si conta prima di controllare la password.
+			set_transient( $key, $fails + 1, 15 * MINUTE_IN_SECONDS );
+
 			$given = trim( sanitize_text_field( wp_unslash( $_POST['starter_pw'] ) ) );
 
 			if ( '' !== $given && hash_equals( starter_pw_password(), $given ) ) {
 				delete_transient( $key );
+				starter_pw_unlock( $lock );
 
 				setcookie(
 					STARTER_PW_COOKIE,
@@ -189,7 +216,7 @@ function starter_pw_gate() {
 			}
 
 			usleep( 600000 ); // Rallenta chi prova a indovinare.
-			set_transient( $key, $fails + 1, 15 * MINUTE_IN_SECONDS );
+			starter_pw_unlock( $lock );
 			$error = 'wrong';
 		}
 	}

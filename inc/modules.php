@@ -37,7 +37,7 @@ function starter_modules() {
 		array(
 			'portfolio' => array(
 				'label'       => 'Portfolio',
-				'description' => 'Progetti con categorie, scheda del progetto e blocco "Elenco progetti". Crea la pagina Portfolio.',
+				'description' => 'Progetti con categorie e scheda. Crea la pagina Portfolio.',
 				'file'        => 'inc/portfolio.php',
 				'blocks'      => array( 'progetti', 'progetto-testo', 'progetto-media', 'progetto-crediti', 'progetto-testata' ),
 				'page'        => array(
@@ -51,7 +51,7 @@ function starter_modules() {
 			),
 			'immobili'  => array(
 				'label'       => 'Immobili',
-				'description' => 'Immobili con filtri, scheda con galleria, planimetria, tour virtuale e PDF, e i blocchi Immobili — Hero home, In evidenza ed Elenco. Crea la pagina Immobili.',
+				'description' => 'Annunci con filtri, scheda e mappa. Crea la pagina Immobili.',
 				'file'        => 'inc/modules/immobili/immobili.php',
 				'blocks'      => array( 'immobili-hero-home', 'immobili-in-evidenza', 'elenco-immobili', 'immobili-mappa' ),
 				'page'        => array(
@@ -263,7 +263,7 @@ add_action(
 			$section,
 			array(
 				'title'       => __( 'Moduli (CPT)', 'slug-theme' ),
-				'description' => __( 'Funzioni facoltative del tema: attiva solo quelle che servono al sito. Dopo aver pubblicato, ricarica la pagina: il modulo acceso aggiunge i suoi contenuti, i suoi blocchi e la sua pagina; spento, il suo codice non viene caricato (i contenuti già creati restano e tornano riaccendendolo).', 'slug-theme' ),
+				'description' => __( 'Pubblica e ricarica. Spento non si carica, i contenuti restano.', 'slug-theme' ),
 				'panel'       => 'starter_options',
 				'priority'    => 12,
 			)

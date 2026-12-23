@@ -21,10 +21,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /* Aggiunge ai link con sottomenu il pulsante freccia (apre il sottomenu al clic) */
 function starter_submenu_toggle_markup( $item_output, $item, $depth, $args ) {
-	if ( ! get_theme_mod( 'starter_header_submenu_click', true ) ) {
-		return $item_output;
-	}
-
 	// Menu a un solo livello (es. le voci del footer): niente sottomenu, quindi niente pulsante.
 	if ( isset( $args->depth ) && 1 === (int) $args->depth ) {
 		return $item_output;

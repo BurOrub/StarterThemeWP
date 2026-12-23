@@ -97,7 +97,7 @@ add_action(
 			$section,
 			array(
 				'title'       => __( 'Codici e script', 'slug-theme' ),
-				'description' => __( 'Incolla qui i codici di Tag Manager, Analytics, pixel e simili, completi dei tag &lt;script&gt;. Restano anche aggiornando il tema.', 'slug-theme' ),
+				'description' => __( 'Tag Manager, Analytics, pixel, con &lt;script&gt;.', 'slug-theme' ),
 				'panel'       => 'starter_options',
 				'priority'    => 30,
 				'capability'  => 'unfiltered_html',

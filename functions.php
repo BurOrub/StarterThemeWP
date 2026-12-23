@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Evita accesso diretto al file.
 }
 
-define( 'STARTER_THEME_VERSION', '1.0.25' );
+define( 'STARTER_THEME_VERSION', '1.0.26' );
 
 /* Modulo prestazioni (WebP, preload, pulizia head): un file dedicato in inc/. */
 require_once get_template_directory() . '/inc/performance.php';
@@ -142,8 +142,13 @@ function starter_body_class_has_hero( $classes ) {
 		$classes[] = 'header-pills';
 	}
 
+	// Header fixed: sempre in vista scorrendo. Le versioni normali diventano anche una card staccata dai bordi; Minimale resta com'è.
 	if ( starter_is_floating_header() ) {
-		$classes[] = 'header-floating';
+		$classes[] = 'header-fixed';
+
+		if ( 'transparent' !== starter_header_style() ) {
+			$classes[] = 'header-floating';
+		}
 	}
 
 	if ( has_nav_menu( 'mobile' ) ) {
@@ -155,9 +160,12 @@ function starter_body_class_has_hero( $classes ) {
 		$classes[] = 'header-fullwidth';
 	}
 
-	// Voci con sottomenu: il click le apre (pulsante) invece di portare alla pagina; vedi inc/menu.php.
-	if ( get_theme_mod( 'starter_header_submenu_click', true ) ) {
-		$classes[] = 'submenu-click';
+	// Voci con sottomenu: sempre pulsanti (inc/menu.php). Nel menu ridotto i sottomenu sono chiusi e si aprono solo al click; su desktop anche all'hover.
+	$classes[] = 'submenu-click';
+
+	// Footer su mobile: tutto a sinistra (predefinito) o tutto centrato. Lo stile 3 è sempre centrato (CSS).
+	if ( 'center' === get_theme_mod( 'starter_footer_mobile_align', 'left' ) ) {
+		$classes[] = 'footer-mobile-center';
 	}
 
 	if ( starter_has_woocommerce() && starter_header_shop_any() ) {
@@ -367,8 +375,8 @@ function starter_customize_register( $wp_customize ) {
 			'type'        => 'checkbox',
 			'section'     => 'title_tagline',
 			'priority'    => 9, // Subito dopo il controllo nativo "Logo".
-			'label'       => __( 'Attiva il logo per l\'header trasparente sulla hero', 'slug-theme' ),
-			'description' => __( 'Sostituisce il logo finché l\'header è trasparente sopra la hero.', 'slug-theme' ),
+			'label'       => __( 'Usa un logo chiaro sulla hero', 'slug-theme' ),
+			'description' => '',
 		)
 	);
 
@@ -444,8 +452,8 @@ function starter_customize_register( $wp_customize ) {
 		array(
 			'type'        => 'checkbox',
 			'section'     => 'starter_options_general',
-			'label'       => __( 'Disattiva i commenti su tutto il sito', 'slug-theme' ),
-			'description' => __( 'Toglie commenti e pingback da tutto il sito.', 'slug-theme' ),
+			'label'       => __( 'Disattiva i commenti', 'slug-theme' ),
+			'description' => __( 'Anche i pingback.', 'slug-theme' ),
 			'priority'    => 2,
 		)
 	);
@@ -484,7 +492,7 @@ function starter_customize_register( $wp_customize ) {
 			'type'        => 'number',
 			'section'     => 'starter_options_general',
 			'label'       => __( 'Larghezza contenuto (px)', 'slug-theme' ),
-			'description' => __( 'Larghezza massima dei contenuti (default 1280). Le sezioni "wide" sono +200px.', 'slug-theme' ),
+			'description' => __( 'Default 1280. Le sezioni wide +200px.', 'slug-theme' ),
 			'input_attrs' => array(
 				'min' => 320,
 				'max' => 3000,
@@ -647,7 +655,7 @@ function starter_customize_register( $wp_customize ) {
 			'type'        => 'checkbox',
 			'section'     => 'starter_options_general',
 			'label'       => __( 'Scroll fluido', 'slug-theme' ),
-			'description' => __( 'Scroll più morbido (Lenis). Si spegne con "riduci animazioni".', 'slug-theme' ),
+			'description' => __( 'Rispetta "riduci animazioni".', 'slug-theme' ),
 			'priority'    => 12,
 		)
 	);
@@ -687,9 +695,9 @@ function starter_customize_register( $wp_customize ) {
 		array(
 			'type'        => 'checkbox',
 			'section'     => 'starter_options_general',
-			'label'       => __( 'Inserisci gli SVG come vettori', 'slug-theme' ),
+			'label'       => __( 'SVG colorabili via CSS', 'slug-theme' ),
 			// WP non fa escaping di "description": i tag letterali diventano HTML vero, quindi uso &lt;img&gt;/&lt;svg&gt; (bug reale segnalato).
-			'description' => __( 'Spento: un .svg è un\'immagine normale. Acceso: entra nell\'HTML ed è colorabile via CSS.', 'slug-theme' ),
+			'description' => '',
 			'priority'    => 16,
 		)
 	);
@@ -772,9 +780,8 @@ function starter_customize_register( $wp_customize ) {
 			array(
 				'type'        => 'url',
 				'section'     => 'starter_options_general',
-				/* translators: %s: nome del social, es. "Instagram". */
-				'label'       => sprintf( __( 'Social: %s', 'slug-theme' ), $preset['label'] ),
-				'description' => __( 'Lascia vuoto per non mostrare questa icona.', 'slug-theme' ),
+				'label'       => $preset['label'],
+				'description' => __( 'Vuoto = nascosta.', 'slug-theme' ),
 				'priority'    => $starter_social_priority++,
 			)
 		);
@@ -797,7 +804,7 @@ function starter_customize_register( $wp_customize ) {
 				array(
 					/* translators: %d: numero dello slot icona personalizzata. */
 					'label'       => sprintf( __( 'Icona personalizzata %d — file SVG', 'slug-theme' ), $i ),
-					'description' => __( 'Letto come codice: si colora via CSS.', 'slug-theme' ),
+					'description' => __( 'Si colora via CSS.', 'slug-theme' ),
 					'section'     => 'starter_options_general',
 					'mime_type'   => 'image/svg+xml',
 					'priority'    => 100 + ( $i * 10 ),
@@ -871,16 +878,19 @@ function starter_customize_register( $wp_customize ) {
 		)
 	);
 
-	$wp_customize->add_control(
-		'starter_turnstile_orders',
-		array(
-			'type'        => 'checkbox',
-			'section'     => 'starter_options_general',
-			'label'       => __( 'Cloudflare Turnstile anche sugli ordini', 'slug-theme' ),
-			'description' => __( 'Usa le chiavi di Turnstile inserite qui sopra. Dopo averlo attivato fai un ordine di prova con ogni metodo di pagamento.', 'slug-theme' ),
-			'priority'    => 211,
-		)
-	);
+	// Ordini: solo con WooCommerce.
+	if ( starter_has_woocommerce() ) {
+		$wp_customize->add_control(
+			'starter_turnstile_orders',
+			array(
+				'type'        => 'checkbox',
+				'section'     => 'starter_options_general',
+				'label'       => __( 'Turnstile sugli ordini', 'slug-theme' ),
+				'description' => __( 'Prova un ordine con ogni metodo di pagamento.', 'slug-theme' ),
+				'priority'    => 211,
+			)
+		);
+	}
 
 	$wp_customize->add_section(
 		'starter_options_header',
@@ -906,12 +916,12 @@ function starter_customize_register( $wp_customize ) {
 			'type'        => 'select',
 			'section'     => 'starter_options_header',
 			'label'       => __( 'Versione header', 'slug-theme' ),
-			'description' => __( 'Standard: logo a sinistra, menu e resto a destra. Centrato: menu al centro. Ridotto: solo il pulsante "Menu". Pillole: senza sfondo, sempre visibile, con menu e pulsante in due pillole a destra. Essential: sopra la hero è trasparente con logo e menu chiari; scorrendo prende lo sfondo e si rimpicciolisce, e su telefono il menu occupa tutto lo schermo (usa il solo menu Header: CTA, social e icone di questa pagina non si applicano).', 'slug-theme' ),
+			'description' => __( 'Minimale: senza social e icone shop.', 'slug-theme' ),
 			'choices'     => starter_header_style_choices(),
 		)
 	);
 
-	// Header flottante: aspetto "staccato" sovrapposto a qualunque versione, senza cambiare la disposizione interna.
+	// Header fixed (chiave storica "floating"): sempre in vista; nelle versioni normali anche card staccata dai bordi.
 	$wp_customize->add_setting(
 		'starter_header_floating',
 		array(
@@ -925,8 +935,8 @@ function starter_customize_register( $wp_customize ) {
 		array(
 			'type'        => 'checkbox',
 			'section'     => 'starter_options_header',
-			'label'       => __( 'Header Flottante', 'slug-theme' ),
-			'description' => __( 'Card staccata dai bordi, con angoli arrotondati. Scrollando si attacca in alto.', 'slug-theme' ),
+			'label'       => __( 'Header fixed', 'slug-theme' ),
+			'description' => '',
 		)
 	);
 
@@ -945,7 +955,7 @@ function starter_customize_register( $wp_customize ) {
 			'type'        => 'text',
 			'section'     => 'starter_options_header',
 			'label'       => __( 'Testo pulsante CTA', 'slug-theme' ),
-			'description' => __( 'Lascia vuoto per non mostrare la CTA nell\'header.', 'slug-theme' ),
+			'description' => __( 'Vuoto = nascosta.', 'slug-theme' ),
 		)
 	);
 
@@ -980,7 +990,7 @@ function starter_customize_register( $wp_customize ) {
 			'type'        => 'checkbox',
 			'section'     => 'starter_options_header',
 			'label'       => __( 'Apri la CTA in una nuova scheda', 'slug-theme' ),
-			'description' => __( 'Le icone social si aprono sempre in una nuova scheda; per la CTA puoi scegliere.', 'slug-theme' ),
+			'description' => '',
 		)
 	);
 
@@ -999,7 +1009,7 @@ function starter_customize_register( $wp_customize ) {
 			'type'        => 'checkbox',
 			'section'     => 'starter_options_header',
 			'label'       => __( 'Mostra i social', 'slug-theme' ),
-			'description' => __( 'Social in Generale → Social. Qui: mostrarli o no.', 'slug-theme' ),
+			'description' => '',
 			'priority'    => 1,
 		)
 	);
@@ -1029,11 +1039,13 @@ function starter_customize_register( $wp_customize ) {
 			'type'        => 'select',
 			'section'     => 'starter_options_footer',
 			'label'       => __( 'Versione footer', 'slug-theme' ),
-			'description' => __( 'Sotto, componi il contenuto di ogni colonna; più in basso i dati comuni (contatti, copyright, link legali).', 'slug-theme' ),
+			'description' => '',
 			'choices'     => starter_footer_style_choices(),
 			'priority'    => 1,
 		)
 	);
+
+	starter_customizer_select( $wp_customize, 'starter_footer_mobile_align', 'starter_options_footer', __( 'Allineamento su mobile', 'slug-theme' ), array( 'left' => __( 'Sinistra', 'slug-theme' ), 'center' => __( 'Centrato', 'slug-theme' ) ), 'left', '', 1.5 );
 
 	// Il contenuto di ogni zona del footer (testi, menu, social, form…) si compone dal controllo "Contenuto del footer" (inc/footer-builder.php).
 
@@ -1079,8 +1091,8 @@ function starter_customize_register( $wp_customize ) {
 		array(
 			'type'        => 'textarea',
 			'section'     => 'starter_options_footer',
-			'label'       => __( 'Voci (per il componente Contatti)', 'slug-theme' ),
-			'description' => __( 'Una voce per riga. Telefono ed email diventano link. HTML ammesso.', 'slug-theme' ),
+			'label'       => __( 'Voci', 'slug-theme' ),
+			'description' => __( 'Una per riga. Telefono ed email diventano link.', 'slug-theme' ),
 			'priority'    => 12,
 		)
 	);
@@ -1159,7 +1171,7 @@ function starter_customize_register( $wp_customize ) {
 			'type'        => 'text',
 			'section'     => 'starter_options_footer',
 			'label'       => __( 'Testo', 'slug-theme' ),
-			'description' => __( 'Vuoto di default: il link compare nel footer solo dopo aver scritto qui un testo.', 'slug-theme' ),
+			'description' => __( 'Vuoto = link nascosto.', 'slug-theme' ),
 			'priority'    => 28,
 		)
 	);
@@ -1196,7 +1208,7 @@ function starter_customize_register( $wp_customize ) {
 			'type'        => 'text',
 			'section'     => 'starter_options_footer',
 			'label'       => __( 'Classi CSS (facoltative)', 'slug-theme' ),
-			'description' => __( 'Classi aggiunte al link (es. Iubenda), separate da spazio.', 'slug-theme' ),
+			'description' => __( 'Es. Iubenda. Separate da spazio.', 'slug-theme' ),
 			'priority'    => 30,
 		)
 	);
@@ -1234,7 +1246,7 @@ function starter_customize_register( $wp_customize ) {
 			'type'        => 'text',
 			'section'     => 'starter_options_footer',
 			'label'       => __( 'Testo', 'slug-theme' ),
-			'description' => __( 'Vuoto di default: il link compare nel footer solo dopo aver scritto qui un testo.', 'slug-theme' ),
+			'description' => __( 'Vuoto = link nascosto.', 'slug-theme' ),
 			'priority'    => 32,
 		)
 	);
@@ -1271,7 +1283,7 @@ function starter_customize_register( $wp_customize ) {
 			'type'        => 'text',
 			'section'     => 'starter_options_footer',
 			'label'       => __( 'Classi CSS (facoltative)', 'slug-theme' ),
-			'description' => __( 'Classi aggiunte al link (es. Iubenda), separate da spazio.', 'slug-theme' ),
+			'description' => __( 'Es. Iubenda. Separate da spazio.', 'slug-theme' ),
 			'priority'    => 34,
 		)
 	);
@@ -1309,7 +1321,7 @@ function starter_customize_register( $wp_customize ) {
 			'type'        => 'text',
 			'section'     => 'starter_options_footer',
 			'label'       => __( 'Testo', 'slug-theme' ),
-			'description' => __( 'Vuoto di default: il link compare nel footer solo dopo aver scritto qui un testo.', 'slug-theme' ),
+			'description' => __( 'Vuoto = link nascosto.', 'slug-theme' ),
 			'priority'    => 36,
 		)
 	);
@@ -1346,7 +1358,7 @@ function starter_customize_register( $wp_customize ) {
 			'type'        => 'text',
 			'section'     => 'starter_options_footer',
 			'label'       => __( 'Classi CSS (facoltative)', 'slug-theme' ),
-			'description' => __( 'Classi aggiunte al link (es. Iubenda), separate da spazio.', 'slug-theme' ),
+			'description' => __( 'Es. Iubenda. Separate da spazio.', 'slug-theme' ),
 			'priority'    => 38,
 		)
 	);
@@ -1384,7 +1396,7 @@ function starter_customize_register( $wp_customize ) {
 			'type'        => 'text',
 			'section'     => 'starter_options_footer',
 			'label'       => __( 'Testo', 'slug-theme' ),
-			'description' => __( 'Vuoto di default: il link compare nel footer solo dopo aver scritto qui un testo.', 'slug-theme' ),
+			'description' => __( 'Vuoto = link nascosto.', 'slug-theme' ),
 			'priority'    => 40,
 		)
 	);
@@ -1466,7 +1478,7 @@ function starter_customize_register( $wp_customize ) {
 				array(
 					'section'     => 'starter_options_typography',
 					'label'       => __( 'Font', 'slug-theme' ),
-					'description' => __( 'Finché resta su "— Seleziona Font —" questo font non viene caricato sul sito.', 'slug-theme' ),
+					'description' => '',
 					'groups'      => array(
 						'' => array( '' => __( '— Seleziona Font —', 'slug-theme' ) ),
 						__( 'Font di sistema', 'slug-theme' ) => starter_system_fonts_choices(),
@@ -1591,7 +1603,7 @@ function starter_customize_register( $wp_customize ) {
 				'type'        => 'text',
 				'section'     => 'starter_options_typography',
 				'label'       => __( 'Nome del font', 'slug-theme' ),
-				'description' => __( 'Nome a tua scelta. Vuoto = font non caricato.', 'slug-theme' ),
+				'description' => __( 'Vuoto = non caricato.', 'slug-theme' ),
 				'priority'    => $starter_typography_priority++,
 			)
 		);
@@ -1612,7 +1624,7 @@ function starter_customize_register( $wp_customize ) {
 					'section'     => 'starter_options_typography',
 					/* translators: %d: numero della variante (1-4). */
 					'label'       => sprintf( __( 'Variante %d — peso', 'slug-theme' ), $starter_variant_n ),
-					'description' => 1 === $starter_variant_n ? __( 'Per un font variabile (un file con tutti i pesi) scegli un intervallo, per esempio "Variabile: da 400 a 900": basta una variante sola.', 'slug-theme' ) : '',
+					'description' => 1 === $starter_variant_n ? __( 'Font variabile: basta un intervallo (es. da 400 a 900).', 'slug-theme' ) : '',
 					'choices'     => starter_font_face_weight_choices(),
 					'priority'    => $starter_typography_priority++,
 				)
@@ -1765,7 +1777,7 @@ function starter_customize_register( $wp_customize ) {
 		'starter_options_text_style',
 		array(
 			'title'       => __( 'Stile testi', 'slug-theme' ),
-			'description' => __( 'Già compilate con clamp(): si adattano da sole a ogni schermo. Tablet e Mobile vuoti = come Desktop. Svuota un campo per tornare al valore standard.', 'slug-theme' ),
+			'description' => __( 'Tablet e Mobile vuoti = come Desktop.', 'slug-theme' ),
 			'panel'       => 'starter_options',
 			'priority'    => 7.5, // Tra Tipografia (7) e Colori (8).
 		)
@@ -1929,7 +1941,7 @@ function starter_customize_register( $wp_customize ) {
 		'starter_options_colors',
 		array(
 			'title'       => __( 'Colori', 'slug-theme' ),
-			'description' => __( 'Tutti i colori del sito, in 4 gruppi che si aprono con un click. Parti dalla Tavolozza: i colori che definisci lì (con il loro nome) si scelgono poi negli altri gruppi e in Opzioni → Pulsanti; cambiando un colore nella Tavolozza cambia ovunque sia usato. Un colore scelto su un blocco in Gutenberg vince su questi.', 'slug-theme' ),
+			'description' => __( 'Parti dalla Tavolozza: cambi lì, cambia ovunque.', 'slug-theme' ),
 			'panel'       => 'starter_options',
 			'priority'    => 8,
 		)
@@ -2247,7 +2259,7 @@ function starter_customize_register( $wp_customize ) {
 			'custom' => __( 'Valore mio (px)', 'slug-theme' ),
 		),
 		'',
-		__( 'Vale per tutti i pulsanti del sito, anche quelli di Gutenberg, dei blocchi e dell\'header.', 'slug-theme' ),
+		__( 'Tutti i pulsanti del sito, Gutenberg compreso.', 'slug-theme' ),
 		1
 	);
 
@@ -2265,7 +2277,7 @@ function starter_customize_register( $wp_customize ) {
 			'type'        => 'number',
 			'section'     => 'starter_options_buttons',
 			'label'       => __( 'Il tuo valore (px)', 'slug-theme' ),
-			'description' => __( 'Si usa con "Valore mio (px)". Da 0 a 999 (999 = a pillola).', 'slug-theme' ),
+			'description' => __( 'Da 0 a 999 (999 = pillola).', 'slug-theme' ),
 			'input_attrs' => array(
 				'min' => 0,
 				'max' => 999,
@@ -2326,7 +2338,7 @@ function starter_customize_register( $wp_customize ) {
 		array(
 			'primary'   => array(
 				'label'  => __( 'Pieno 1', 'slug-theme' ),
-				'desc'   => __( 'Il pulsante principale: CTA dell\'header, pulsanti Gutenberg "Pieno" e quasi tutti i pulsanti del sito.', 'slug-theme' ),
+				'desc'   => __( 'Il principale: CTA dell\'header e stile "Pieno".', 'slug-theme' ),
 				'fields' => array(
 					''             => __( 'Sfondo', 'slug-theme' ),
 					'_hover'       => __( 'Sfondo al passaggio del mouse', 'slug-theme' ),
@@ -2338,7 +2350,7 @@ function starter_customize_register( $wp_customize ) {
 			),
 			'secondary' => array(
 				'label'  => __( 'Contorno 1', 'slug-theme' ),
-				'desc'   => __( 'Il pulsante a contorno: bordo e sfondo trasparente a riposo. Anche lo stile "Contorno" dei pulsanti Gutenberg.', 'slug-theme' ),
+				'desc'   => __( 'Bordo e sfondo trasparente. Stile "Contorno".', 'slug-theme' ),
 				'fields' => array(
 					''             => __( 'Bordo', 'slug-theme' ),
 					'_hover'       => __( 'Sfondo al passaggio del mouse', 'slug-theme' ),
@@ -2350,7 +2362,7 @@ function starter_customize_register( $wp_customize ) {
 			),
 			'fill2'     => array(
 				'label'  => __( 'Pieno 2', 'slug-theme' ),
-				'desc'   => __( 'Un secondo pulsante pieno (classe .button--fill-2; in Gutenberg lo stile "Pieno 2"). Vuoto = scuro con testo chiaro.', 'slug-theme' ),
+				'desc'   => __( 'Stile "Pieno 2" (.button--fill-2). Vuoto = scuro.', 'slug-theme' ),
 				'fields' => array(
 					''             => __( 'Sfondo', 'slug-theme' ),
 					'_hover'       => __( 'Sfondo al passaggio del mouse', 'slug-theme' ),
@@ -2362,7 +2374,7 @@ function starter_customize_register( $wp_customize ) {
 			),
 			'outline2'  => array(
 				'label'  => __( 'Contorno 2', 'slug-theme' ),
-				'desc'   => __( 'Un secondo pulsante a contorno (classe .button--outline-2; in Gutenberg lo stile "Contorno 2"). Vuoto = bordo scuro che si riempie in hover.', 'slug-theme' ),
+				'desc'   => __( 'Stile "Contorno 2" (.button--outline-2). Vuoto = bordo scuro.', 'slug-theme' ),
 				'fields' => array(
 					''             => __( 'Bordo', 'slug-theme' ),
 					'_hover'       => __( 'Sfondo al passaggio del mouse', 'slug-theme' ),
@@ -2474,7 +2486,7 @@ function starter_customize_register( $wp_customize ) {
 		'starter_color_footer_text',
 		__( 'Colore testo footer', 'slug-theme' ),
 		$starter_colors_priority,
-		__( 'Si applica al testo generico, ai link legali (Privacy/Cookie/Termini/Credits), a eventuali link nei contatti e alle voci del menu di navigazione.', 'slug-theme' )
+		''
 	);
 	starter_register_color_control(
 		$wp_customize,
@@ -2515,7 +2527,7 @@ function starter_customize_register( $wp_customize ) {
 		'starter_color_social',
 		__( 'Colore', 'slug-theme' ),
 		$starter_colors_priority,
-		__( 'Vuoto = segue il colore del contesto (bianco sopra una hero trasparente, scuro altrove), come sempre.', 'slug-theme' )
+		__( 'Vuoto = bianco sulla hero, scuro altrove.', 'slug-theme' )
 	);
 	starter_register_color_control( $wp_customize, 'starter_color_social_hover', __( 'Colore hover', 'slug-theme' ), $starter_colors_priority );
 	starter_register_color_control( $wp_customize, 'starter_color_social_text_hover', __( 'Colore testo hover', 'slug-theme' ), $starter_colors_priority );
@@ -2572,8 +2584,8 @@ function starter_customize_register( $wp_customize ) {
 			array(
 				'section'     => starter_colors_section(),
 				'type'        => 'checkbox',
-				'label'       => __( 'Mantieni lo stesso colore del bordo anche in hover', 'slug-theme' ),
-				'description' => __( 'Spento: in hover il bordo prende "Colore hover". Acceso: resta com\'è.', 'slug-theme' ),
+				'label'       => __( 'Bordo invariato in hover', 'slug-theme' ),
+				'description' => '',
 				'priority'    => $starter_colors_priority++,
 			)
 		)
@@ -3100,7 +3112,7 @@ function starter_header_style_choices() {
 			'extended' => __( 'Centrato', 'slug-theme' ),
 			'minimal'  => __( 'Ridotto', 'slug-theme' ),
 			'pills'    => __( 'Pillole', 'slug-theme' ),
-			'transparent' => __( 'Essential', 'slug-theme' ),
+			'transparent' => __( 'Minimale', 'slug-theme' ),
 		)
 	);
 }
@@ -4107,7 +4119,19 @@ add_action(
 add_action(
 	'enqueue_block_assets',
 	function () {
-		if ( ! is_admin() || ! function_exists( 'starter_get_active_typography_fonts' ) ) {
+		if ( ! is_admin() ) {
+			return;
+		}
+
+		// Nell'area della pagina dell'editor un clic su un link (o l'invio di un modulo) non deve aprire la pagina di arrivo.
+		wp_register_script( 'starter-editor-no-nav', false, array(), STARTER_THEME_VERSION, false );
+		wp_enqueue_script( 'starter-editor-no-nav' );
+		wp_add_inline_script(
+			'starter-editor-no-nav',
+			'(function(){function s(e){var t=e.target;if(t&&t.closest&&t.closest(".editor-styles-wrapper")&&(e.type==="submit"||t.closest("a[href]"))){e.preventDefault();}}document.addEventListener("click",s,true);document.addEventListener("submit",s,true);})();'
+		);
+
+		if ( ! function_exists( 'starter_get_active_typography_fonts' ) ) {
 			return;
 		}
 
@@ -4398,7 +4422,7 @@ function starter_is_pills_header() {
 	return 'pills' === starter_header_layout();
 }
 
-/* True se "Header Flottante" (Opzioni → Header) è attivo; si applica sopra qualunque versione dell'header. */
+/* True se "Header fixed" (Opzioni → Header) è attivo; si applica sopra qualunque versione dell'header. */
 function starter_is_floating_header() {
 	return (bool) get_theme_mod( 'starter_header_floating', false );
 }
@@ -4542,6 +4566,11 @@ function starter_dist_ready() {
 		return false;
 	}
 
+	// Fuori dal Local le date non contano: copiando il tema (aggiornamento, zip) ogni file prende l'ora della copia, e i sorgenti possono risultare più nuovi.
+	if ( 'local' !== wp_get_environment_type() ) {
+		return true;
+	}
+
 	$built = filemtime( $manifest );
 
 	return $built >= filemtime( get_theme_file_path( 'CSS/starter.css' ) )
@@ -4573,6 +4602,16 @@ function starter_css_buckets() {
 		'filters'   => starter_needs_filters_css(),
 		'portfolio' => is_singular( 'portfolio' ) || starter_page_has_block( 'progett' ), // Blocchi "Elenco progetti" (progetti) e "Progetto — …" (progetto-…).
 		'bg-list'   => starter_page_has_block( 'elenco-sfondo' ),
+		// Varianti: solo il CSS dell'header e del footer scelti (tools/build.js li divide per classe).
+		'header-standard'    => starter_is_standard_header(),
+		'header-minimal'     => starter_is_minimal_header(),
+		'header-pills'       => starter_is_pills_header(),
+		'header-transparent' => 'transparent' === starter_header_style(),
+		'footer-2'           => 'style-2' === starter_footer_style(),
+		'footer-3'           => 'style-3' === starter_footer_style(),
+		'footer-4'           => 'style-4' === starter_footer_style(),
+		'footer-5'           => 'style-5' === starter_footer_style(),
+		'footer-6'           => 'style-6' === starter_footer_style(),
 	);
 }
 

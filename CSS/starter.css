@@ -252,13 +252,13 @@ body.has-hero .site-content {
 	visibility: hidden;
 }
 
-/* Header flottante ha sempre sfondo chiaro: usa sempre il logo classico */
-body.has-hero:not(.header-floating):not(.header-pills) #site-header:not(.is-scrolled) .has-dark-logo .custom-logo-link:not(.custom-logo-link--dark):not(.custom-logo-link--icon) {
+/* Header fixed (card) ha sempre sfondo chiaro: logo classico. Pillole non ha sfondo: sulla hero usa il logo per la hero, come le versioni non fixed */
+body.has-hero:is(:not(.header-floating), .header-pills) #site-header:not(.is-scrolled) .has-dark-logo .custom-logo-link:not(.custom-logo-link--dark):not(.custom-logo-link--icon) {
 	visibility: hidden;
 	pointer-events: none;
 }
 
-body.has-hero:not(.header-floating):not(.header-pills) #site-header:not(.is-scrolled) .has-dark-logo .custom-logo-link--dark {
+body.has-hero:is(:not(.header-floating), .header-pills) #site-header:not(.is-scrolled) .has-dark-logo .custom-logo-link--dark {
 	visibility: visible;
 }
 
@@ -301,6 +301,11 @@ body.has-hero .site-header.is-scrolled {
 /* Nascondi/mostra su scroll solo per header non flottante */
 .site-header.is-hidden {
 	transform: translateY(-100%);
+}
+
+/* Senza "Header fixed": a riposo l'header scorre via con la pagina; diventa fixed (is-scrolled) solo quando ricompare risalendo */
+body:not(.header-fixed):not(.header-pills):not(.menu-open) #site-header:not(.is-scrolled):not(.is-hidden) {
+	position: absolute;
 }
 
 /* Effetto vetro solo mentre risale (classe via JS), non mentre scende o resta in cima */
@@ -614,6 +619,12 @@ body.logo-scroll-icon .site-header.is-scrolled .custom-logo-link--icon {
 	gap: var(--header-icon-gap);
 }
 
+/* La voce del social centra il suo pulsante (come .header-tip): altrimenti con le icone piccole il social sale di 2px */
+.site-header__tools .social-links li {
+	display: flex;
+	align-items: center;
+}
+
 .site-header__tools .social-links {
 	order: 0;
 }
@@ -792,8 +803,12 @@ a.button--outline-2,
 }
 
 /* Icone header bianche su hero trasparente, a prescindere dal colore scelto in Colori */
-body.has-hero:not(.header-floating):not(.header-pills) #site-header:not(.is-scrolled) .social-links:not(.social-links--panel) a:not(:hover) {
+body.has-hero:is(:not(.header-floating), .header-pills) #site-header:not(.is-scrolled) .social-links:not(.social-links--panel) a:not(:hover) {
 	color: #ffffff;
+}
+
+/* Il bordo resta bianco anche al passaggio del mouse (altrimenti durante l'animazione torna scuro) */
+body.has-hero:is(:not(.header-floating), .header-pills) #site-header:not(.is-scrolled) .social-links:not(.social-links--panel) a {
 	border-color: #ffffff;
 }
 
@@ -1151,7 +1166,7 @@ body.header-minimal.has-mobile-menu .main-navigation--mobile {
 body.header-minimal.submenu-click .main-navigation .sub-menu,
 body.header-minimal.submenu-click .main-navigation li:hover > .sub-menu {
 	display: none;
-	padding: 0.25rem 0 0.25rem 1.1rem;
+	padding: 0.25rem 1.1rem; /* Stesso spazio a destra: la freccia non tocca il bordo */
 }
 
 body.header-minimal.submenu-click .main-navigation li.is-open > .sub-menu {
@@ -1298,17 +1313,12 @@ body.header-minimal .main-navigation .submenu-toggle {
 	body.submenu-click .main-navigation .sub-menu,
 	body.submenu-click .main-navigation li:hover > .sub-menu {
 		display: none;
-		padding: 1rem 0.5rem;
+		padding: 0.25rem 1.1rem; /* Come il Ridotto */
 	}
 
-	/* Sottomenu dentro un sottomenu: più rientrato ai lati */
-	body.submenu-click .main-navigation .sub-menu .sub-menu,
-	body.submenu-click .main-navigation .sub-menu li:hover > .sub-menu {
-		padding: 0.25rem 1.8rem;
-	}
-
+	/* Voci con sottomenu dentro un sottomenu: stesso padding del Ridotto (senza, vince .main-navigation .sub-menu .submenu-toggle e testo e freccia rientrano) */
 	body .main-navigation .sub-menu .submenu-toggle {
-		padding: 0.5rem;
+		padding: 0.7rem 0;
 	}
 
 	body.submenu-click .main-navigation li.is-open > .sub-menu {
@@ -1329,6 +1339,25 @@ body.header-minimal .main-navigation .submenu-toggle {
 		width: 100%;
 		padding: 0.35rem 0;
 		justify-content: space-between;
+	}
+}
+
+/* Terzo livello nel pannello (Ridotto e telefono): rientrato come prima, ma lo sfondo riempie tutto il sottomenu che lo contiene, in un bianco appena sporco */
+body.header-minimal.submenu-click .main-navigation .sub-menu .sub-menu {
+	width: auto;
+	margin-inline: -1.1rem;
+	padding: 0.25rem 1.1rem 0.25rem 2.2rem;
+	border-radius: 0;
+	background-color: color-mix(in srgb, var(--color-text) 3%, var(--color-background));
+}
+
+@media (max-width: 1180px) {
+	body.submenu-click .main-navigation .sub-menu .sub-menu.sub-menu {
+		width: auto;
+		margin-inline: -1.1rem;
+		padding: 0.25rem 1.1rem 0.25rem 2.2rem;
+		border-radius: 0;
+		background-color: color-mix(in srgb, var(--color-text) 3%, var(--color-background));
 	}
 }
 
@@ -4384,24 +4413,30 @@ body.submenu-click .main-navigation li:focus-within > .sub-menu {
 	display: none;
 }
 
-body.submenu-click .main-navigation li:hover > .sub-menu,
 body.submenu-click .main-navigation li.is-open > .sub-menu {
 	display: flex;
 }
 
-/* Chiuso col click mentre il mouse è ancora sopra: resta chiuso finché il mouse non esce */
-body.submenu-click .main-navigation li.is-closed:hover > .sub-menu {
-	display: none;
-}
+/* Hover solo nel menu desktop: nel pannello (Ridotto e telefono) i sottomenu si aprono esclusivamente col click */
+@media (min-width: 1181px) {
+	body.submenu-click:not(.header-minimal) .main-navigation li:hover > .sub-menu {
+		display: flex;
+	}
 
-body.submenu-click .main-navigation li:hover > .submenu-toggle .submenu-toggle__icon {
-	margin-top: 3px;
-	transform: rotate(-135deg);
-}
+	/* Chiuso col click mentre il mouse è ancora sopra: resta chiuso finché il mouse non esce */
+	body.submenu-click:not(.header-minimal) .main-navigation li.is-closed:hover > .sub-menu {
+		display: none;
+	}
 
-body.submenu-click .main-navigation li.is-closed:hover > .submenu-toggle .submenu-toggle__icon {
-	margin-top: -3px;
-	transform: rotate(45deg);
+	body.submenu-click:not(.header-minimal) .main-navigation li:hover > .submenu-toggle .submenu-toggle__icon {
+		margin-top: 3px;
+		transform: rotate(-135deg);
+	}
+
+	body.submenu-click:not(.header-minimal) .main-navigation li.is-closed:hover > .submenu-toggle .submenu-toggle__icon {
+		margin-top: -3px;
+		transform: rotate(45deg);
+	}
 }
 
 /* Icone dell'header: ricerca, account, preferiti, carrello (Opzioni → Header → Icone).
@@ -4462,11 +4497,12 @@ body.icons-boxed .site-header__tools .icon-btn {
 	isolation: isolate;
 }
 
-body.icons-boxed .site-header__tools .icon-btn::before {
+/* Riempimento dell'hover dentro il riquadro interno (che taglia agli angoli), come nei social: sale con il bordo dritto e non esce dal radius */
+body.icons-boxed .site-header__tools .icon-btn__wrap::before {
 	content: "";
 	position: absolute;
 	inset: 0;
-	border-radius: inherit;
+	z-index: -1;
 	background-color: var(--color-accent-social);
 	transform: scaleY(0);
 	transform-origin: bottom;
@@ -4478,8 +4514,16 @@ body.icons-boxed .site-header__tools .icon-btn:hover {
 	color: var(--color-social-text-hover);
 }
 
-body.icons-boxed .site-header__tools .icon-btn:hover::before {
+body.icons-boxed .site-header__tools .icon-btn:hover .icon-btn__wrap::before {
 	transform: scaleY(1);
+}
+
+/* L'animazione resta dentro gli angoli del pulsante, come nei social; il numero di carrello e preferiti (fuori dal contenitore) può uscire dall'angolo */
+body.icons-boxed .site-header__tools .icon-btn__wrap {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	border-radius: max(0px, calc(var(--radius-btn, var(--radius-button)) - 1px)); /* Angolo interno del bordo da 1px */
 }
 
 body.icons-boxed .site-header__tools .icon-btn__icon--clone {
@@ -4528,7 +4572,7 @@ body.icons-plain .site-header .social-links a:hover .social-links__icon:not(.soc
 }
 
 /* Icone "semplici": solo l'icona, un po' d'aria uguale tra social e icone (--header-icon-gap) */
-body.icons-tight .site-header .icon-btn,
+body.icons-tight :is(.site-header, .htr) .icon-btn,
 body.icons-tight .site-header .social-links a {
 	width: 28px;
 	height: 28px;
@@ -4536,12 +4580,12 @@ body.icons-tight .site-header .social-links a {
 
 /* Icone "semplici": al passaggio niente sfondo, cambia solo il colore dell'icona (il colore hover dei social, Colori → Menu, footer e social) */
 body.icons-tight .site-header .social-links a,
-body.icons-tight .site-header .icon-btn {
+body.icons-tight :is(.site-header, .htr) .icon-btn {
 	transition: color 0.6s var(--ease-soft);
 }
 
 body.icons-tight .site-header .social-links a:hover,
-body.icons-tight .site-header .icon-btn:hover {
+body.icons-tight :is(.site-header, .htr) .icon-btn:hover {
 	background: none;
 	color: var(--color-accent-social);
 }
@@ -4553,16 +4597,21 @@ body.icons-tight .header-wish__count {
 }
 
 /* Sopra una hero trasparente icone e divisore sono bianchi, come i social */
-body.has-hero:not(.header-floating):not(.header-pills) #site-header:not(.is-scrolled) .site-header__tools .icon-btn:not(:hover),
-body.has-hero:not(.header-floating):not(.header-pills) #site-header:not(.is-scrolled) .site-header__tools .icon-btn:not(:hover) .icon-btn__icon {
+body.has-hero:is(:not(.header-floating), .header-pills) #site-header:not(.is-scrolled) .site-header__tools .icon-btn:not(:hover),
+body.has-hero:is(:not(.header-floating), .header-pills) #site-header:not(.is-scrolled) .site-header__tools .icon-btn:not(:hover) .icon-btn__icon {
 	color: #ffffff;
 }
 
-body.has-hero:not(.header-floating):not(.header-pills) #site-header:not(.is-scrolled) .header-divider {
+/* Con le icone "con bordo" anche il bordo diventa bianco, come quello dei social, anche al passaggio del mouse */
+body.has-hero:is(:not(.header-floating), .header-pills) #site-header:not(.is-scrolled) .site-header__tools .icon-btn {
+	border-color: #ffffff;
+}
+
+body.has-hero:is(:not(.header-floating), .header-pills) #site-header:not(.is-scrolled) .header-divider {
 	background: #ffffff;
 }
 
-body.has-hero:not(.header-floating):not(.header-pills) #site-header:not(.is-scrolled).menu-open .site-header__tools .icon-btn {
+body.has-hero:is(:not(.header-floating), .header-pills) #site-header:not(.is-scrolled).menu-open .site-header__tools .icon-btn {
 	color: #ffffff;
 }
 
@@ -4606,6 +4655,8 @@ body.has-hero:not(.header-floating):not(.header-pills) #site-header:not(.is-scro
 /* Tooltip delle icone: pannello al passaggio del mouse o col focus (solo dove c'è l'hover) */
 .header-tip {
 	position: relative;
+	display: flex; /* Come la lente: il pulsante sta al centro, non sulla riga del testo (altrimenti scende di 2-3px) */
+	align-items: center;
 }
 
 .header-tip__panel {
@@ -6144,6 +6195,11 @@ body.search-open {
 	margin-block: calc(-1 * var(--header-pad-y));
 }
 
+/* Tendina delle lingue: parte a metà tra l'icona e il fondo dell'header (75% + metà dell'icona / 2), non dal fondo */
+.lang-nav--dropdown ul.lang-nav__menu {
+	top: calc(75% + 5px);
+}
+
 /* Unica differenza dai sottomenu: larga quanto il suo contenuto (i nomi delle lingue sono corti) */
 .lang-nav ul.lang-nav__menu {
 	align-items: stretch;
@@ -6446,8 +6502,14 @@ body.has-topbar {
 	}
 }
 
-body.has-topbar .site-header {
+body.has-topbar .site-header,
+body.has-topbar .htr {
 	translate: 0 var(--topbar-offset, var(--topbar-h));
+}
+
+/* Header non fixed a riposo (position absolute, scorre con la pagina): resta sempre sotto la barra */
+body.has-topbar:not(.header-fixed):not(.header-pills):not(.menu-open) #site-header:not(.is-scrolled):not(.is-hidden) {
+	translate: 0 var(--topbar-h);
 }
 
 /* Con la barra di WordPress la barra annunci parte sotto di lei */
@@ -6971,7 +7033,8 @@ body.header-minimal .main-navigation .sub-menu a {
 		color: var(--color-social, inherit);
 	}
 
-	body:is(.icons-boxed, .icons-plain, .icons-tight) .site-header__tools .icon-btn::before {
+	body:is(.icons-boxed, .icons-plain, .icons-tight) .site-header__tools .icon-btn::before,
+	body:is(.icons-boxed, .icons-plain, .icons-tight) .site-header__tools .icon-btn__wrap::before {
 		display: none;
 	}
 
@@ -7927,6 +7990,23 @@ body.header-minimal .main-navigation .sub-menu a {
 .project-card__cats--over.is-single .project-card__tab {
 	background: var(--cat-color, var(--color-background));
 	color: var(--cat-color-text, var(--color-text));
+}
+
+/* Stile Vuoto: solo testo, senza sfondo né bordo (sotto e sopra l'immagine) */
+.project-card__cats.is-plain {
+	column-gap: 0.9em;
+}
+
+.project-card__cats.is-plain .project-card__tab {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--cat-color, inherit);
+}
+
+.project-card__cats--over.is-plain .project-card__tab {
+	color: var(--cat-color, var(--color-background));
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
 .project-card__cats--over.is-outline .project-card__tab {
@@ -9871,6 +9951,11 @@ body.header-pills .site-header.is-hidden {
 		height: calc(var(--pill-h) - 2px);
 		color: var(--color-text);
 	}
+
+	/* La tendina parte sotto il bordo colorato della pillola, senza coprirlo */
+	body.header-pills .main-navigation > ul > li > .sub-menu {
+		top: calc(100% + 1px);
+	}
 }
 
 /* ==========================================================================
@@ -10399,6 +10484,11 @@ body.project-cover-full .project-head {
 }
 
 @media (min-width: 1181px) {
+	/* Sottomenu più vicino alla sua voce: a metà strada tra il testo (50% + 0.6em) e il fondo dell'header */
+	body:not(.header-minimal):not(.header-pills) .main-navigation > ul > li > .sub-menu {
+		top: calc(75% + 0.3em);
+	}
+
 	/* Larghezza massima del menu a tendina: una voce più lunga non lo allarga all'infinito, il suo testo scorre (vedi "Voci lunghe dei sottomenu") */
 	body:not(.header-minimal) .main-navigation .sub-menu {
 		max-width: 320px;
@@ -10547,9 +10637,9 @@ html.pt-tendina.pt-logo.pt-logo-orig::after {
    nel colore principale. Colori: solo variabili del tema (--color-*).
    ========================================================================== */
 body.header-style-transparent {
-	--htr-pad-x: clamp(20px, 5.5vw, 106px);
-	--htr-pad-y: clamp(22px, 2.2vw, 42px);
-	--htr-logo-h: clamp(28px, 2.4vw, 46px);
+	--htr-pad-x: clamp(20px, 3vw, 56px);
+	--htr-pad-y: clamp(16px, 1.4vw, 26px);
+	--htr-logo-h: var(--logo-h); /* stesso logo degli altri header */
 	--htr-ease: cubic-bezier(0.4, 0, 0.2, 1);
 	/* Altezza a riposo: il contenuto delle pagine senza hero parte sotto la barra. */
 	--header-height: calc(var(--htr-logo-h) + var(--htr-pad-y) * 2);
@@ -10565,7 +10655,12 @@ body.header-style-transparent {
 	background-color: transparent;
 	box-shadow: none;
 	color: var(--htr-ink);
-	transition: background-color 0.5s ease, box-shadow 0.5s ease;
+	transition: background-color 0.5s ease, box-shadow 0.5s ease, transform 0.4s var(--htr-ease);
+}
+
+/* Senza "Header fixed": scendendo si nasconde, risalendo torna (classe is-hidden dal JS) */
+.htr.is-hidden {
+	transform: translateY(-100%);
 }
 
 body.admin-bar .htr {
@@ -10667,6 +10762,51 @@ body.admin-bar .htr {
 	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
+/* Menu e CTA nella stessa riga */
+.htr__nav-wrap {
+	display: flex;
+	align-items: center;
+	gap: clamp(18px, 2.1vw, 40px);
+	margin-left: auto;
+}
+
+/* Lente e lingua: le icone del tema, con lo stile scelto in Opzioni → Header (con bordo, solo icona, semplice); restano nella barra anche su telefono */
+.htr__tools {
+	position: relative;
+	z-index: 2;
+	color: var(--htr-ink);
+	transition: color 0.5s ease;
+}
+
+/* Accanto al menu (che ha già margin-left: auto); sotto gli 820px il menu esce dalla riga e sono le icone a spingersi a destra */
+body .htr .htr__tools {
+	margin-left: 0;
+}
+
+@media (max-width: 819px) {
+	body .htr .htr__tools {
+		margin-left: auto;
+	}
+}
+
+/* Logo allo scroll "icona": scorrendo l'icona prende il posto del logo */
+.htr__img--icon {
+	position: absolute;
+	top: 0;
+	left: 0;
+	opacity: 0;
+}
+
+body.logo-scroll-icon .htr.is-scrolled .htr__img:not(.htr__img--icon) {
+	position: absolute;
+	opacity: 0;
+}
+
+body.logo-scroll-icon .htr.is-scrolled .htr__img--icon {
+	position: static;
+	opacity: 1;
+}
+
 /* Hamburger: nascosto su desktop */
 .htr__burger {
 	position: relative;
@@ -10724,7 +10864,7 @@ body:not(.has-hero) .htr {
 }
 
 .htr.is-scrolled .htr__logo {
-	height: clamp(24px, 1.85vw, 36px);
+	height: calc(var(--htr-logo-h) * 0.8);
 }
 
 .htr.is-scrolled .htr__menu {
@@ -10755,6 +10895,11 @@ body:not(.has-hero) .htr--single-logo .htr__img--dark {
 	.htr__nav-wrap {
 		position: fixed;
 		inset: 0;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: flex-start;
+		gap: 40px;
+		margin-left: 0;
 		z-index: 1;
 		padding: calc(var(--htr-pad-y) + 44px + 64px) var(--htr-pad-x) 36px;
 		overflow-y: auto;
@@ -10827,6 +10972,7 @@ body:not(.has-hero) .htr--single-logo .htr__img--dark {
 	.htr__menu,
 	.htr__menu a,
 	.htr__burger-lines i,
+	.htr__tools,
 	.htr__nav-wrap {
 		transition: none;
 	}
@@ -10933,14 +11079,14 @@ body:not(.has-hero) .htr--single-logo .htr__img--dark {
 	height: auto;
 }
 
-/* Copyright e link legali sulla stessa riga */
+/* Copyright sopra e link legali sotto, tutti allineati a destra */
 .site-footer--lineare .footer-slot--bottom {
 	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: flex-end;
+	flex-direction: column;
+	align-items: flex-end;
 	gap: 6px 18px;
 	font-size: clamp(14px, 0.95vw, 18px);
+	text-align: right;
 }
 
 .site-footer--lineare .footer-copyright {
@@ -10949,6 +11095,7 @@ body:not(.has-hero) .htr--single-logo .htr__img--dark {
 
 .site-footer--lineare .footer-legal {
 	flex-wrap: wrap;
+	justify-content: flex-end;
 	gap: 6px 18px;
 }
 
@@ -10957,10 +11104,59 @@ body:not(.has-hero) .htr--single-logo .htr__img--dark {
 	text-underline-offset: 3px;
 }
 
-@media (max-width: 819px) {
+/* Mobile: social e riga legale a tutta larghezza, uno sotto l'altro, 10px in più tra i due; a sinistra (o al centro con l'opzione) */
+@media (max-width: 899px) {
+	.footer-line__bottom {
+		flex-direction: column;
+		align-items: flex-start;
+		row-gap: 30px;
+	}
+
 	.site-footer--lineare .footer-minimal__nav-list,
-	.site-footer--lineare .footer-slot--bottom {
+	.site-footer--lineare .footer-legal {
 		justify-content: flex-start;
+	}
+
+	.site-footer--lineare .footer-slot--bottom {
+		align-self: stretch;
+		align-items: flex-start;
+		text-align: left;
+	}
+}
+
+/* ==========================================================================
+   Footer su mobile tutto centrato: con "Allineamento su mobile: Centrato" (classe footer-mobile-center) per tutti gli stili,
+   sempre per lo Stile 3. I moduli restano allineati a sinistra.
+   ========================================================================== */
+@media (max-width: 899px) {
+	body.footer-mobile-center .site-footer .footer-slot,
+	.site-footer--minimal .footer-slot {
+		align-items: center;
+		text-align: center;
+	}
+
+	body.footer-mobile-center .site-footer :is(.footer-row, .footer-line__top, .footer-line__bottom, .footer-mega__cols),
+	.site-footer--minimal .footer-row {
+		align-items: center;
+		justify-content: center;
+	}
+
+	body.footer-mobile-center .site-footer :is(.footer-legal, .footer-social-icons, .footer-minimal__nav-list, .footer-social, .social-links, .footer-mega__list, .footer-mega__places),
+	.site-footer--minimal :is(.footer-legal, .footer-social-icons, .footer-minimal__nav-list, .footer-social, .social-links) {
+		justify-content: center;
+	}
+
+	body.footer-mobile-center .site-footer .footer-slot--bottom-r,
+	.site-footer--minimal .footer-slot--bottom-r {
+		margin-left: 0;
+	}
+
+	body.footer-mobile-center .site-footer .footer-cta-wrap {
+		align-self: stretch;
+	}
+
+	body.footer-mobile-center .site-footer :is(form, .starter-fb) {
+		text-align: left;
 	}
 }
 

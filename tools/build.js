@@ -16,13 +16,32 @@ const rules = [
 	['blocks', /^(content-block|block-wrap|panel|section-head|eyebrow|text-balance|pill-button|round-button|icon-circle|breadcrumb|split|checklist|list-block|reviews|map-block|page-header|mission-vision|block-placeholder|hero-slider|hero-slideshow|slider-block|hero-video|hero-split|hero-media|values-strip|latest-posts|featured-products|insta-grid|team-grid|contacts-block|section-foot)/],
 	['portfolio', /^project-/],
 	['bg-list', /^bg-list/],
+	// Varianti: si carica solo il CSS della versione scelta in Personalizza (header, footer…). Vedi starter_css_buckets().
+	// Per una variante nuova (es. un altro stile di pulsante): una classe che la distingue + una riga qui + una in starter_css_buckets().
+	['header-standard', /^header-standard$/],
+	['header-minimal', /^header-minimal$/],
+	['header-pills', /^header-pills$/],
+	['header-transparent', /^(htr|htr__.+|htr--.+|header-style-transparent)$/],
+	['footer-2', /^site-footer--editorial$/],
+	['footer-3', /^(site-footer--minimal|footer-row--minimal)$/],
+	['footer-4', /^site-footer--4$/],
+	['footer-5', /^site-footer--mega$/],
+	['footer-6', /^(site-footer--lineare|footer-line__.+)$/],
 ];
+
+// Bucket delle varianti: una regola ci va solo se la variante è richiesta davvero, non dentro :not() (es. body:not(.header-pills),
+// che vale per tutte le ALTRE versioni) né dentro :is()/:where()/:has() (alternative: vale anche senza la variante). In quei casi resta in base.
+const variants = new Set(['header-standard', 'header-minimal', 'header-pills', 'header-transparent', 'footer-2', 'footer-3', 'footer-4', 'footer-5', 'footer-6']);
 
 const bucketOf = (selector) => {
 	const found = new Set();
-	for (const [, cls] of selector.matchAll(/\.([\w-]+)/g)) {
+	const plain = selector.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, '');
+	for (const [, cls] of plain.matchAll(/\.([\w-]+)/g)) {
 		const hit = rules.find(([, re]) => re.test(cls));
 		if (hit) found.add(hit[0]);
+	}
+	if ([...found].some((b) => variants.has(b)) && /:(is|where|has)\(/.test(plain)) {
+		return 'base';
 	}
 	return found.size === 1 ? [...found][0] : 'base';
 };

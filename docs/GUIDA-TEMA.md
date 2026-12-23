@@ -1,6 +1,6 @@
 # Orub Starter Theme · Documentazione
 
-*Versione del tema 1.0.25 · aggiornata al 22 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
+*Versione del tema 1.0.26 · aggiornata al 23 dicembre 2026.* Questo file e `documentation.pdf` nascono dagli stessi testi e vanno di pari passo.
 
 
 # Benvenuto
@@ -334,7 +334,7 @@ L'SVG viene "letto" e trattato come le altre icone, ereditando i colori del tema
 | **Centrato** | Logo a sinistra, menu al centro, CTA e icone a destra. |
 | **Ridotto** | Solo il logo e un pulsante **Menu** che apre un pannello con tutto il resto, a qualunque dimensione di schermo. Il pulsante ha un'icona a tre linee che diventa una X, e il testo cambia in *Chiudi*. |
 | **Pillole** | Senza sfondo, sempre visibile, con menu e pulsante in due "pillole" a destra. Mostra solo le icone del negozio, niente social. |
-| **Essential** | Logo a sinistra e menu a destra, **senza sfondo sopra la hero** (logo e voci chiari). Appena si scorre diventa una barra chiara e più sottile con logo e voci scuri; sotto gli 820 px il menu è a tutto schermo con il pulsante hamburger. Il logo chiaro è quello del campo *Logo per l'header trasparente*, il logo scuro quello normale: se ne carichi uno solo, il tema lo scurisce da solo. Senza hero, la barra è chiara fin dall'inizio. Nessun CTA, social o icone negozio. |
+| **Minimale** | Logo a sinistra e menu a destra, **senza sfondo sopra la hero** (logo e voci chiari). Appena si scorre diventa una barra chiara e più sottile con logo e voci scuri; sotto gli 820 px il menu è a tutto schermo con il pulsante hamburger. Il logo chiaro è quello del campo *Logo per l'header trasparente*, il logo scuro quello normale: se ne carichi uno solo, il tema lo scurisce da solo. Senza hero, la barra è chiara fin dall'inizio. Ricerca e CTA sì (si spengono dalle opzioni), logo allo scroll compreso; niente social né icone negozio. |
 
 *Standard* e *Centrato* sotto i 1180 px diventano da soli come la versione *Ridotto*.
 
@@ -342,18 +342,18 @@ L'SVG viene "letto" e trattato come le altre icone, ereditando i colori del tema
 
 | Opzione | Cosa fa |
 |---|---|
-| **Header flottante** | Si combina con **qualunque** versione. L'header si stacca dai bordi, con sfondo chiaro e angoli arrotondati, ed è sempre visibile (niente trasparenza sopra la hero). Usa sempre il logo normale. |
-| **Header a tutta larghezza** | Logo e menu arrivano fino ai bordi della pagina (massimo 1920 px). Si combina con tutto; con il flottante si allarga anche la card. |
+| **Header fixed** | Si combina con **qualunque** versione: l'header resta sempre visibile scorrendo (spento, si nasconde scendendo e torna risalendo). In Minimale fa solo questo. Nelle altre versioni si stacca anche dai bordi, con sfondo chiaro e angoli arrotondati, ed è sempre visibile (niente trasparenza sopra la hero). Usa sempre il logo normale. |
+| **Header a tutta larghezza** | Logo e menu arrivano fino ai bordi della pagina (massimo 1920 px). Si combina con tutto; con l'header fixed si allarga anche la card. |
 | **Testo e link del pulsante CTA** | Il pulsante di contatto. Testo vuoto = non compare. Una casella lo fa aprire in una nuova scheda. |
-| **Le voci con sottomenu si aprono col click** | Attiva di base. Le voci diventano pulsanti con una freccia: nel pannello mobile le sottovoci restano chiuse e si aprono toccando; su desktop si aprono anche al passaggio del mouse. |
+| **Sottomenu** | Non è un'opzione, vale sempre. Le voci diventano pulsanti con una freccia: nel pannello mobile le sottovoci restano chiuse e si aprono toccando; su desktop si aprono anche al passaggio del mouse. |
 | **Mostra i social** | Decide se le icone social (compilate in *Generale → Social*) compaiono nell'header. Indipendente dall'equivalente del footer. |
 | **Stile delle icone** | Con bordo e animazione (come i social), semplici, semplici e vicine. Vale per social e icone. |
 | **Ordine e divisore** | Prima i social o prima le icone, con un divisore facoltativo. |
 | **Icone nell'header** | Ricerca, Account, Preferiti, Carrello: ciascuna si accende o spegne. Account, Preferiti e Carrello compaiono solo con WooCommerce. |
 | **Menu traduzioni** | Solo con Orub Lingue o WPML. **Mostra il selettore lingua** lo accende o lo spegne (spento, se ne può usare un altro, per esempio quello di WPML nel menu). **Aspetto**: pulsante con icona, elenco o menu a tendina; elenco e tendina hanno colori, testo e tendina del menu. Per elenco e tendina si scelgono anche la **posizione** (dopo il menu, dopo i social o per ultimo), il **testo** (nome, per esempio *English*, o sigla, *EN*), le **bandierine** e se mostrare la **lingua corrente**. |
-| **Logo scrollando** | Quando si scorre la pagina il logo resta uguale, diventa più piccolo o diventa un'icona caricata da te. |
+| **Logo allo scorrimento** | Quando si scorre la pagina il logo resta uguale, diventa più piccolo o diventa un'icona caricata da te. |
 
-> **Attenzione.** Con "le voci con sottomenu si aprono col click" la voce madre **non porta più alla sua pagina**. Aggiungila come prima sottovoce (per esempio *Vedi tutto*). Se disattivi l'opzione tornano i link normali, con le sottovoci sempre visibili su mobile.
+> **Attenzione.** La voce madre **non porta alla sua pagina**. Aggiungila come prima sottovoce (per esempio *Vedi tutto*).
 
 La **ricerca** (la lente nell'header) apre un pannello con un'anteprima divisa in Prodotti (solo con WooCommerce), Pagine e Articoli. Le icone del negozio hanno un tooltip al passaggio del mouse (carrello con articoli e subtotale, preferiti con foto e prezzo, account) e, sotto i 600 px, nella barra resta solo il carrello.
 
@@ -598,7 +598,7 @@ Il modulo **Contatti** e il modulo **Newsletter** creati dal tema usano i campi 
 | Gruppo | Cosa si regola |
 |---|---|
 | **Scheda del progetto** | Se mostrare i dati nella testata (servizi, agenzie, link) e la sezione *Altri progetti* in fondo. |
-| **Passaggio tra i progetti** | L'animazione quando si passa dalla scheda a un altro progetto: nessuna, **copertina a tutto schermo**, **tendina** o **dissolvenza**; scritta del caricamento o percentuale da 0 a 100%; colori di sfondo e testo. |
+| **Animazione tra i progetti** | L'animazione quando si passa dalla scheda a un altro progetto: nessuna, **copertina a tutto schermo**, **tendina** o **dissolvenza**; scritta del caricamento o percentuale da 0 a 100%; colori di sfondo e testo. |
 | **Altri progetti: categorie** | Stile delle categorie sulle card: testo con simbolo, tab sotto o sopra l'immagine, tab piene o vuote, simbolo e colori, posizione rispetto al titolo, maiuscolo. |
 | **Altri progetti: riassunto e cliente** | Ordine, mostra o nascondi, tag HTML, dimensione, posizione e colori (anche all'hover). |
 | **Altri progetti: immagine** | Proporzione delle immagini (16:9, 3:2, 4:3, 1:1, 4:5), **stile delle card** (*Logo*: al passaggio il nome del cliente scorre sull'immagine; *Classica*: titolo e nome del cliente scritti sotto l'immagine, con ordine, tag HTML e dimensione del testo a scelta in "Altri progetti: riassunto e cliente"). Le opzioni sono in quest'ordine: immagine, riassunto e cliente, categorie; per immagine, riassunto, cliente e categorie c'è anche lo **spazio sotto** (MB05, MB1, MB2… fino a MB10 e MB20), uguale nel blocco Elenco progetti, logo con il colore di sfondo, **video al passaggio del mouse**. |
@@ -686,7 +686,7 @@ Nella scheda, il riassunto è l'H1 (formattato come un H5, maiuscolo) e il nome 
 
 ### I passaggi tra le pagine
 
-Dall'elenco alla scheda di un progetto, e da un progetto a un altro, il tema può animare il cambio pagina (si sceglie in *Opzioni → Portfolio → Passaggio tra i progetti*):
+Dall'elenco alla scheda di un progetto, e da un progetto a un altro, il tema può animare il cambio pagina (si sceglie in *Opzioni → Portfolio → Animazione tra i progetti*):
 
 | Passaggio | Come appare |
 |---|---|
@@ -711,14 +711,15 @@ Con **Orub Live** attivo, dalla testata di un progetto si modificano titolo, ria
 - **Tipo di contenuto Immobile** (titolo e immagine; il resto sono campi) e le categorie **Tipologia**, **Contratto**, **Stato dei lavori** (in progetto, in costruzione, costruita), **Zona**, **Consulente** ed **Evidenza** (quest'ultima decide chi compare nella *Hero home* e in *In evidenza*).
 - **La scheda dell'immobile**: galleria a scorrimento con ingrandimento, dati in sintesi, punti di forza, caratteristiche e altri dati, **planimetria** (con download), **tour virtuale 3D** (link o codice iframe, per esempio Matterport), video, mappa e punti di interesse, consulente e modulo *Richiedi informazioni*, sezione *Altri immobili*.
 - **Scheda in PDF** (pulsante *Scarica scheda immobile*): generata alla prima richiesta con i colori e il logo del tema, poi conservata; si rifà da sola quando salvi l'immobile.
-- **La pagina Immobili** con il blocco *Immobili — Elenco*: riquadro dei filtri uguale a quello dello shop; **ricerca per parola chiave** solo sugli immobili; filtri per tipologia, contratto, stato dei lavori (compare quando almeno un immobile lo usa), zona, prezzo, superficie, locali e bagni; 9 per pagina con paginazione.
+- **La pagina Immobili** con il blocco *Immobili — Elenco*: riquadro dei filtri uguale a quello dello shop; **ricerca per parola chiave** solo sugli immobili; filtri per tipologia, contratto, stato dei lavori (compare quando almeno un immobile lo usa), zona, prezzo, superficie, locali, camere da letto, bagni, **classe energetica** ("B o migliore") e **caratteristiche** (tendina a più scelte: ascensore, box auto, piscina…); 9 per pagina con paginazione. Nella scheda *Filtri* del blocco si accendono e spengono uno per uno.
+- **Caratteristiche nei filtri:** la tendina legge da sola le voci a scelta della scheda (*Altri dati*: Ascensore, Arredamento, Box auto, Garage, Portineria, Domotica, Balcone, Terrazzo, Cantina, Piscina, Giardino…) e mostra solo quelle usate da almeno un immobile. Una voce nuova aggiunta al campo compare senza toccare il codice. Un immobile ha la caratteristica se il valore non è *No* né *Predisposizione* (per esempio Box auto *Doppio*, Portineria *Sicurezza 24 ore*).
 - **I quattro blocchi** (nell'editor hanno il prefisso *Immobili —*): *Elenco*, *Mappa*, *In evidenza* e *Hero home* (immobile in evidenza con card). Vedi il capitolo 4.
 
 ### Come si lavora
 
 - **Opzioni → Immobili:** lo shortcode del modulo *Richiedi informazioni*, creato da solo con Contact Form 7 quando si accende il modulo.
 - **Modificabile dal sito con Orub Live:** nella scheda si cambiano titolo, apertura, prezzo, superficie, locali, camere, bagni, note, piano, altri dati, descrizioni, punti di forza, indirizzo, zona, punti di interesse, foto della galleria e planimetria. I numeri si scrivono "puliti" (per esempio `1500000`) e la pagina li formatta da sola.
-- **Contenuti di prova:** 3 immobili (uno in vendita, uno in affitto e uno all'asta, con locali, bagni, prezzi, tipologie e zone diverse per provare i filtri), 4 foto e una planimetria neutra, con tutti i campi compilati.
+- **Contenuti di prova:** 3 immobili (uno in vendita, uno in affitto e uno all'asta, con locali, bagni, prezzi, tipologie, zone, classi energetiche e caratteristiche diverse per provare i filtri), 4 foto e una planimetria neutra, con tutti i campi compilati.
 
 ### La mappa degli immobili
 

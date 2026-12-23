@@ -56,7 +56,7 @@ add_action(
 			$section,
 			array(
 				'title'       => __( 'Barra annunci', 'slug-theme' ),
-				'description' => __( 'Una fascia sopra l\'header con testi che scorrono in continuazione, per annunci, eventi o promozioni. Scorre via con la pagina.', 'slug-theme' ),
+				'description' => __( 'Fascia di testi scorrevoli sopra l\'header.', 'slug-theme' ),
 				'panel'       => 'starter_options',
 				'priority'    => 11, // Subito dopo Header (10).
 			)
@@ -78,7 +78,7 @@ add_action(
 				'type'        => 'text',
 				'section'     => $section,
 				'label'       => __( 'Etichetta in grassetto', 'slug-theme' ),
-				'description' => __( 'Facoltativa: compare in grassetto prima di ogni annuncio (es. OPEN DAY).', 'slug-theme' ),
+				'description' => __( 'Prima di ogni annuncio (es. OPEN DAY).', 'slug-theme' ),
 				'priority'    => 2,
 			)
 		);
@@ -97,7 +97,7 @@ add_action(
 				'type'        => 'textarea',
 				'section'     => $section,
 				'label'       => __( 'Annunci', 'slug-theme' ),
-				'description' => __( 'Uno per riga. Scorrono uno dopo l\'altro e ricominciano.', 'slug-theme' ),
+				'description' => __( 'Uno per riga.', 'slug-theme' ),
 				'priority'    => 3,
 			)
 		);
@@ -116,7 +116,7 @@ add_action(
 				'type'        => 'url',
 				'section'     => $section,
 				'label'       => __( 'Link (facoltativo)', 'slug-theme' ),
-				'description' => __( 'Se lo metti, tutta la fascia diventa cliccabile.', 'slug-theme' ),
+				'description' => __( 'Rende cliccabile tutta la fascia.', 'slug-theme' ),
 				'priority'    => 4,
 			)
 		);

@@ -1,6 +1,6 @@
 # Orub Starter Theme · Documentation
 
-*Theme version 1.0.25 · updated 22 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
+*Theme version 1.0.26 · updated 23 December 2026.* This is the English translation of [`GUIDA-TEMA.md`](GUIDA-TEMA.md) (Italian), which is generated from the same sources as `documentation.pdf`. The two guides go hand in hand.
 
 > **Note on language.** The labels of the theme's own panels (**Options**, its sections and fields) are currently shown **in Italian** inside WordPress, whatever language the site uses. In this guide each label is given in English, and the on-screen Italian label is listed once in the glossary below. WordPress' own menus (Appearance, Tools, Settings…) follow the language of your admin.
 
@@ -361,7 +361,7 @@ The SVG is "read" and treated like the other icons, inheriting the theme's color
 | **Centered** | Logo on the left, menu in the middle, CTA and icons on the right. |
 | **Reduced** | Only the logo and a **Menu** button that opens a panel with everything else, at any screen size. The button has a three-line icon that turns into an X, and the text changes to *Close*. |
 | **Pills** | No background, always visible, with menu and button in two "pills" on the right. Shows only the shop icons, no social. |
-| **Essential** | Logo on the left and menu on the right, **with no background over the hero** (light logo and items). As soon as you scroll it becomes a light, thinner bar with dark logo and items; below 820 px the menu is full-screen with the hamburger button. The light logo is the one in the *Logo for the transparent header* field, the dark logo the normal one: if you upload only one, the theme darkens it by itself. Without a hero, the bar is light from the start. No CTA, social or shop icons. |
+| **Minimale** | Logo on the left and menu on the right, **with no background over the hero** (light logo and items). As soon as you scroll it becomes a light, thinner bar with dark logo and items; below 820 px the menu is full-screen with the hamburger button. The light logo is the one in the *Logo for the transparent header* field, the dark logo the normal one: if you upload only one, the theme darkens it by itself. Without a hero, the bar is light from the start. Search and CTA included (they can be turned off), scroll logo too; no social or shop icons. |
 
 *Standard* and *Centered* below 1180 px automatically become like the *Reduced* version.
 
@@ -369,10 +369,10 @@ The SVG is "read" and treated like the other icons, inheriting the theme's color
 
 | Option | What it does |
 |---|---|
-| **Floating header** | Combines with **any** version. The header detaches from the edges, with a light background and rounded corners, and is always visible (no transparency over the hero). It always uses the normal logo. |
-| **Full-width header** | Logo and menu reach the edges of the page (maximum 1920 px). Combines with everything; with the floating one the card also widens. |
+| **Fixed header** | Combines with **any** version: the header stays visible while scrolling (off, it hides scrolling down and returns scrolling up). In Minimale that is all it does. In the other versions it also detaches from the edges, with a light background and rounded corners, and is always visible (no transparency over the hero). It always uses the normal logo. |
+| **Full-width header** | Logo and menu reach the edges of the page (maximum 1920 px). Combines with everything; with the fixed header the card also widens. |
 | **CTA button text and link** | The contact button. Empty text = it does not appear. A checkbox makes it open in a new tab. |
-| **Items with submenus open on click** | On by default. Items become buttons with an arrow: in the mobile panel the sub-items stay closed and open on tap; on desktop they also open on mouse hover. |
+| **Submenus** | Not an option, always on. Items become buttons with an arrow: in the mobile panel the sub-items stay closed and open on tap; on desktop they also open on mouse hover. |
 | **Show social** | Decides whether the social icons (filled in under *General → Social*) appear in the header. Independent from the footer equivalent. |
 | **Icon style** | With border and animation (like the social ones), simple, simple and close together. Applies to social and icons. |
 | **Order and divider** | Social first or icons first, with an optional divider. |
@@ -380,7 +380,7 @@ The SVG is "read" and treated like the other icons, inheriting the theme's color
 | **Translations menu** | Only with Orub Lingue or WPML. **Show the language switcher** turns it on or off (off, you can use another one, for example WPML's switcher in the menu). **Look**: button with icon, list or dropdown menu; list and dropdown take the colours, text and dropdown of the menu. For list and dropdown you also choose the **position** (after the menu, after the social icons or last), the **text** (name, for example *English*, or code, *EN*), the **flags** and whether to show the **current language**. |
 | **Logo on scroll** | When the page is scrolled the logo stays the same, gets smaller or becomes an icon you uploaded. |
 
-> **Warning.** With "items with submenus open on click" the parent item **no longer leads to its page**. Add it as the first sub-item (for example *See all*). If you turn the option off, normal links return, with the sub-items always visible on mobile.
+> **Warning.** The parent item **does not lead to its page**. Add it as the first sub-item (for example *See all*).
 
 The **search** (the magnifier in the header) opens a panel with a preview split into Products (only with WooCommerce), Pages and Posts. The shop icons have a tooltip on mouse hover (cart with items and subtotal, wishlist with photo and price, account) and, below 600 px, only the cart remains in the bar.
 
@@ -737,14 +737,15 @@ With **Orub Live** active, from a project's header you can edit title, summary, 
 - **Property content type** (title and image; the rest are fields) and the categories **Type**, **Contract**, **Construction status** (planned, under construction, built), **Area**, **Consultant** and **Featured** (the latter decides which properties appear in *Hero home* and *Featured*).
 - **The property page**: scrolling gallery with zoom, summary data, strengths, features and other data, **floor plan** (with download), **3D virtual tour** (link or iframe code, for example Matterport), video, map and points of interest, consultant and *Request information* form, *Other properties* section.
 - **PDF sheet** (*Download property sheet* button): generated on the first request with the theme's colors and logo, then kept; it is rebuilt when you save the property.
-- **The Real estate page** with the *Real estate — List* block: filter box identical to the shop's; **keyword search** only on properties; filters by type, contract, construction status (shown once at least one property uses it), area, price, surface, rooms and bathrooms; 9 per page with pagination.
+- **The Real estate page** with the *Real estate — List* block: filter box identical to the shop's; **keyword search** only on properties; filters by type, contract, construction status (shown once at least one property uses it), area, price, surface, rooms, bedrooms, bathrooms, **energy class** ("B or better") and **features** (multi-select dropdown: lift, garage box, pool…); 9 per page with pagination. In the block's *Filters* tab each one is switched on or off.
+- **Features in the filters:** the dropdown reads the choice-based items of the record (*Other data*: Lift, Furnishing, Garage box, Garage, Concierge, Home automation, Balcony, Terrace, Cellar, Pool, Garden…) by itself and shows only those used by at least one property. A new item added to the field shows up without touching the code. A property has the feature if the value is neither *No* nor *Pre-installation* (for example Garage box *Double*, Concierge *24-hour security*).
 - **The four blocks** (in the editor they have the *Immobili —* prefix): *List*, *Map*, *Featured* and *Hero home* (featured property with a card). See chapter 4.
 
 ### How to work with it
 
 - **Options → Real estate:** the shortcode of the *Request information* form, created by itself with Contact Form 7 when the module is turned on.
 - **Editable from the site with Orub Live:** on the page you can change title, opening, price, surface, rooms, bedrooms, bathrooms, notes, floor, other data, descriptions, strengths, address, area, points of interest, gallery photos and floor plan. Numbers are written "clean" (for example `1500000`) and the page formats them itself.
-- **Demo content:** 3 properties (one for sale, one for rent and one at auction, with different rooms, bathrooms, prices, types and areas to try the filters), 4 photos and a neutral floor plan, with all the fields filled in.
+- **Demo content:** 3 properties (one for sale, one for rent and one at auction, with different rooms, bathrooms, prices, types, areas, energy classes and features to try the filters), 4 photos and a neutral floor plan, with all the fields filled in.
 
 ### The property map
 

@@ -233,7 +233,8 @@ function starter_header_lang_nav_html( $langs ) {
 	}
 
 	if ( $dropdown && $active ) {
-		$items = '<li class="lang-nav__item lang-nav__item--parent"><button type="button" class="lang-nav__toggle submenu-toggle" aria-expanded="false">' . $label( $active ) . '<span class="submenu-toggle__icon" aria-hidden="true"></span></button><ul class="lang-nav__menu">' . $items . '</ul></li>';
+		// Tendina: icona delle lingue; al passaggio mostra le altre lingue (anche la corrente se "Mostra anche la lingua corrente").
+		$items = '<li class="lang-nav__item lang-nav__item--parent"><button type="button" class="lang-nav__toggle submenu-toggle" aria-expanded="false" aria-label="' . esc_attr__( 'Cambia lingua', 'slug-theme' ) . '">' . starter_icon( 'languages', 20, 1.5 ) . '</button><ul class="lang-nav__menu">' . $items . '</ul></li>';
 	}
 
 	return '<nav class="site-header__lang site-header__lang--' . esc_attr( starter_header_lang_place() ) . ' lang-nav lang-nav--' . ( $dropdown ? 'dropdown' : 'list' ) . ( 'code' === get_theme_mod( 'starter_header_lang_text', 'name' ) ? ' lang-nav--code' : '' ) . '" aria-label="' . esc_attr__( 'Lingua', 'slug-theme' ) . '"><ul>' . $items . '</ul></nav>';
@@ -245,12 +246,13 @@ function starter_header_lang_nav_html( $langs ) {
  * - più lingue: icona che apre la tendina con i codici (es. "EN", "FR").
  * Senza WPML o con una sola lingua non stampa nulla.
  */
-function starter_header_lang_html() {
+function starter_header_lang_html( $force_button = false ) {
 	if ( ! get_theme_mod( 'starter_header_show_lang', true ) ) {
 		return '';
 	}
 
-	if ( 'button' !== starter_header_lang_style() ) {
+	// $force_button: header Minimale, dove c'è posto solo per il pulsante con icona.
+	if ( ! $force_button && 'button' !== starter_header_lang_style() ) {
 		$langs = starter_wpml_languages();
 
 		return $langs ? starter_header_lang_nav_html( $langs ) : '';

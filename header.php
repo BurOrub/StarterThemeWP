@@ -40,8 +40,8 @@ $starter_show_cart    = starter_header_shop_enabled( 'cart' ) && $starter_shop_u
 $starter_wishlist_url = starter_header_shop_enabled( 'wishlist' ) ? starter_wishlist_url() : '';
 $starter_show_search  = starter_header_search_enabled();
 $starter_has_icons    = $starter_show_search || $starter_show_account || $starter_wishlist_url || $starter_show_cart;
-$starter_lang_place   = starter_header_lang_place();
-$starter_lang_html    = starter_header_lang_html(); // Selettore lingua (Opzioni → Header): dopo il menu, dopo i social o per ultimo.
+$starter_lang_place   = starter_is_pills_header() ? 'last' : starter_header_lang_place();
+$starter_lang_html    = starter_header_lang_html( starter_is_pills_header() ); // Selettore lingua (Opzioni → Header): dopo il menu, dopo i social o per ultimo. Pillole: sempre il pulsante con icona.
 ?>
 <header class="site-header" id="site-header">
 	<div class="site-header__inner">
@@ -58,7 +58,7 @@ $starter_lang_html    = starter_header_lang_html(); // Selettore lingua (Opzioni
 					<?php endif; ?>
 
 					<?php if ( 'icon' === starter_header_scroll_logo() ) : ?>
-						<?php // Icona che sostituisce il logo dopo lo scroll (Opzioni → Header → Logo scrollando). ?>
+						<?php // Icona che sostituisce il logo dopo lo scroll (Opzioni → Header → Logo allo scorrimento). ?>
 						<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="custom-logo-link custom-logo-link--icon" rel="home" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
 							<?php echo starter_picturefy( starter_option_logo_html( get_theme_mod( 'starter_header_logo_icon' ), array( 'class' => 'custom-logo-icon', 'alt' => '', 'sizes' => '48px', 'decoding' => 'async' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</a>

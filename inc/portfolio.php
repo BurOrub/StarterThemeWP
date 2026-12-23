@@ -961,7 +961,8 @@ function starter_portfolio_cats_html( $names, $style, $opts = array() ) {
 	$symbol     = isset( $separators[ $opts['separator'] ] ) ? $separators[ $opts['separator'] ] : '·';
 	$sep        = ' <span class="project-card__sep" aria-hidden="true">' . esc_html( $symbol ) . '</span> ';
 	$names      = array_map( 'esc_html', $names );
-	$fill       = 'vuote' === $opts['fill'] ? 'outline' : 'fill';
+	// piene = Pieno, vuote = Bordo (nome storico, tenuto per i blocchi già salvati), vuoto = solo testo.
+	$fill       = 'vuote' === $opts['fill'] ? 'outline' : ( 'vuoto' === $opts['fill'] ? 'plain' : 'fill' );
 	$upper      = $opts['upper'] ? ' is-upper' : '';
 	if ( 'tab_sopra' === $style ) {
 		$opts['mt'] = '';
@@ -972,12 +973,16 @@ function starter_portfolio_cats_html( $names, $style, $opts = array() ) {
 	$upper     .= ( $opts['mt'] && in_array( $opts['mt'], $margins, true ) ? ' ' . $opts['mt'] : '' ) . ( $opts['mb'] && in_array( $opts['mb'], $margins, true ) ? ' ' . $opts['mb'] : '' );
 
 	if ( 'tab_sotto' === $style ) {
+		if ( 'unica' === $opts['shape'] ) {
+			return '<span class="project-card__cats project-card__cats--tabs is-' . $fill . $upper . '"><span class="project-card__tab">' . implode( $sep, $names ) . '</span></span>';
+		}
+
 		return '<span class="project-card__cats project-card__cats--tabs is-' . $fill . $upper . '"><span class="project-card__tab">' . implode( '</span><span class="project-card__tab">', $names ) . '</span></span>';
 	}
 
 	if ( 'tab_sopra' === $style ) {
 		if ( 'unica' === $opts['shape'] ) {
-			return '<span class="project-card__cats project-card__cats--over is-single' . $upper . '"><span class="project-card__tab">' . implode( $sep, $names ) . '</span></span>';
+			return '<span class="project-card__cats project-card__cats--over is-' . $fill . $upper . '"><span class="project-card__tab">' . implode( $sep, $names ) . '</span></span>';
 		}
 
 		return '<span class="project-card__cats project-card__cats--over is-' . $fill . $upper . '"><span class="project-card__tab">' . implode( '</span><span class="project-card__tab">', $names ) . '</span></span>';
@@ -1131,7 +1136,7 @@ add_action(
 			$section,
 			array(
 				'title'       => __( 'Portfolio', 'slug-theme' ),
-				'description' => __( 'Progetti del portfolio. L\'elenco si crea in una pagina normale con il blocco "Elenco progetti" (colonne, schede e card si scelgono nel blocco).', 'slug-theme' ),
+				'description' => __( 'L\'elenco si fa con il blocco "Elenco progetti".', 'slug-theme' ),
 				'panel'       => 'starter_options',
 				'priority'    => 13,
 			)
@@ -1139,11 +1144,11 @@ add_action(
 
 		starter_customizer_heading( $wp_customize, 'starter_heading_portfolio_single', $section, __( 'Scheda del progetto', 'slug-theme' ), 20 );
 
-		starter_customizer_checkbox( $wp_customize, 'starter_portfolio_meta', $section, __( 'Dati del progetto nella testata', 'slug-theme' ), $def['meta'], __( 'Servizi (le categorie del progetto), agenzie, partner e link al progetto online.', 'slug-theme' ), 21 );
+		starter_customizer_checkbox( $wp_customize, 'starter_portfolio_meta', $section, __( 'Dati del progetto nella testata', 'slug-theme' ), $def['meta'], __( 'Servizi, agenzie, partner e link.', 'slug-theme' ), 21 );
 		starter_customizer_checkbox( $wp_customize, 'starter_portfolio_related', $section, __( '"Altri progetti" a fine scheda', 'slug-theme' ), $def['related'], '', 22 );
 
 		// Animazione tra una scheda e l'altra (es. cliccando "Altri progetti"). Dall'elenco al progetto vale la scelta del blocco "Elenco progetti".
-		starter_customizer_heading( $wp_customize, 'starter_heading_portfolio_transition', $section, __( 'Passaggio tra i progetti', 'slug-theme' ), 80 );
+		starter_customizer_heading( $wp_customize, 'starter_heading_portfolio_transition', $section, __( 'Animazione tra i progetti', 'slug-theme' ), 80 );
 
 		$colors = function_exists( 'starter_named_color_choices' ) ? starter_named_color_choices() : array( '' => '' );
 
@@ -1226,6 +1231,22 @@ function starter_portfolio_related_get( $name ) {
 		return null === $style ? (bool) get_theme_mod( 'starter_portfolio_rel_animazione_logo', false ) : 'logo' === $style;
 	}
 
+	// "Testo con simbolo" non c'è più: chi l'aveva scelto ritrova lo stesso aspetto come tab sotto l'immagine, stile Vuoto.
+	if ( 'testo' === get_theme_mod( 'starter_portfolio_rel_stile_categorie' ) ) {
+		if ( 'stile_categorie' === $name ) {
+			return 'tab_sotto';
+		}
+
+		if ( 'riempimento_categorie' === $name ) {
+			return 'vuoto';
+		}
+	}
+
+	// Opzioni tolte dal pannello: valgono sempre i predefiniti, anche se in passato erano state cambiate.
+	if ( in_array( $name, array( 'ordine_titoli', 'immagine_margine_sotto' ), true ) ) {
+		return $defaults[ $name ];
+	}
+
 	return get_theme_mod( 'starter_portfolio_rel_' . $name, array_key_exists( $name, $defaults ) ? $defaults[ $name ] : null );
 }
 
@@ -1272,11 +1293,9 @@ add_action(
 		// Immagine (per prima: scelto lo stile della card, si decide il resto).
 		starter_customizer_heading( $wp_customize, 'starter_heading_portfolio_rel_media', $section, __( 'Altri progetti: immagine', 'slug-theme' ), 40 );
 		$sel( 'proporzione', __( 'Proporzione delle immagini', 'slug-theme' ), array( '16-9' => '16:9', '3-2' => '3:2', '4-3' => '4:3', '1-1' => '1:1', '4-5' => __( '4:5 (verticale)', 'slug-theme' ) ), 42 );
-		$sel( 'immagine_margine_sotto', __( 'Immagine: spazio sotto', 'slug-theme' ), starter_portfolio_margin_choices( 'mb' ), 43 );
 		$chk( 'logo_tinta', __( 'Logo colore sfondo', 'slug-theme' ), 44 );
 		$chk( 'video_hover', __( 'Video al passaggio del mouse', 'slug-theme' ), 45 );
 		$when( 'proporzione', $related_on );
-		$when( 'immagine_margine_sotto', $related_on );
 		$when( 'logo_tinta', static function () use ( $val, $related_on, $logo_mode ) { return $related_on() && $logo_mode(); } );
 		$when( 'video_hover', $related_on );
 		// Riassunto e cliente.
@@ -1285,12 +1304,11 @@ add_action(
 			'stile_card',
 			__( 'Stile delle card', 'slug-theme' ),
 			array(
-				'logo'     => __( 'Logo: al passaggio il nome del cliente scorre sull\'immagine', 'slug-theme' ),
-				'classica' => __( 'Classica: titolo e nome del cliente scritti sotto l\'immagine', 'slug-theme' ),
+				'logo'     => __( 'Logo', 'slug-theme' ),
+				'classica' => __( 'Classica', 'slug-theme' ),
 			),
 			50
 		);
-		$sel( 'ordine_titoli', __( 'Ordine', 'slug-theme' ), array( 'riassunto' => __( 'Prima il riassunto, poi il cliente', 'slug-theme' ), 'cliente' => __( 'Prima il cliente, poi il riassunto', 'slug-theme' ) ), 51 );
 		$chk( 'riassunto_mostra', __( 'Mostra il riassunto', 'slug-theme' ), 52 );
 		$sel( 'riassunto_tag', __( 'Riassunto: tag HTML', 'slug-theme' ), $tags, 53 );
 		$sel( 'riassunto_dimensione', __( 'Riassunto: dimensione', 'slug-theme' ), $sizes, 54 );
@@ -1308,7 +1326,6 @@ add_action(
 		$sum_on = static function () use ( $val, $related_on ) { return $related_on() && $val( 'riassunto_mostra' ); };
 		$cli_on = static function () use ( $val, $related_on, $logo_mode ) { return $related_on() && $val( 'cliente_mostra' ) && ! $logo_mode(); };
 		$when( 'stile_card', $related_on );
-		$when( 'ordine_titoli', $related_on );
 		$when( 'riassunto_mostra', $related_on );
 		foreach ( array( 'riassunto_tag', 'riassunto_dimensione', 'riassunto_colore', 'riassunto_colore_hover' ) as $name ) {
 			$when( $name, $sum_on );
@@ -1327,15 +1344,14 @@ add_action(
 			'stile_categorie',
 			__( 'Categorie sulle card', 'slug-theme' ),
 			array(
-				'testo'     => __( 'Testo con simbolo', 'slug-theme' ),
+				'nessuna'   => __( 'Nessuna', 'slug-theme' ),
 				'tab_sotto' => __( 'Tab sotto l\'immagine', 'slug-theme' ),
 				'tab_sopra' => __( 'Tab sopra l\'immagine', 'slug-theme' ),
-				'nessuna'   => __( 'Nessuna', 'slug-theme' ),
 			),
 			71
 		);
-		$sel( 'forma_categorie', __( 'Tab sopra l\'immagine', 'slug-theme' ), array( 'singole' => __( 'Una tab per categoria', 'slug-theme' ), 'unica' => __( 'Un\'unica tab con il simbolo tra le categorie', 'slug-theme' ) ), 72 );
-		$sel( 'riempimento_categorie', __( 'Tab piene o vuote', 'slug-theme' ), array( 'piene' => __( 'Piene', 'slug-theme' ), 'vuote' => __( 'Vuote (solo contorno)', 'slug-theme' ) ), 73 );
+		$sel( 'forma_categorie', __( 'Forma delle tab', 'slug-theme' ), array( 'singole' => __( 'Una tab per categoria', 'slug-theme' ), 'unica' => __( 'Una tab unica', 'slug-theme' ) ), 72 );
+		$sel( 'riempimento_categorie', __( 'Stile delle tab', 'slug-theme' ), array( 'piene' => __( 'Pieno', 'slug-theme' ), 'vuoto' => __( 'Vuoto', 'slug-theme' ), 'vuote' => __( 'Bordo', 'slug-theme' ) ), 73 );
 		$sel( 'separatore_categorie', __( 'Simbolo tra le categorie', 'slug-theme' ), starter_portfolio_separator_choices(), 74 );
 		$sel( 'colore_simbolo_categorie', __( 'Colore del simbolo', 'slug-theme' ), $colors, 75 );
 		$sel( 'posizione_categorie', __( 'Posizione rispetto al titolo', 'slug-theme' ), array( 'dopo' => __( 'Dopo il titolo', 'slug-theme' ), 'prima' => __( 'Prima del titolo', 'slug-theme' ) ), 76 );
@@ -1344,17 +1360,22 @@ add_action(
 		$sel( 'margine_sotto_categorie', __( 'Spazio sotto le categorie', 'slug-theme' ), starter_portfolio_margin_choices( 'mb' ), 79 );
 
 		$when( 'stile_categorie', $related_on );
-		$when( 'forma_categorie', static function () use ( $val, $related_on ) { return $related_on() && 'tab_sopra' === $val( 'stile_categorie' ); } );
+		$when( 'forma_categorie', static function () use ( $val, $related_on ) { return $related_on() && in_array( $val( 'stile_categorie' ), array( 'tab_sopra', 'tab_sotto' ), true ); } );
 		$when( 'riempimento_categorie', static function () use ( $val, $related_on ) { return $related_on() && in_array( $val( 'stile_categorie' ), array( 'tab_sopra', 'tab_sotto' ), true ); } );
 		$sep_on = static function () use ( $val, $related_on ) {
-			return $related_on() && ( 'testo' === $val( 'stile_categorie' ) || ( 'tab_sopra' === $val( 'stile_categorie' ) && 'unica' === $val( 'forma_categorie' ) ) );
+			return $related_on() && in_array( $val( 'stile_categorie' ), array( 'tab_sopra', 'tab_sotto' ), true ) && 'unica' === $val( 'forma_categorie' );
 		};
 		$when( 'separatore_categorie', $sep_on );
 		$when( 'colore_simbolo_categorie', $sep_on );
-		$when( 'posizione_categorie', static function () use ( $val, $related_on ) { return $related_on() && in_array( $val( 'stile_categorie' ), array( 'testo', 'tab_sotto' ), true ); } );
+		$when( 'posizione_categorie', static function () use ( $val, $related_on ) { return $related_on() && 'tab_sotto' === $val( 'stile_categorie' ); } );
 		$when( 'maiuscole_categorie', static function () use ( $val, $related_on ) { return $related_on() && 'nessuna' !== $val( 'stile_categorie' ); } );
 		$when( 'margine_sotto_categorie', static function () use ( $val, $related_on ) { return $related_on() && 'nessuna' !== $val( 'stile_categorie' ); } );
 		$when( 'colore_categorie', static function () use ( $val, $related_on ) { return $related_on() && 'nessuna' !== $val( 'stile_categorie' ); } );
+
+		// Senza "Altri progetti" spariscono anche i titoli delle loro sezioni.
+		foreach ( array( 'media', 'titles', 'cats' ) as $heading ) {
+			$wp_customize->get_control( 'starter_heading_portfolio_rel_' . $heading )->active_callback = $related_on;
+		}
 
 	},
 	21

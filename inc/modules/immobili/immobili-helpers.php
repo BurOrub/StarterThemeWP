@@ -460,20 +460,7 @@ function starter_imm_immobile_extra_items( $post_id ) {
 		return $items;
 	}
 
-	$value_keys = array(
-		'Cucina'         => 'altri_dati_valore_cucina',
-		'Riscaldamento'  => 'altri_dati_valore_riscaldamento',
-		'Climatizzazione' => 'altri_dati_valore_clima',
-		'Ascensore'     => 'altri_dati_valore_ascensore',
-		'Arredamento'   => 'altri_dati_valore_arredamento',
-		'Terrazzo'      => 'altri_dati_valore_sino',
-		'Balcone'       => 'altri_dati_valore_sino',
-		'Cantina'       => 'altri_dati_valore_sino',
-		'Piscina'       => 'altri_dati_valore_sino',
-		'Giardino'      => 'altri_dati_valore_sino',
-		'Fibra ottica'  => 'altri_dati_valore_sino',
-		'Porta blindata' => 'altri_dati_valore_sino',
-	);
+	$value_keys = starter_imm_features_map( false ); // Voce => tendina del valore, letta dalla definizione del campo (immobili-filters.php).
 
 	foreach ( $rows as $row_idx => $row ) {
 		$from_list = ! empty( $row['altri_dati_elenco'] );

@@ -16,13 +16,17 @@ function starter_media_stats() {
 
 	$rows = $wpdb->get_results( "SELECT p.ID, pm.meta_value AS file, p.post_mime_type AS mime FROM {$wpdb->posts} p INNER JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID AND pm.meta_key = '_wp_attached_file' WHERE p.post_type = 'attachment' AND ( p.post_mime_type LIKE 'image/%' OR p.post_mime_type LIKE 'video/%' ) ORDER BY p.ID ASC" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
-	$flag = function ( $key ) use ( $wpdb ) {
-		return array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s", $key ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+	$flag = function ( $key, $value = null ) use ( $wpdb ) {
+		$sql = null === $value
+			? $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s", $key )
+			: $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value = %s", $key, $value );
+
+		return array_map( 'intval', (array) $wpdb->get_col( $sql ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
 	};
 
 	$avif_done  = array_flip( $flag( '_starter_avif' ) );
 	$webp_fail  = array_flip( $flag( '_starter_webp_failed' ) );
-	$site_icons = array_flip( $flag( '_wp_attachment_context' ) );
+	$site_icons = array_flip( $flag( '_wp_attachment_context', 'site-icon' ) ); // Solo le icone del sito: il logo ritagliato da Personalizza (contesto custom_logo) si converte.
 	$icon_id    = (int) get_option( 'site_icon' );
 	$upload     = wp_get_upload_dir();
 

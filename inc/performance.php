@@ -95,11 +95,13 @@ add_filter(
 	10,
 	2
 );
-add_filter( 'wp_editor_set_quality', function () {
-	return 80;
-} );
+/* Qualità WebP (Opzioni → Prestazioni, 40–95, predefinita 80): vale per le immagini caricate da ora in poi. */
+function starter_webp_quality() {
+	return max( 40, min( 95, (int) get_theme_mod( 'starter_perf_webp_quality', 80 ) ) );
+}
+add_filter( 'wp_editor_set_quality', 'starter_webp_quality' );
 /**
- * Converte in WebP (qualità 80) un file JPG/PNG, girandolo secondo l'EXIF delle foto da telefono.
+ * Converte in WebP (qualità da starter_webp_quality()) un file JPG/PNG, girandolo secondo l'EXIF delle foto da telefono.
  * Restituisce il percorso del .webp oppure '' se non si può (favicon, logo email, formato non supportato, errore).
  */
 function starter_convert_to_webp( $file ) {
@@ -120,7 +122,7 @@ function starter_convert_to_webp( $file ) {
 	}
 
 	$editor->maybe_exif_rotate();
-	$editor->set_quality( 80 );
+	$editor->set_quality( starter_webp_quality() );
 
 	$dir   = dirname( $file );
 	$name  = pathinfo( $file, PATHINFO_FILENAME ) . '.webp';
@@ -583,4 +585,18 @@ add_action(
 			update_option( 'starter_htaccess_signature', $signature );
 		}
 	}
+);
+
+/*
+ * robots.txt: riga Content-Signal (contentsignals.org) per dire ad agenti e motori come si possono usare i contenuti:
+ * indicizzazione sì, uso nelle risposte delle AI sì, addestramento dei modelli no. Un tema figlio può cambiarla col filtro.
+ */
+add_filter(
+	'robots_txt',
+	function ( $output ) {
+		$signal = apply_filters( 'starter_content_signal', 'search=yes, ai-input=yes, ai-train=no' );
+
+		return $signal && false === stripos( $output, 'Content-Signal:' ) ? rtrim( $output ) . "\nContent-Signal: " . $signal . "\n" : $output;
+	},
+	99
 );

@@ -410,7 +410,7 @@ add_action(
 				'type'        => 'url',
 				'section'     => 'starter_options_immobili',
 				'label'       => __( 'Mappa: stile di un altro fornitore', 'slug-theme' ),
-				'description' => __( 'Vuoto = OpenFreeMap (gratis, senza chiavi). Altrimenti l\'indirizzo di uno stile MapLibre, per esempio di MapTiler: vale per tutte le mappe degli immobili.', 'slug-theme' ),
+				'description' => __( 'Vuoto = OpenFreeMap. Oppure l\'URL di uno stile MapLibre.', 'slug-theme' ),
 			)
 		);
 	},

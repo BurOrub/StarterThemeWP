@@ -48,7 +48,7 @@
 		initAutoplayVideos();
 	} );
 
-	/** Nascondersi/riapparire su scroll solo se l'header non è flottante. */
+	/** Nascondersi/riapparire su scroll solo se l'header non è fixed. */
 	function initStickyHeader() {
 		var header = document.getElementById( 'site-header' );
 
@@ -56,31 +56,50 @@
 			return;
 		}
 
-		var isFloating = document.body.classList.contains( 'header-floating' ) || document.body.classList.contains( 'header-pills' ) || document.body.classList.contains( 'header-style-transparent' ); // Floating, Pillole e Trasparente non si nascondono scorrendo.
+		var isFloating = document.body.classList.contains( 'header-fixed' ) || document.body.classList.contains( 'header-pills' ); // Header fixed e Pillole non si nascondono scorrendo.
 		var lastScrollY = window.scrollY;
-		var scrolledThreshold = 10;
 		var hideAfter = header.offsetHeight;
+		// Fixed: si "attacca" (is-scrolled: sfondo, logo piccolo) appena si scorre. Non fixed: solo dopo aver superato l'header, così scendendo resta com'è.
+		var scrolledThreshold = isFloating ? 10 : hideAfter;
 		var ticking = false;
 
 		// Aggiunge o toglie is-scrolled in base alla posizione di scroll
 		function updateHeader() {
 			var currentScrollY = window.scrollY;
+			var goingUp = currentScrollY < lastScrollY;
 
-			header.classList.toggle( 'is-scrolled', currentScrollY > scrolledThreshold );
+			// "is-scrolling-up": true solo mentre si risale, per l'effetto vetro dell'header non fixed (vedi CSS).
+			header.classList.toggle( 'is-scrolling-up', goingUp && currentScrollY > scrolledThreshold );
 
-			// "is-scrolling-up": true solo mentre si risale, per l'effetto vetro dell'header non flottante (vedi CSS).
-			header.classList.toggle( 'is-scrolling-up', currentScrollY < lastScrollY && currentScrollY > scrolledThreshold );
-
-			if ( ! isFloating ) {
-				if ( currentScrollY > lastScrollY && currentScrollY > hideAfter && ! document.body.classList.contains( 'menu-open' ) ) {
-					header.classList.add( 'is-hidden' );
-				} else if ( currentScrollY < lastScrollY ) {
-					header.classList.remove( 'is-hidden' );
+			if ( isFloating ) {
+				header.classList.toggle( 'is-scrolled', currentScrollY > scrolledThreshold );
+			} else if ( currentScrollY <= 10 ) {
+				header.classList.remove( 'is-hidden', 'is-scrolled' );
+			} else if ( ! goingUp && currentScrollY !== lastScrollY && ! document.body.classList.contains( 'menu-open' ) ) {
+				if ( header.classList.contains( 'is-scrolled' ) ) {
+					header.classList.add( 'is-hidden' ); // Attaccato e visibile: scivola via.
+				} else if ( currentScrollY > scrolledThreshold ) {
+					// A riposo scorre con la pagina (CSS: position absolute); superato, diventa fixed già nascosto, senza animazione né cambio di logo visibile.
+					header.style.transition = 'none';
+					header.classList.add( 'is-hidden', 'is-scrolled' );
+					void header.offsetHeight;
+					header.style.transition = '';
 				}
+			} else if ( goingUp && header.classList.contains( 'is-scrolled' ) ) {
+				header.classList.remove( 'is-hidden' );
 			}
 
 			lastScrollY = currentScrollY;
 			ticking = false;
+		}
+
+		// Pagina aperta già scorsa (ricarica, ancora): parte attaccato (nascosto se non fixed, torna risalendo).
+		if ( window.scrollY > scrolledThreshold ) {
+			header.classList.add( 'is-scrolled' );
+
+			if ( ! isFloating ) {
+				header.classList.add( 'is-hidden' );
+			}
 		}
 
 		window.addEventListener(

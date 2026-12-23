@@ -112,8 +112,8 @@ add_action(
 		}
 
 		$cf7 = class_exists( 'WPCF7' )
-			? __( 'Quando salvi, le chiavi vengono copiate anche in Contact Form 7 (Contatto → Integrazione → Turnstile).', 'slug-theme' )
-			: __( 'Contact Form 7 non è attivo: quando lo attivi, salva di nuovo e le chiavi vengono copiate anche lì.', 'slug-theme' );
+			? __( 'Al salvataggio si copia anche in Contact Form 7.', 'slug-theme' )
+			: __( 'Attivato Contact Form 7, salva di nuovo per copiarla lì.', 'slug-theme' );
 
 		$wp_customize->add_setting( 'starter_turnstile_sitekey', array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ) );
 		$wp_customize->add_control(
@@ -121,8 +121,8 @@ add_action(
 			array(
 				'type'        => 'text',
 				'section'     => $section,
-				'label'       => __( 'Cloudflare Turnstile: chiave del sito', 'slug-theme' ),
-				'description' => __( 'Si crea su dash.cloudflare.com → Turnstile (la chiave pubblica, "Site Key"). Una sola volta per tutto il sito.', 'slug-theme' ),
+				'label'       => __( 'Turnstile: chiave del sito', 'slug-theme' ),
+				'description' => __( 'Si crea su dash.cloudflare.com → Turnstile.', 'slug-theme' ),
 				'priority'    => 210.2,
 			)
 		);
@@ -133,7 +133,7 @@ add_action(
 			array(
 				'type'        => 'password',
 				'section'     => $section,
-				'label'       => __( 'Cloudflare Turnstile: chiave segreta', 'slug-theme' ),
+				'label'       => __( 'Turnstile: chiave segreta', 'slug-theme' ),
 				'description' => $cf7,
 				'priority'    => 210.4,
 			)
@@ -145,8 +145,8 @@ add_action(
 			array(
 				'type'        => 'checkbox',
 				'section'     => $section,
-				'label'       => __( 'Cloudflare Turnstile sulla pagina di accesso', 'slug-theme' ),
-				'description' => __( 'Protegge accesso, registrazione e "password dimenticata" di WordPress (wp-login.php). Senza le due chiavi qui sopra non compare e non controlla niente. Prima di uscire prova ad accedere da una finestra privata. Se Cloudflare non risponde o la chiave segreta è sbagliata la pagina lascia passare.', 'slug-theme' ),
+				'label'       => __( 'Turnstile sulla pagina di accesso', 'slug-theme' ),
+				'description' => __( 'Protegge wp-login.php. Prova l\'accesso da una finestra privata.', 'slug-theme' ),
 				'priority'    => 210.6,
 			)
 		);
@@ -247,4 +247,28 @@ add_action(
 			$errors->add( 'starter_turnstile', '<strong>' . esc_html__( 'Errore', 'slug-theme' ) . '</strong>: ' . esc_html( starter_turnstile_messaggio() ) );
 		}
 	}
+);
+
+/*
+ * Turnstile solo quando serve: lo script di Cloudflare (circa 1 MB con le sue risorse) non parte all'apertura della pagina ma quando un
+ * widget Turnstile (es. nel modulo di Contact Form 7) arriva vicino allo schermo o si tocca un campo di un modulo. Senza widget non parte mai.
+ * La cassa di WooCommerce resta com'è (lì il widget serve subito).
+ */
+add_filter(
+	'script_loader_tag',
+	function ( $tag, $handle, $src ) {
+		if ( 'cloudflare-turnstile' !== $handle || is_admin() || ( function_exists( 'is_checkout' ) && is_checkout() ) ) {
+			return $tag;
+		}
+
+		$loader = '<script>(function(){var s=' . wp_json_encode( $src ) . ',d=0;function l(){if(d)return;d=1;var e=document.createElement("script");e.src=s;e.async=true;document.head.appendChild(e);}'
+			. 'function i(){var w=document.querySelectorAll(".cf-turnstile");if(!w.length)return;document.addEventListener("focusin",function(e){if(e.target.closest&&e.target.closest("form"))l();});'
+			. 'if(!("IntersectionObserver" in window))return l();var o=new IntersectionObserver(function(x){x.forEach(function(t){if(t.isIntersecting){o.disconnect();l();}});},{rootMargin:"400px"});w.forEach(function(e){o.observe(e);});}'
+			. 'if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",i);}else{i();}})();</script>';
+
+		// Si sostituisce solo il tag con src: gli script in linea collegati (es. turnstile.reset() di CF7) restano.
+		return preg_replace( '#<script[^>]*src=["\'][^"\']*challenges\.cloudflare\.com/turnstile[^"\']*["\'][^>]*></script>#', $loader, $tag, 1 );
+	},
+	10,
+	3
 );
